@@ -1,0 +1,29 @@
+{
+  "rows_after_france_filter": 813694,
+  "rows_after_metadata_filter": 145854,
+  "rows_after_nutriscore_ae": 74365,
+  "rows_after_english_tags": 39800,
+  "rows_after_english_text": 39488,
+  "rows_after_clean_text": 37767,
+  "rows_after_packaging_required": 37703,
+  "rows_after_dedup": 36804,
+  "duplicates_removed": 899,
+  "total_rows": 36804,
+  "train_rows": 26804,
+  "val_rows": 5000,
+  "test_rows": 5000,
+  "unique_categories": 4817,
+  "rows_with_labels_en": 27856,
+  "cluster_assignment": "run build_ingredient_clusters.py after prepare",
+  "filters": {
+    "country": "france",
+    "english_tags": "no fr/de/es/it/pt/ru/nl/pl/sv/fi/da/no prefixes",
+    "english_text": ">85% ASCII alphabetic chars",
+    "nutriscore": "A-E only",
+    "eco_score": "A-E only",
+    "packaging": "required (rows without packaging dropped)",
+    "labels_en": "stored for Stage 2 train-only auxiliary task",
+    "stage1_input": "ingredients + packaging",
+    "stage2_inference_input": "ingredients + packaging"
+  }
+}

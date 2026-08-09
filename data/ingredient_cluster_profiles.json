@@ -1,0 +1,841 @@
+[
+  {
+    "cluster_id": 0,
+    "count": 995,
+    "top_categories": [
+      "White Basmati rices",
+      "Rolled oats",
+      "Groceries",
+      "Basmati rices",
+      "Long grain rices"
+    ],
+    "eco_grade_distribution": {
+      "a": 0.274,
+      "c": 0.204,
+      "d": 0.201,
+      "b": 0.196,
+      "e": 0.125
+    },
+    "sample_packaging": [
+      "cardboard",
+      "ldpe film,mixed plastic tray",
+      "mixed plastic bag"
+    ],
+    "sample_ingredients": [
+      "riz long grain tuv ,",
+      "salmon , sea salt",
+      "dried red split lentils"
+    ]
+  },
+  {
+    "cluster_id": 1,
+    "count": 1034,
+    "top_categories": [
+      "Cocoa and hazelnuts spreads",
+      "Chocolate biscuits",
+      "Refrigerated chocolate creamy puddings",
+      "Chocolate cakes",
+      "Brownies"
+    ],
+    "eco_grade_distribution": {
+      "d": 0.24,
+      "c": 0.231,
+      "b": 0.217,
+      "e": 0.176,
+      "a": 0.136
+    },
+    "sample_packaging": [
+      "plastic,cardboard,frozen",
+      "cardboard,frozen,sleeve,tray,fr plastique pp",
+      "plastic,pot,fresh,seal,fr etui carton a recycler"
+    ],
+    "sample_ingredients": [
+      "chocolat , ufs frais , sucre, beurre p tissier , farine de bl",
+      "lait cr m reconstitu , sucre, dextrose, beurre, copeaux de chocolat , creme fra che ,, ar me naturel menthe ,, stabilisants farine de caroube et gomme de guar",
+      "lait cr m , sucre, cr me , chocolat noir , chocolat blanc , poudre de lait cr m , amidon modifi de ma s, poudre de cacao maigre, g latine de b uf, poudre de cacao, paississant , mulsifiant , ar me"
+    ]
+  },
+  {
+    "cluster_id": 2,
+    "count": 1134,
+    "top_categories": [
+      "Sweetened beverages",
+      "Apple compotes",
+      "Compotes to drink",
+      "Lemon juice",
+      "Apricot nectars"
+    ],
+    "eco_grade_distribution": {
+      "a": 0.391,
+      "b": 0.202,
+      "c": 0.19,
+      "e": 0.119,
+      "d": 0.099
+    },
+    "sample_packaging": [
+      "fr pot plastique",
+      "plastic,tray",
+      "bottle"
+    ],
+    "sample_ingredients": [
+      "pomme , sucre, anti oxydant acide ascorbique",
+      "poitrine de porc eau sel acidifiants lactate de potassium, ac tate de sodium sirop de glucose ar mes naturels antioxydant rythorbate de sodium conservateurs nitrite de potassium, nitrite de sodium",
+      "th de ceylan , sucre, acidifiant acide citrique, ar me naturel, antioxydant acide ascorbique correcteur d acidit citrate trisodique"
+    ]
+  },
+  {
+    "cluster_id": 3,
+    "count": 527,
+    "top_categories": [
+      "Virgin olive oils",
+      "Green pitted olives",
+      "Groceries",
+      "Black tapenades",
+      "Green tapenades"
+    ],
+    "eco_grade_distribution": {
+      "a": 0.287,
+      "b": 0.239,
+      "d": 0.222,
+      "c": 0.209,
+      "e": 0.044
+    },
+    "sample_packaging": [
+      "metal,glass,jar,lid",
+      "lid or cap,metal,glass,jar,lid,fr bocal en verre,fr couvercle en metal",
+      "glass,bottle,pet bottle"
+    ],
+    "sample_ingredients": [
+      "olives vertes , huile d olive, huile de colza, c pres , sel, ar me naturel",
+      "basilic , huile d olive vierge extra , noix de cajou , fromage parmigiano reggiano aop , , sel, sucre , pignons de pin , fibres d avoine , correcteur d acidit acide lactique, ail , antioxydant acide ascorbique biologiques traces ventuelles de noix, amandes, pistaches, arachides, c leri, uf, poisson, moutarde, soja, s same",
+      "huile d olive vierge extra,"
+    ]
+  },
+  {
+    "cluster_id": 4,
+    "count": 880,
+    "top_categories": [
+      "Cheese spreads",
+      "Whole milk yogurts",
+      "Melted-cheese",
+      "Sweetened beverages",
+      "Flavoured uncured soft cheese spreadable with around 30-40% fat"
+    ],
+    "eco_grade_distribution": {
+      "b": 0.341,
+      "a": 0.26,
+      "c": 0.233,
+      "d": 0.145,
+      "e": 0.02
+    },
+    "sample_packaging": [
+      "fr brik",
+      "plastic,pot,cardboard",
+      "fresh,fr food safe,fr opercule metal a recycler,fr pensez au tri,fr point vert,fr pot et couvercle plastique a jeter,fr triman,nl"
+    ],
+    "sample_ingredients": [
+      "lait entier",
+      "lait cr m prot ines de lait ferments lactiques lait origine france",
+      "fromages bleu , lait cr m reconstitu , beurre , prot ines de lait , sels de fonte , ar me naturel , conservateur"
+    ]
+  },
+  {
+    "cluster_id": 5,
+    "count": 722,
+    "top_categories": [
+      "Peanut butters",
+      "Groceries",
+      "Rapeseed oils",
+      "Rillettes from Mans",
+      "Virgin olive oils"
+    ],
+    "eco_grade_distribution": {
+      "d": 0.277,
+      "c": 0.227,
+      "b": 0.206,
+      "a": 0.173,
+      "e": 0.116
+    },
+    "sample_packaging": [
+      "metal,plastic,cardboard,tube",
+      "bag,individual bag",
+      "glass,pot,jar"
+    ],
+    "sample_ingredients": [
+      "pur e de tomates concentr e ,, eau, l gumes , amidon modifi de ma s, sel, huile de colza, sucre, ar mes",
+      "farina di frumento , olio di girasole , agenti lievitanti , zucchero, formaggio grana padano grattugiato , sale, aromi, pomodoro essiccato ,, farina di malto d orzo, basilico disidratato ,",
+      "melocotones, az car, az car de ca a, zumo de lim n concentrado, gelificante"
+    ]
+  },
+  {
+    "cluster_id": 6,
+    "count": 464,
+    "top_categories": [
+      "Groceries",
+      "Ratatouille",
+      "Tomato pastes",
+      "Gazpacho",
+      "Peeled tomatoes"
+    ],
+    "eco_grade_distribution": {
+      "a": 0.513,
+      "b": 0.235,
+      "d": 0.093,
+      "e": 0.082,
+      "c": 0.078
+    },
+    "sample_packaging": [
+      "plastic,bottle",
+      "glass,pot,canned,fr caoutchouc,fr rondelle",
+      "plastic"
+    ],
+    "sample_ingredients": [
+      "tomates , vinaigre d alcool, sucre, sel, extraits d pices et d herbes aromatiques , pices",
+      "tomates s ch es , huile d olive vierge extra , ail, truffe d t ,, ar me truffe",
+      "tomates , sucre, vinaigre d alcool, sel, piment de cayenne , m langes d pices"
+    ]
+  },
+  {
+    "cluster_id": 7,
+    "count": 980,
+    "top_categories": [
+      "White hams",
+      "Raw-cured-ham",
+      "White hams with less salt",
+      "Smoked lardons",
+      "Pork roasts"
+    ],
+    "eco_grade_distribution": {
+      "e": 0.449,
+      "d": 0.369,
+      "c": 0.172,
+      "a": 0.005,
+      "b": 0.004
+    },
+    "sample_packaging": [
+      "plastic,fresh,tray",
+      "tray,vacuum packed",
+      "fresh"
+    ],
+    "sample_ingredients": [
+      "jambon de porc, sel, dextrose de ma s, extrait de levure, antioxydant ascorbate de sodium, conservateur nitrite de sodium",
+      "filet de porc , sel, acidifiant lactate de sodium dextrose, correcteur d acidit citrates de sodium sucre, ar mes et ar mes de fum e, antioxydant ascorbate de sodium conservateur nitrite de sodium",
+      "viande de porc , gras de porc , eau, conservateurs lactate de potassium et ac tate de sodium, sel, dextrose, pices, antioxydant ascorbate de sodium, ar mes naturels, herbes , boyau de mouton"
+    ]
+  },
+  {
+    "cluster_id": 8,
+    "count": 2031,
+    "top_categories": [
+      "Pasteurized cheeses",
+      "Industrial cheese",
+      "Grated emmentaler",
+      "fr:produits-labellises",
+      "Sliced cheeses"
+    ],
+    "eco_grade_distribution": {
+      "c": 0.411,
+      "b": 0.279,
+      "d": 0.22,
+      "e": 0.048,
+      "a": 0.042
+    },
+    "sample_packaging": [
+      "plastic,fresh,net",
+      "plastic",
+      "fr sachet plastique"
+    ],
+    "sample_ingredients": [
+      "lait , sel, ferments lactiques , coagulant",
+      "lait pasteuris de ch vre, sel, ferments lactiques , coagulant microbien lait origine pays bas",
+      "lait cru de vache , sel, ferments lactiques, pr sure animale"
+    ]
+  },
+  {
+    "cluster_id": 9,
+    "count": 1103,
+    "top_categories": [
+      "Dark chocolates",
+      "Milk chocolates",
+      "Cocoa and hazelnuts spreads",
+      "Dark chocolate bar with more than 70% cocoa",
+      "Extra fine dark chocolates"
+    ],
+    "eco_grade_distribution": {
+      "e": 0.425,
+      "d": 0.281,
+      "c": 0.227,
+      "b": 0.046,
+      "a": 0.021
+    },
+    "sample_packaging": [
+      "plastic,bag",
+      "plastic,bag",
+      "cardboard"
+    ],
+    "sample_ingredients": [
+      "sucre, lait en poudre , beurre de cacao, p te de cacao, prot ines de lait , mulsifiant l cithine de soja , ar me naturel de vanille",
+      "sucre, beurre de cacao, lait entier en poudre, p te de cacao, mulsifiant l cithine de soja, ar me naturel de vanille, colorants extrait de paprika, carmin, bleu brillant fcf",
+      "p te de cacao, sucre, cacao maigre en poudre, mulsifiant l cithines de , ar me naturel de vanille cacao minimum"
+    ]
+  },
+  {
+    "cluster_id": 10,
+    "count": 400,
+    "top_categories": [
+      "Candies",
+      "Sweetened beverages",
+      "Gummi candies",
+      "Iced teas",
+      "Smoothies"
+    ],
+    "eco_grade_distribution": {
+      "b": 0.348,
+      "a": 0.312,
+      "c": 0.162,
+      "d": 0.1,
+      "e": 0.078
+    },
+    "sample_packaging": [
+      "pp pot",
+      "jar glass,lid metal",
+      "hdpefilm sleeve,pet bottle"
+    ],
+    "sample_ingredients": [
+      "yogurt , raspberry , modified maize starch, calcium citrates, flavourings stabilisers , acidity regulators , black carrot concentrate, thickener , sweetener",
+      "sugar , raspberries , blueberries , gelling agent , acidity regulator",
+      "apple juice, peach pur e, banana pur e, passion fruit pur e, , pineapple juice, , mango pur e, orange juice,"
+    ]
+  },
+  {
+    "cluster_id": 11,
+    "count": 1433,
+    "top_categories": [
+      "Squeezed apple juices",
+      "Durum wheat semolinas for couscous",
+      "Groceries",
+      "Half-salted butter",
+      "Long grain rices"
+    ],
+    "eco_grade_distribution": {
+      "a": 0.325,
+      "c": 0.22,
+      "b": 0.216,
+      "d": 0.143,
+      "e": 0.096
+    },
+    "sample_packaging": [
+      "bag,dry,fr sachet en plastique",
+      "plastic",
+      "sachet"
+    ],
+    "sample_ingredients": [
+      "cacahu tes biologiques",
+      "ananas,mangue,framboise,myrtille en proportion variable",
+      "pommes de terre,huiles v g tales ,sel"
+    ]
+  },
+  {
+    "cluster_id": 12,
+    "count": 816,
+    "top_categories": [
+      "Groceries",
+      "fr:sauces-crudites",
+      "Canned mung bean sprouts",
+      "Fresh tabbouleh",
+      "Eastern tabbouleh"
+    ],
+    "eco_grade_distribution": {
+      "a": 0.3,
+      "d": 0.297,
+      "b": 0.256,
+      "c": 0.115,
+      "e": 0.032
+    },
+    "sample_packaging": [
+      "plastic,pot",
+      "plastic",
+      "plastic,fresh,protective gas,tray"
+    ],
+    "sample_ingredients": [
+      "huile de colza , eau, vinaigre, poudre de jaunes d oeufs, moutarde , sel, pices , amidon modifi de ma s, extraits naturels , acidifiant , conservateurs , antioxydants , extrait de th vert, ar me paprika, colorant",
+      "huile de colza, , jaune d uf , vinaigre d alcool, , moutarde , sucre, sel, colorant carot no des, extraits d pices, paississant gomme xanthane, d ufs de poules lev es en plein air,",
+      "semoule de bl dur r hydrat e , l gumes , huile de colza, raisins secs , huile d olive vierge extra, vinaigre d alcool, menthe , sel , persil, concentr de citron, conservateur e , ar me, cumin"
+    ]
+  },
+  {
+    "cluster_id": 13,
+    "count": 1381,
+    "top_categories": [
+      "Biscuits",
+      "Kouign-amann",
+      "Shortbread cookies",
+      "Crackers (Appetizers)",
+      "fr:Cr\u00eapes de froment"
+    ],
+    "eco_grade_distribution": {
+      "b": 0.309,
+      "c": 0.293,
+      "a": 0.293,
+      "d": 0.089,
+      "e": 0.015
+    },
+    "sample_packaging": [
+      "plastic,bag",
+      "plastic,paper,cardboard,film,protective gas,sheet,sleeve",
+      "plastic,box,cardboard"
+    ],
+    "sample_ingredients": [
+      "farine de bl , sucre, ufs entiers frais , beurre frais , cr me fra che , poudre de lait entier, sel, gluten de bl , eau de vie, ar mes naturels, levure, levure d sactiv e, colorant",
+      "farine de bl , margarine v g tale , eau, vinaigre de cidre, alcool thylique, gluten de bl , sucre de canne, sel, levure d sactiv e",
+      "farine de bl , beurre frais , sucre, ufs de poules lev es en plein air, sirop de sucre de canne, sel, poudres lever"
+    ]
+  },
+  {
+    "cluster_id": 14,
+    "count": 956,
+    "top_categories": [
+      "Block of foie gras",
+      "fr:Thons albacore au naturel",
+      "fr:autres-produits",
+      "Whole foies gras",
+      "Canned peas"
+    ],
+    "eco_grade_distribution": {
+      "a": 0.304,
+      "e": 0.199,
+      "b": 0.198,
+      "c": 0.174,
+      "d": 0.126
+    },
+    "sample_packaging": [
+      "canned",
+      "fr boite metallique",
+      "plastic,canned,film"
+    ],
+    "sample_ingredients": [
+      "abricots, eau, sucre",
+      "viande de canard , viande de porc , graisse de canard, sel, pices",
+      "champignons de paris, eau, sel, acidifiant acide citrique, antioxydant acide ascorbique"
+    ]
+  },
+  {
+    "cluster_id": 15,
+    "count": 1421,
+    "top_categories": [
+      "Cooked chicken breast slices",
+      "Tinned Mackerels",
+      "Groceries",
+      "Frozen mixed vegetables",
+      "Microwave meals"
+    ],
+    "eco_grade_distribution": {
+      "d": 0.227,
+      "a": 0.203,
+      "b": 0.198,
+      "e": 0.186,
+      "c": 0.186
+    },
+    "sample_packaging": [
+      "box,tray",
+      "fresh,protective gas,fr barquette et opercule plastique a jeter",
+      "frozen"
+    ],
+    "sample_ingredients": [
+      "p tes farcies cuites , farce , creme fraiche, semoule de ble dur, eau, flocons de pomme de terre , mozzarella , emmental , fromage bleu , huile de colza, sel, ar mes naturels , eau, huile de colza, sel, mulsifiant l cithine de soja, conservateur ac tate de sodium , sauce , emmental , mozzarella , ricotta , fromage bleu , amidon transform , sel, ar mes naturels , poudre de jaune d oeufs, sirop de glucose, paississant gomme xanthane, conservateur sorbate de potassium, ail, oignon d shydrat , poivre",
+      "filets de poulet eau sel dextrose g lifiant carragh nanes fines herbes , chalote antioxydant rythorbate de sodium conservateur nitrite de sodium",
+      "courgettes grill es ,, aubergines grill es , poivrons jaunes grill s ,, poivrons rouges grill s ,, oignons grill s , huile de tournesol ,, basilic , huile d olive ,, sel, ail , poivre traces ventuelles de c r ales contenant du gluten, de crustac s, de c leri, de fruits coque, de graines de s same, de moutarde, d oeufs, de poisson, de lait et de soja"
+    ]
+  },
+  {
+    "cluster_id": 16,
+    "count": 800,
+    "top_categories": [
+      "Strawberry jams",
+      "Raspberry jams",
+      "Bilberries-jams",
+      "Apricot jams",
+      "Cherry jams"
+    ],
+    "eco_grade_distribution": {
+      "b": 0.566,
+      "a": 0.29,
+      "c": 0.105,
+      "e": 0.02,
+      "d": 0.019
+    },
+    "sample_packaging": [
+      "glass,jar",
+      "fr bocal verre",
+      "fr le tri facile bac de tri separez les elements avant de trier couvercle o tri verre pot"
+    ],
+    "sample_ingredients": [
+      "oranges , sucre, jus de citrons concentr , g lifiant pectine de fruits",
+      "prunes , sucre , paississant pectines, correcteur d acidit acide citrique",
+      "abricots , sucre, jus de citron concentr , g lifiant pectines pr par e avec de fruits pour g"
+    ]
+  },
+  {
+    "cluster_id": 17,
+    "count": 592,
+    "top_categories": [
+      "Groceries",
+      "Potato crisps in sunflower oil",
+      "Corn chips",
+      "Canned common beans",
+      "Potato crisps"
+    ],
+    "eco_grade_distribution": {
+      "a": 0.363,
+      "b": 0.253,
+      "c": 0.145,
+      "d": 0.142,
+      "e": 0.096
+    },
+    "sample_packaging": [
+      "plastic,bag",
+      "jar,jar s",
+      "mixed plastic film bag"
+    ],
+    "sample_ingredients": [
+      "cassava starch , sunflower oil, meat of shrimp , sugar, salt, pepper, garlic, acidifier citric acid, baking powder carbonate sodium acid, traces of gluten and milk, transformed in france,",
+      "water, rapeseed oil, sugar, yoghurt powder , salt, whole egg powder, modified starch, acid acetic acid, mint, stabilisers , preservative , acid citric acid, sweetener , antioxidant , colour",
+      "potato, sunflower oil, dried onion, salt, whey powder , dextrose, sugar, flavouring , yeast extract, dried garlic, mature cheddar cheese powder , cheese powder , colour allergy advice for allergens, see ingredients in bold warning"
+    ]
+  },
+  {
+    "cluster_id": 18,
+    "count": 581,
+    "top_categories": [
+      "Squeezed orange juices",
+      "Squeezed multifruit juices",
+      "Orange juices from concentrate",
+      "Orange juices",
+      "Multifruit juices"
+    ],
+    "eco_grade_distribution": {
+      "d": 0.353,
+      "c": 0.334,
+      "b": 0.15,
+      "e": 0.126,
+      "a": 0.038
+    },
+    "sample_packaging": [
+      "plastic,brick",
+      "fr bouteille en verre",
+      "metal,box"
+    ],
+    "sample_ingredients": [
+      "jus d orange issu de l agriculture biologique",
+      "jus d orange",
+      "th noir ,, corces d orange ,, ar mes"
+    ]
+  },
+  {
+    "cluster_id": 19,
+    "count": 875,
+    "top_categories": [
+      "Candies",
+      "Gummi candies",
+      "Marshmallows",
+      "Almond paste",
+      "Lollipops"
+    ],
+    "eco_grade_distribution": {
+      "b": 0.515,
+      "a": 0.266,
+      "c": 0.122,
+      "d": 0.081,
+      "e": 0.015
+    },
+    "sample_packaging": [
+      "metal,plastic,box",
+      "plastic,bag,fr film en plastique",
+      "plastic,bag"
+    ],
+    "sample_ingredients": [
+      "sucre, glucose, acidifiant acide citrique, extrait de th noir d shydrat , antiagglom rant e , jus de citron en poudre , vitamine c, ar me naturel",
+      "sirop de glucose fructose, farine de bl , sucre, dextrose, huile v g tale , acidifiant , ar mes, colorants , antioxydants , agent d enrobage",
+      "uf , huile de palme non hydrog n e, farine de riz, sucre, f cule de pomme de terre, dextrose, stabilisant glyc rol, sirop de glucose , amidon de riz, paississant farine de guar, mulsifiant l cithine de colza, poudres levantes disodium diphosphate, bicarbonate de sodium et phosphate de calcium, sel, ar mes"
+    ]
+  },
+  {
+    "cluster_id": 20,
+    "count": 235,
+    "top_categories": [
+      "Smoked salmons from farming",
+      "Salmon steaks",
+      "Wild smoked salmons",
+      "Smoked salmons",
+      "Salmons from farming"
+    ],
+    "eco_grade_distribution": {
+      "d": 0.528,
+      "e": 0.289,
+      "c": 0.179,
+      "b": 0.004
+    },
+    "sample_packaging": [
+      "tray,fr opercule en plastique",
+      "plastic,cardboard,film,sleeve,tray",
+      "box,cardboard,frozen"
+    ],
+    "sample_ingredients": [
+      "saumon atlantique",
+      "saumon atlantique , sel",
+      "saumon atlantique"
+    ]
+  },
+  {
+    "cluster_id": 21,
+    "count": 682,
+    "top_categories": [
+      "Biscuits",
+      "Crackers (Appetizers)",
+      "Breakfast cereals",
+      "Peanut butters",
+      "Mueslis"
+    ],
+    "eco_grade_distribution": {
+      "b": 0.293,
+      "c": 0.249,
+      "d": 0.22,
+      "a": 0.169,
+      "e": 0.069
+    },
+    "sample_packaging": [
+      "mixed plastic film packet",
+      "plastic,bag",
+      "plastic,bag"
+    ],
+    "sample_ingredients": [
+      "sugar, glucose syrup, popped maize, rapeseed oil, butter , salt, single cream , invert sugar syrup, molasses, emulsifier sunflower lecithin",
+      "unbleached enriched flour , riboflavin , folic acid , sugar, palm oil, palm kernel oil, high fructose corn syrup, partially defatted peanut flour, peanut butter , cornstarch, cocoa processed with alkali, nonfat milk, molasses, peanuts, salt, whey, leavening , dextrose, soy lecithin, calcium phosphate, whey protein concentrate, lactose, caramel color, milk, artificial flavor",
+      "wheatflour contains gluten water fermented wheatflour yeast chicory fibre salt palm oil soya flour rapeseed oil flour treatment agent ascorbic acid"
+    ]
+  },
+  {
+    "cluster_id": 22,
+    "count": 616,
+    "top_categories": [
+      "Potato crisps in sunflower oil",
+      "Frozen-fries",
+      "Sunflower oils",
+      "Salted peanuts",
+      "Salted cashews"
+    ],
+    "eco_grade_distribution": {
+      "a": 0.482,
+      "c": 0.154,
+      "b": 0.144,
+      "d": 0.133,
+      "e": 0.086
+    },
+    "sample_packaging": [
+      "plastic",
+      "fr sachet en plastique,fr un sachet plastique a jeter",
+      "fr sachet plastique"
+    ],
+    "sample_ingredients": [
+      "graines de tournesol",
+      "pommes de terre, huile de tournesol, sel,",
+      "pommes de terre, huile de tournesol , sel traces ventuelles de lait, gluten, moutarde, soja"
+    ]
+  },
+  {
+    "cluster_id": 23,
+    "count": 1419,
+    "top_categories": [
+      "Squeezed apple juices",
+      "Meringues",
+      "Apple juices from concentrate",
+      "Chicken breasts",
+      "Pure-grapefruit-juice"
+    ],
+    "eco_grade_distribution": {
+      "a": 0.3,
+      "b": 0.235,
+      "c": 0.202,
+      "d": 0.147,
+      "e": 0.116
+    },
+    "sample_packaging": [
+      "fr c pap,fr fsc mix board,fr point vert,sig,fr tidyman wastebasket",
+      "glass,bottle,fr verre recyclable",
+      "box"
+    ],
+    "sample_ingredients": [
+      "eau de noix de coco",
+      "eau, f ves de soja , bl , sel alimentaire",
+      "l gumes , eau"
+    ]
+  },
+  {
+    "cluster_id": 24,
+    "count": 1405,
+    "top_categories": [
+      "Groceries",
+      "Light margarines",
+      "Mueslis with fruits",
+      "Sweetened beverages",
+      "Stacked extruded potato crisps"
+    ],
+    "eco_grade_distribution": {
+      "b": 0.279,
+      "a": 0.263,
+      "c": 0.211,
+      "d": 0.144,
+      "e": 0.103
+    },
+    "sample_packaging": [
+      "tetra pak,cardboard,small brick,fr film plastique",
+      "cardboard",
+      "plastic,cardboard,film,sleeve"
+    ],
+    "sample_ingredients": [
+      "dairy products , sugar , natural flavour, vitamin d",
+      "sucre, farine de bl , graisses v g tales , blanc d oeuf, lait cr m en poudre, huile de colza, sel, mulsifiant e , ar me naturel traces de fruits coque",
+      "son avoine , fibre acacia, dulcorant maltitol, huile de colza , lait cr m en poudre, ufs entiers en poudre, prot ines de lait cas ine, gluten de bl , poudre levante carbonates d ammonium et de sodium, sel, dulcorant sucralose"
+    ]
+  },
+  {
+    "cluster_id": 25,
+    "count": 475,
+    "top_categories": [
+      "Cocoa and hazelnuts spreads",
+      "Dark chocolates",
+      "Chocolate biscuits",
+      "Milk chocolates",
+      "White chocolates"
+    ],
+    "eco_grade_distribution": {
+      "e": 0.301,
+      "d": 0.301,
+      "c": 0.177,
+      "b": 0.139,
+      "a": 0.082
+    },
+    "sample_packaging": [
+      "paper",
+      "plastic,film",
+      "plastic,box,cardboard,non corrugated cardboard,container"
+    ],
+    "sample_ingredients": [
+      "enriched flour , sugar, dextrose, soybean oil, palm oil, high fructose corn syrup, alkalized cocoa, bleached wheat flour, corn syrup, whey, salt, modified corn starch, sodium acid pyrophosphate, baking soda, caramel color, color, cornstarch, sodium stearoyl lactylate, gelatin, egg whites, natural and artificial flavor, soy lecithin",
+      "sugar, cocoa butter, hazelnuts, skimmed milk powder, cocoa mass, whey powder , concentrated butter , hazelnut paste, emulsifier lecithin , vanilla extract",
+      "ingredients sugar, cocoa mass , glucose syrup, cocoa butter butter oil , emulsifier lecithins , humectant invertase, peppermint oil, gelling agent agar, acid citric acid, salt, rainforest alliance certified, find out more at ra,org,"
+    ]
+  },
+  {
+    "cluster_id": 26,
+    "count": 855,
+    "top_categories": [
+      "Chocolate biscuits",
+      "Chocolate cakes",
+      "Marble cakes",
+      "Digestives covered with chocolate",
+      "Filled biscuits"
+    ],
+    "eco_grade_distribution": {
+      "d": 0.301,
+      "c": 0.292,
+      "b": 0.192,
+      "e": 0.161,
+      "a": 0.054
+    },
+    "sample_packaging": [
+      "plastic,cardboard",
+      "fr film en plastique",
+      "plastic"
+    ],
+    "sample_ingredients": [
+      "farine de bl ,, graisse de palme non hydrog n e, flocons d avoine compl te ,, prot ines de lait, prot ines de bl hydrolys es ,, fructooligosaccharides, p pites de chocolat , , lactos rum en poudre, prot ines de pois, ar mes naturels, levure d sactiv e, farine de riz ,, poudres lever , farine d avoine ,, calcium, farine de seigle ,, magn sium, ar me , sel, farine de ma s ,, mulsifiant l cithines de colza , extrait de malt d orge ,, vitamines b , b , b , e , fer fabriqu dans un atelier qui utilise du lupin, des fruits coque et du soja",
+      "c r ales sucre mati res grasses v g tales cacao maigre en poudre poudre de lait cr m poudres lever carbonates d ammonium, carbonates de sodium, phosphates de calcium amidon de bl sel ar mes lactose et prot ines de lait traces d oeufs et de fruits coque",
+      "sucre, farine de bl , mati res grasses v g tales , oeufs , sirop de glucose fructose, eau, mulsifiants mono et diglyc rides d acides gras, ar mes, cacao maigre en poudre , stabilisant sorbitol, blanc d oeuf , dextrose, poudres lever carbonate acide de sodium, diphosphate disodique, sel, correcteur d acidit acide citrique"
+    ]
+  },
+  {
+    "cluster_id": 27,
+    "count": 1101,
+    "top_categories": [
+      "Biscuits",
+      "Madeleines",
+      "Crackers (Appetizers)",
+      "Shortbread cookies",
+      "Sliced breads"
+    ],
+    "eco_grade_distribution": {
+      "b": 0.352,
+      "a": 0.326,
+      "c": 0.223,
+      "d": 0.08,
+      "e": 0.019
+    },
+    "sample_packaging": [
+      "plastic,box,cardboard",
+      "packet,fr carton alveole,fr etui en carton a recycler,fr papier alu,fr sachet en plastique",
+      "fr sac plastique"
+    ],
+    "sample_ingredients": [
+      "sucre farine de bl sirop de glucose oeufs graisse de palme lait en poudre cr m huile de tournesol stabilisant glyc rol p te de noisette , cacao maigre en poudre , poudres lever e , e mulsifiants l cithines , e sel paississant gomme xanthane ar me naturel ar me",
+      "farine de ble ,sucre, beurre concentr , oeufs, poudres lever diphosphates et carbonates de sodium, sel, mulsifiant l cithines de soja traces ventuelles de fruits coque et de graines de s same",
+      "farine de bl tendre , huile v g tale de palme sel, romarin , levure, farine au malt pourrait contenir des traces de graines de s same et de soja"
+    ]
+  },
+  {
+    "cluster_id": 28,
+    "count": 329,
+    "top_categories": [
+      "Sardines in olive oil",
+      "Sardines in sunflower oil",
+      "Sardines in tomato sauce",
+      "Sardines in oil and lemon",
+      "fr:Sardines \u00e0 l'ancienne"
+    ],
+    "eco_grade_distribution": {
+      "d": 0.711,
+      "c": 0.182,
+      "b": 0.082,
+      "e": 0.012,
+      "a": 0.012
+    },
+    "sample_packaging": [
+      "fr boite metal",
+      "glass,pot,jar,fr opercule aluminium",
+      "metal,canned"
+    ],
+    "sample_ingredients": [
+      "sardines huile de tournesol sel piment",
+      "filets de sardines , eau, cr me , huile de colza, oignons, jus de citron concentr , fibres de canne sucre, sel de gu rande blanc d oeuf , prot ines de lait , paississants farine de graines de caroube carragh nanes, poivre",
+      "sardines , concentr de tomate , huile d olive vierge extra , vinaigre de vin blanc, eau, sel"
+    ]
+  },
+  {
+    "cluster_id": 29,
+    "count": 562,
+    "top_categories": [
+      "Groceries",
+      "Milk chocolates",
+      "Cream cheeses",
+      "Biscuits",
+      "Filled dark chocolates"
+    ],
+    "eco_grade_distribution": {
+      "a": 0.253,
+      "b": 0.247,
+      "c": 0.196,
+      "d": 0.174,
+      "e": 0.13
+    },
+    "sample_packaging": [
+      "plastic,bag",
+      "film,de bo te,de carton,de papier cartonn ,de r cipient",
+      "plastic"
+    ],
+    "sample_ingredients": [
+      "kartoffeln , sonnenblumen l",
+      "hartweizengriess, wasser",
+      "schweinefleisch, jodiertes speisesalz , dextrose, gew rze, gew rzextrakte, antioxidationsmittel natriumascorbat, konservierungsstoff natriumnitrit, reifekulturen, buchenholzrauch"
+    ]
+  }
+]

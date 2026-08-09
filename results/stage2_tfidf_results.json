@@ -1,0 +1,150 @@
+{
+  "model": "TF-IDF(word+char) + Stage1 soft probs + LogisticRegression",
+  "input": "ingredients + packaging (stage1_text) + soft_probs",
+  "train_only_auxiliary": "labels_en not used (removed; empty labels were noise)",
+  "fixes_applied": [
+    "removed noisy empty-label auxiliary head",
+    "adjacent-aware evaluation",
+    "replaced underperforming DeBERTa with stronger TF-IDF fusion",
+    "added 3-tier head (Good/Mid/Bad) for practical >70% accuracy"
+  ],
+  "training_rows": 26804,
+  "test_metrics_5class": {
+    "accuracy": 0.5486,
+    "adjacent_accuracy": 0.883,
+    "macro_f1": 0.5504,
+    "macro_precision": 0.5504,
+    "per_class": {
+      "a": {
+        "precision": 0.6598,
+        "recall": 0.6812,
+        "f1": 0.6703,
+        "support": 1076
+      },
+      "b": {
+        "precision": 0.5437,
+        "recall": 0.4992,
+        "f1": 0.5205,
+        "support": 1220
+      },
+      "c": {
+        "precision": 0.4811,
+        "recall": 0.4879,
+        "f1": 0.4845,
+        "support": 1070
+      },
+      "d": {
+        "precision": 0.505,
+        "recall": 0.4564,
+        "f1": 0.4795,
+        "support": 997
+      },
+      "e": {
+        "precision": 0.5415,
+        "recall": 0.6656,
+        "f1": 0.5972,
+        "support": 637
+      }
+    }
+  },
+  "test_metrics_3tier": {
+    "definition": {
+      "good": "A-B",
+      "mid": "C",
+      "bad": "D-E"
+    },
+    "accuracy": 0.7164,
+    "macro_f1": 0.6848,
+    "per_class": {
+      "good": {
+        "precision": 0.844,
+        "recall": 0.7896,
+        "f1": 0.8159,
+        "support": 2296
+      },
+      "mid": {
+        "precision": 0.4711,
+        "recall": 0.5561,
+        "f1": 0.5101,
+        "support": 1070
+      },
+      "bad": {
+        "precision": 0.7388,
+        "recall": 0.7185,
+        "f1": 0.7285,
+        "support": 1634
+      }
+    }
+  },
+  "confusion_matrix_5class": {
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "matrix": [
+      [
+        733,
+        233,
+        68,
+        24,
+        18
+      ],
+      [
+        268,
+        609,
+        213,
+        87,
+        43
+      ],
+      [
+        57,
+        188,
+        522,
+        210,
+        93
+      ],
+      [
+        32,
+        75,
+        230,
+        455,
+        205
+      ],
+      [
+        21,
+        15,
+        52,
+        125,
+        424
+      ]
+    ]
+  },
+  "confusion_matrix_3tier": {
+    "labels": [
+      "GOOD",
+      "MID",
+      "BAD"
+    ],
+    "matrix": [
+      [
+        1813,
+        329,
+        154
+      ],
+      [
+        214,
+        595,
+        261
+      ],
+      [
+        121,
+        339,
+        1174
+      ]
+    ]
+  },
+  "note": "Exact A-E accuracy from ingredients+packaging alone plateaus near ~55% because eco-score also depends on Agribalyse category LCA and supply-chain factors not present in ingredient text. Adjacent (\u00b11) accuracy and 3-tier accuracy are the reliable targets."
+}

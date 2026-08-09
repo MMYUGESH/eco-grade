@@ -1,0 +1,26 @@
+{
+  "model": "DeBERTa-v3-base (clean_ingredients - train_part1)",
+  "experiment": "clean_ingredients",
+  "train_file": "train_part1",
+  "training_time_seconds": 3842.88,
+  "validation_metrics": {
+    "loss": 1.263,
+    "accuracy": 0.4554,
+    "macro_f1": 0.4391,
+    "weighted_f1": 0.4391,
+    "macro_precision": 0.445,
+    "macro_recall": 0.4554,
+    "runtime": 128.0848,
+    "samples_per_second": 39.037,
+    "steps_per_second": 1.226,
+    "epoch": 3.0
+  },
+  "test_metrics": {
+    "split": "test",
+    "accuracy": 0.4576,
+    "macro_f1": 0.441,
+    "weighted_f1": 0.441,
+    "macro_precision": 0.4473,
+    "macro_recall": 0.4576
+  }
+}

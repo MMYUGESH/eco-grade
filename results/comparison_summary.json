@@ -1,0 +1,25 @@
+{
+  "models_compared": 3,
+  "best_model": "TF-IDF + LogReg (Baseline)",
+  "best_macro_f1": 0.4604,
+  "comparison": {
+    "TF-IDF + LogReg (Baseline)": {
+      "accuracy": 0.4652,
+      "macro_f1": 0.4604,
+      "weighted_f1": 0.4604,
+      "training_time_seconds": 3.14
+    },
+    "DeBERTa (Product Name)": {
+      "accuracy": 0.3964,
+      "macro_f1": 0.3833,
+      "weighted_f1": 0.3833,
+      "training_time_seconds": 919.98
+    },
+    "DeBERTa (Ingredients)": {
+      "accuracy": 0.4644,
+      "macro_f1": 0.4547,
+      "weighted_f1": 0.4547,
+      "training_time_seconds": 1696.41
+    }
+  }
+}

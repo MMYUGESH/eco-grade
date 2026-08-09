@@ -1,0 +1,26 @@
+{
+  "total_rows_read": 4532767,
+  "rows_removed_missing_values": 3551077,
+  "rows_removed_invalid_grade": 595741,
+  "rows_removed_bad_length": 187,
+  "ingredient_length_bounds": {
+    "min_allowed": 3,
+    "max_allowed": 5000
+  },
+  "rows_removed_duplicates": 35449,
+  "remaining_rows": 350313,
+  "environmental_score_grade_distribution": {
+    "a": 63319,
+    "b": 97383,
+    "c": 66691,
+    "d": 75452,
+    "e": 47468
+  },
+  "ingredient_text_length": {
+    "mean": 251.48,
+    "max": 4987,
+    "min": 3,
+    "median": 190.0
+  },
+  "unique_ingredient_lists": 342197
+}

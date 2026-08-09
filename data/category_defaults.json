@@ -1,0 +1,38 @@
+{
+  "snacks": {
+    "packaging": "Plastique, Sachet",
+    "countries": "France"
+  },
+  "plant-based": {
+    "packaging": "Plastique, Sachet",
+    "countries": "France"
+  },
+  "other": {
+    "packaging": "Pl\u00e1stico",
+    "countries": "France"
+  },
+  "beverage": {
+    "packaging": "Verre, Bouteille",
+    "countries": "France"
+  },
+  "condiments": {
+    "packaging": "Verre, Bocal",
+    "countries": "France"
+  },
+  "dairy": {
+    "packaging": "Kunststoff",
+    "countries": "France"
+  },
+  "meat": {
+    "packaging": "Plastique, Barquette",
+    "countries": "France"
+  },
+  "prepared-meals": {
+    "packaging": "Kunststoff",
+    "countries": "France"
+  },
+  "seafood": {
+    "packaging": "Conserve",
+    "countries": "France"
+  }
+}

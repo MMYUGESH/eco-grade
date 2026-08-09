@@ -1,0 +1,37 @@
+{
+  "samples_per_class": 5000,
+  "total_samples": 25000,
+  "random_seed": 42,
+  "splits": {
+    "train": 20000,
+    "validation": 2500,
+    "test": 2500
+  },
+  "class_distribution": {
+    "a": {
+      "train": 4000,
+      "val": 500,
+      "test": 500
+    },
+    "b": {
+      "train": 4000,
+      "val": 500,
+      "test": 500
+    },
+    "c": {
+      "train": 4000,
+      "val": 500,
+      "test": 500
+    },
+    "d": {
+      "train": 4000,
+      "val": 500,
+      "test": 500
+    },
+    "e": {
+      "train": 4000,
+      "val": 500,
+      "test": 500
+    }
+  }
+}

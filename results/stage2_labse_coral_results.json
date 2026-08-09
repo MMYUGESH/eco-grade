@@ -1,0 +1,84 @@
+{
+  "model": "LaBSE + MLP + CORAL (+ nutriscore teacher train-only)",
+  "encoder": "sentence-transformers/LaBSE",
+  "input_at_prediction": [
+    "stage1_text",
+    "soft_probs"
+  ],
+  "train_only_teacher": "nutriscore auxiliary head",
+  "embedding_dim": 768,
+  "feature_dim": 798,
+  "timing_minutes": {
+    "labse_encoding": 1.5,
+    "mlp_training": 0.5,
+    "total": 10.2
+  },
+  "test_metrics_5class": {
+    "accuracy": 0.5384,
+    "adjacent_accuracy": 0.8762,
+    "macro_f1": 0.537
+  },
+  "test_metrics_3tier": {
+    "accuracy": 0.7174,
+    "macro_f1": 0.6652
+  },
+  "vs_xgboost_baseline": {
+    "baseline_5class_accuracy": 0.5496,
+    "delta_5class": -0.0112,
+    "improved": false
+  },
+  "confusion_matrix_5class": [
+    [
+      768,
+      219,
+      55,
+      19,
+      15
+    ],
+    [
+      315,
+      604,
+      206,
+      68,
+      27
+    ],
+    [
+      75,
+      204,
+      516,
+      189,
+      86
+    ],
+    [
+      44,
+      103,
+      226,
+      431,
+      193
+    ],
+    [
+      18,
+      30,
+      79,
+      137,
+      373
+    ]
+  ],
+  "confusion_matrix_3tier": [
+    [
+      1981,
+      175,
+      140
+    ],
+    [
+      329,
+      438,
+      303
+    ],
+    [
+      231,
+      235,
+      1168
+    ]
+  ]
+}

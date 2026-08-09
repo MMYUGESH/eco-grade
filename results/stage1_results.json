@@ -1,0 +1,541 @@
+{
+  "model": "Stage 1 Category Predictor (ingredients + packaging)",
+  "encoder": "all-mpnet-base-v2",
+  "input": "stage1_text = ingredients + packaging",
+  "classifier": "MLP (1024, 512, 256)",
+  "target": "30 ingredient+packaging clusters",
+  "training_rows": 26804,
+  "training_time_seconds": 122.91,
+  "validation_metrics": {
+    "split": "validation",
+    "top1_accuracy": 0.9512,
+    "top3_accuracy": 0.9994,
+    "top5_accuracy": 0.9998,
+    "mean_max_probability": 0.9742,
+    "mean_entropy": 0.0641,
+    "largest_clusters": [
+      {
+        "cluster_id": 8,
+        "count": 376,
+        "accuracy": 0.9761,
+        "example_categories": [
+          "Pasteurized cheeses",
+          "Industrial cheese",
+          "Grated emmentaler"
+        ],
+        "example_packaging": [
+          "fresh",
+          "plastic,fresh"
+        ]
+      },
+      {
+        "cluster_id": 11,
+        "count": 285,
+        "accuracy": 0.9754,
+        "example_categories": [
+          "Squeezed apple juices",
+          "White Basmati rices",
+          "Half-salted butter"
+        ],
+        "example_packaging": [
+          "fr sachet plastique",
+          "plastic,bag"
+        ]
+      },
+      {
+        "cluster_id": 15,
+        "count": 271,
+        "accuracy": 0.9299,
+        "example_categories": [
+          "Cooked chicken breast slices",
+          "Bolognese lasagne",
+          "Groceries"
+        ],
+        "example_packaging": [
+          "plastic,bag,frozen",
+          "plastic,tray"
+        ]
+      },
+      {
+        "cluster_id": 13,
+        "count": 270,
+        "accuracy": 0.937,
+        "example_categories": [
+          "Shortbread cookies",
+          "Crackers (Appetizers)",
+          "Biscuits"
+        ],
+        "example_packaging": [
+          "plastic,bag",
+          "plastic"
+        ]
+      },
+      {
+        "cluster_id": 24,
+        "count": 256,
+        "accuracy": 0.9414,
+        "example_categories": [
+          "Groceries",
+          "Stacked extruded potato crisps",
+          "Light margarines"
+        ],
+        "example_packaging": [
+          "plastic,bag",
+          "bag"
+        ]
+      },
+      {
+        "cluster_id": 23,
+        "count": 247,
+        "accuracy": 0.9555,
+        "example_categories": [
+          "Squeezed apple juices",
+          "Meringues",
+          "Whole milk UHT"
+        ],
+        "example_packaging": [
+          "plastic,bag",
+          "plastic"
+        ]
+      },
+      {
+        "cluster_id": 27,
+        "count": 226,
+        "accuracy": 0.9823,
+        "example_categories": [
+          "Madeleines",
+          "Toasts",
+          "Shortbread cookies"
+        ],
+        "example_packaging": [
+          "plastic,bag",
+          "plastic"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "count": 195,
+        "accuracy": 0.9077,
+        "example_categories": [
+          "Sweetened beverages",
+          "Light compotes",
+          "Mango nectars"
+        ],
+        "example_packaging": [
+          "plastic,bottle",
+          "glass,bottle"
+        ]
+      }
+    ],
+    "best_clusters": [
+      {
+        "cluster_id": 3,
+        "count": 97,
+        "accuracy": 1.0,
+        "example_categories": [
+          "Virgin olive oils",
+          "Groceries",
+          "Green pitted olives"
+        ],
+        "example_packaging": [
+          "glass,jar",
+          "bottle"
+        ]
+      },
+      {
+        "cluster_id": 28,
+        "count": 58,
+        "accuracy": 1.0,
+        "example_categories": [
+          "Sardines in tomato sauce",
+          "Sardines in olive oil",
+          "Preparations-made-from-fish-meat"
+        ],
+        "example_packaging": [
+          "canned",
+          "metal,canned"
+        ]
+      },
+      {
+        "cluster_id": 20,
+        "count": 47,
+        "accuracy": 1.0,
+        "example_categories": [
+          "Smoked salmons from farming",
+          "Salmon steaks",
+          "Smoked salmons"
+        ],
+        "example_packaging": [
+          "plastic,fresh",
+          "fr film en plastique,fr plaque en carton"
+        ]
+      },
+      {
+        "cluster_id": 9,
+        "count": 190,
+        "accuracy": 0.9895,
+        "example_categories": [
+          "Milk chocolates",
+          "Dark chocolates",
+          "Cocoa and hazelnuts spreads"
+        ],
+        "example_packaging": [
+          "plastic,bag",
+          "cardboard"
+        ]
+      },
+      {
+        "cluster_id": 27,
+        "count": 226,
+        "accuracy": 0.9823,
+        "example_categories": [
+          "Madeleines",
+          "Toasts",
+          "Shortbread cookies"
+        ],
+        "example_packaging": [
+          "plastic,bag",
+          "plastic"
+        ]
+      }
+    ],
+    "worst_clusters": [
+      {
+        "cluster_id": 0,
+        "count": 187,
+        "accuracy": 0.893,
+        "example_categories": [
+          "Groceries",
+          "Tomato pastes",
+          "Canned green beans"
+        ],
+        "example_packaging": [
+          "plastic,bag",
+          "plastic"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "count": 195,
+        "accuracy": 0.9077,
+        "example_categories": [
+          "Sweetened beverages",
+          "Light compotes",
+          "Mango nectars"
+        ],
+        "example_packaging": [
+          "plastic,bottle",
+          "glass,bottle"
+        ]
+      },
+      {
+        "cluster_id": 12,
+        "count": 167,
+        "accuracy": 0.9162,
+        "example_categories": [
+          "Groceries",
+          "Tinned Mackerels",
+          "fr:Taramas au cabillaud"
+        ],
+        "example_packaging": [
+          "glass,jar",
+          "plastic,bottle"
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "count": 176,
+        "accuracy": 0.9205,
+        "example_categories": [
+          "Cocoa and hazelnuts spreads",
+          "Chocolate cakes",
+          "Brownies"
+        ],
+        "example_packaging": [
+          "cardboard",
+          "plastic,cardboard"
+        ]
+      },
+      {
+        "cluster_id": 25,
+        "count": 90,
+        "accuracy": 0.9222,
+        "example_categories": [
+          "Cocoa and hazelnuts spreads",
+          "Dark chocolates",
+          "Candies"
+        ],
+        "example_packaging": [
+          "plastic",
+          "plastic,bag"
+        ]
+      }
+    ]
+  },
+  "test_metrics": {
+    "split": "test",
+    "top1_accuracy": 0.9428,
+    "top3_accuracy": 0.9962,
+    "top5_accuracy": 1.0,
+    "mean_max_probability": 0.9725,
+    "mean_entropy": 0.067,
+    "largest_clusters": [
+      {
+        "cluster_id": 8,
+        "count": 363,
+        "accuracy": 0.9642,
+        "example_categories": [
+          "Pasteurized cheeses",
+          "Industrial cheese",
+          "Grated emmentaler"
+        ],
+        "example_packaging": [
+          "fresh",
+          "plastic,fresh"
+        ]
+      },
+      {
+        "cluster_id": 11,
+        "count": 271,
+        "accuracy": 0.9446,
+        "example_categories": [
+          "Long grain rices",
+          "Durum wheat semolinas for couscous",
+          "Squeezed apple juices"
+        ],
+        "example_packaging": [
+          "plastic,bag",
+          "fr sachet plastique"
+        ]
+      },
+      {
+        "cluster_id": 15,
+        "count": 271,
+        "accuracy": 0.9299,
+        "example_categories": [
+          "Cooked chicken breast slices",
+          "Groceries",
+          "Country-style P\u00e2t\u00e9s"
+        ],
+        "example_packaging": [
+          "plastic,fresh",
+          "fresh"
+        ]
+      },
+      {
+        "cluster_id": 23,
+        "count": 271,
+        "accuracy": 0.9483,
+        "example_categories": [
+          "Squeezed apple juices",
+          "Meringues",
+          "Chicken breasts"
+        ],
+        "example_packaging": [
+          "plastic,bag",
+          "brick,cardboard"
+        ]
+      },
+      {
+        "cluster_id": 13,
+        "count": 246,
+        "accuracy": 0.9309,
+        "example_categories": [
+          "Kouign-amann",
+          "Shortbread cookies",
+          "Crackers (Appetizers)"
+        ],
+        "example_packaging": [
+          "plastic,bag",
+          "plastic"
+        ]
+      },
+      {
+        "cluster_id": 24,
+        "count": 246,
+        "accuracy": 0.8943,
+        "example_categories": [
+          "Groceries",
+          "Light margarines",
+          "Mueslis with fruits"
+        ],
+        "example_packaging": [
+          "plastic,bag",
+          "plastic"
+        ]
+      },
+      {
+        "cluster_id": 9,
+        "count": 223,
+        "accuracy": 0.9821,
+        "example_categories": [
+          "Dark chocolates",
+          "Milk chocolates",
+          "Extra fine dark chocolates"
+        ],
+        "example_packaging": [
+          "cardboard",
+          "plastic,bag"
+        ]
+      },
+      {
+        "cluster_id": 27,
+        "count": 212,
+        "accuracy": 0.967,
+        "example_categories": [
+          "Pound Cake",
+          "Madeleines",
+          "Crackers (Appetizers)"
+        ],
+        "example_packaging": [
+          "plastic,bag",
+          "fr sachet plastique"
+        ]
+      }
+    ],
+    "best_clusters": [
+      {
+        "cluster_id": 28,
+        "count": 72,
+        "accuracy": 1.0,
+        "example_categories": [
+          "Sardines in olive oil",
+          "Sardines in sunflower oil",
+          "Canned sardines"
+        ],
+        "example_packaging": [
+          "canned",
+          "metal,canned"
+        ]
+      },
+      {
+        "cluster_id": 14,
+        "count": 183,
+        "accuracy": 0.9836,
+        "example_categories": [
+          "Coconut milks and creams",
+          "Block of foie gras",
+          "Canned champignon mushrooms"
+        ],
+        "example_packaging": [
+          "canned",
+          "metal,canned"
+        ]
+      },
+      {
+        "cluster_id": 9,
+        "count": 223,
+        "accuracy": 0.9821,
+        "example_categories": [
+          "Dark chocolates",
+          "Milk chocolates",
+          "Extra fine dark chocolates"
+        ],
+        "example_packaging": [
+          "cardboard",
+          "plastic,bag"
+        ]
+      },
+      {
+        "cluster_id": 20,
+        "count": 50,
+        "accuracy": 0.98,
+        "example_categories": [
+          "Smoked salmons from farming",
+          "Smoked salmons",
+          "Wild smoked salmons"
+        ],
+        "example_packaging": [
+          "plastic,cardboard,fresh,vacuum packed",
+          "fresh,vacuum packed"
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "count": 131,
+        "accuracy": 0.9695,
+        "example_categories": [
+          "Virgin olive oils",
+          "Groceries",
+          "Green tapenades"
+        ],
+        "example_packaging": [
+          "glass,jar",
+          "glass,bottle"
+        ]
+      }
+    ],
+    "worst_clusters": [
+      {
+        "cluster_id": 1,
+        "count": 209,
+        "accuracy": 0.8852,
+        "example_categories": [
+          "Refrigerated chocolate creamy puddings",
+          "Cocoa and hazelnuts spreads",
+          "Biscuit with a milk chocolate bar covering"
+        ],
+        "example_packaging": [
+          "plastic,cardboard",
+          "plastic,bag"
+        ]
+      },
+      {
+        "cluster_id": 24,
+        "count": 246,
+        "accuracy": 0.8943,
+        "example_categories": [
+          "Groceries",
+          "Light margarines",
+          "Mueslis with fruits"
+        ],
+        "example_packaging": [
+          "plastic,bag",
+          "plastic"
+        ]
+      },
+      {
+        "cluster_id": 12,
+        "count": 146,
+        "accuracy": 0.8973,
+        "example_categories": [
+          "Groceries",
+          "Seasoned grated carrots",
+          "Canned mung bean sprouts"
+        ],
+        "example_packaging": [
+          "glass,jar",
+          "plastic"
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "count": 196,
+        "accuracy": 0.9031,
+        "example_categories": [
+          "Sweetened beverages",
+          "Light compotes",
+          "Lemon juice"
+        ],
+        "example_packaging": [
+          "plastic,bottle",
+          "glass,bottle"
+        ]
+      },
+      {
+        "cluster_id": 0,
+        "count": 209,
+        "accuracy": 0.9091,
+        "example_categories": [
+          "Basmati rices",
+          "Maple syrups",
+          "Long grain rices"
+        ],
+        "example_packaging": [
+          "plastic,bag",
+          "plastic"
+        ]
+      }
+    ]
+  }
+}

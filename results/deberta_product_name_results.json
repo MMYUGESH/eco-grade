@@ -1,0 +1,71 @@
+{
+  "model": "DeBERTa-v3-base (Product Names)",
+  "model_type": "deberta_product_name",
+  "base_model": "microsoft/deberta-v3-base",
+  "experiment": "product_name",
+  "text_column": "product_name",
+  "training_time_seconds": 919.98,
+  "hyperparameters": {
+    "learning_rate": 2e-05,
+    "batch_size": 32,
+    "epochs": 3,
+    "max_length": 64,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "fp16": false
+  },
+  "validation_metrics": {
+    "loss": 1.3913,
+    "accuracy": 0.3984,
+    "macro_f1": 0.3862,
+    "weighted_f1": 0.3862,
+    "macro_precision": 0.3949,
+    "macro_recall": 0.3984,
+    "runtime": 17.88,
+    "samples_per_second": 139.821,
+    "steps_per_second": 2.237,
+    "epoch": 3.0
+  },
+  "test_metrics": {
+    "split": "test",
+    "accuracy": 0.3964,
+    "macro_f1": 0.3833,
+    "weighted_f1": 0.3833,
+    "macro_precision": 0.3897,
+    "macro_recall": 0.3964,
+    "weighted_precision": 0.3897,
+    "weighted_recall": 0.3964,
+    "per_class": {
+      "a": {
+        "precision": 0.4411,
+        "recall": 0.502,
+        "f1": 0.4696,
+        "support": 500
+      },
+      "b": {
+        "precision": 0.4257,
+        "recall": 0.298,
+        "f1": 0.3506,
+        "support": 500
+      },
+      "c": {
+        "precision": 0.2905,
+        "recall": 0.258,
+        "f1": 0.2733,
+        "support": 500
+      },
+      "d": {
+        "precision": 0.3669,
+        "recall": 0.262,
+        "f1": 0.3057,
+        "support": 500
+      },
+      "e": {
+        "precision": 0.4244,
+        "recall": 0.662,
+        "f1": 0.5172,
+        "support": 500
+      }
+    }
+  }
+}

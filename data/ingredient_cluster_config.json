@@ -1,0 +1,8 @@
+{
+  "method": "ingredient_packaging_embedding_kmeans",
+  "encoder": "all-mpnet-base-v2",
+  "n_clusters": 30,
+  "fit_split": "train_only",
+  "input": "stage1_text (ingredients + packaging)",
+  "note": "Clusters group products by combined ingredient and packaging semantics. Labels are not used in Stage 1."
+}

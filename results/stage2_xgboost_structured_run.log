@@ -1,0 +1,56 @@
+/Users/yugesh/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+=== Stage 2: XGBoost + CORAL + structured features ===
+
+Preprocessing OK: {'train_rows': 26804, 'val_rows': 5000, 'test_rows': 5000, 'stage1_injection': 'already_present', 'train_with_nutriscore': 26804, 'soft_prob_dim': 30}
+
+Building BASELINE features (TF-IDF + soft_probs only)...
+  Baseline matrix: 26,804 x 65,803 (4.1s)
+
+Building ENHANCED features (+ packaging, category, labels, nutrition)...
+  Enhanced matrix: 26,804 x 66,027 (4.4s)
+  Structured dims: {'packaging_tokens': 80, 'category_buckets': 120, 'label_tags': 20, 'nutrition_cols': ['energy-kcal_100g', 'proteins_100g', 'fat_100g', 'carbohydrates_100g'], 'total_structured_dim': 224}
+
+--- Training BASELINE stack ---
+Training nutriscore teacher (train-only)...
+  Nutriscore teacher val accuracy: 70.80% (not used at prediction)
+Training 5-class CORAL ordinal XGBoost...
+  CORAL threshold 1/4 (y > 0)...
+  CORAL threshold 2/4 (y > 1)...
+  CORAL threshold 3/4 (y > 2)...
+  CORAL threshold 4/4 (y > 3)...
+Training 5-class multiclass XGBoost (ensemble partner)...
+  Ensemble weight (CORAL): 0.40
+
+--- Training ENHANCED stack ---
+Training nutriscore teacher (train-only)...
+  Nutriscore teacher val accuracy: 78.50% (not used at prediction)
+Training 5-class CORAL ordinal XGBoost...
+  CORAL threshold 1/4 (y > 0)...
+  CORAL threshold 2/4 (y > 1)...
+  CORAL threshold 3/4 (y > 2)...
+  CORAL threshold 4/4 (y > 3)...
+Training 5-class multiclass XGBoost (ensemble partner)...
+  Ensemble weight (CORAL): 0.65
+Training 3-tier XGBoost (Good/Mid/Bad) on enhanced features...
+
+=== VALIDATION RESULTS (5-class) ===
+Baseline  accuracy: 56.48% | adj 87.86% | F1 0.5667
+Enhanced  accuracy: 61.24% | adj 90.82% | F1 0.6155
+
+=== TEST RESULTS (5-class) ===
+Baseline  accuracy: 54.96% | adj 87.72% | F1 0.5493
+Enhanced  accuracy: 59.82% | adj 90.74% | F1 0.6004
+Gain      accuracy: +4.86 pp | adj +3.02 pp | F1 +0.0511
+
+=== TEST per-class F1 (enhanced) ===
+  A: P=0.657 R=0.733 F1=0.693 (n=1076)
+  B: P=0.592 R=0.557 F1=0.574 (n=1220)
+  C: P=0.543 R=0.539 F1=0.541 (n=1070)
+  D: P=0.559 R=0.539 F1=0.549 (n=997)
+  E: P=0.648 R=0.642 F1=0.645 (n=637)
+
+3-tier test accuracy: 75.16% | macro F1: 0.7108
+Training time       : 31.6 min
+Saved model         : models/stage2_xgboost_eco.pkl
+Saved results       : results/deberta_mtl_results_final.json

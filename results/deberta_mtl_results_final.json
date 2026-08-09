@@ -1,0 +1,643 @@
+{
+  "model": "TF-IDF + soft_probs + structured tabular + CORAL XGBoost",
+  "structured_features": {
+    "packaging_tokens": 80,
+    "category_buckets": 120,
+    "label_tags": 20,
+    "nutrition_cols": [
+      "energy-kcal_100g",
+      "proteins_100g",
+      "fat_100g",
+      "carbohydrates_100g"
+    ],
+    "total_structured_dim": 224
+  },
+  "input_at_prediction": {
+    "stage1_text": "ingredients + packaging (cleaned)",
+    "soft_probs": "30-dim Stage 1 cluster probabilities",
+    "clean_packaging": "multi-hot top packaging tokens",
+    "main_category_en": "one-hot top category buckets",
+    "labels_en": "multi-hot eco-relevant tags (empty vector if missing)",
+    "nutrition": [
+      "energy-kcal_100g",
+      "proteins_100g",
+      "fat_100g",
+      "carbohydrates_100g"
+    ],
+    "note": "nutriscore is NEVER an input at prediction time"
+  },
+  "comparison_baseline_vs_enhanced": {
+    "baseline_features": "TF-IDF(word+char) + soft_probs",
+    "enhanced_features": "baseline + packaging + category + labels + nutrition z-scores",
+    "test_accuracy_gain": 0.0486,
+    "test_adjacent_accuracy_gain": 0.0302,
+    "test_macro_f1_gain": 0.0511
+  },
+  "baseline": {
+    "val_metrics_5class": {
+      "accuracy": 0.5648,
+      "adjacent_accuracy": 0.8786,
+      "macro_f1": 0.5667,
+      "weighted_f1": 0.5628,
+      "per_class": {
+        "a": {
+          "precision": 0.6358,
+          "recall": 0.6897,
+          "f1": 0.6617,
+          "support": 1086
+        },
+        "b": {
+          "precision": 0.5312,
+          "recall": 0.5498,
+          "f1": 0.5404,
+          "support": 1175
+        },
+        "c": {
+          "precision": 0.538,
+          "recall": 0.5183,
+          "f1": 0.528,
+          "support": 1148
+        },
+        "d": {
+          "precision": 0.531,
+          "recall": 0.4625,
+          "f1": 0.4944,
+          "support": 1001
+        },
+        "e": {
+          "precision": 0.5908,
+          "recall": 0.6288,
+          "f1": 0.6092,
+          "support": 590
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "matrix": [
+          [
+            749,
+            246,
+            57,
+            27,
+            7
+          ],
+          [
+            237,
+            646,
+            206,
+            75,
+            11
+          ],
+          [
+            92,
+            202,
+            595,
+            187,
+            72
+          ],
+          [
+            70,
+            97,
+            204,
+            463,
+            167
+          ],
+          [
+            30,
+            25,
+            44,
+            120,
+            371
+          ]
+        ]
+      }
+    },
+    "test_metrics_5class": {
+      "accuracy": 0.5496,
+      "adjacent_accuracy": 0.8772,
+      "macro_f1": 0.5493,
+      "weighted_f1": 0.5476,
+      "per_class": {
+        "a": {
+          "precision": 0.627,
+          "recall": 0.6812,
+          "f1": 0.653,
+          "support": 1076
+        },
+        "b": {
+          "precision": 0.5434,
+          "recall": 0.5393,
+          "f1": 0.5413,
+          "support": 1220
+        },
+        "c": {
+          "precision": 0.4883,
+          "recall": 0.4869,
+          "f1": 0.4876,
+          "support": 1070
+        },
+        "d": {
+          "precision": 0.5237,
+          "recall": 0.4544,
+          "f1": 0.4866,
+          "support": 997
+        },
+        "e": {
+          "precision": 0.5567,
+          "recall": 0.6013,
+          "f1": 0.5781,
+          "support": 637
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "matrix": [
+          [
+            733,
+            241,
+            74,
+            20,
+            8
+          ],
+          [
+            260,
+            658,
+            211,
+            61,
+            30
+          ],
+          [
+            80,
+            199,
+            521,
+            191,
+            79
+          ],
+          [
+            61,
+            87,
+            208,
+            453,
+            188
+          ],
+          [
+            35,
+            26,
+            53,
+            140,
+            383
+          ]
+        ]
+      }
+    },
+    "nutriscore_teacher_val_accuracy": 0.708
+  },
+  "enhanced": {
+    "val_metrics_5class": {
+      "accuracy": 0.6124,
+      "adjacent_accuracy": 0.9082,
+      "macro_f1": 0.6155,
+      "weighted_f1": 0.6108,
+      "per_class": {
+        "a": {
+          "precision": 0.6634,
+          "recall": 0.744,
+          "f1": 0.7014,
+          "support": 1086
+        },
+        "b": {
+          "precision": 0.5866,
+          "recall": 0.5651,
+          "f1": 0.5756,
+          "support": 1175
+        },
+        "c": {
+          "precision": 0.5781,
+          "recall": 0.5706,
+          "f1": 0.5743,
+          "support": 1148
+        },
+        "d": {
+          "precision": 0.5847,
+          "recall": 0.5514,
+          "f1": 0.5676,
+          "support": 1001
+        },
+        "e": {
+          "precision": 0.6684,
+          "recall": 0.6492,
+          "f1": 0.6586,
+          "support": 590
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "matrix": [
+          [
+            808,
+            206,
+            61,
+            6,
+            5
+          ],
+          [
+            249,
+            664,
+            195,
+            62,
+            5
+          ],
+          [
+            75,
+            178,
+            655,
+            199,
+            41
+          ],
+          [
+            52,
+            70,
+            188,
+            552,
+            139
+          ],
+          [
+            34,
+            14,
+            34,
+            125,
+            383
+          ]
+        ]
+      }
+    },
+    "test_metrics_5class": {
+      "accuracy": 0.5982,
+      "adjacent_accuracy": 0.9074,
+      "macro_f1": 0.6004,
+      "weighted_f1": 0.5966,
+      "per_class": {
+        "a": {
+          "precision": 0.6575,
+          "recall": 0.7333,
+          "f1": 0.6933,
+          "support": 1076
+        },
+        "b": {
+          "precision": 0.592,
+          "recall": 0.5566,
+          "f1": 0.5737,
+          "support": 1220
+        },
+        "c": {
+          "precision": 0.5433,
+          "recall": 0.5393,
+          "f1": 0.5413,
+          "support": 1070
+        },
+        "d": {
+          "precision": 0.5594,
+          "recall": 0.5386,
+          "f1": 0.5488,
+          "support": 997
+        },
+        "e": {
+          "precision": 0.6482,
+          "recall": 0.6421,
+          "f1": 0.6451,
+          "support": 637
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "matrix": [
+          [
+            789,
+            216,
+            58,
+            8,
+            5
+          ],
+          [
+            275,
+            679,
+            196,
+            52,
+            18
+          ],
+          [
+            66,
+            160,
+            577,
+            223,
+            44
+          ],
+          [
+            48,
+            76,
+            181,
+            537,
+            155
+          ],
+          [
+            22,
+            16,
+            50,
+            140,
+            409
+          ]
+        ]
+      }
+    },
+    "test_metrics_3tier": {
+      "definition": {
+        "good": "A-B",
+        "mid": "C",
+        "bad": "D-E"
+      },
+      "accuracy": 0.7516,
+      "macro_f1": 0.7108,
+      "per_class": {
+        "good": {
+          "precision": 0.8131,
+          "recall": 0.8567,
+          "f1": 0.8344,
+          "support": 2296
+        },
+        "mid": {
+          "precision": 0.5606,
+          "recall": 0.4972,
+          "f1": 0.527,
+          "support": 1070
+        },
+        "bad": {
+          "precision": 0.7714,
+          "recall": 0.7705,
+          "f1": 0.771,
+          "support": 1634
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "GOOD",
+          "MID",
+          "BAD"
+        ],
+        "matrix": [
+          [
+            1967,
+            230,
+            99
+          ],
+          [
+            264,
+            532,
+            274
+          ],
+          [
+            188,
+            187,
+            1259
+          ]
+        ]
+      }
+    },
+    "nutriscore_teacher_val_accuracy": 0.785
+  },
+  "train_only_teacher": {
+    "nutriscore_grade": "sample-weight boost via P(eco|nutri); not a prediction feature"
+  },
+  "ordinal_loss": "CORAL (4 binary threshold models) + multiclass XGBoost ensemble",
+  "ensemble": {
+    "coral_weight": 0.65,
+    "multiclass_weight": 0.35,
+    "tuned_on": "validation split"
+  },
+  "preprocessing": {
+    "train_rows": 26804,
+    "val_rows": 5000,
+    "test_rows": 5000,
+    "stage1_injection": "already_present",
+    "train_with_nutriscore": 26804,
+    "soft_prob_dim": 30
+  },
+  "training_rows": 26804,
+  "feature_dims": {
+    "baseline": 65803,
+    "enhanced": 66027
+  },
+  "training_time_seconds": 1896.9,
+  "training_time_minutes": 31.6,
+  "artifacts": {
+    "model": "models/stage2_xgboost_eco.pkl",
+    "plot_5class": "plots/confusion_matrix.png",
+    "plot_3tier": "plots/confusion_matrix_3tier.png"
+  },
+  "test_metrics_5class": {
+    "accuracy": 0.5982,
+    "adjacent_accuracy": 0.9074,
+    "macro_f1": 0.6004,
+    "weighted_f1": 0.5966,
+    "per_class": {
+      "a": {
+        "precision": 0.6575,
+        "recall": 0.7333,
+        "f1": 0.6933,
+        "support": 1076
+      },
+      "b": {
+        "precision": 0.592,
+        "recall": 0.5566,
+        "f1": 0.5737,
+        "support": 1220
+      },
+      "c": {
+        "precision": 0.5433,
+        "recall": 0.5393,
+        "f1": 0.5413,
+        "support": 1070
+      },
+      "d": {
+        "precision": 0.5594,
+        "recall": 0.5386,
+        "f1": 0.5488,
+        "support": 997
+      },
+      "e": {
+        "precision": 0.6482,
+        "recall": 0.6421,
+        "f1": 0.6451,
+        "support": 637
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "matrix": [
+        [
+          789,
+          216,
+          58,
+          8,
+          5
+        ],
+        [
+          275,
+          679,
+          196,
+          52,
+          18
+        ],
+        [
+          66,
+          160,
+          577,
+          223,
+          44
+        ],
+        [
+          48,
+          76,
+          181,
+          537,
+          155
+        ],
+        [
+          22,
+          16,
+          50,
+          140,
+          409
+        ]
+      ]
+    }
+  },
+  "test_metrics_3tier": {
+    "definition": {
+      "good": "A-B",
+      "mid": "C",
+      "bad": "D-E"
+    },
+    "accuracy": 0.7516,
+    "macro_f1": 0.7108,
+    "per_class": {
+      "good": {
+        "precision": 0.8131,
+        "recall": 0.8567,
+        "f1": 0.8344,
+        "support": 2296
+      },
+      "mid": {
+        "precision": 0.5606,
+        "recall": 0.4972,
+        "f1": 0.527,
+        "support": 1070
+      },
+      "bad": {
+        "precision": 0.7714,
+        "recall": 0.7705,
+        "f1": 0.771,
+        "support": 1634
+      }
+    }
+  },
+  "confusion_matrix_5class": {
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "matrix": [
+      [
+        789,
+        216,
+        58,
+        8,
+        5
+      ],
+      [
+        275,
+        679,
+        196,
+        52,
+        18
+      ],
+      [
+        66,
+        160,
+        577,
+        223,
+        44
+      ],
+      [
+        48,
+        76,
+        181,
+        537,
+        155
+      ],
+      [
+        22,
+        16,
+        50,
+        140,
+        409
+      ]
+    ]
+  },
+  "confusion_matrix_3tier": {
+    "labels": [
+      "GOOD",
+      "MID",
+      "BAD"
+    ],
+    "matrix": [
+      [
+        1967,
+        230,
+        99
+      ],
+      [
+        264,
+        532,
+        274
+      ],
+      [
+        188,
+        187,
+        1259
+      ]
+    ]
+  }
+}
