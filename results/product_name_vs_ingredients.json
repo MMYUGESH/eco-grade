@@ -1,0 +1,33 @@
+{
+  "study": "Same architecture, different Stage 1 text",
+  "architecture": {
+    "stage1": "MPNet (all-mpnet-base-v2) + MLP \u2192 30 cluster soft_probs",
+    "stage2": "TF-IDF(word+char) + soft_probs + structured features + CORAL XGBoost ensemble",
+    "structured": "packaging tokens, category, labels, nutrition (same in both arms)"
+  },
+  "arms": {
+    "ingredients": {
+      "stage1_input": "ingredients + packaging",
+      "stage1_test_top1": 0.9428,
+      "stage2_test_accuracy": 0.5982,
+      "stage2_adjacent_accuracy": 0.9074,
+      "stage2_macro_f1": 0.6004,
+      "stage2_tier3_accuracy": 0.7516
+    },
+    "product_name": {
+      "stage1_input": "product name + packaging",
+      "stage1_test_top1": 0.5615,
+      "stage2_test_accuracy": 0.5801,
+      "stage2_adjacent_accuracy": 0.8859,
+      "stage2_macro_f1": 0.5791,
+      "stage2_tier3_accuracy": 0.7397
+    }
+  },
+  "why_ingredients_win": [
+    "Product names are short and marketing-heavy; they omit the recipe and packaging details that drive Eco-Score.",
+    "About 16% of products share ingredients but differ in grade mainly because of packaging \u2014 a name cannot resolve those conflicts.",
+    "Stage 1 clusters were defined on ingredient+packaging embeddings. Recovering the same cluster from a name is a lossy mapping, so Stage 2 gets weaker soft_probs.",
+    "TF-IDF on names has far less n-gram signal (palm oil, cocoa, plastic) than a full ingredient list."
+  ],
+  "what_this_supports": "The case study claim that ingredients+packaging is the right text for Eco-Score. The same Stage 1\u21922 stack on product names is a weaker but fair baseline: architecture is identical, only the text source changes."
+}

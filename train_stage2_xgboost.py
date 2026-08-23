@@ -48,7 +48,7 @@ TIER2ID = {t: i for i, t in enumerate(TIER)}
 
 DATA_DIR = Path("data/mtl")
 MODEL_PATH = Path("models/stage2_xgboost_eco.pkl")
-RESULTS_PATH = Path("results/deberta_mtl_results_final.json")
+RESULTS_PATH = Path("results/stage2_xgboost_results.json")
 STAGE1_MODEL_PATH = Path("models/stage1_category_mlp.pkl")
 PLOT_5 = Path("plots/confusion_matrix.png")
 PLOT_3 = Path("plots/confusion_matrix_3tier.png")

@@ -1,0 +1,329 @@
+{
+  "model": "Stage 2 XGBoost enhanced (product name + packaging)",
+  "architecture": "same as ingredients best model: TF-IDF + Stage 1 soft_probs + structured + CORAL XGBoost",
+  "input_at_prediction": {
+    "stage1_text": "product name + packaging (cleaned)",
+    "soft_probs": "30-dim Stage 1 cluster probabilities from product-name encoder"
+  },
+  "training_rows": 26504,
+  "training_time_seconds": 631.3,
+  "enhanced": {
+    "val_metrics_5class": {
+      "accuracy": 0.5978,
+      "adjacent_accuracy": 0.8916,
+      "macro_f1": 0.5989,
+      "weighted_f1": 0.5952,
+      "per_class": {
+        "a": {
+          "precision": 0.6334,
+          "recall": 0.7525,
+          "f1": 0.6878,
+          "support": 1079
+        },
+        "b": {
+          "precision": 0.5783,
+          "recall": 0.5262,
+          "f1": 0.551,
+          "support": 1165
+        },
+        "c": {
+          "precision": 0.5771,
+          "recall": 0.5502,
+          "f1": 0.5633,
+          "support": 1136
+        },
+        "d": {
+          "precision": 0.5705,
+          "recall": 0.5543,
+          "f1": 0.5623,
+          "support": 985
+        },
+        "e": {
+          "precision": 0.6394,
+          "recall": 0.6207,
+          "f1": 0.6299,
+          "support": 580
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "matrix": [
+          [
+            812,
+            189,
+            58,
+            14,
+            6
+          ],
+          [
+            273,
+            613,
+            193,
+            69,
+            17
+          ],
+          [
+            85,
+            172,
+            625,
+            205,
+            49
+          ],
+          [
+            74,
+            67,
+            167,
+            546,
+            131
+          ],
+          [
+            38,
+            19,
+            40,
+            123,
+            360
+          ]
+        ]
+      }
+    },
+    "test_metrics_5class": {
+      "accuracy": 0.5801,
+      "adjacent_accuracy": 0.8859,
+      "macro_f1": 0.5791,
+      "weighted_f1": 0.5771,
+      "per_class": {
+        "a": {
+          "precision": 0.6281,
+          "recall": 0.7514,
+          "f1": 0.6843,
+          "support": 1070
+        },
+        "b": {
+          "precision": 0.5921,
+          "recall": 0.5216,
+          "f1": 0.5546,
+          "support": 1202
+        },
+        "c": {
+          "precision": 0.5294,
+          "recall": 0.5114,
+          "f1": 0.5202,
+          "support": 1056
+        },
+        "d": {
+          "precision": 0.5412,
+          "recall": 0.5203,
+          "f1": 0.5306,
+          "support": 984
+        },
+        "e": {
+          "precision": 0.6025,
+          "recall": 0.6092,
+          "f1": 0.6058,
+          "support": 632
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "matrix": [
+          [
+            804,
+            199,
+            48,
+            15,
+            4
+          ],
+          [
+            288,
+            627,
+            190,
+            68,
+            29
+          ],
+          [
+            94,
+            143,
+            540,
+            220,
+            59
+          ],
+          [
+            62,
+            69,
+            179,
+            512,
+            162
+          ],
+          [
+            32,
+            21,
+            63,
+            131,
+            385
+          ]
+        ]
+      }
+    },
+    "test_metrics_3tier": {
+      "definition": {
+        "good": "A-B",
+        "mid": "C",
+        "bad": "D-E"
+      },
+      "accuracy": 0.7397,
+      "macro_f1": 0.6945,
+      "per_class": {
+        "good": {
+          "precision": 0.805,
+          "recall": 0.8521,
+          "f1": 0.8279,
+          "support": 2272
+        },
+        "mid": {
+          "precision": 0.5486,
+          "recall": 0.4593,
+          "f1": 0.5,
+          "support": 1056
+        },
+        "bad": {
+          "precision": 0.7468,
+          "recall": 0.7649,
+          "f1": 0.7557,
+          "support": 1616
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "GOOD",
+          "MID",
+          "BAD"
+        ],
+        "matrix": [
+          [
+            1936,
+            209,
+            127
+          ],
+          [
+            279,
+            485,
+            292
+          ],
+          [
+            190,
+            190,
+            1236
+          ]
+        ]
+      }
+    },
+    "nutriscore_teacher_val_accuracy": 0.7488
+  },
+  "test_metrics_5class": {
+    "accuracy": 0.5801,
+    "adjacent_accuracy": 0.8859,
+    "macro_f1": 0.5791,
+    "weighted_f1": 0.5771,
+    "per_class": {
+      "a": {
+        "precision": 0.6281,
+        "recall": 0.7514,
+        "f1": 0.6843,
+        "support": 1070
+      },
+      "b": {
+        "precision": 0.5921,
+        "recall": 0.5216,
+        "f1": 0.5546,
+        "support": 1202
+      },
+      "c": {
+        "precision": 0.5294,
+        "recall": 0.5114,
+        "f1": 0.5202,
+        "support": 1056
+      },
+      "d": {
+        "precision": 0.5412,
+        "recall": 0.5203,
+        "f1": 0.5306,
+        "support": 984
+      },
+      "e": {
+        "precision": 0.6025,
+        "recall": 0.6092,
+        "f1": 0.6058,
+        "support": 632
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "matrix": [
+        [
+          804,
+          199,
+          48,
+          15,
+          4
+        ],
+        [
+          288,
+          627,
+          190,
+          68,
+          29
+        ],
+        [
+          94,
+          143,
+          540,
+          220,
+          59
+        ],
+        [
+          62,
+          69,
+          179,
+          512,
+          162
+        ],
+        [
+          32,
+          21,
+          63,
+          131,
+          385
+        ]
+      ]
+    }
+  },
+  "test_metrics_3tier": {
+    "accuracy": 0.7397,
+    "macro_f1": 0.6945
+  },
+  "ensemble": {
+    "coral_weight": 0.3
+  },
+  "artifacts": {
+    "model": "models/stage2_xgboost_product_name.pkl",
+    "stage1_model": "models/stage1_product_name_mlp.pkl"
+  }
+}

@@ -1,0 +1,448 @@
+{
+  "source": "data/mtl/test.csv and data/product_name_mtl/test.csv (held-out test split)",
+  "note": "10 products spanning all Eco-Score grades. nutrition is raw per 100g.",
+  "cluster_names": {
+    "0": "Rice, oats & dry groceries",
+    "1": "Chocolate spreads, biscuits & puddings",
+    "2": "Sweet drinks & fruit compotes",
+    "3": "Olive oils & olives",
+    "4": "Cheese spreads & yogurts",
+    "5": "Peanut butters & seed oils",
+    "6": "Tomato pastes & vegetable meals",
+    "7": "Hams & cured pork",
+    "8": "Cheeses (pasteurized / grated)",
+    "9": "Dark & milk chocolates",
+    "10": "Candies & sweet beverages",
+    "11": "Apple juices & durum wheat",
+    "12": "Sauces & canned vegetables",
+    "13": "Biscuits & pastries",
+    "14": "Foie gras & tinned tuna",
+    "15": "Cooked chicken & tinned fish",
+    "16": "Fruit jams",
+    "17": "Potato crisps & corn chips",
+    "18": "Orange & multifruit juices",
+    "19": "Gummi candies & marshmallows",
+    "20": "Smoked salmon",
+    "21": "Crackers, biscuits & breakfast cereals",
+    "22": "Crisps, fries & sunflower oils",
+    "23": "Apple juices & meringues",
+    "24": "Margarines & fruit mueslis",
+    "25": "Chocolate spreads & dark chocolate",
+    "26": "Chocolate biscuits & cakes",
+    "27": "Madeleines, biscuits & crackers",
+    "28": "Sardines in oil",
+    "29": "Milk chocolates & cream cheeses"
+  },
+  "ingredients_tests": [
+    {
+      "id": 2,
+      "true_grade": "a",
+      "category": "Green lentils",
+      "ingredients": "Lentilles vertes",
+      "packaging": "bag",
+      "labels": "",
+      "nutrition": {
+        "energy-kcal_100g": 352.0,
+        "proteins_100g": 24.6,
+        "fat_100g": 1.1,
+        "carbohydrates_100g": 63.3
+      },
+      "true_cluster_id": 0,
+      "true_cluster_name": "Rice, oats & dry groceries"
+    },
+    {
+      "id": 5,
+      "true_grade": "c",
+      "category": "Dark chocolates",
+      "ingredients": "Pâte de cacao d'Haïti 66%, sucre de canne, beurre de cacao.",
+      "packaging": "metal, recyclable metals, aluminium, cardboard",
+      "labels": "Fair trade,Organic,EU Organic,Non-EU Agriculture,IT-BIO-014,Made in Italy,Pure cocoa butter,Small Producers' Symbol,AB Agriculture Biologique",
+      "nutrition": {
+        "energy-kcal_100g": 573.0,
+        "proteins_100g": 9.5,
+        "fat_100g": 42.1,
+        "carbohydrates_100g": 35.4
+      },
+      "true_cluster_id": 9,
+      "true_cluster_name": "Dark & milk chocolates"
+    },
+    {
+      "id": 7,
+      "true_grade": "d",
+      "category": "White hams",
+      "ingredients": "Jambon de porc, sel, bouillon de légumes (eau, _céleri_, carotte, jus concentré de _céleri_, oignon, poireau), fond de porc (eau, os de porc, viande de porc, épices), dextrose de maïs, antioxydant : ascorbate de sodium, conservateur : nitrite de sodium.",
+      "packaging": "plastic, fresh",
+      "labels": "French meat,French pork,Superior quality",
+      "nutrition": {
+        "energy-kcal_100g": 110.6,
+        "proteins_100g": 22.0,
+        "fat_100g": 2.2,
+        "carbohydrates_100g": 0.7
+      },
+      "true_cluster_id": 7,
+      "true_cluster_name": "Hams & cured pork"
+    },
+    {
+      "id": 3,
+      "true_grade": "b",
+      "category": "Candies",
+      "ingredients": "Sucre, maltodextrine, épaississant : gomme arabique, amidon de riz, arômes, acidifiant : acide citrique, banane en poudre, colorant : E100, agent d'enrobage : cire de carnauba.",
+      "packaging": "plastic, box",
+      "labels": "",
+      "nutrition": {
+        "energy-kcal_100g": 375.0,
+        "proteins_100g": 0.1,
+        "fat_100g": 0.4,
+        "carbohydrates_100g": 91.1
+      },
+      "true_cluster_id": 19,
+      "true_cluster_name": "Gummi candies & marshmallows"
+    },
+    {
+      "id": 9,
+      "true_grade": "e",
+      "category": "Raw-cured-ham",
+      "ingredients": "Jambon de porc, sel, conservateur : nitrate de potassium, ail en poudre.",
+      "packaging": "plastic, film, protective gas, tray",
+      "labels": "Made in France,Superior quality",
+      "nutrition": {
+        "energy-kcal_100g": 234.0,
+        "proteins_100g": 28.1,
+        "fat_100g": 13.2,
+        "carbohydrates_100g": 0.7
+      },
+      "true_cluster_id": 7,
+      "true_cluster_name": "Hams & cured pork"
+    },
+    {
+      "id": 1,
+      "true_grade": "a",
+      "category": "Light compotes",
+      "ingredients": "Purée de pommes 95,5% - sucre - antioxydant : acide ascorbique.",
+      "packaging": "plastic, pot, fr pot en plastique",
+      "labels": "Green Dot",
+      "nutrition": {
+        "energy-kcal_100g": 63.0,
+        "proteins_100g": 0.0,
+        "fat_100g": 0.0,
+        "carbohydrates_100g": 15.0
+      },
+      "true_cluster_id": 2,
+      "true_cluster_name": "Sweet drinks & fruit compotes"
+    },
+    {
+      "id": 6,
+      "true_grade": "c",
+      "category": "Mozzarella di Bufala Campana",
+      "ingredients": "_LAIT_ pasteurisé de bufflonne, sel, présure.",
+      "packaging": "fresh",
+      "labels": "PDO",
+      "nutrition": {
+        "energy-kcal_100g": 250.0,
+        "proteins_100g": 14.3,
+        "fat_100g": 21.4,
+        "carbohydrates_100g": 0.0
+      },
+      "true_cluster_id": 8,
+      "true_cluster_name": "Cheeses (pasteurized / grated)"
+    },
+    {
+      "id": 8,
+      "true_grade": "d",
+      "category": "White Basmati rices",
+      "ingredients": "Riz basmati long grain",
+      "packaging": "plastic, bag",
+      "labels": "",
+      "nutrition": {
+        "energy-kcal_100g": 351.0,
+        "proteins_100g": 8.7,
+        "fat_100g": 0.8,
+        "carbohydrates_100g": 77.0
+      },
+      "true_cluster_id": 0,
+      "true_cluster_name": "Rice, oats & dry groceries"
+    },
+    {
+      "id": 4,
+      "true_grade": "b",
+      "category": "Marinated anchovy fillets with vegetable oil",
+      "ingredients": "Filets d'anchois salés 60% (anchois, sel), huile d'olive 40%",
+      "packaging": "fr pot de verre",
+      "labels": "Incorrect data on label,Incorrect nutrition facts on label",
+      "nutrition": {
+        "energy-kcal_100g": 197.0,
+        "proteins_100g": 23.0,
+        "fat_100g": 11.0,
+        "carbohydrates_100g": 1.6
+      },
+      "true_cluster_id": 3,
+      "true_cluster_name": "Olive oils & olives"
+    },
+    {
+      "id": 10,
+      "true_grade": "e",
+      "category": "Chickens",
+      "ingredients": "Filet de poulet, eau, sel, dextrose de maïs, arômes naturels, stabilisants : E450, E451, E452, conservateurs : nitrite de sodium, lactate de potassium, acétate de potassium, antioxydant : isoascorbate de sodium, colorant : caramel ordinaire, fumée.",
+      "packaging": "plastic, protective gas",
+      "labels": "",
+      "nutrition": {
+        "energy-kcal_100g": 94.0,
+        "proteins_100g": 17.0,
+        "fat_100g": 2.0,
+        "carbohydrates_100g": 2.0
+      },
+      "true_cluster_id": 7,
+      "true_cluster_name": "Hams & cured pork"
+    }
+  ],
+  "product_name_tests": [
+    {
+      "id": 2,
+      "true_grade": "a",
+      "product_name": "Lentilles vertes",
+      "category": "Green lentils",
+      "packaging": "bag",
+      "labels": "Distributor labels,Non-EU Agriculture,Source of fibre,Source of proteins,EU Agriculture,EU/non-EU Agriculture,Green Dot,High fibres,High proteins,Nutriscore,Nutriscore Grade A,fr:Sélection Intermarché,fr:eco-emballages",
+      "nutrition": {
+        "energy-kcal_100g": 332.0,
+        "proteins_100g": 25.1,
+        "fat_100g": 1.4,
+        "carbohydrates_100g": 48.6
+      },
+      "true_cluster_id": 11,
+      "true_cluster_name": "Apple juices & durum wheat"
+    },
+    {
+      "id": 5,
+      "true_grade": "c",
+      "product_name": "Chocolat noir fleur de sel 70%",
+      "category": "Dark chocolates with fleur de sel",
+      "packaging": "fr etui en carton, fr feuille aluminium, fr etui carton",
+      "labels": "Fair trade,Organic,EU Organic,Fairtrade International,Non-EU Agriculture,EU Agriculture,EU/non-EU Agriculture,FR-BIO-01,Made in France,Max Havelaar,AB Agriculture Biologique,Triman,fr:max-havelaar-fairtrade",
+      "nutrition": {
+        "energy-kcal_100g": 555.0,
+        "proteins_100g": 7.7,
+        "fat_100g": 41.0,
+        "carbohydrates_100g": 34.0
+      },
+      "true_cluster_id": 9,
+      "true_cluster_name": "Dark & milk chocolates"
+    },
+    {
+      "id": 7,
+      "true_grade": "d",
+      "product_name": "Filets de maquereaux nature cuisson vapeur",
+      "category": "Tinned Mackerels",
+      "packaging": "metal, canned, dry, fr couvercle en metal",
+      "labels": "Omega-3,High in Omega 3,Nutriscore,Nutriscore Grade C",
+      "nutrition": {
+        "energy-kcal_100g": 259.0,
+        "proteins_100g": 22.0,
+        "fat_100g": 19.0,
+        "carbohydrates_100g": 0.5
+      },
+      "true_cluster_id": 14,
+      "true_cluster_name": "Foie gras & tinned tuna"
+    },
+    {
+      "id": 3,
+      "true_grade": "b",
+      "product_name": "Tic Tac (goûts Duo de Pommes)",
+      "category": "Candies",
+      "packaging": "plastic",
+      "labels": "",
+      "nutrition": {
+        "energy-kcal_100g": 395.0,
+        "proteins_100g": 0.1,
+        "fat_100g": 0.4,
+        "carbohydrates_100g": 95.0
+      },
+      "true_cluster_id": 19,
+      "true_cluster_name": "Gummi candies & marshmallows"
+    },
+    {
+      "id": 9,
+      "true_grade": "e",
+      "product_name": "Jambon de savoie",
+      "category": "Raw-cured-ham",
+      "packaging": "tray, fr film en plastique",
+      "labels": "Nutriscore,Nutriscore Grade D,PGI,Label Rouge",
+      "nutrition": {
+        "energy-kcal_100g": 250.0,
+        "proteins_100g": 32.0,
+        "fat_100g": 13.0,
+        "carbohydrates_100g": 0.9
+      },
+      "true_cluster_id": 7,
+      "true_cluster_name": "Hams & cured pork"
+    },
+    {
+      "id": 1,
+      "true_grade": "a",
+      "product_name": "Compote pommes allégée en sucres",
+      "category": "Apple compotes",
+      "packaging": "glass",
+      "labels": "Low or no sugar,Low sugar,Reduced sugar,Nutriscore,Nutriscore Grade A,Triman",
+      "nutrition": {
+        "energy-kcal_100g": 71.0,
+        "proteins_100g": 0.2,
+        "fat_100g": 0.0,
+        "carbohydrates_100g": 16.0
+      },
+      "true_cluster_id": 2,
+      "true_cluster_name": "Sweet drinks & fruit compotes"
+    },
+    {
+      "id": 6,
+      "true_grade": "c",
+      "product_name": "Emmental français râpé",
+      "category": "Grated emmentaler",
+      "packaging": "plastic, film, fresh, fr sachet en plastique",
+      "labels": "French milk,Nutriscore,Nutriscore Grade D",
+      "nutrition": {
+        "energy-kcal_100g": 369.0,
+        "proteins_100g": 27.0,
+        "fat_100g": 29.0,
+        "carbohydrates_100g": 0.0
+      },
+      "true_cluster_id": 8,
+      "true_cluster_name": "Cheeses (pasteurized / grated)"
+    },
+    {
+      "id": 8,
+      "true_grade": "d",
+      "product_name": "Filets de Sardines à l'huile d'olive",
+      "category": "Sardines in olive oil",
+      "packaging": "metal, box, canned",
+      "labels": "Green Dot,fr:friend-of-the-sea",
+      "nutrition": {
+        "energy-kcal_100g": 207.0,
+        "proteins_100g": 24.0,
+        "fat_100g": 12.3,
+        "carbohydrates_100g": 0.4
+      },
+      "true_cluster_id": 28,
+      "true_cluster_name": "Sardines in oil"
+    },
+    {
+      "id": 4,
+      "true_grade": "b",
+      "product_name": "Crème glacée vanille Bourbon",
+      "category": "Vanilla ice cream tubs",
+      "packaging": "plastic, frozen, tray",
+      "labels": "",
+      "nutrition": {
+        "energy-kcal_100g": 189.0,
+        "proteins_100g": 1.7,
+        "fat_100g": 8.5,
+        "carbohydrates_100g": 26.0
+      },
+      "true_cluster_id": 24,
+      "true_cluster_name": "Margarines & fruit mueslis"
+    },
+    {
+      "id": 10,
+      "true_grade": "e",
+      "product_name": "Émincés de Poulet Rôti",
+      "category": "Chickens",
+      "packaging": "plastic, blister, fresh, tray",
+      "labels": "Made in France,Nutriscore,Nutriscore Grade C",
+      "nutrition": {
+        "energy-kcal_100g": 153.0,
+        "proteins_100g": 20.0,
+        "fat_100g": 7.3,
+        "carbohydrates_100g": 1.9
+      },
+      "true_cluster_id": 7,
+      "true_cluster_name": "Hams & cured pork"
+    }
+  ],
+  "paired_tests": [
+    {
+      "id": 1,
+      "true_grade": "a",
+      "category": "Green lentils",
+      "ingredients": "Lentilles vertes",
+      "product_name": "Lentilles vertes",
+      "packaging": "bag",
+      "labels": "Distributor labels,Non-EU Agriculture,Source of fibre,Source of proteins,EU Agriculture,EU/non-EU Agriculture,Green Dot,High fibres,High proteins,Nutriscore,Nutriscore Grade A,fr:Sélection Intermarché,fr:eco-emballages",
+      "nutrition": {
+        "energy-kcal_100g": 352.0,
+        "proteins_100g": 24.6,
+        "fat_100g": 1.1,
+        "carbohydrates_100g": 63.3
+      },
+      "true_cluster_id": 0,
+      "true_cluster_name": "Rice, oats & dry groceries"
+    },
+    {
+      "id": 2,
+      "true_grade": "b",
+      "category": "Squeezed orange juices",
+      "ingredients": "jus d'orange",
+      "product_name": "Tropicana Pure premium oranges pressées sans pulpe 1 L +10% offerts",
+      "packaging": "Plastic,Brick,Cardboard,Film",
+      "labels": "Organic,EU Organic,FR-BIO-01,Nutriscore,Nutriscore Grade C,AB Agriculture Biologique",
+      "nutrition": {
+        "energy-kcal_100g": 39.0,
+        "proteins_100g": 0.7,
+        "fat_100g": 0.0,
+        "carbohydrates_100g": 9.1
+      },
+      "true_cluster_id": 18,
+      "true_cluster_name": "Orange & multifruit juices"
+    },
+    {
+      "id": 3,
+      "true_grade": "c",
+      "category": "White hams",
+      "ingredients": "Jambon de porc, sel, antioxydant : E301, conservateur : E250.",
+      "product_name": "Jambon supérieur sans couenne",
+      "packaging": "Plastic,Tray",
+      "labels": "Organic,EU Organic,French meat,FR-BIO-01,French pork,Nutriscore,Nutriscore Grade C,AB Agriculture Biologique",
+      "nutrition": {
+        "energy-kcal_100g": 125.0,
+        "proteins_100g": 22.0,
+        "fat_100g": 4.0,
+        "carbohydrates_100g": 0.2
+      },
+      "true_cluster_id": 7,
+      "true_cluster_name": "Hams & cured pork"
+    },
+    {
+      "id": 4,
+      "true_grade": "d",
+      "category": "Groceries",
+      "ingredients": "Huiles végétales (colza, tournesol), vinaigre de vin blanc, eau, moutarde de Dijon (eau, graines de MOUTARDE, vinaigre d'alcool, sel), jaune d'ŒUF de poules élevées en plein air origine France 5,1%, sel, sucre, dextrine, arômes, épaississant : gomme xanthane, colorants : lutéine et extrait de paprika.",
+      "product_name": "Amora Mayonnaise de Dijon 6 Poches pour Oscar 2,25kg",
+      "packaging": "Bottle,fr:bouteille-plastique",
+      "labels": "No preservatives,Green Dot",
+      "nutrition": {
+        "energy-kcal_100g": 651.0,
+        "proteins_100g": 1.2,
+        "fat_100g": 70.0,
+        "carbohydrates_100g": 2.0
+      },
+      "true_cluster_id": 12,
+      "true_cluster_name": "Sauces & canned vegetables"
+    },
+    {
+      "id": 5,
+      "true_grade": "e",
+      "category": "Extra fine dark chocolates",
+      "ingredients": "pâte de cacao, cacao maigre, beurre de cacao, cassonade, vanille. Peut contenir des _fruits à coque_, du _lait_, du _soja_, des _graines de sésame_ et du _blé_.",
+      "product_name": "Excellence 85% Cacao Noir Puissant (offre gourmet)",
+      "packaging": "Cardboard",
+      "labels": "",
+      "nutrition": {
+        "energy-kcal_100g": 584.0,
+        "proteins_100g": 12.5,
+        "fat_100g": 46.0,
+        "carbohydrates_100g": 19.0
+      },
+      "true_cluster_id": 9,
+      "true_cluster_name": "Dark & milk chocolates"
+    }
+  ],
+  "paired_note": "Same 5 held-out products (grades A–E): ingredients arm vs product-name arm share packaging, category, labels, and nutrition."
+}

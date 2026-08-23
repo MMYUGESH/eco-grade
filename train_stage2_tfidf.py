@@ -1,8 +1,7 @@
 """
 Stage 2: Eco-score from ingredients + packaging + Stage 1 soft probs.
 
-Uses TF-IDF (word + char) + LogisticRegression — empirically stronger than
-DeBERTa on this English+packaging subset for exact A–E classification.
+Uses TF-IDF (word + char) + LogisticRegression on ingredients + packaging + Stage 1 soft probs.
 
 Outputs:
   - 5-class model (A–E)
@@ -35,7 +34,7 @@ ECO = ["a", "b", "c", "d", "e"]
 TIER = ["good", "mid", "bad"]
 DATA_DIR = Path("data/mtl")
 MODEL_PATH = Path("models/stage2_tfidf_eco.pkl")
-RESULTS_PATH = Path("results/deberta_mtl_results_final.json")
+RESULTS_PATH = Path("results/stage2_tfidf_results.json")
 PLOT_5 = Path("plots/confusion_matrix.png")
 PLOT_3 = Path("plots/confusion_matrix_3tier.png")
 

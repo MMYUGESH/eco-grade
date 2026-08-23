@@ -46,6 +46,10 @@ def build_stage1_text(clean_ingredients: str, clean_packaging: str) -> str:
     return f"ingredients: {clean_ingredients} | packaging: {clean_packaging}"
 
 
+def build_stage1_text_product(clean_product_name: str, clean_packaging: str) -> str:
+    return f"product: {clean_product_name} | packaging: {clean_packaging}"
+
+
 def main() -> None:
     cols = [
         "countries",

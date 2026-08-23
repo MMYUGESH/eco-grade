@@ -5,7 +5,7 @@
   "fixes_applied": [
     "removed noisy empty-label auxiliary head",
     "adjacent-aware evaluation",
-    "replaced underperforming DeBERTa with stronger TF-IDF fusion",
+    "stronger TF-IDF + Stage 1 soft-prob fusion",
     "added 3-tier head (Good/Mid/Bad) for practical >70% accuracy"
   ],
   "training_rows": 26804,

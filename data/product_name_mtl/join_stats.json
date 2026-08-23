@@ -1,0 +1,17 @@
+{
+  "train": {
+    "source_rows": 26804,
+    "with_product_name": 26504,
+    "coverage": 0.9888
+  },
+  "val": {
+    "source_rows": 5000,
+    "with_product_name": 4945,
+    "coverage": 0.989
+  },
+  "test": {
+    "source_rows": 5000,
+    "with_product_name": 4944,
+    "coverage": 0.9888
+  }
+}
