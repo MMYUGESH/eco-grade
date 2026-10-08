@@ -14,8 +14,11 @@ data/train_part*.csv
 data/test.csv
 data/val.csv
 
-# Trained model weights and checkpoints
-models/
+# Trained model weights — version small production .pkl only (not DeBERTa dirs)
+models/**
+!models/
+!models/*.pkl
+models/deberta_*
 
 # Cached embeddings
 data/cache/
