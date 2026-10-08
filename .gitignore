@@ -4,11 +4,26 @@ eco_score_dataset.csv
 eco_score_metadata.csv
 eco_score_product_dataset.csv
 
+# Processed MTL splits (regenerate with prepare_mtl_dataset_*.py)
+data/mtl/*.csv
+data/mtl_v2/*.csv
+data/mtl_v3/*.csv
+data/product_name_mtl/*.csv
+data/product_name_mtl_v3/*.csv
+data/train_part*.csv
+data/test.csv
+data/val.csv
+
 # Trained model weights and checkpoints
 models/
 
 # Cached embeddings
 data/cache/
+
+# Training / experiment logs
+logs/
+*.log
+results/**/*.log
 
 # Python
 __pycache__/
@@ -27,3 +42,27 @@ venv/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Node (dashboard)
+eco-score-dashboard/node_modules/
+eco-score-dashboard/dist/
+
+# Duplicate review deliverables (canonical copies live under review2/)
+review2/final review/
+review2/Eco_Score_Complete_Source_Code.txt
+review2/Sample_Case_study_Report.pdf
+
+# Root copies of review docs (use review1/ and review2/)
+/2_One_Page_Abstract.docx
+/3_Literature_Review.docx
+/4_Novelty_Proposal.docx
+/5_Proposed_System_with_Time_Frame.docx
+/Architectural_Design_Proposed_System.docx
+/Architectural_Design_Proposed_System_backup.docx
+/Case Study - Eco Score Project (Filled).docx
+/Case Study - Template.docx
+/Eco_Score_Project_Presentation.pptx
+/Expected_Outcomes.docx
+/Literature_Survey.docx
+/Novelty_Justification.docx
+/Review0_Eco_Score_Project.docx
