@@ -1,0 +1,48 @@
+{
+  "title": "Review 2 \u2014 Intermediate Baseline Pipeline (text-only, no structured features)",
+  "pipeline_note": "Original baseline models used in Enhanced Studio Review 1: ingredients + packaging text and Stage 1 soft_probs only. No packaging multi-hot, category, label, or nutrition features. Accuracy plateaus near 52\u201355%.",
+  "dataset": "Open Food Facts (same product split as enhanced pipeline)",
+  "models_compared": 3,
+  "best_model": "XGBoost baseline",
+  "best_accuracy": 0.5496,
+  "best_adjacent_accuracy": 0.8772,
+  "best_tier3_accuracy": 0.7154,
+  "best_macro_f1": 0.5493,
+  "ranking_by_accuracy": [
+    "xgboost_baseline_text",
+    "tfidf_logreg_text",
+    "labse_coral_text"
+  ],
+  "comparison": {
+    "XGBoost baseline": {
+      "id": "xgboost_baseline_text",
+      "role": "TF-IDF(word+char) + Stage 1 soft_probs only \u2014 no structured features",
+      "accuracy": 0.5496,
+      "adjacent_accuracy": 0.8772,
+      "tier3_accuracy": 0.7154,
+      "macro_f1": 0.5493,
+      "architecture": "TF-IDF + char n-grams + 30-d soft_probs \u2192 CORAL XGBoost (text-only)",
+      "source": "results/stage2_xgboost_results.json (baseline)"
+    },
+    "TF-IDF + LogReg": {
+      "id": "tfidf_logreg_text",
+      "role": "Sparse TF-IDF + soft_probs \u2192 Logistic Regression (text-only)",
+      "accuracy": 0.5486,
+      "adjacent_accuracy": 0.883,
+      "tier3_accuracy": 0.7164,
+      "macro_f1": 0.5504,
+      "architecture": "TF-IDF(word+char) + soft_probs \u2192 multinomial Logistic Regression",
+      "source": "results/stage2_tfidf_results.json"
+    },
+    "LaBSE + CORAL": {
+      "id": "labse_coral_text",
+      "role": "Dense LaBSE embeddings + soft_probs \u2192 MLP + CORAL (text-only, lowest baseline)",
+      "accuracy": 0.5384,
+      "adjacent_accuracy": 0.8762,
+      "tier3_accuracy": 0.7174,
+      "macro_f1": 0.537,
+      "architecture": "768-d LaBSE(stage1_text) + 30-d soft_probs \u2192 MLP + CORAL heads",
+      "source": "results/stage2_labse_coral_results.json"
+    }
+  }
+}

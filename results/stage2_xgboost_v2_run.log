@@ -1,0 +1,31 @@
+/Users/yugesh/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+=== Stage 2 v2 (isolated experiment) ===
+
+Preprocessing OK: {'train_rows': 26804, 'val_rows': 5000, 'test_rows': 5000, 'stage1_injection': 'already_present', 'soft_prob_dim': 30, 'nutrition_cols': ['energy-kcal_100g', 'proteins_100g', 'fat_100g', 'carbohydrates_100g', 'sugars_100g', 'fiber_100g', 'fruits-vegetables-legumes_100g']}
+
+Building v2 features...
+  Matrix: 26,804 x 66,030
+  Structured: {'packaging_tokens': 80, 'category_buckets': 120, 'label_tags': 20, 'nutrition_cols': ['energy-kcal_100g', 'proteins_100g', 'fat_100g', 'carbohydrates_100g', 'sugars_100g', 'fiber_100g', 'fruits-vegetables-legumes_100g'], 'total_structured_dim': 227}
+
+Training CORAL + multiclass + alternate XGBoost...
+  CORAL threshold 1/4 (y > 0)...
+  CORAL threshold 2/4 (y > 1)...
+  CORAL threshold 3/4 (y > 2)...
+  CORAL threshold 4/4 (y > 3)...
+  Ensemble weights (coral, multi, alt): (0.49999999999999994, 0.15, 0.35)
+Training tier classifier + hierarchical heads...
+  good_head (A vs B): trained on 12,481 rows
+  bad_head (D vs E): trained on 8,478 rows
+  Hierarchical blend weight: 0.30
+  Temperature scaling T: 0.704
+
+=== VALIDATION (v2) ===
+accuracy 62.56% | adj 91.42% | low-conf 23.7%
+
+=== TEST (v2) ===
+accuracy 61.02% | adj 91.20% | low-conf 24.7% (1236 products)
+vs v1 baseline: +1.20 pp
+
+Saved model   : models/stage2_xgboost_eco_v2.pkl
+Saved results : results/stage2_xgboost_results_v2.json

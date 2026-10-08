@@ -1,0 +1,124 @@
+{
+  "model": "TF-IDF + structured + LogisticRegression (v3 full pipeline)",
+  "dataset": "data/mtl_v3",
+  "feature_pipeline": "build_all_features_v3(use_structured=True) \u2014 same as XGBoost enhanced",
+  "structured_features": {
+    "packaging_tokens": 80,
+    "category_buckets": 120,
+    "label_tags": 20,
+    "nutrition_cols": [
+      "energy-kcal_100g",
+      "proteins_100g",
+      "fat_100g",
+      "carbohydrates_100g",
+      "sugars_100g",
+      "fiber_100g",
+      "fruits-vegetables-legumes_100g"
+    ],
+    "ingredient_count": true,
+    "total_structured_dim": 228
+  },
+  "classifier": "LogisticRegression(C=2.5, class_weight=balanced)",
+  "architecture": "Same full v3 feature matrix as enhanced (trigrams + char + soft_probs + structured) \u2192 multinomial Logistic Regression",
+  "pipeline_steps": [
+    "Identical feature construction to XGBoost enhanced via build_all_features_v3(use_structured=True)",
+    "Single linear classifier (L2 logistic regression, balanced class weights)",
+    "No ensemble, no hierarchical refinement"
+  ],
+  "plus_points": [
+    "Fair apples-to-apples comparison: same packaging and nutrition signals as enhanced",
+    "Fast to train; coefficients are interpretable",
+    "Strong baseline for linear separability of grade bands"
+  ],
+  "minus_points": [
+    "Linear \u2014 cannot model packaging \u00d7 ingredient interaction terms",
+    "Single decision boundary underperforms tree ensemble on conflict rows",
+    "No ordinal CORAL constraint in the classifier itself"
+  ],
+  "training_notes": "LogisticRegression (C=2.5, max_iter=3000, class_weight=balanced) fit on full sparse feature matrix; predicts 5-class grade directly.",
+  "test_metrics_5class": {
+    "accuracy": 0.5922,
+    "adjacent_accuracy": 0.9034,
+    "macro_f1": 0.5946,
+    "low_confidence_rate": 0.0,
+    "low_confidence_count": 0,
+    "per_class": {
+      "a": {
+        "precision": 0.663,
+        "recall": 0.7296,
+        "f1": 0.6947,
+        "support": 1076
+      },
+      "b": {
+        "precision": 0.5821,
+        "recall": 0.523,
+        "f1": 0.5509,
+        "support": 1220
+      },
+      "c": {
+        "precision": 0.5437,
+        "recall": 0.5402,
+        "f1": 0.542,
+        "support": 1070
+      },
+      "d": {
+        "precision": 0.5588,
+        "recall": 0.5145,
+        "f1": 0.5358,
+        "support": 997
+      },
+      "e": {
+        "precision": 0.6049,
+        "recall": 0.7017,
+        "f1": 0.6497,
+        "support": 637
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "matrix": [
+        [
+          785,
+          213,
+          51,
+          13,
+          14
+        ],
+        [
+          284,
+          638,
+          192,
+          68,
+          38
+        ],
+        [
+          63,
+          163,
+          578,
+          204,
+          62
+        ],
+        [
+          35,
+          69,
+          202,
+          513,
+          178
+        ],
+        [
+          17,
+          13,
+          40,
+          120,
+          447
+        ]
+      ]
+    }
+  }
+}

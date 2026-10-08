@@ -1,0 +1,56 @@
+{
+  "title": "Review 2 \u2014 Baseline Model Comparison (Product Names, v3 data)",
+  "input_mode": "product_name",
+  "dataset": "data/product_name_mtl_v3",
+  "models_compared": 3,
+  "best_model": "TF-IDF + LogReg",
+  "best_model_id": "tfidf_logreg",
+  "best_accuracy": 0.5473,
+  "best_adjacent_accuracy": 0.8661,
+  "best_tier3_accuracy": 0.716,
+  "best_macro_f1": 0.5461,
+  "comparison": {
+    "XGBoost baseline": {
+      "id": "xgboost_baseline",
+      "role": "Isolates gain from structured features on v3 data",
+      "accuracy": 0.5111,
+      "adjacent_accuracy": 0.8329,
+      "tier3_accuracy": 0.6786,
+      "macro_f1": 0.5083,
+      "performance_reasons": [
+        "Same v3 trigram TF-IDF + Stage 1 soft_probs but no packaging/category/nutrition tokens.",
+        "Shows how much structured metadata adds on top of v3 text features."
+      ]
+    },
+    "TF-IDF + LogReg": {
+      "id": "tfidf_logreg",
+      "role": "Linear ceiling on v3 text features",
+      "accuracy": 0.5473,
+      "adjacent_accuracy": 0.8661,
+      "tier3_accuracy": 0.716,
+      "macro_f1": 0.5461,
+      "performance_reasons": [
+        "Linear model on v3 trigram features \u2014 cannot model packaging \u00d7 ingredient interactions.",
+        "Useful lower bound for non-tree architectures on the same preprocessed data."
+      ]
+    },
+    "LaBSE + CORAL": {
+      "id": "labse_coral",
+      "role": "Dense embedding experiment on v3 corpus",
+      "accuracy": 0.5026,
+      "adjacent_accuracy": 0.8493,
+      "tier3_accuracy": 0.6735,
+      "macro_f1": 0.501,
+      "performance_reasons": [
+        "768-d LaBSE compresses text; loses explicit multi-hot packaging signals.",
+        "Neural CORAL on v3 splits \u2014 tests dense vs sparse representation on same corpus."
+      ]
+    }
+  },
+  "ranking_by_accuracy": [
+    "tfidf_logreg",
+    "xgboost_baseline",
+    "labse_coral"
+  ],
+  "source": "results/review2/product_name/comparison_summary.json"
+}

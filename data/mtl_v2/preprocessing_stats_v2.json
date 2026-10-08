@@ -1,0 +1,23 @@
+{
+  "source_splits": "data/mtl",
+  "output_splits": "data/mtl_v2",
+  "random_seed_preserved_from_v1": 42,
+  "nutrition_cols_v2": [
+    "energy-kcal_100g",
+    "proteins_100g",
+    "fat_100g",
+    "carbohydrates_100g",
+    "sugars_100g",
+    "fiber_100g",
+    "fruits-vegetables-legumes_100g"
+  ],
+  "extra_cols_added": [
+    "sugars_100g",
+    "fiber_100g",
+    "fruits-vegetables-legumes_100g"
+  ],
+  "train_rows": 26804,
+  "val_rows": 5000,
+  "test_rows": 5000,
+  "note": "Same products as data/mtl; only 3 extra z-scored nutrition features added."
+}

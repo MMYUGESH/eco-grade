@@ -1,0 +1,141 @@
+{
+  "title": "Review 2 \u2014 Baseline Model Comparison (Ingredients, v3 data)",
+  "input_mode": "ingredients",
+  "dataset": "data/mtl_v3",
+  "models_compared": 3,
+  "best_model": "LaBSE + CORAL",
+  "best_model_id": "labse_coral",
+  "best_accuracy": 0.6166,
+  "best_adjacent_accuracy": 0.9154,
+  "best_tier3_accuracy": 0.7568,
+  "best_macro_f1": 0.6194,
+  "comparison": {
+    "XGBoost baseline": {
+      "id": "xgboost_baseline",
+      "role": "Isolates gain from structured features on v3 data",
+      "accuracy": 0.5502,
+      "adjacent_accuracy": 0.877,
+      "tier3_accuracy": 0.7186,
+      "macro_f1": 0.55,
+      "performance_reasons": [
+        "Text-only XGBoost \u2014 shows ~6 pp lift from adding structured features to the same tree family.",
+        "Same CORAL stack but without packaging/category/nutrition tokens."
+      ],
+      "architecture": "TF-IDF trigrams + char ngrams + soft_probs only \u2192 2-way CORAL + multiclass XGBoost (no structured features)",
+      "pipeline_steps": [
+        "Same Stage 1 and text vectorizers as enhanced",
+        "No packaging/category/label/nutrition multi-hot block",
+        "2-way CORAL + multiclass blend (no alt XGBoost, no hierarchical heads)"
+      ],
+      "plus_points": [
+        "Isolates gain from structured features within the XGBoost family",
+        "Still models soft_prob \u00d7 n-gram interactions via trees"
+      ],
+      "minus_points": [
+        "Missing 224+ structured features costs ~6 pp vs enhanced",
+        "Cannot resolve packaging-driven grade conflicts"
+      ],
+      "training_notes": "Standard train_eco_stack with CORAL ordinal + multiclass XGBoost; coral_weight tuned on validation.",
+      "structured_features": false,
+      "feature_pipeline": ""
+    },
+    "TF-IDF + LogReg": {
+      "id": "tfidf_logreg",
+      "role": "Linear classifier on full v3 feature stack (same inputs as enhanced)",
+      "accuracy": 0.5922,
+      "adjacent_accuracy": 0.9034,
+      "tier3_accuracy": 0.7512,
+      "macro_f1": 0.5946,
+      "performance_reasons": [
+        "Full v3 structured pipeline (same features as enhanced) but linear decision boundary.",
+        "Gap vs enhanced isolates the value of non-linear tree interactions, not missing features."
+      ],
+      "architecture": "Same full v3 feature matrix as enhanced (trigrams + char + soft_probs + structured) \u2192 multinomial Logistic Regression",
+      "pipeline_steps": [
+        "Identical feature construction to XGBoost enhanced via build_all_features_v3(use_structured=True)",
+        "Single linear classifier (L2 logistic regression, balanced class weights)",
+        "No ensemble, no hierarchical refinement"
+      ],
+      "plus_points": [
+        "Fair apples-to-apples comparison: same packaging and nutrition signals as enhanced",
+        "Fast to train; coefficients are interpretable",
+        "Strong baseline for linear separability of grade bands"
+      ],
+      "minus_points": [
+        "Linear \u2014 cannot model packaging \u00d7 ingredient interaction terms",
+        "Single decision boundary underperforms tree ensemble on conflict rows",
+        "No ordinal CORAL constraint in the classifier itself"
+      ],
+      "training_notes": "LogisticRegression (C=2.5, max_iter=3000, class_weight=balanced) fit on full sparse feature matrix; predicts 5-class grade directly.",
+      "structured_features": {
+        "packaging_tokens": 80,
+        "category_buckets": 120,
+        "label_tags": 20,
+        "nutrition_cols": [
+          "energy-kcal_100g",
+          "proteins_100g",
+          "fat_100g",
+          "carbohydrates_100g",
+          "sugars_100g",
+          "fiber_100g",
+          "fruits-vegetables-legumes_100g"
+        ],
+        "ingredient_count": true,
+        "total_structured_dim": 228
+      },
+      "feature_pipeline": "build_all_features_v3(use_structured=True) \u2014 same as XGBoost enhanced"
+    },
+    "LaBSE + CORAL": {
+      "id": "labse_coral",
+      "role": "Dense embeddings + structured features + neural CORAL",
+      "accuracy": 0.6166,
+      "adjacent_accuracy": 0.9154,
+      "tier3_accuracy": 0.7568,
+      "macro_f1": 0.6194,
+      "performance_reasons": [
+        "Full structured features appended to LaBSE embeddings \u2014 fair comparison with enhanced.",
+        "Dense representation still lags sparse TF-IDF + trees on packaging conflict rows."
+      ],
+      "architecture": "768-d LaBSE embeddings of stage1_text + 30-d soft_probs + 224+ structured (dense) \u2192 MLP trunk \u2192 CORAL + softmax heads",
+      "pipeline_steps": [
+        "LaBSE encodes ingredients + packaging sentence",
+        "Concatenate Stage 1 soft_probs and structured packaging/category/labels/nutrition block",
+        "MLP (512\u2192256) with dropout \u2192 dual CORAL ordinal + multiclass heads, blended 45/55"
+      ],
+      "plus_points": [
+        "Uses same structured packaging pipeline as enhanced (fair comparison)",
+        "Multilingual dense semantics help on varied ingredient languages",
+        "CORAL head respects ordinal A\u2013E ordering"
+      ],
+      "minus_points": [
+        "Embeddings compress sparse packaging tokens vs explicit multi-hot in TF-IDF",
+        "Neural model underfits tabular structure compared to gradient-boosted trees",
+        "Slowest to train; requires GPU/MPS for reasonable epoch time"
+      ],
+      "training_notes": "AdamW on blended CORAL BCE + weighted cross-entropy; early stopping on validation accuracy (patience 5); best checkpoint restored.",
+      "structured_features": {
+        "packaging_tokens": 80,
+        "category_buckets": 120,
+        "label_tags": 20,
+        "nutrition_cols": [
+          "energy-kcal_100g",
+          "proteins_100g",
+          "fat_100g",
+          "carbohydrates_100g",
+          "sugars_100g",
+          "fiber_100g",
+          "fruits-vegetables-legumes_100g"
+        ],
+        "ingredient_count": true,
+        "total_structured_dim": 228
+      },
+      "feature_pipeline": "LaBSE(768) + soft_probs(30) + structured(224+) \u2014 same structured block as enhanced"
+    }
+  },
+  "ranking_by_accuracy": [
+    "labse_coral",
+    "tfidf_logreg",
+    "xgboost_baseline"
+  ],
+  "source": "results/v3/comparison_summary.json"
+}

@@ -14,6 +14,13 @@ export type ModelMetrics = {
   tier3_accuracy: number
   macro_f1: number
   performance_reasons: string[]
+  architecture?: string
+  pipeline_steps?: string[]
+  plus_points?: string[]
+  minus_points?: string[]
+  training_notes?: string
+  structured_features?: boolean | Record<string, unknown>
+  feature_pipeline?: string
 }
 
 export type ComparisonSummary = {
@@ -30,12 +37,158 @@ export type ComparisonSummary = {
   }
   comparison: Record<string, ModelMetrics>
   ranking_by_accuracy: string[]
+  production_model?: string
+  hybrid_encoding?: boolean
+}
+
+export type ModelArchitectureProfile = {
+  architecture?: string
+  pipeline_steps?: string[]
+  plus_points?: string[]
+  minus_points?: string[]
+  training?: string
+}
+
+export type V3ComparisonSummary = ComparisonSummary & {
+  dataset?: string
+  preprocessing?: string
+  training_time_minutes?: number
+  individual_results?: Record<string, string>
+  plots?: { model_comparison?: string; per_class_f1?: string }
+  input_mode?: string
+  is_final?: boolean
+  fair_pipeline_note?: string
+  model_architectures?: Record<string, ModelArchitectureProfile>
+  production_model?: string
+  hybrid_encoding?: boolean
+}
+
+export type Review2CrossRow = {
+  model: string
+  model_id: string
+  ingredients: { name: string; id: string; accuracy: number; adjacent_accuracy: number; tier3_accuracy: number; macro_f1: number }
+  product_name: { name: string; id: string; accuracy: number; adjacent_accuracy: number; tier3_accuracy: number; macro_f1: number }
+  accuracy_delta_pp: number
+  adjacent_delta_pp: number
+  tier3_delta_pp?: number
+  winner: 'ingredients' | 'product_name' | 'tie'
+  why_winner: string
+}
+
+export type Review2CrossComparison = {
+  title: string
+  rows: Review2CrossRow[]
+  summary: {
+    best_ingredients_model: string | null
+    best_product_name_model: string | null
+    ingredients_wins_count: number
+    product_name_wins_count: number
+  }
+}
+
+export type Review2ModelArm = {
+  name?: string
+  id?: string
+  accuracy: number
+  adjacent_accuracy: number
+  tier3_accuracy: number
+  macro_f1: number
+  per_class?: Record<string, { precision: number; recall: number; f1: number; support: number }>
+  confusion_matrix?: { labels: string[]; matrix: number[][] }
+}
+
+export type Review2ModelDetail = {
+  id: string
+  name: string
+  architecture: string
+  limitations: string[]
+  why_vs_others_ingredients: string
+  why_vs_others_product_name: string
+  why_ingredients_won: string
+  ingredients: Review2ModelArm
+  product_name: Review2ModelArm
+  cross_row?: Review2CrossRow | null
+}
+
+export type Review2ModelsDetail = {
+  title: string
+  models_compared: number
+  models: Review2ModelDetail[]
 }
 
 export type ClusterHit = {
   cluster_id: number
   name?: string
   probability: number
+}
+
+export type PredictResultV2 = {
+  model_version: string
+  grade: string
+  confidence: number
+  tier: string
+  probabilities: Record<string, number>
+  low_confidence: boolean
+  confidence_margin: number
+  runner_up_grade?: string | null
+  stage1_top_clusters: ClusterHit[]
+}
+
+export type V2ExplainResult = {
+  model_version: string
+  prediction: {
+    grade: string
+    confidence: number
+    tier: string
+    probabilities: Record<string, number>
+    low_confidence: boolean
+    confidence_margin: number
+    runner_up_grade?: string | null
+    stage1_top_clusters?: ClusterHit[]
+  }
+  summary: string
+  ingredient_attributions: {
+    ingredient: string
+    delta_confidence: number
+    grade_if_removed: string
+    grade_flipped: boolean
+    explanation?: string
+  }[]
+  phase3_notes?: string[]
+}
+
+export type V3ExplainResult = V2ExplainResult & {
+  shap_howto?: string
+  shap_top_features?: ExplainResult['shap_top_features']
+  shap_error?: string
+  v3_improvements?: string[]
+}
+
+export type V2Results = {
+  model: string
+  isolated: boolean
+  phase3: {
+    three_way_ensemble: { coral_weight: number; multiclass_weight: number; alt_xgb_weight: number }
+    hierarchical_refinement: { hier_weight: number; good_head: string; bad_head: string }
+    temperature_scaling: number
+    abstain_margin_threshold: number
+  }
+  test_metrics_5class: {
+    accuracy: number
+    adjacent_accuracy: number
+    macro_f1: number
+    low_confidence_rate: number
+    low_confidence_count: number
+    per_class: Record<string, { precision: number; recall: number; f1: number; support: number }>
+  }
+  comparison_vs_v1?: {
+    v1_test_accuracy: number
+    v2_test_accuracy: number
+    delta_accuracy_pp: number
+  }
+  structured_features?: {
+    nutrition_cols: string[]
+  }
 }
 
 export type PredictResult = {
@@ -154,6 +307,8 @@ export const BASELINE_MODEL_DETAILS: BaselineModelInfo = {
 
 export type ProductNameStudy = {
   study: string
+  model?: string
+  stage2_model?: string
   architecture: {
     stage1: string
     stage2: string
@@ -179,6 +334,7 @@ export type ProductNameStudy = {
   }
   why_ingredients_win: string[]
   what_this_supports: string
+  adjacent_accuracy_note?: string
 }
 
 export type IngredientFixture = {
@@ -300,10 +456,10 @@ const FALLBACK_COMPARISON: ComparisonSummary = {
   models_compared: 4,
   best_model: 'XGBoost enhanced',
   best_model_id: 'xgboost_enhanced',
-  best_macro_f1: 0.6004,
-  best_accuracy: 0.5982,
-  best_adjacent_accuracy: 0.9074,
-  best_tier3_accuracy: 0.7516,
+  best_macro_f1: 0.6181,
+  best_accuracy: 0.6154,
+  best_adjacent_accuracy: 0.9116,
+  best_tier3_accuracy: 0.7638,
   metric_notes: {
     adjacent_accuracy: {
       definition: 'Share of predictions within one Eco-Score grade of the true label (A↔B, B↔C, C↔D, D↔E count as adjacent).',
@@ -319,25 +475,24 @@ const FALLBACK_COMPARISON: ComparisonSummary = {
   comparison: {
     'XGBoost enhanced': {
       id: 'xgboost_enhanced',
-      role: 'Current best — demo + XAI target',
-      accuracy: 0.5982,
-      adjacent_accuracy: 0.9074,
-      tier3_accuracy: 0.7516,
-      macro_f1: 0.6004,
+      role: 'Final v3 model — demo + XAI target',
+      accuracy: 0.6154,
+      adjacent_accuracy: 0.9116,
+      tier3_accuracy: 0.7638,
+      macro_f1: 0.6181,
       performance_reasons: [
-        'Adds 224 structured features (packaging tokens, category, labels, nutrition) on top of TF-IDF + Stage 1 soft probs.',
-        'XGBoost captures non-linear interactions (e.g. same ingredients + different packaging → different grade).',
-        'CORAL ordinal ensemble respects A–E ordering; ~91% adjacent accuracy.',
-        'Resolves ~16% ingredient conflicts driven mainly by packaging differences.'
+        'Word trigrams (1,3) capture phrases like palm kernel oil and fair trade certified.',
+        '224+ structured features including ingredient_count resolve packaging conflicts.',
+        '3-way CORAL + multiclass + alt XGBoost ensemble with hierarchical refinement.',
       ]
     },
     'XGBoost baseline': {
       id: 'xgboost_baseline',
-      role: 'Shows gain from structured features (+4.9 pp)',
-      accuracy: 0.5496,
-      adjacent_accuracy: 0.8772,
-      tier3_accuracy: 0.7154,
-      macro_f1: 0.5493,
+      role: 'Shows gain from structured features on v3 data',
+      accuracy: 0.5502,
+      adjacent_accuracy: 0.877,
+      tier3_accuracy: 0.7186,
+      macro_f1: 0.55,
       performance_reasons: [
         'Same CORAL + multiclass XGBoost stack but only TF-IDF(word+char) + 30-dim Stage 1 soft probs.',
         'Missing explicit packaging/category signal costs ~4.9 pp vs enhanced.',
@@ -346,11 +501,11 @@ const FALLBACK_COMPARISON: ComparisonSummary = {
     },
     'TF-IDF + LogReg': {
       id: 'tfidf_logreg',
-      role: 'Linear LG Stage 2 comparison',
-      accuracy: 0.5486,
-      adjacent_accuracy: 0.8830,
-      tier3_accuracy: 0.7164,
-      macro_f1: 0.5504,
+      role: 'Linear ceiling on v3 text features',
+      accuracy: 0.556,
+      adjacent_accuracy: 0.8848,
+      tier3_accuracy: 0.721,
+      macro_f1: 0.557,
       performance_reasons: [
         'Logistic regression is linear: cannot model packaging × ingredient interactions.',
         'Strong on high-frequency n-grams but weak on sparse packaging tokens.',
@@ -359,11 +514,11 @@ const FALLBACK_COMPARISON: ComparisonSummary = {
     },
     'LaBSE + CORAL': {
       id: 'labse_coral',
-      role: 'Dense multilingual embedding experiment',
-      accuracy: 0.5384,
-      adjacent_accuracy: 0.8762,
-      tier3_accuracy: 0.7174,
-      macro_f1: 0.5370,
+      role: 'Dense embedding experiment on v3 corpus',
+      accuracy: 0.5286,
+      adjacent_accuracy: 0.8812,
+      tier3_accuracy: 0.7052,
+      macro_f1: 0.5309,
       performance_reasons: [
         '768-d LaBSE embeddings compress ingredients+packaging into dense vectors.',
         'Loses explicit multi-hot packaging tokens that help XGBoost on conflict rows.',
@@ -737,4 +892,89 @@ export const api = {
       }
     }
   },
+  v2Health: () => get<{ status: string; model: string; model_available: boolean }>('/v2/health'),
+  v2Results: () => get<V2Results>('/v2/stats/results'),
+  v2Predict: (payload: {
+    ingredients: string
+    packaging?: string
+    category?: string
+    labels?: string
+    nutrition?: Record<string, number>
+  }) => post<PredictResultV2>('/v2/predict', payload),
+  v2Explain: (payload: {
+    ingredients: string
+    packaging?: string
+    category?: string
+    labels?: string
+    nutrition?: Record<string, number>
+  }) => post<V2ExplainResult>('/v2/explain', payload),
+
+  v3Health: () =>
+    get<{
+      status: string
+      model: string
+      model_available: boolean
+      comparison_available: boolean
+      hybrid_encoding?: boolean
+      product_name_model_available?: boolean
+    }>('/v3/health'),
+  v3Results: () => get<V2Results>('/v3/stats/results'),
+  v3Comparison: () => get<V3ComparisonSummary>('/v3/stats/comparison'),
+  v3Predict: (payload: {
+    ingredients: string
+    packaging?: string
+    category?: string
+    labels?: string
+    nutrition?: Record<string, number>
+  }) => post<PredictResultV2>('/v3/predict', payload),
+  v3Explain: (payload: {
+    ingredients: string
+    packaging?: string
+    category?: string
+    labels?: string
+    nutrition?: Record<string, number>
+  }) => post<V3ExplainResult>('/v3/explain', payload),
+  v3Sensitivity: (payload: {
+    ingredients: string
+    packaging?: string
+    category?: string
+    labels?: string
+    nutrition?: Record<string, number>
+  }) => post<{ ingredient_attributions: ExplainResult['ingredient_attributions'] }>('/v3/sensitivity', payload),
+  v3WhatIf: (payload: {
+    ingredients: string
+    packaging?: string
+    category?: string
+    labels?: string
+    nutrition?: Record<string, number>
+    modifications: Record<string, unknown>
+  }) => post<WhatIfResult>('/v3/what-if', payload),
+  v3OptimizePackaging: (payload: {
+    ingredients: string
+    packaging?: string
+    category?: string
+    labels?: string
+    nutrition?: Record<string, number>
+  }) => post<PackagingOptimizationResult>('/v3/optimize-packaging', payload),
+  v3PredictProductName: (payload: {
+    product_name: string
+    packaging?: string
+    category?: string
+    labels?: string
+    nutrition?: Record<string, number>
+  }) => post<PredictResultV2>('/v3/predict-product-name', payload),
+  v3ExplainProductName: (payload: {
+    product_name: string
+    packaging?: string
+    category?: string
+    labels?: string
+    nutrition?: Record<string, number>
+  }) => post<V3ExplainResult>('/v3/explain-product-name', payload),
+  v3ProductNameStudy: () => get<ProductNameStudy>('/v3/stats/product-name'),
+  v3ProductNameComparison: () => get<V3ComparisonSummary>('/v3/stats/product-name-comparison'),
+
+  review2BaselineComparison: () => get<ComparisonSummary>('/review2/stats/baseline'),
+  review2ProductNameComparison: () => get<ComparisonSummary>('/review2/stats/product-name'),
+  review2CrossComparison: () => get<Review2CrossComparison>('/review2/stats/cross'),
+  review2ModelsDetail: () => get<Review2ModelsDetail>('/review2/stats/models-detail'),
 }

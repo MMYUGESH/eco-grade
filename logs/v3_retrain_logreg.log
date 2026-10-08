@@ -1,0 +1,29 @@
+/Users/yugesh/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+09:36:07 │ === Model Comparison on data/mtl_v3 (ingredients) ===
+09:36:08 │ Preprocessing: {'train_rows': 26804, 'val_rows': 5000, 'test_rows': 5000, 'stage1_injection': 'already_present', 'soft_prob_dim': 30, 'nutrition_cols': ['energy-kcal_100g', 'proteins_100g', 'fat_100g', 'carbohydrates_100g', 'sugars_100g', 'fiber_100g', 'fruits-vegetables-legumes_100g'], 'has_ingredient_count': True}
+09:36:08 │ Skipping LaBSE (--skip-labse)
+09:36:08 │ ── xgboost_enhanced_v3 ──
+09:36:08 │ Using existing enhanced v3 results from results/stage2_xgboost_results_v3.json
+09:36:08 │   TEST: acc=61.54% adj=91.16% f1=61.81% → results/v3/xgboost_enhanced_v3_results.json
+09:36:08 │ ── xgboost_baseline_v3 ──
+09:36:08 │ Training XGBoost baseline v3 (text only)...
+10:00:24 │   TEST: acc=55.02% adj=87.70% f1=55.00% → results/v3/xgboost_baseline_v3_results.json
+10:00:24 │ ── tfidf_logreg_v3 ──
+10:00:24 │ Training TF-IDF + LogReg v3 (full structured pipeline)...
+Training nutriscore teacher (train-only)...
+  Nutriscore teacher val accuracy: 70.90% (not used at prediction)
+Training 5-class CORAL ordinal XGBoost...
+  CORAL threshold 1/4 (y > 0)...
+  CORAL threshold 2/4 (y > 1)...
+  CORAL threshold 3/4 (y > 2)...
+  CORAL threshold 4/4 (y > 3)...
+Training 5-class multiclass XGBoost (ensemble partner)...
+  Ensemble weight (CORAL): 0.40
+10:01:04 │   TEST: acc=59.22% adj=90.34% f1=59.46% → results/v3/tfidf_logreg_v3_results.json
+10:01:05 │ 
+10:01:05 │ ══════════════════════════════════════════════════════════════════════
+10:01:05 │ BEST MODEL: XGBoost enhanced v3 (61.54% accuracy)
+10:01:05 │ Ranking: xgboost_enhanced_v3 > tfidf_logreg_v3 > xgboost_baseline_v3
+10:01:05 │ Saved summary: results/v3/comparison_summary.json
+10:01:05 │ Total time: 25.0 min

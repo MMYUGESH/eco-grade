@@ -12,9 +12,13 @@ import {
 import { api, type PairedFixture, type PredictResult, type ProductNameStudy } from '../lib/api'
 import { Badge, Card, CardContent, CardHeader, GradeBadge } from './ui/primitives'
 
+type SidePredict = Pick<PredictResult, 'grade' | 'confidence' | 'tier' | 'probabilities'> & {
+  stage1_top_clusters?: PredictResult['stage1_top_clusters']
+}
+
 type SideResult = {
-  ingredients?: PredictResult
-  productName?: PredictResult
+  ingredients?: SidePredict
+  productName?: SidePredict
   error?: string
 }
 
@@ -30,7 +34,7 @@ function pct(v?: number, digits = 1) {
   return `${(v * 100).toFixed(digits)}%`
 }
 
-function probOnTrueGrade(result: PredictResult, trueGrade: string): number {
+function probOnTrueGrade(result: SidePredict, trueGrade: string): number {
   return result.probabilities[trueGrade.toLowerCase()] ?? 0
 }
 
@@ -45,8 +49,8 @@ type ComparisonVerdict = {
 }
 
 function buildVerdict(
-  ing: PredictResult,
-  name: PredictResult,
+  ing: SidePredict,
+  name: SidePredict,
   trueGrade: string,
   study: ProductNameStudy | null,
 ): ComparisonVerdict {
@@ -128,7 +132,7 @@ function ProbabilityBars({
   result,
   trueGrade,
 }: {
-  result: PredictResult
+  result: SidePredict
   trueGrade: string
 }) {
   return (
@@ -178,7 +182,7 @@ function PredictionCell({
 }: {
   label: string
   text: string
-  result?: PredictResult
+  result?: SidePredict
   trueGrade: string
   isWinner?: boolean
   showWinnerBadge?: boolean
@@ -249,7 +253,7 @@ function PredictionCell({
                 Stage 1 top clusters
               </p>
               <div className="flex flex-wrap gap-1.5">
-                {result.stage1_top_clusters.slice(0, 3).map((c) => (
+                {(result.stage1_top_clusters ?? []).slice(0, 3).map((c) => (
                   <Badge key={c.cluster_id} variant="emerald" className="text-[10px]">
                     {c.name ?? `Cluster ${c.cluster_id}`}: {pct(c.probability)}
                   </Badge>
@@ -271,8 +275,8 @@ function ResultsTable({
   trueGrade,
   verdict,
 }: {
-  ing: PredictResult
-  name: PredictResult
+  ing: SidePredict
+  name: SidePredict
   trueGrade: string
   verdict: ComparisonVerdict
 }) {
@@ -315,7 +319,7 @@ function ResultsTable({
   )
 }
 
-export function SideBySideCompare() {
+export function SideBySideCompare({ variant = 'studio' }: { variant?: 'studio' | 'v3' }) {
   const [paired, setPaired] = useState<PairedFixture[]>([])
   const [study, setStudy] = useState<ProductNameStudy | null>(null)
   const [selected, setSelected] = useState<PairedFixture | null>(null)
@@ -328,7 +332,8 @@ export function SideBySideCompare() {
       .fixtures()
       .then((f) => setPaired(f.paired_tests ?? []))
       .catch((e) => setLoadError(e instanceof Error ? e.message : 'Failed to load fixtures'))
-    api.productNameStudy().then(setStudy).catch(() => setStudy(null))
+    const studyLoader = variant === 'v3' ? api.v3ProductNameStudy() : api.productNameStudy()
+    studyLoader.then(setStudy).catch(() => setStudy(null))
   }, [])
 
   async function runComparison(item: PairedFixture) {
@@ -346,8 +351,12 @@ export function SideBySideCompare() {
 
     try {
       const [ingredients, productName] = await Promise.all([
-        api.predict({ ingredients: item.ingredients, ...payload }),
-        api.predictProductName({ product_name: item.product_name, ...payload }),
+        variant === 'v3'
+          ? api.v3Predict({ ingredients: item.ingredients, ...payload })
+          : api.predict({ ingredients: item.ingredients, ...payload }),
+        variant === 'v3'
+          ? api.v3PredictProductName({ product_name: item.product_name, ...payload })
+          : api.predictProductName({ product_name: item.product_name, ...payload }),
       ])
       setResult({ ingredients, productName })
     } catch (e) {

@@ -140,6 +140,106 @@ def _strength_word(abs_shap: float) -> str:
     return "slightly"
 
 
+
+
+# Contextual hints for common character n-gram patterns in eco-score predictions
+_CHAR_PATTERN_HINTS = {
+    # Palm oil - major eco-score factor
+    "palm": "palm oil indicator (significant environmental impact)",
+    "alm ": "may indicate palm oil content",
+    "lm o": "typically from palm oil",
+    "coco": "coconut or cocoa content",
+    "coa ": "may relate to cocoa ingredients",
+    # Organic/natural markers - positive signals
+    "orga": "suggests organic certification",
+    "gani": "part of organic label",
+    "bio ": "indicates organic/biological origin",
+    "natu": "natural ingredient marker",
+    "atur": "part of natural descriptor",
+    # Packaging materials - affects eco-score
+    "plas": "plastic packaging indicator",
+    "asti": "may indicate plastic materials",
+    "glas": "glass packaging (recyclable)",
+    "card": "cardboard packaging",
+    "pape": "paper-based packaging",
+    "recy": "recycling or recyclable indicator",
+    "ycla": "part of recyclable marker",
+    # Sustainable certifications
+    "fair": "fair trade certification marker",
+    "sust": "sustainability indicator",
+    "eco ": "ecological certification",
+    "cert": "certification marker",
+    # Processing indicators - can affect score
+    "arti": "artificial ingredient indicator",
+    "fici": "part of artificial marker",
+    "colo": "coloring/additive indicator",
+    "flav": "flavoring indicator",
+    "pres": "preservative indicator",
+    "addi": "additive marker",
+    "proc": "processed ingredient indicator",
+    "ultr": "ultra-processed indicator",
+    # Positive ingredient markers
+    "frui": "fruit content indicator",
+    "vege": "vegetable content",
+    "legu": "legume content (positive)",
+    "whol": "whole grain indicator",
+    "fibe": "fiber content marker",
+    "iber": "part of fiber descriptor",
+    "vita": "vitamin content",
+    "mine": "mineral content",
+    # Origin indicators
+    "fran": "French origin",
+    "ital": "Italian origin",
+    "loca": "local sourcing indicator",
+    "impo": "imported product marker",
+    # Animal products
+    "milk": "dairy content",
+    "meat": "meat content",
+    "fish": "fish/seafood content",
+    "egg ": "egg content",
+    "chic": "chicken/poultry content",
+    "beef": "beef content",
+    "pork": "pork content",
+}
+
+
+def _char_pattern_context(snippet: str) -> str:
+    """Generate contextual explanation for character n-gram patterns."""
+    snippet_lower = snippet.lower().strip()
+    
+    # Check for exact or partial matches in our hints dictionary
+    for pattern, hint in _CHAR_PATTERN_HINTS.items():
+        if pattern in snippet_lower or snippet_lower in pattern:
+            return hint
+    
+    # Generate context-aware explanations based on pattern characteristics
+    if len(snippet_lower) <= 2:
+        return "common letter combination in ingredient names"
+    
+    # Check for common linguistic patterns
+    if snippet_lower.endswith("ing"):
+        return "processing method indicator"
+    if snippet_lower.endswith("ed "):
+        return "processed state descriptor"
+    if snippet_lower.endswith("ose"):
+        return "sugar type indicator (e.g., glucose, fructose)"
+    if snippet_lower.endswith("ate"):
+        return "chemical compound or additive marker"
+    if snippet_lower.startswith("un") or snippet_lower.startswith("non"):
+        return "negation prefix in ingredient descriptor"
+    if snippet_lower.endswith("eur") or snippet_lower.endswith("eur"):
+        return "may indicate French origin terms"
+    if "acid" in snippet_lower:
+        return "acid compound indicator"
+    if "oil" in snippet_lower:
+        return "oil/fat content indicator"
+    if "sug" in snippet_lower:
+        return "sugar content indicator"
+    if "salt" in snippet_lower:
+        return "salt/sodium indicator"
+    
+    return "ingredient/packaging text pattern"
+
 def describe_feature(raw_name: str, feature_value: float) -> dict[str, str]:
     """Turn a model feature id into a short human label + what was observed."""
     kind, _, rest = raw_name.partition(":")
@@ -165,12 +265,12 @@ def describe_feature(raw_name: str, feature_value: float) -> dict[str, str]:
         }
     if kind == "char":
         snippet = rest.strip()
+        context = _char_pattern_context(snippet)
         return {
             "kind": "text pattern",
             "label": f"the text snippet “{snippet}”",
             "observed": (
-                f"a character pattern “{snippet}” appears in ingredients or packaging "
-                f"(often part of a longer word such as palm, cocoa, or plastic)"
+                f"the character pattern “{snippet}” appears in ingredients/packaging ({context})"
                 if feature_value > 0
                 else f"the text pattern “{snippet}” is weak or absent"
             ),

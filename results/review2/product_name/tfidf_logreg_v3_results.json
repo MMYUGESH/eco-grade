@@ -1,0 +1,89 @@
+{
+  "model": "TF-IDF trigrams + soft_probs + LogisticRegression (v3 data)",
+  "dataset": "data/product_name_mtl_v3",
+  "test_metrics_5class": {
+    "accuracy": 0.5473,
+    "adjacent_accuracy": 0.8661,
+    "macro_f1": 0.5461,
+    "low_confidence_rate": 0.0,
+    "low_confidence_count": 0,
+    "per_class": {
+      "a": {
+        "precision": 0.658,
+        "recall": 0.6832,
+        "f1": 0.6703,
+        "support": 1070
+      },
+      "b": {
+        "precision": 0.5429,
+        "recall": 0.5058,
+        "f1": 0.5237,
+        "support": 1202
+      },
+      "c": {
+        "precision": 0.5066,
+        "recall": 0.4725,
+        "f1": 0.489,
+        "support": 1056
+      },
+      "d": {
+        "precision": 0.5005,
+        "recall": 0.4929,
+        "f1": 0.4967,
+        "support": 984
+      },
+      "e": {
+        "precision": 0.5046,
+        "recall": 0.606,
+        "f1": 0.5507,
+        "support": 632
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "matrix": [
+        [
+          731,
+          239,
+          58,
+          24,
+          18
+        ],
+        [
+          253,
+          608,
+          191,
+          108,
+          42
+        ],
+        [
+          68,
+          163,
+          499,
+          213,
+          113
+        ],
+        [
+          39,
+          82,
+          175,
+          485,
+          203
+        ],
+        [
+          20,
+          28,
+          62,
+          139,
+          383
+        ]
+      ]
+    }
+  }
+}

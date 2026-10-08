@@ -10,14 +10,17 @@ import {
   GitBranch,
   Lightbulb,
   ArrowLeftRight,
+  FlaskConical,
 } from 'lucide-react'
 import { api, type ComparisonSummary } from './lib/api'
 import { MetricBreakthrough, ModelComparison } from './components/ModelComparison'
 import { PredictPanel } from './components/PredictPanel'
 import { ProductNameStudyPanel } from './components/ProductNameStudy'
-import { Review1BaselineView } from './components/Review1BaselineView'
+import { Review2ComparisonView } from './components/Review2ComparisonView'
 import { PatternInsights } from './components/PatternInsights'
 import { SideBySideCompare } from './components/SideBySideCompare'
+import { V2ExperimentView } from './components/V2ExperimentView'
+import { V3StudioView } from './components/V3StudioView'
 import { Tabs, ThemeToggle, Badge, type TabItem } from './components/ui/primitives'
 import { ThemeProvider } from './context/ThemeContext'
 
@@ -70,7 +73,9 @@ function AppContent() {
       .catch((e) => setError(e instanceof Error ? e.message : 'Failed to load comparison'))
   }, [])
 
-  const isReview1 = currentPath === '/review1'
+  const isReview2 = currentPath === '/review2'
+  const isV2 = currentPath === '/v2'
+  const isV3 = currentPath === '/v3'
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-[#0b0f17] text-slate-900 dark:text-slate-100 transition-colors duration-200">
@@ -81,9 +86,13 @@ function AppContent() {
           <div className="flex items-center gap-3">
             <div
               className={`h-10 w-10 rounded-2xl p-0.5 shadow-lg flex items-center justify-center text-white cursor-pointer transition-transform hover:scale-105 ${
-                isReview1
+                isReview2
                   ? 'bg-gradient-to-tr from-amber-600 via-amber-500 to-yellow-400 shadow-amber-500/20'
-                  : 'bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 shadow-emerald-500/20'
+                  : isV2
+                    ? 'bg-gradient-to-tr from-violet-600 via-violet-500 to-indigo-400 shadow-violet-500/20'
+                    : isV3
+                      ? 'bg-gradient-to-tr from-cyan-600 via-cyan-500 to-teal-400 shadow-cyan-500/20'
+                      : 'bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 shadow-emerald-500/20'
               }`}
               onClick={() => navigateTo('/')}
             >
@@ -97,14 +106,22 @@ function AppContent() {
                 >
                   Eco-Score Studio
                 </h1>
-                <Badge variant={isReview1 ? 'amber' : 'emerald'} className="hidden sm:inline-flex">
-                  {isReview1 ? 'Review 1 (Baseline Focus)' : 'Review 2 (Proposed Stage 2)'}
+                <Badge variant={isReview2 ? 'amber' : isV2 ? 'info' : isV3 ? 'info' : 'emerald'} className="hidden sm:inline-flex">
+                  {isReview2
+                    ? 'Review 2 (Model Alternatives)'
+                    : isV2
+                      ? 'V2 Experiment (isolated)'
+                      : isV3
+                      ? 'V3 Studio — LaBSE Hybrid'
+                      : 'Review 2 Final (v3 Enhanced)'}
                 </Badge>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                {isReview1
-                  ? 'Baseline Dense Text Model Evaluation'
-                  : 'AI Environmental Impact Intelligence & Multi-Stage XAI'}
+                {isReview2
+                  ? 'Baseline & Product-Name Model Comparison'
+                  : isV2
+                    ? 'V2 nutrition + Phase 3 confidence experiment'
+                    : 'AI Environmental Impact Intelligence & Multi-Stage XAI'}
               </p>
             </div>
           </div>
@@ -117,7 +134,7 @@ function AppContent() {
                 type="button"
                 onClick={() => navigateTo('/')}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                  !isReview1
+                  !isReview2 && !isV2 && !isV3
                     ? 'bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-sm border border-slate-200 dark:border-slate-700 font-bold'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
@@ -126,15 +143,39 @@ function AppContent() {
               </button>
               <button
                 type="button"
-                onClick={() => navigateTo('/review1')}
+                onClick={() => navigateTo('/review2')}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
-                  isReview1
+                  isReview2
                     ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300 shadow-sm border border-amber-500/30 font-bold'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
                 <GitBranch className="h-3 w-3" />
-                /review1 (Baseline)
+                /review2
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('/v2')}
+                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+                  isV2
+                    ? 'bg-violet-500/20 text-violet-800 dark:text-violet-300 shadow-sm border border-violet-500/30 font-bold'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                <FlaskConical className="h-3 w-3" />
+                /v2
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('/v3')}
+                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+                  isV3
+                    ? 'bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 shadow-sm border border-cyan-500/30 font-bold'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                <FlaskConical className="h-3 w-3" />
+                /v3
               </button>
             </div>
 
@@ -158,8 +199,8 @@ function AppContent() {
           </div>
         </div>
 
-        {/* Tab Navigation (Only on Main Route) */}
-        {!isReview1 && (
+        {/* Tab Navigation (Enhanced Studio only) */}
+        {!isReview2 && !isV2 && !isV3 && (
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-3">
             <Tabs tabs={TABS} value={tab} onChange={setTab} />
           </div>
@@ -182,8 +223,12 @@ function AppContent() {
         )}
 
         {/* /review1 ROUTE: Baseline Focused View */}
-        {isReview1 ? (
-          <Review1BaselineView />
+        {isReview2 ? (
+          <Review2ComparisonView />
+        ) : isV2 ? (
+          <V2ExperimentView />
+        ) : isV3 ? (
+          <V3StudioView onNavigateReview2={() => navigateTo('/review2')} />
         ) : (
           /* STANDARD / REVIEW 2 ROUTE */
           <>
@@ -195,22 +240,22 @@ function AppContent() {
                   <div className="relative max-w-3xl space-y-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant="emerald" dot>
-                        4-Model Stage 2 Benchmark Complete
+                        Final v3 Model — 61.54% Accuracy
                       </Badge>
                       <button
                         type="button"
-                        onClick={() => navigateTo('/review1')}
+                        onClick={() => navigateTo('/review2')}
                         className="text-xs text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
                       >
                         <GitBranch className="h-3 w-3" />
-                        View Review 1 Baseline model (/review1) &rarr;
+                        View baseline & product-name models (/review2) &rarr;
                       </button>
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                       Predicting & Explaining Food Environmental Footprints with Structured Multi-Stage AI
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Moving beyond opaque black-box classifiers. Our pipeline combines deep MPNet text representations, 30 semantic commodity clusters, 224 structured packaging & nutrition features, and CORAL ordinal loss to achieve <strong className="text-emerald-700 dark:text-emerald-400">90.74% adjacent accuracy</strong> and full SHAP local explainability.
+                      Moving beyond opaque black-box classifiers. Our v3 pipeline combines deep MPNet text representations, 30 semantic commodity clusters, 224 structured packaging & nutrition features, word trigrams, and CORAL ordinal loss to achieve <strong className="text-emerald-700 dark:text-emerald-400">91.16% adjacent accuracy</strong> and <strong className="text-emerald-700 dark:text-emerald-400">61.54% exact accuracy</strong>.
                     </p>
                   </div>
                 </div>
@@ -280,7 +325,13 @@ function AppContent() {
           </div>
           <div className="flex items-center gap-4">
             <span className="text-[11px]">
-              {isReview1 ? 'Review 1 Baseline Mode (LaBSE + CORAL)' : 'Stage 2 CORAL Ordinal Ensemble'}
+              {isReview2
+                ? 'Review 2 — Baseline & Product-Name Models'
+                : isV2
+                  ? 'V2 experiment — isolated from v1 production'
+                  : isV3
+                    ? 'V3 Studio — LaBSE + CORAL production model'
+                    : 'Stage 2 CORAL Ordinal Ensemble'}
             </span>
           </div>
         </div>

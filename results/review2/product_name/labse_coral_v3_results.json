@@ -1,0 +1,90 @@
+{
+  "model": "LaBSE + MLP + CORAL (v3 data)",
+  "dataset": "data/product_name_mtl_v3",
+  "device": "mps",
+  "test_metrics_5class": {
+    "accuracy": 0.5026,
+    "adjacent_accuracy": 0.8493,
+    "macro_f1": 0.501,
+    "low_confidence_rate": 0.0,
+    "low_confidence_count": 0,
+    "per_class": {
+      "a": {
+        "precision": 0.6141,
+        "recall": 0.6664,
+        "f1": 0.6392,
+        "support": 1070
+      },
+      "b": {
+        "precision": 0.4926,
+        "recall": 0.4409,
+        "f1": 0.4653,
+        "support": 1202
+      },
+      "c": {
+        "precision": 0.4203,
+        "recall": 0.482,
+        "f1": 0.4491,
+        "support": 1056
+      },
+      "d": {
+        "precision": 0.48,
+        "recall": 0.4258,
+        "f1": 0.4513,
+        "support": 984
+      },
+      "e": {
+        "precision": 0.504,
+        "recall": 0.4968,
+        "f1": 0.5004,
+        "support": 632
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "matrix": [
+        [
+          713,
+          227,
+          93,
+          27,
+          10
+        ],
+        [
+          291,
+          530,
+          268,
+          84,
+          29
+        ],
+        [
+          90,
+          171,
+          509,
+          197,
+          89
+        ],
+        [
+          40,
+          111,
+          233,
+          419,
+          181
+        ],
+        [
+          27,
+          37,
+          108,
+          146,
+          314
+        ]
+      ]
+    }
+  }
+}

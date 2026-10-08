@@ -1,83 +1,283 @@
 {
+  "dataset": "data/mtl_v3",
+  "input_mode": "ingredients",
+  "preprocessing": "v3 \u2014 word trigrams (1,3) + ingredient_count + extended nutrition",
   "models_compared": 4,
-  "best_model": "XGBoost enhanced",
-  "best_model_id": "xgboost_enhanced",
-  "best_macro_f1": 0.6004,
-  "best_accuracy": 0.5982,
-  "best_adjacent_accuracy": 0.9074,
-  "best_tier3_accuracy": 0.7516,
-  "metric_notes": {
-    "adjacent_accuracy": {
-      "definition": "Share of predictions within one Eco-Score grade of the true label (A\u2194B, B\u2194C, C\u2194D, D\u2194E count as adjacent).",
-      "why_it_matters": "Eco-Score is ordinal, not a set of unrelated classes. Confusing A with B is a near-miss; confusing A with E is a failure. Adjacent accuracy shows the model ranks products along the environmental axis instead of guessing a 5-way label.",
-      "case_study": "Exact 5-class accuracy (~60%) understates usefulness because ~16% of products share ingredients but differ by one packaging-driven grade. 90.7% adjacent accuracy is the operational breakthrough: a shopper or retailer almost never sees a two-grade miss."
-    },
-    "tier3_accuracy": {
-      "definition": "Accuracy after collapsing A\u2013E into Good (A\u2013B), Mid (C), Bad (D\u2013E).",
-      "why_it_matters": "Consumers and retailers decide buy / maybe / avoid, not five fine grades. Three-tier accuracy is the decision metric that matches that product use case.",
-      "case_study": "75.2% 3-tier accuracy turns a hard 5-class problem into a usable screening tool. Combined with adjacent accuracy, it supports the case study claim that structured packaging features + CORAL ordinal learning recover environmental rank even when exact A\u2013E labels conflict."
-    }
-  },
+  "best_model": "LaBSE + CORAL",
+  "best_model_id": "labse_coral",
+  "best_accuracy": 0.6166,
+  "best_adjacent_accuracy": 0.9154,
+  "best_tier3_accuracy": 0.7568,
+  "best_macro_f1": 0.6194,
+  "ranking_by_accuracy": [
+    "labse_coral",
+    "xgboost_enhanced",
+    "tfidf_logreg",
+    "xgboost_baseline"
+  ],
   "comparison": {
     "XGBoost enhanced": {
       "id": "xgboost_enhanced",
-      "role": "Current best \u2014 demo + XAI target",
-      "accuracy": 0.5982,
-      "adjacent_accuracy": 0.9074,
-      "tier3_accuracy": 0.7516,
-      "macro_f1": 0.6004,
+      "role": "Best v3 stack \u2014 trigrams + structured + ensemble",
+      "accuracy": 0.6154,
+      "adjacent_accuracy": 0.9116,
+      "tier3_accuracy": 0.7638,
+      "macro_f1": 0.6181,
       "performance_reasons": [
-        "Adds 224 structured features (packaging tokens, category, labels, nutrition) on top of TF-IDF + Stage 1 soft probs.",
-        "XGBoost captures non-linear interactions (e.g. same ingredients + different packaging \u2192 different grade).",
-        "CORAL ordinal ensemble respects A\u2013E ordering; ~91% adjacent accuracy.",
-        "Resolves ~16% ingredient conflicts driven mainly by packaging differences."
-      ]
+        "Only model with 3-way XGBoost ensemble + hierarchical refinement on full structured features.",
+        "Trees exploit non-linear packaging \u00d7 ingredient interactions that linear/dense models miss.",
+        "Best exact (61.54%) and adjacent (91.16%) accuracy on v3 test set."
+      ],
+      "architecture": "TF-IDF trigrams (1,3) + char ngrams + 30-d Stage 1 soft_probs + 224+ structured features \u2192 3-way XGBoost ensemble (CORAL + multiclass + alt) + hierarchical tier heads + temperature scaling",
+      "pipeline_steps": [
+        "Stage 1: MPNet encoder \u2192 30 food-cluster soft probabilities",
+        "Stage 2 text: word trigrams (1,3) + char_wb (3\u20135) on ingredients + packaging text",
+        "Stage 2 structured: packaging multi-hot, category, labels, 7 nutrition z-scores, ingredient_count",
+        "Stage 2 model: 3 CORAL ordinal XGBoost + multiclass XGBoost + alt XGBoost, blended with tuned weights",
+        "Post-process: hierarchical good/bad refinement + temperature calibration"
+      ],
+      "plus_points": [
+        "Non-linear tree splits capture packaging \u00d7 ingredient interactions",
+        "Explicit multi-hot packaging tokens resolve same-recipe conflicts",
+        "3-way ensemble + hierarchical heads improve ordinal grade ordering",
+        "Highest exact and adjacent accuracy on v3 test set"
+      ],
+      "minus_points": [
+        "Heavier training and inference than linear or single-head models",
+        "Less interpretable than a single logistic regression",
+        "Depends on structured feature engineering quality"
+      ],
+      "training_notes": "CORAL + multiclass + alt XGBoost trained with eco sample weights and Nutri-Score teacher weights; ensemble weights tuned on validation; hierarchical heads refine tier boundaries.",
+      "structured_features": {
+        "packaging_tokens": 80,
+        "category_buckets": 120,
+        "label_tags": 20,
+        "nutrition_cols": [
+          "energy-kcal_100g",
+          "proteins_100g",
+          "fat_100g",
+          "carbohydrates_100g",
+          "sugars_100g",
+          "fiber_100g",
+          "fruits-vegetables-legumes_100g"
+        ],
+        "ingredient_count": true,
+        "total_structured_dim": 228
+      },
+      "feature_pipeline": ""
     },
     "XGBoost baseline": {
       "id": "xgboost_baseline",
-      "role": "Shows gain from structured features (+4.9 pp)",
-      "accuracy": 0.5496,
-      "adjacent_accuracy": 0.8772,
-      "tier3_accuracy": 0.7154,
-      "macro_f1": 0.5493,
+      "role": "Isolates gain from structured features on v3 data",
+      "accuracy": 0.5502,
+      "adjacent_accuracy": 0.877,
+      "tier3_accuracy": 0.7186,
+      "macro_f1": 0.55,
       "performance_reasons": [
-        "Same CORAL + multiclass XGBoost stack but only TF-IDF(word+char) + 30-dim Stage 1 soft probs.",
-        "Missing explicit packaging/category signal costs ~4.9 pp vs enhanced.",
-        "Still beats linear TF-IDF because trees model soft-prob interactions with n-grams."
-      ]
+        "Text-only XGBoost \u2014 shows ~6 pp lift from adding structured features to the same tree family.",
+        "Same CORAL stack but without packaging/category/nutrition tokens."
+      ],
+      "architecture": "TF-IDF trigrams + char ngrams + soft_probs only \u2192 2-way CORAL + multiclass XGBoost (no structured features)",
+      "pipeline_steps": [
+        "Same Stage 1 and text vectorizers as enhanced",
+        "No packaging/category/label/nutrition multi-hot block",
+        "2-way CORAL + multiclass blend (no alt XGBoost, no hierarchical heads)"
+      ],
+      "plus_points": [
+        "Isolates gain from structured features within the XGBoost family",
+        "Still models soft_prob \u00d7 n-gram interactions via trees"
+      ],
+      "minus_points": [
+        "Missing 224+ structured features costs ~6 pp vs enhanced",
+        "Cannot resolve packaging-driven grade conflicts"
+      ],
+      "training_notes": "Standard train_eco_stack with CORAL ordinal + multiclass XGBoost; coral_weight tuned on validation.",
+      "structured_features": false,
+      "feature_pipeline": ""
     },
     "TF-IDF + LogReg": {
       "id": "tfidf_logreg",
-      "role": "Linear LG Stage 2 comparison",
-      "accuracy": 0.5486,
-      "adjacent_accuracy": 0.883,
-      "tier3_accuracy": 0.7164,
-      "macro_f1": 0.5504,
+      "role": "Linear classifier on full v3 feature stack (same inputs as enhanced)",
+      "accuracy": 0.5922,
+      "adjacent_accuracy": 0.9034,
+      "tier3_accuracy": 0.7512,
+      "macro_f1": 0.5946,
       "performance_reasons": [
-        "Logistic regression is linear: cannot model packaging \u00d7 ingredient interactions.",
-        "Strong on high-frequency n-grams but weak on sparse packaging tokens.",
-        "Comparable to XGBoost baseline on text alone (~55%) but no structured feature path."
-      ]
+        "Full v3 structured pipeline (same features as enhanced) but linear decision boundary.",
+        "Gap vs enhanced isolates the value of non-linear tree interactions, not missing features."
+      ],
+      "architecture": "Same full v3 feature matrix as enhanced (trigrams + char + soft_probs + structured) \u2192 multinomial Logistic Regression",
+      "pipeline_steps": [
+        "Identical feature construction to XGBoost enhanced via build_all_features_v3(use_structured=True)",
+        "Single linear classifier (L2 logistic regression, balanced class weights)",
+        "No ensemble, no hierarchical refinement"
+      ],
+      "plus_points": [
+        "Fair apples-to-apples comparison: same packaging and nutrition signals as enhanced",
+        "Fast to train; coefficients are interpretable",
+        "Strong baseline for linear separability of grade bands"
+      ],
+      "minus_points": [
+        "Linear \u2014 cannot model packaging \u00d7 ingredient interaction terms",
+        "Single decision boundary underperforms tree ensemble on conflict rows",
+        "No ordinal CORAL constraint in the classifier itself"
+      ],
+      "training_notes": "LogisticRegression (C=2.5, max_iter=3000, class_weight=balanced) fit on full sparse feature matrix; predicts 5-class grade directly.",
+      "structured_features": {
+        "packaging_tokens": 80,
+        "category_buckets": 120,
+        "label_tags": 20,
+        "nutrition_cols": [
+          "energy-kcal_100g",
+          "proteins_100g",
+          "fat_100g",
+          "carbohydrates_100g",
+          "sugars_100g",
+          "fiber_100g",
+          "fruits-vegetables-legumes_100g"
+        ],
+        "ingredient_count": true,
+        "total_structured_dim": 228
+      },
+      "feature_pipeline": "build_all_features_v3(use_structured=True) \u2014 same as XGBoost enhanced"
     },
     "LaBSE + CORAL": {
       "id": "labse_coral",
-      "role": "Dense multilingual embedding experiment",
-      "accuracy": 0.5384,
-      "adjacent_accuracy": 0.8762,
-      "tier3_accuracy": 0.7174,
-      "macro_f1": 0.537,
+      "role": "Dense embeddings + structured features + neural CORAL",
+      "accuracy": 0.6166,
+      "adjacent_accuracy": 0.9154,
+      "tier3_accuracy": 0.7568,
+      "macro_f1": 0.6194,
       "performance_reasons": [
-        "768-d LaBSE embeddings compress ingredients+packaging into dense vectors.",
-        "Loses explicit multi-hot packaging tokens that help XGBoost on conflict rows.",
-        "MLP + CORAL underfits tabular structure; ~6 pp below XGBoost enhanced.",
-        "3-tier accuracy competitive (~72%) but 5-class exact match lags."
-      ]
+        "Full structured features appended to LaBSE embeddings \u2014 fair comparison with enhanced.",
+        "Dense representation still lags sparse TF-IDF + trees on packaging conflict rows."
+      ],
+      "architecture": "768-d LaBSE embeddings of stage1_text + 30-d soft_probs + 224+ structured (dense) \u2192 MLP trunk \u2192 CORAL + softmax heads",
+      "pipeline_steps": [
+        "LaBSE encodes ingredients + packaging sentence",
+        "Concatenate Stage 1 soft_probs and structured packaging/category/labels/nutrition block",
+        "MLP (512\u2192256) with dropout \u2192 dual CORAL ordinal + multiclass heads, blended 45/55"
+      ],
+      "plus_points": [
+        "Uses same structured packaging pipeline as enhanced (fair comparison)",
+        "Multilingual dense semantics help on varied ingredient languages",
+        "CORAL head respects ordinal A\u2013E ordering"
+      ],
+      "minus_points": [
+        "Embeddings compress sparse packaging tokens vs explicit multi-hot in TF-IDF",
+        "Neural model underfits tabular structure compared to gradient-boosted trees",
+        "Slowest to train; requires GPU/MPS for reasonable epoch time"
+      ],
+      "training_notes": "AdamW on blended CORAL BCE + weighted cross-entropy; early stopping on validation accuracy (patience 5); best checkpoint restored.",
+      "structured_features": {
+        "packaging_tokens": 80,
+        "category_buckets": 120,
+        "label_tags": 20,
+        "nutrition_cols": [
+          "energy-kcal_100g",
+          "proteins_100g",
+          "fat_100g",
+          "carbohydrates_100g",
+          "sugars_100g",
+          "fiber_100g",
+          "fruits-vegetables-legumes_100g"
+        ],
+        "ingredient_count": true,
+        "total_structured_dim": 228
+      },
+      "feature_pipeline": "LaBSE(768) + soft_probs(30) + structured(224+) \u2014 same structured block as enhanced"
     }
   },
-  "ranking_by_accuracy": [
-    "xgboost_enhanced",
-    "xgboost_baseline",
-    "tfidf_logreg",
-    "labse_coral"
-  ]
+  "individual_results": {
+    "xgboost_enhanced_v3": "results/v3/xgboost_enhanced_v3_results.json",
+    "xgboost_baseline_v3": "results/v3/xgboost_baseline_v3_results.json",
+    "tfidf_logreg_v3": "results/v3/tfidf_logreg_v3_results.json",
+    "labse_coral_v3": "results/v3/labse_coral_v3_results.json"
+  },
+  "plots": {
+    "model_comparison": "plots/v3/model_comparison.png",
+    "per_class_f1": "plots/v3/per_class_f1_comparison.png"
+  },
+  "fair_pipeline_note": "TF-IDF + LogReg and LaBSE + CORAL use the same structured packaging/category/labels/nutrition features as XGBoost enhanced (build_all_features_v3). XGBoost baseline is text-only to isolate structured feature gain.",
+  "model_architectures": {
+    "xgboost_enhanced_v3": {
+      "architecture": "TF-IDF trigrams (1,3) + char ngrams + 30-d Stage 1 soft_probs + 224+ structured features \u2192 3-way XGBoost ensemble (CORAL + multiclass + alt) + hierarchical tier heads + temperature scaling",
+      "pipeline_steps": [
+        "Stage 1: MPNet encoder \u2192 30 food-cluster soft probabilities",
+        "Stage 2 text: word trigrams (1,3) + char_wb (3\u20135) on ingredients + packaging text",
+        "Stage 2 structured: packaging multi-hot, category, labels, 7 nutrition z-scores, ingredient_count",
+        "Stage 2 model: 3 CORAL ordinal XGBoost + multiclass XGBoost + alt XGBoost, blended with tuned weights",
+        "Post-process: hierarchical good/bad refinement + temperature calibration"
+      ],
+      "plus_points": [
+        "Non-linear tree splits capture packaging \u00d7 ingredient interactions",
+        "Explicit multi-hot packaging tokens resolve same-recipe conflicts",
+        "3-way ensemble + hierarchical heads improve ordinal grade ordering",
+        "Highest exact and adjacent accuracy on v3 test set"
+      ],
+      "minus_points": [
+        "Heavier training and inference than linear or single-head models",
+        "Less interpretable than a single logistic regression",
+        "Depends on structured feature engineering quality"
+      ],
+      "training": "CORAL + multiclass + alt XGBoost trained with eco sample weights and Nutri-Score teacher weights; ensemble weights tuned on validation; hierarchical heads refine tier boundaries."
+    },
+    "xgboost_baseline_v3": {
+      "architecture": "TF-IDF trigrams + char ngrams + soft_probs only \u2192 2-way CORAL + multiclass XGBoost (no structured features)",
+      "pipeline_steps": [
+        "Same Stage 1 and text vectorizers as enhanced",
+        "No packaging/category/label/nutrition multi-hot block",
+        "2-way CORAL + multiclass blend (no alt XGBoost, no hierarchical heads)"
+      ],
+      "plus_points": [
+        "Isolates gain from structured features within the XGBoost family",
+        "Still models soft_prob \u00d7 n-gram interactions via trees"
+      ],
+      "minus_points": [
+        "Missing 224+ structured features costs ~6 pp vs enhanced",
+        "Cannot resolve packaging-driven grade conflicts"
+      ],
+      "training": "Standard train_eco_stack with CORAL ordinal + multiclass XGBoost; coral_weight tuned on validation."
+    },
+    "tfidf_logreg_v3": {
+      "architecture": "Same full v3 feature matrix as enhanced (trigrams + char + soft_probs + structured) \u2192 multinomial Logistic Regression",
+      "pipeline_steps": [
+        "Identical feature construction to XGBoost enhanced via build_all_features_v3(use_structured=True)",
+        "Single linear classifier (L2 logistic regression, balanced class weights)",
+        "No ensemble, no hierarchical refinement"
+      ],
+      "plus_points": [
+        "Fair apples-to-apples comparison: same packaging and nutrition signals as enhanced",
+        "Fast to train; coefficients are interpretable",
+        "Strong baseline for linear separability of grade bands"
+      ],
+      "minus_points": [
+        "Linear \u2014 cannot model packaging \u00d7 ingredient interaction terms",
+        "Single decision boundary underperforms tree ensemble on conflict rows",
+        "No ordinal CORAL constraint in the classifier itself"
+      ],
+      "training": "LogisticRegression (C=2.5, max_iter=3000, class_weight=balanced) fit on full sparse feature matrix; predicts 5-class grade directly."
+    },
+    "labse_coral_v3": {
+      "architecture": "768-d LaBSE embeddings of stage1_text + 30-d soft_probs + 224+ structured (dense) \u2192 MLP trunk \u2192 CORAL + softmax heads",
+      "pipeline_steps": [
+        "LaBSE encodes ingredients + packaging sentence",
+        "Concatenate Stage 1 soft_probs and structured packaging/category/labels/nutrition block",
+        "MLP (512\u2192256) with dropout \u2192 dual CORAL ordinal + multiclass heads, blended 45/55"
+      ],
+      "plus_points": [
+        "Uses same structured packaging pipeline as enhanced (fair comparison)",
+        "Multilingual dense semantics help on varied ingredient languages",
+        "CORAL head respects ordinal A\u2013E ordering"
+      ],
+      "minus_points": [
+        "Embeddings compress sparse packaging tokens vs explicit multi-hot in TF-IDF",
+        "Neural model underfits tabular structure compared to gradient-boosted trees",
+        "Slowest to train; requires GPU/MPS for reasonable epoch time"
+      ],
+      "training": "AdamW on blended CORAL BCE + weighted cross-entropy; early stopping on validation accuracy (patience 5); best checkpoint restored."
+    }
+  },
+  "source": "results/v3/comparison_summary.json",
+  "is_final": true
 }

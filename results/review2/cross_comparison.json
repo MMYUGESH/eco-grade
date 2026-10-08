@@ -1,0 +1,86 @@
+{
+  "title": "Ingredients vs Product Name \u2014 Baseline Model Comparison (v3 data)",
+  "rows": [
+    {
+      "model": "TF-IDF + LogReg",
+      "model_id": "tfidf_logreg",
+      "ingredients": {
+        "name": "TF-IDF + LogReg v3",
+        "id": "tfidf_logreg_v3",
+        "accuracy": 0.5922,
+        "adjacent_accuracy": 0.9034,
+        "tier3_accuracy": 0.7512,
+        "macro_f1": 0.5946
+      },
+      "product_name": {
+        "name": "TF-IDF + LogReg v3",
+        "id": "tfidf_logreg_v3",
+        "accuracy": 0.5473,
+        "adjacent_accuracy": 0.8661,
+        "tier3_accuracy": 0.716,
+        "macro_f1": 0.5461
+      },
+      "accuracy_delta_pp": 4.49,
+      "adjacent_delta_pp": 3.73,
+      "tier3_delta_pp": 3.52,
+      "winner": "ingredients",
+      "why_winner": "Ingredient lists expose palm oil, dairy, beef, and organic markers that product titles often hide. TF-IDF directly counts those tokens; names compress them into brand language."
+    },
+    {
+      "model": "XGBoost baseline",
+      "model_id": "xgboost_baseline",
+      "ingredients": {
+        "name": "XGBoost baseline v3",
+        "id": "xgboost_baseline_v3",
+        "accuracy": 0.5502,
+        "adjacent_accuracy": 0.877,
+        "tier3_accuracy": 0.7186,
+        "macro_f1": 0.55
+      },
+      "product_name": {
+        "name": "XGBoost baseline v3",
+        "id": "xgboost_baseline_v3",
+        "accuracy": 0.5111,
+        "adjacent_accuracy": 0.8329,
+        "tier3_accuracy": 0.6786,
+        "macro_f1": 0.5083
+      },
+      "accuracy_delta_pp": 3.91,
+      "adjacent_delta_pp": 4.41,
+      "tier3_delta_pp": 4.0,
+      "winner": "ingredients",
+      "why_winner": "Stage 1 soft probabilities align much better with ingredient text (high cluster top-1) than with product names. Without structured features, the model depends on that alignment."
+    },
+    {
+      "model": "LaBSE + CORAL",
+      "model_id": "labse_coral",
+      "ingredients": {
+        "name": "LaBSE + CORAL v3",
+        "id": "labse_coral_v3",
+        "accuracy": 0.6166,
+        "adjacent_accuracy": 0.9154,
+        "tier3_accuracy": 0.7568,
+        "macro_f1": 0.6194
+      },
+      "product_name": {
+        "name": "LaBSE + CORAL v3",
+        "id": "labse_coral_v3",
+        "accuracy": 0.5026,
+        "adjacent_accuracy": 0.8493,
+        "tier3_accuracy": 0.6735,
+        "macro_f1": 0.501
+      },
+      "accuracy_delta_pp": 11.4,
+      "adjacent_delta_pp": 6.61,
+      "tier3_delta_pp": 8.33,
+      "winner": "ingredients",
+      "why_winner": "Longer ingredient passages give LaBSE more context per product, improving cluster alignment. Product names are too short and marketing-biased for reliable LCA proxy encoding."
+    }
+  ],
+  "summary": {
+    "best_ingredients_model": "LaBSE + CORAL",
+    "best_product_name_model": "TF-IDF + LogReg",
+    "ingredients_wins_count": 3,
+    "product_name_wins_count": 0
+  }
+}

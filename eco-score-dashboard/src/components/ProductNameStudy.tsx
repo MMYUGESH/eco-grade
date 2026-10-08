@@ -8,7 +8,7 @@ import {
   Layers,
   Zap,
 } from 'lucide-react'
-import { api, type ExplainResult, type ProductNameFixture, type ProductNameStudy } from '../lib/api'
+import { api, type ExplainResult, type ProductNameFixture, type ProductNameStudy, type V3ExplainResult } from '../lib/api'
 import {
   Badge,
   Button,
@@ -32,7 +32,9 @@ function advantagePp(ing?: number, pn?: number) {
 function formatAdvantagePp(pp: number | null) {
   if (pp == null) return '—'
   const sign = pp >= 0 ? '+' : ''
-  return `${sign}${pp.toFixed(1)} pp`
+  const abs = Math.abs(pp)
+  const decimals = abs > 0 && abs < 0.1 ? 2 : 1
+  return `${sign}${pp.toFixed(decimals)} pp`
 }
 
 type BenchmarkRow = {
@@ -81,28 +83,39 @@ function CompareBar({ ing, pn, label }: { ing: number; pn: number; label: string
   )
 }
 
-export function ProductNameStudyPanel() {
+export function ProductNameStudyPanel({ variant = 'studio' }: { variant?: 'studio' | 'v3' }) {
   const [study, setStudy] = useState<ProductNameStudy | null>(null)
   const [loadError, setLoadError] = useState('')
   const [productName, setProductName] = useState('Miel d\'Acacia Bio')
   const [packaging, setPackaging] = useState('plastic, squeeze bottle')
   const [loading, setLoading] = useState(false)
   const [explainError, setExplainError] = useState('')
-  const [result, setResult] = useState<ExplainResult | null>(null)
+  const [result, setResult] = useState<ExplainResult | V3ExplainResult | null>(null)
   const [nameFixtures, setNameFixtures] = useState<ProductNameFixture[]>([])
   const [selectedName, setSelectedName] = useState<ProductNameFixture | null>(null)
   const [nutrition, setNutrition] = useState<Record<string, number>>({})
 
   useEffect(() => {
-    api
-      .productNameStudy()
+    const studyLoader = variant === 'v3' ? api.v3ProductNameStudy() : api.productNameStudy()
+    studyLoader
       .then(setStudy)
       .catch((e) => setLoadError(e instanceof Error ? e.message : 'Study not ready'))
     api
       .fixtures()
       .then((f) => setNameFixtures(f.product_name_tests))
       .catch(() => setNameFixtures([]))
-  }, [])
+  }, [variant])
+
+  const isV3 = variant === 'v3'
+  const ing = study?.arms.ingredients
+  const pn = study?.arms.product_name
+
+  const benchmarkWins = BENCHMARK_ROWS.filter((row) => {
+    const ingVal = ing?.[row.ingKey] as number | undefined
+    const pnVal = pn?.[row.ingKey] as number | undefined
+    const pp = advantagePp(ingVal, pnVal)
+    return pp != null && pp > 0
+  }).length
 
   async function run(
     nameToRun?: string,
@@ -116,12 +129,19 @@ export function ProductNameStudyPanel() {
     setLoading(true)
     setExplainError('')
     try {
-      const res = await api.explainProductName({
-        product_name: pn,
-        packaging: pkg,
-        category: categoryToRun,
-        nutrition: nutri,
-      })
+      const res = variant === 'v3'
+        ? await api.v3ExplainProductName({
+            product_name: pn,
+            packaging: pkg,
+            category: categoryToRun,
+            nutrition: nutri,
+          })
+        : await api.explainProductName({
+            product_name: pn,
+            packaging: pkg,
+            category: categoryToRun,
+            nutrition: nutri,
+          })
       setResult(res)
     } catch (e) {
       setExplainError(e instanceof Error ? e.message : 'Product-name inference failed')
@@ -138,9 +158,6 @@ export function ProductNameStudyPanel() {
     run(p.product_name, p.packaging, p.nutrition, p.category)
   }
 
-  const ing = study?.arms.ingredients
-  const pn = study?.arms.product_name
-
   return (
     <div className="space-y-8">
       {loadError && (
@@ -154,35 +171,45 @@ export function ProductNameStudyPanel() {
       <Card glowing className="overflow-hidden">
         <div className="ambient-glow-emerald absolute inset-0 pointer-events-none" />
         <CardHeader className="relative">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-emerald-500" />
+          <div className="flex flex-wrap items-center gap-2">
+            <Sparkles className={`h-5 w-5 ${isV3 ? 'text-cyan-500' : 'text-emerald-500'}`} />
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              Comparative Study: Product Name vs Fine-Grained Ingredients
+              {study?.study ?? 'Comparative Study: Product Name vs Fine-Grained Ingredients'}
             </h2>
+            {isV3 && study?.model && (
+              <Badge variant="info">{study.model} only</Badge>
+            )}
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-400">
-            Identical Stage 1 → Stage 2 stack tested under controlled text inputs to prove the value of ingredient formulations.
+            {isV3
+              ? 'Controlled ablation on v3 data: identical LaBSE + CORAL Stage 2 stack, only Stage 1 text input changes between arms.'
+              : 'Identical Stage 1 → Stage 2 stack tested under controlled text inputs to prove the value of ingredient formulations.'}
           </p>
         </CardHeader>
         <CardContent className="relative space-y-3 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-xl bg-white/60 dark:bg-slate-900/60 p-3 border border-slate-200/60 dark:border-slate-800/60">
-              <span className="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">
+              <span className={`font-bold block mb-1 ${isV3 ? 'text-cyan-600 dark:text-cyan-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                 Stage 1 (Text Embedding)
               </span>
-              MPNet embedding + MLP maps text into 30 food category clusters, outputting soft probabilities.
+              {study?.architecture.stage1 ??
+                'MPNet embedding + MLP maps text into 30 food category clusters, outputting soft probabilities.'}
             </div>
             <div className="rounded-xl bg-white/60 dark:bg-slate-900/60 p-3 border border-slate-200/60 dark:border-slate-800/60">
-              <span className="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">
-                Stage 2 (Ordinal XGBoost)
+              <span className={`font-bold block mb-1 ${isV3 ? 'text-cyan-600 dark:text-cyan-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                Stage 2 ({isV3 ? 'LaBSE + CORAL' : 'Ordinal XGBoost'})
               </span>
-              TF-IDF + soft cluster probabilities + 224 structured packaging & nutrition features.
+              {study?.stage2_model ??
+                study?.architecture.stage2 ??
+                'TF-IDF + soft cluster probabilities + 224 structured packaging & nutrition features.'}
             </div>
             <div className="rounded-xl bg-white/60 dark:bg-slate-900/60 p-3 border border-slate-200/60 dark:border-slate-800/60">
-              <span className="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">
+              <span className={`font-bold block mb-1 ${isV3 ? 'text-cyan-600 dark:text-cyan-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                 Ablation Variable
               </span>
-              Arm A utilizes full recipe text. Arm B utilizes only the product title/marketing name.
+              {isV3
+                ? `Arm A: ${ing?.stage1_input ?? 'ingredients + packaging'}. Arm B: ${pn?.stage1_input ?? 'product name + packaging'}. Same ${study?.architecture.structured ?? 'structured features'}.`
+                : 'Arm A utilizes full recipe text. Arm B utilizes only the product title/marketing name.'}
             </div>
           </div>
         </CardContent>
@@ -227,7 +254,7 @@ export function ProductNameStudyPanel() {
                   Head-to-Head Test Set Benchmark
                 </h3>
                 <Badge variant="emerald">
-                  Ingredients arm wins on all {BENCHMARK_ROWS.length} metrics
+                  Ingredients arm wins on {benchmarkWins} of {BENCHMARK_ROWS.length} metrics
                 </Badge>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -284,13 +311,32 @@ export function ProductNameStudyPanel() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-4 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
-                <strong className="text-slate-700 dark:text-slate-300">Note:</strong> Stage 2 scores are close
-                (~59% vs ~58%) because both arms share the same packaging and nutrition features. The large gap
-                on Stage 1 cluster accuracy ({pct(ing.stage1_test_top1)} vs {pct(pn.stage1_test_top1)}) shows
-                ingredients carry far more signal for food category alignment. Live demo confidence on one product
-                can look higher for product names — that is not the same as test-set accuracy.
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+                <strong className="text-slate-700 dark:text-slate-300">Note:</strong>{' '}
+                {isV3 ? (
+                  <>
+                    Benchmarks are <strong>LaBSE + CORAL v3 only</strong> on the v3 test split — not XGBoost enhanced.
+                    Stage 2 scores are closer than Stage 1 because both arms share the same structured packaging and
+                    nutrition features. The large Stage 1 gap ({pct(ing?.stage1_test_top1)} vs {pct(pn?.stage1_test_top1)})
+                    shows ingredients carry far more signal for food-category alignment. Live demo confidence on one
+                    product is not the same as test-set accuracy.
+                  </>
+                ) : (
+                  <>
+                    Stage 2 scores are close (~59% vs ~58%) because both arms share the same packaging and nutrition
+                    features. The large gap on Stage 1 cluster accuracy ({pct(ing?.stage1_test_top1)} vs{' '}
+                    {pct(pn?.stage1_test_top1)}) shows ingredients carry far more signal for food category alignment.
+                    Live demo confidence on one product can look higher for product names — that is not the same as
+                    test-set accuracy.
+                  </>
+                )}
               </p>
+              {isV3 && study.adjacent_accuracy_note && (
+                <p className="mt-3 text-[11px] text-cyan-800/90 dark:text-cyan-300/90 leading-relaxed rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-3">
+                  <strong className="text-cyan-900 dark:text-cyan-200">Why product-name adjacent can edge ingredients: </strong>
+                  {study.adjacent_accuracy_note}
+                </p>
+              )}
             </CardContent>
           </Card>
         </>
@@ -442,7 +488,7 @@ export function ProductNameStudyPanel() {
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      Product Name Model Prediction
+                      {isV3 ? 'LaBSE + CORAL v3 (Product Name Arm)' : 'Product Name Model Prediction'}
                     </span>
                     <Badge variant={result.prediction.tier === 'good' ? 'good' : result.prediction.tier === 'bad' ? 'bad' : 'mid'}>
                       {result.prediction.tier.toUpperCase()} Tier
@@ -462,7 +508,9 @@ export function ProductNameStudyPanel() {
                         </span>
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                        Predicted solely from product title tokens + packaging
+                        {isV3
+                          ? 'LaBSE v3 — predicted from product title + packaging + structured features'
+                          : 'Predicted solely from product title tokens + packaging'}
                       </p>
                     </div>
                   </div>
@@ -483,13 +531,13 @@ export function ProductNameStudyPanel() {
                   </div>
 
                   {/* SHAP Drivers */}
-                  {result.shap_top_features.length > 0 && (
+                  {(result.shap_top_features ?? []).length > 0 && (
                     <div className="space-y-2">
                       <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         Top Text Token Influences:
                       </p>
                       <div className="space-y-2">
-                        {result.shap_top_features.slice(0, 4).map((f) => (
+                        {(result.shap_top_features ?? []).slice(0, 4).map((f) => (
                           <div
                             key={f.feature}
                             className="p-2.5 rounded-lg border border-slate-200/70 dark:border-slate-800/70 bg-slate-50/50 dark:bg-slate-900/40 text-xs flex items-center justify-between gap-3"

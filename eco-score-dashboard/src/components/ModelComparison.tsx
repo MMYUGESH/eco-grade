@@ -23,12 +23,22 @@ import { useTheme } from '../context/useTheme'
 
 const MODEL_PALETTE: Record<string, { primary: string; text: string; bg: string }> = {
   'XGBoost enhanced': { primary: '#10b981', text: 'text-emerald-500', bg: 'bg-emerald-500/10' },
+  'XGBoost enhanced v3': { primary: '#16a34a', text: 'text-emerald-500', bg: 'bg-emerald-500/10' },
   'XGBoost baseline': { primary: '#34d399', text: 'text-teal-500', bg: 'bg-teal-500/10' },
+  'XGBoost baseline v3': { primary: '#22c55e', text: 'text-teal-500', bg: 'bg-teal-500/10' },
   'TF-IDF + LogReg': { primary: '#38bdf8', text: 'text-sky-500', bg: 'bg-sky-500/10' },
+  'TF-IDF + LogReg v3': { primary: '#3b82f6', text: 'text-sky-500', bg: 'bg-sky-500/10' },
   'LaBSE + CORAL': { primary: '#a78bfa', text: 'text-purple-500', bg: 'bg-purple-500/10' },
+  'LaBSE + CORAL v3': { primary: '#a855f7', text: 'text-purple-500', bg: 'bg-purple-500/10' },
 }
 
-export function ModelComparison({ data }: { data: ComparisonSummary }) {
+export function ModelComparison({ data, variant = 'studio' }: { data: ComparisonSummary; variant?: 'studio' | 'v3' }) {
+  const isV3 = variant === 'v3'
+  const bestArchHint = isV3
+    ? data.hybrid_encoding
+      ? 'LaBSE hybrid — salient-first + max-pool (v3 production)'
+      : 'LaBSE + structured pipeline — v3 production model'
+    : '224 structured packaging & category features'
   const { resolvedTheme } = useTheme()
   const isDark = resolvedTheme === 'dark'
 
@@ -69,13 +79,13 @@ export function ModelComparison({ data }: { data: ComparisonSummary }) {
           label="5-Class Exact Accuracy"
           value={`${((data.best_accuracy ?? 0) * 100).toFixed(2)}%`}
           hint="Exact match across all 5 classes"
-          badgeText="+4.9 pp vs Base"
+          badgeText={isV3 && data.hybrid_encoding ? 'Hybrid v3' : '+4.9 pp vs Base'}
           icon={<Trophy className="h-5 w-5 text-amber-500" />}
         />
         <StatCard
           label="Best Architecture"
-          value="XGBoost Enhanced"
-          hint="224 structured packaging & category features"
+          value={data.best_model}
+          hint={bestArchHint}
           icon={<Layers className="h-5 w-5" />}
         />
       </div>
@@ -107,7 +117,7 @@ export function ModelComparison({ data }: { data: ComparisonSummary }) {
                 />
                 <XAxis
                   dataKey="name"
-                  tick={{ fontSize: 11, fill: isDark ? '#94a3b8' : '#64748b' }}
+                  tick={{ fontSize: isV3 ? 13 : 11, fill: isDark ? '#94a3b8' : '#64748b' }}
                   interval={0}
                   axisLine={{ stroke: isDark ? '#334155' : '#cbd5e1' }}
                   tickLine={false}
@@ -115,7 +125,7 @@ export function ModelComparison({ data }: { data: ComparisonSummary }) {
                 <YAxis
                   domain={[40, 100]}
                   tickFormatter={(v) => `${v}%`}
-                  tick={{ fontSize: 11, fill: isDark ? '#94a3b8' : '#64748b' }}
+                  tick={{ fontSize: isV3 ? 13 : 11, fill: isDark ? '#94a3b8' : '#64748b' }}
                   axisLine={{ stroke: isDark ? '#334155' : '#cbd5e1' }}
                   tickLine={false}
                 />
@@ -248,8 +258,13 @@ export function ModelComparison({ data }: { data: ComparisonSummary }) {
   )
 }
 
-export function MetricBreakthrough({ data }: { data: ComparisonSummary }) {
+export function MetricBreakthrough({ data, variant = 'studio' }: { data: ComparisonSummary; variant?: 'studio' | 'v3' }) {
+  const isV3 = variant === 'v3'
   const notes = data.metric_notes
+  const adjPct = ((data.best_adjacent_accuracy ?? 0.9074) * 100).toFixed(2)
+  const tier3Pct = ((data.best_tier3_accuracy ?? 0.7516) * 100).toFixed(2)
+  const exactPct = ((data.best_accuracy ?? 0) * 100).toFixed(2)
+  const prodModel = data.best_model ?? (isV3 ? 'LaBSE + CORAL v3' : 'XGBoost enhanced')
   return (
     <div className="space-y-8">
       <Card glowing className="overflow-hidden">
@@ -258,11 +273,11 @@ export function MetricBreakthrough({ data }: { data: ComparisonSummary }) {
           <div className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-emerald-500" />
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              Why Adjacent (90.7%) + 3-Tier (75.2%) are the Breakthrough
+              Why Adjacent ({adjPct}%) + 3-Tier ({tier3Pct}%) are the Breakthrough
             </h2>
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-400">
-            Why exact 5-class accuracy (~60%) understates real-world utility, and how ordinal loss functions unlock deployment viability.
+            Why exact 5-class accuracy (~{exactPct}%) understates real-world utility — leader: {prodModel}.
           </p>
         </CardHeader>
         <CardContent className="relative space-y-4 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
@@ -270,7 +285,7 @@ export function MetricBreakthrough({ data }: { data: ComparisonSummary }) {
             Eco-Score is an <strong className="text-slate-900 dark:text-white">ordered ordinal continuum (A &gt; B &gt; C &gt; D &gt; E)</strong>, not five independent categorical buckets. In consumer grocery databases, approximately <strong className="text-slate-900 dark:text-white">16% of food products share near-identical ingredient texts</strong> but receive different grades due to packaging materials or factory certifications.
           </p>
           <p>
-            Standard multi-class accuracy penalizes a near-miss (e.g. predicting B when the label is C) identically to a catastrophic inversion (predicting A for an E product). By optimizing with <strong className="text-emerald-700 dark:text-emerald-400">CORAL ordinal thresholding + structured packaging features</strong>, the model achieves <strong className="text-emerald-700 dark:text-emerald-400">90.74% adjacent accuracy</strong> and <strong className="text-emerald-700 dark:text-emerald-400">75.16% 3-tier consumer accuracy</strong>.
+            Standard multi-class accuracy penalizes a near-miss (e.g. predicting B when the label is C) identically to a catastrophic inversion (predicting A for an E product). With <strong className={isV3 ? 'text-cyan-700 dark:text-cyan-400' : 'text-emerald-700 dark:text-emerald-400'}>CORAL ordinal learning + structured packaging features</strong>, {prodModel} achieves <strong className={isV3 ? 'text-cyan-700 dark:text-cyan-400' : 'text-emerald-700 dark:text-emerald-400'}>{adjPct}% adjacent accuracy</strong> and <strong className={isV3 ? 'text-cyan-700 dark:text-cyan-400' : 'text-emerald-700 dark:text-emerald-400'}>{tier3Pct}% 3-tier consumer accuracy</strong>.
           </p>
         </CardContent>
       </Card>
@@ -364,10 +379,12 @@ export function MetricBreakthrough({ data }: { data: ComparisonSummary }) {
               CORAL loss enforces monotonically decreasing thresholds across grades, ensuring probability mass aligns along the environmental gradient.
             </div>
             <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60">
-              <span className="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">
-                3. Tree vs Linear
+              <span className={`font-bold block mb-1 ${isV3 ? 'text-cyan-600 dark:text-cyan-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                3. {isV3 ? 'LaBSE vs Trees' : 'Tree vs Linear'}
               </span>
-              XGBoost captures complex non-linear combinations between agricultural categories and packaging tokens that linear classifiers miss.
+              {isV3
+                ? `LaBSE + CORAL edges XGBoost enhanced on the fair v3 pipeline (${((data.best_accuracy ?? 0) * 100).toFixed(2)}% vs ${((data.comparison['XGBoost enhanced v3']?.accuracy ?? 0.6154) * 100).toFixed(2)}% exact)${data.hybrid_encoding ? ' with hybrid ingredient encoding' : ''}.`
+                : 'XGBoost captures complex non-linear combinations between agricultural categories and packaging tokens that linear classifiers miss.'}
             </div>
           </div>
         </CardContent>

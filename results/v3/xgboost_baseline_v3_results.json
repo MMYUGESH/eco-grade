@@ -1,0 +1,177 @@
+{
+  "model": "XGBoost baseline v3 (trigrams + soft_probs only)",
+  "dataset": "data/mtl_v3",
+  "word_ngram_range": "(1, 3)",
+  "structured_features": false,
+  "ensemble": {
+    "coral_weight": 0.4
+  },
+  "val_metrics_5class": {
+    "accuracy": 0.5642,
+    "adjacent_accuracy": 0.8738,
+    "macro_f1": 0.565,
+    "weighted_f1": 0.5618,
+    "per_class": {
+      "a": {
+        "precision": 0.6294,
+        "recall": 0.6989,
+        "f1": 0.6623,
+        "support": 1086
+      },
+      "b": {
+        "precision": 0.5441,
+        "recall": 0.5515,
+        "f1": 0.5478,
+        "support": 1175
+      },
+      "c": {
+        "precision": 0.5302,
+        "recall": 0.5122,
+        "f1": 0.521,
+        "support": 1148
+      },
+      "d": {
+        "precision": 0.5312,
+        "recall": 0.4595,
+        "f1": 0.4928,
+        "support": 1001
+      },
+      "e": {
+        "precision": 0.5828,
+        "recall": 0.6203,
+        "f1": 0.601,
+        "support": 590
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "matrix": [
+        [
+          759,
+          230,
+          64,
+          24,
+          9
+        ],
+        [
+          235,
+          648,
+          206,
+          75,
+          11
+        ],
+        [
+          97,
+          201,
+          588,
+          191,
+          71
+        ],
+        [
+          82,
+          90,
+          198,
+          460,
+          171
+        ],
+        [
+          33,
+          22,
+          53,
+          116,
+          366
+        ]
+      ]
+    }
+  },
+  "test_metrics_5class": {
+    "accuracy": 0.5502,
+    "adjacent_accuracy": 0.877,
+    "macro_f1": 0.55,
+    "weighted_f1": 0.5486,
+    "per_class": {
+      "a": {
+        "precision": 0.6236,
+        "recall": 0.6775,
+        "f1": 0.6494,
+        "support": 1076
+      },
+      "b": {
+        "precision": 0.5405,
+        "recall": 0.5361,
+        "f1": 0.5383,
+        "support": 1220
+      },
+      "c": {
+        "precision": 0.4981,
+        "recall": 0.4925,
+        "f1": 0.4953,
+        "support": 1070
+      },
+      "d": {
+        "precision": 0.5206,
+        "recall": 0.4694,
+        "f1": 0.4937,
+        "support": 997
+      },
+      "e": {
+        "precision": 0.5617,
+        "recall": 0.5856,
+        "f1": 0.5734,
+        "support": 637
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "matrix": [
+        [
+          729,
+          244,
+          71,
+          23,
+          9
+        ],
+        [
+          264,
+          654,
+          213,
+          62,
+          27
+        ],
+        [
+          85,
+          191,
+          527,
+          194,
+          73
+        ],
+        [
+          55,
+          98,
+          194,
+          468,
+          182
+        ],
+        [
+          36,
+          23,
+          53,
+          152,
+          373
+        ]
+      ]
+    }
+  }
+}

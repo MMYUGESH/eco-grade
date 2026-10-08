@@ -1,0 +1,80 @@
+{
+  "dataset": "data/product_name_mtl_v3",
+  "input_mode": "product_name",
+  "preprocessing": "v3 product names \u2014 word trigrams (1,3) + ingredient_count + extended nutrition",
+  "models_compared": 4,
+  "best_model": "XGBoost enhanced v3",
+  "best_model_id": "xgboost_enhanced_v3",
+  "best_accuracy": 0.6048,
+  "best_adjacent_accuracy": 0.9037,
+  "best_tier3_accuracy": 0.7484,
+  "best_macro_f1": 0.6055,
+  "ranking_by_accuracy": [
+    "xgboost_enhanced_v3",
+    "tfidf_logreg_v3",
+    "xgboost_baseline_v3",
+    "labse_coral_v3"
+  ],
+  "comparison": {
+    "XGBoost enhanced v3": {
+      "id": "xgboost_enhanced_v3",
+      "role": "Best v3 stack \u2014 trigrams + structured + ensemble",
+      "accuracy": 0.6048,
+      "adjacent_accuracy": 0.9037,
+      "tier3_accuracy": 0.7484,
+      "macro_f1": 0.6055,
+      "performance_reasons": [
+        "Word trigrams (1,3) capture phrases like 'palm kernel oil' and 'fair trade certified'.",
+        "224+ structured features including ingredient_count resolve packaging conflicts.",
+        "3-way CORAL + multiclass + alt XGBoost ensemble with hierarchical refinement."
+      ]
+    },
+    "XGBoost baseline v3": {
+      "id": "xgboost_baseline_v3",
+      "role": "Isolates gain from structured features on v3 data",
+      "accuracy": 0.5111,
+      "adjacent_accuracy": 0.8329,
+      "tier3_accuracy": 0.6786,
+      "macro_f1": 0.5083,
+      "performance_reasons": [
+        "Same v3 trigram TF-IDF + Stage 1 soft_probs but no packaging/category/nutrition tokens.",
+        "Shows how much structured metadata adds on top of v3 text features."
+      ]
+    },
+    "TF-IDF + LogReg v3": {
+      "id": "tfidf_logreg_v3",
+      "role": "Linear ceiling on v3 text features",
+      "accuracy": 0.5473,
+      "adjacent_accuracy": 0.8661,
+      "tier3_accuracy": 0.716,
+      "macro_f1": 0.5461,
+      "performance_reasons": [
+        "Linear model on v3 trigram features \u2014 cannot model packaging \u00d7 ingredient interactions.",
+        "Useful lower bound for non-tree architectures on the same preprocessed data."
+      ]
+    },
+    "LaBSE + CORAL v3": {
+      "id": "labse_coral_v3",
+      "role": "Dense embedding experiment on v3 corpus",
+      "accuracy": 0.5026,
+      "adjacent_accuracy": 0.8493,
+      "tier3_accuracy": 0.6735,
+      "macro_f1": 0.501,
+      "performance_reasons": [
+        "768-d LaBSE compresses text; loses explicit multi-hot packaging signals.",
+        "Neural CORAL on v3 splits \u2014 tests dense vs sparse representation on same corpus."
+      ]
+    }
+  },
+  "individual_results": {
+    "xgboost_enhanced_v3": "results/review2/product_name/xgboost_enhanced_v3_results.json",
+    "xgboost_baseline_v3": "results/review2/product_name/xgboost_baseline_v3_results.json",
+    "tfidf_logreg_v3": "results/review2/product_name/tfidf_logreg_v3_results.json",
+    "labse_coral_v3": "results/review2/product_name/labse_coral_v3_results.json"
+  },
+  "plots": {
+    "model_comparison": "plots/review2/product_name/model_comparison.png",
+    "per_class_f1": "plots/review2/product_name/per_class_f1_comparison.png"
+  },
+  "training_time_minutes": 32.6
+}

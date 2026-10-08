@@ -1,0 +1,205 @@
+{
+  "model": "XGBoost enhanced v3 (trigrams + structured + ensemble)",
+  "dataset": "data/product_name_mtl_v3",
+  "word_ngram_range": "(1, 3)",
+  "structured_features": {
+    "packaging_tokens": 80,
+    "category_buckets": 120,
+    "label_tags": 20,
+    "nutrition_cols": [
+      "energy-kcal_100g",
+      "proteins_100g",
+      "fat_100g",
+      "carbohydrates_100g",
+      "sugars_100g",
+      "fiber_100g",
+      "fruits-vegetables-legumes_100g"
+    ],
+    "ingredient_count": true,
+    "total_structured_dim": 228
+  },
+  "phase3": {
+    "three_way_ensemble": {
+      "coral_weight": 0.6,
+      "multiclass_weight": 0.15,
+      "alt_xgb_weight": 0.25
+    },
+    "hierarchical_refinement": {
+      "hier_weight": 0.25
+    },
+    "temperature_scaling": 0.6967
+  },
+  "val_metrics_5class": {
+    "accuracy": 0.6129,
+    "adjacent_accuracy": 0.9104,
+    "macro_f1": 0.6145,
+    "low_confidence_rate": 0.2526,
+    "low_confidence_count": 1249,
+    "per_class": {
+      "a": {
+        "precision": 0.6844,
+        "recall": 0.7377,
+        "f1": 0.7101,
+        "support": 1079
+      },
+      "b": {
+        "precision": 0.5929,
+        "recall": 0.5476,
+        "f1": 0.5694,
+        "support": 1165
+      },
+      "c": {
+        "precision": 0.5627,
+        "recall": 0.6127,
+        "f1": 0.5866,
+        "support": 1136
+      },
+      "d": {
+        "precision": 0.5868,
+        "recall": 0.5492,
+        "f1": 0.5674,
+        "support": 985
+      },
+      "e": {
+        "precision": 0.6581,
+        "recall": 0.6207,
+        "f1": 0.6389,
+        "support": 580
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "matrix": [
+        [
+          796,
+          210,
+          61,
+          10,
+          2
+        ],
+        [
+          229,
+          638,
+          225,
+          61,
+          12
+        ],
+        [
+          61,
+          158,
+          696,
+          177,
+          44
+        ],
+        [
+          50,
+          55,
+          210,
+          541,
+          129
+        ],
+        [
+          27,
+          15,
+          45,
+          133,
+          360
+        ]
+      ]
+    }
+  },
+  "test_metrics_5class": {
+    "accuracy": 0.6048,
+    "adjacent_accuracy": 0.9037,
+    "macro_f1": 0.6055,
+    "low_confidence_rate": 0.2581,
+    "low_confidence_count": 1276,
+    "per_class": {
+      "a": {
+        "precision": 0.6948,
+        "recall": 0.7383,
+        "f1": 0.7159,
+        "support": 1070
+      },
+      "b": {
+        "precision": 0.6083,
+        "recall": 0.5632,
+        "f1": 0.5849,
+        "support": 1202
+      },
+      "c": {
+        "precision": 0.5172,
+        "recall": 0.5691,
+        "f1": 0.5419,
+        "support": 1056
+      },
+      "d": {
+        "precision": 0.5843,
+        "recall": 0.5356,
+        "f1": 0.5589,
+        "support": 984
+      },
+      "e": {
+        "precision": 0.627,
+        "recall": 0.625,
+        "f1": 0.626,
+        "support": 632
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "matrix": [
+        [
+          790,
+          210,
+          55,
+          12,
+          3
+        ],
+        [
+          228,
+          677,
+          227,
+          47,
+          23
+        ],
+        [
+          58,
+          144,
+          601,
+          190,
+          63
+        ],
+        [
+          43,
+          61,
+          207,
+          527,
+          146
+        ],
+        [
+          18,
+          21,
+          72,
+          126,
+          395
+        ]
+      ]
+    }
+  },
+  "artifacts": {
+    "model": "models/v3/stage2_xgboost_enhanced_v3.pkl"
+  }
+}

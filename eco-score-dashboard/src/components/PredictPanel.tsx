@@ -15,7 +15,7 @@ import {
   Lightbulb,
   Minus,
 } from 'lucide-react'
-import { api, type ExplainResult, type IngredientFixture, type PredictResult, type PackagingOptimizationResult, type WhatIfResult } from '../lib/api'
+import { api, type ExplainResult, type IngredientFixture, type PredictResult, type PackagingOptimizationResult, type WhatIfResult, type V3ExplainResult } from '../lib/api'
 import {
   Badge,
   Button,
@@ -34,7 +34,192 @@ const TIER_META: Record<string, { label: string; badge: 'good' | 'mid' | 'bad'; 
   bad: { label: 'Bad Tier (D–E)', badge: 'bad', desc: 'High impact — formulation or packaging improvement advised' },
 }
 
-export function PredictPanel() {
+/** Editable showcase recipe — reliably shows both grade improvements and degradations on removal. */
+const REMOVAL_IMPACT_DEMO = {
+  title: 'Demo — ingredient removal impact',
+  blurb:
+    'Loads a grade-D style recipe and runs removal analysis automatically. You should see a red row (removing palm oil can drop to E) plus gray unchanged rows. Edit the list — e.g. drop lamb and keep beef, palm oil, butter — then Predict & Analyze again to surface green improvement rows.',
+  ingredients: 'beef, palm oil, lamb, butter',
+  packaging: 'plastic tray, film',
+  category: 'Prepared meats',
+  labels: '',
+  nutrition: {
+    'energy-kcal_100g': 280,
+    fat_100g: 22,
+    proteins_100g: 18,
+    carbohydrates_100g: 1,
+  } as Record<string, number>,
+}
+
+type RemovalSuggestion = {
+  ingredient: string
+  predicted_grade: string
+  grade_improved: boolean
+  grade_worsened: boolean
+  improvement_level: number
+}
+
+function buildRemovalSuggestions(
+  attrs: ExplainResult['ingredient_attributions'],
+  currentGrade: string,
+): RemovalSuggestion[] {
+  const currentGradeIdx = gradeRank(currentGrade)
+  return attrs
+    .map((attr) => {
+      const newGradeIdx = gradeRank(attr.grade_if_removed)
+      const improvement = newGradeIdx - currentGradeIdx
+      return {
+        ingredient: attr.ingredient,
+        predicted_grade: attr.grade_if_removed,
+        grade_improved: improvement > 0,
+        grade_worsened: improvement < 0,
+        improvement_level: improvement,
+      }
+    })
+    .sort((a, b) => {
+      if (b.improvement_level !== a.improvement_level) return b.improvement_level - a.improvement_level
+      return a.ingredient.localeCompare(b.ingredient)
+    })
+}
+
+function parseIngredientTokens(text: string): string[] {
+  const cleaned = text.replace(/\([^)]*\)/g, '').replace(/\d+\.?\d*\s*%/g, '')
+  return cleaned
+    .split(/[,;]/)
+    .map((s) => s.replace(/\s+/g, ' ').trim().toLowerCase())
+    .filter((s) => s.length >= 2 && !/^\d+$/.test(s))
+}
+
+function sensitivityEmptyReason(ingredientsText: string): { title: string; reasons: string[] } {
+  const tokens = parseIngredientTokens(ingredientsText)
+  if (!ingredientsText.trim()) {
+    return {
+      title: 'No ingredients to analyze',
+      reasons: [
+        'Enter a comma-separated ingredient list in Product Configuration, then click Predict & Explain.',
+      ],
+    }
+  }
+  if (tokens.length === 0) {
+    return {
+      title: 'Ingredients could not be parsed',
+      reasons: [
+        'Use a comma- or semicolon-separated list, e.g. "sugar, palm oil, wheat flour".',
+        'Parentheses and percentages are stripped — make sure each ingredient name is at least 2 characters.',
+      ],
+    }
+  }
+  if (tokens.length === 1) {
+    return {
+      title: 'Need at least 2 ingredients for leave-one-out analysis',
+      reasons: [
+        `Only one parseable ingredient was found: "${tokens[0]}".`,
+        'Sensitivity works by removing one ingredient at a time and re-predicting. With a single ingredient, removal would leave an empty recipe, so no comparison is possible.',
+        'Add more ingredients (e.g. flour, water, salt) and run Predict & Explain again.',
+      ],
+    }
+  }
+  return {
+    title: 'No ingredient-level sensitivity returned',
+    reasons: [
+      `Parsed ${tokens.length} ingredients, but the model did not produce per-ingredient deltas for this run.`,
+      'This can happen if ingredients overlap heavily in text or the API response was incomplete — try re-running Predict & Explain.',
+    ],
+  }
+}
+
+const GRADE_ORDER = ['e', 'd', 'c', 'b', 'a'] as const
+
+function gradeRank(grade: string): number {
+  const idx = GRADE_ORDER.indexOf(grade.toLowerCase() as (typeof GRADE_ORDER)[number])
+  return idx >= 0 ? idx : 2
+}
+
+function removalEmptyReason(
+  ingredientsText: string,
+  attributions: ExplainResult['ingredient_attributions'] | undefined,
+  currentGrade: string,
+  analyzed: boolean,
+): { title: string; reasons: string[] } {
+  if (!analyzed) {
+    return {
+      title: 'Analysis not started yet',
+      reasons: [
+        'Click "Analyze Ingredients" above to scan which removals could improve your Eco-Score.',
+        'This uses the same leave-one-out data as the sensitivity panel — you need a successful Predict & Explain first.',
+      ],
+    }
+  }
+  const sens = sensitivityEmptyReason(ingredientsText)
+  if (!attributions || attributions.length === 0) {
+    return {
+      title: 'Cannot suggest removals — no ingredient data',
+      reasons: [...sens.reasons],
+    }
+  }
+
+  const current = currentGrade.toLowerCase()
+  const currentIdx = gradeRank(current)
+
+  if (current === 'a') {
+    return {
+      title: 'Already at grade A — no removal can improve the letter grade',
+      reasons: [
+        `Leave-one-out tested ${attributions.length} ingredient${attributions.length === 1 ? '' : 's'}; the model still predicts A without any of them.`,
+        'This panel only lists removals that raise the Eco-Score letter (E→D→…→A). At A there is nothing higher to reach.',
+        'Use Ingredient Sensitivity above to see confidence deltas, or Packaging Optimization if you want to explore non-recipe changes.',
+      ],
+    }
+  }
+
+  let better = 0
+  let worse = 0
+  let same = 0
+  for (const attr of attributions) {
+    const delta = gradeRank(attr.grade_if_removed) - currentIdx
+    if (delta > 0) better += 1
+    else if (delta < 0) worse += 1
+    else same += 1
+  }
+
+  return {
+    title: 'No single-ingredient removal improves the predicted grade',
+    reasons: [
+      `Current grade is ${current.toUpperCase()}. We tested removing each of ${attributions.length} parsed ingredients (${better} would improve · ${same} unchanged · ${worse} would worsen).`,
+      'Recommendations appear only when removing one ingredient moves the prediction to a better letter grade; small confidence changes alone are not listed.',
+      worse > 0
+        ? 'Some removals would lower the grade — see Ingredient Sensitivity above for flip details and Δ confidence.'
+        : 'Try a high-impact recipe (e.g. beef, palm oil, cured meat) or Packaging Optimization below.',
+    ],
+  }
+}
+
+function InsightEmptyState({ title, reasons }: { title: string; reasons: string[] }) {
+  return (
+    <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 dark:bg-amber-500/10 p-4 space-y-2">
+      <div className="flex items-start gap-2">
+        <AlertCircle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+        <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">{title}</p>
+      </div>
+      <ul className="space-y-1.5 pl-6 list-disc marker:text-amber-500/70">
+        {reasons.map((r) => (
+          <li key={r} className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            {r}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export function PredictPanel({
+  variant = 'studio',
+  hybrid = false,
+}: {
+  variant?: 'studio' | 'v3'
+  hybrid?: boolean
+}) {
+  const isV3 = variant === 'v3'
   const [ingredients, setIngredients] = useState(
     'sugar, palm oil, hazelnuts 13%, skimmed milk powder 8.7%, fat-reduced cocoa 7.4%, emulsifier (soya lecithin), vanillin',
   )
@@ -56,7 +241,7 @@ export function PredictPanel() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [prediction, setPrediction] = useState<PredictResult | null>(null)
-  const [explain, setExplain] = useState<ExplainResult | null>(null)
+  const [explain, setExplain] = useState<ExplainResult | V3ExplainResult | null>(null)
   
   const [packagingOpt, setPackagingOpt] = useState<PackagingOptimizationResult | null>(null)
   const [loadingPkgOpt, setLoadingPkgOpt] = useState(false)
@@ -65,21 +250,21 @@ export function PredictPanel() {
   const [whatIf, setWhatIf] = useState<WhatIfResult | null>(null)
   const [loadingWhatIf, setLoadingWhatIf] = useState(false)
   const [showWhatIf, setShowWhatIf] = useState(false)
-  const [ingredientSuggestions, setIngredientSuggestions] = useState<Array<{
-    ingredient: string
-    predicted_grade: string
-    grade_improved: boolean
-    improvement_level: number
-  }> | null>(null)
+  const [ingredientSuggestions, setIngredientSuggestions] = useState<RemovalSuggestion[] | null>(null)
   const [loadingSuggestions, setLoadingSuggestions] = useState(false)
+  const [removalAnalyzed, setRemovalAnalyzed] = useState(false)
+  const [removalDemoActive, setRemovalDemoActive] = useState(false)
 
-  async function runExplain(customPayload?: {
-    ingredients: string
-    packaging: string
-    category?: string
-    labels?: string
-    nutrition?: Record<string, number>
-  }) {
+  async function runExplain(
+    customPayload?: {
+      ingredients: string
+      packaging: string
+      category?: string
+      labels?: string
+      nutrition?: Record<string, number>
+    },
+    options?: { autoAnalyzeRemoval?: boolean },
+  ) {
     const payload = customPayload ?? {
       ingredients,
       packaging,
@@ -91,7 +276,7 @@ export function PredictPanel() {
     setLoading(true)
     setError('')
     try {
-      const result = await api.explain(payload)
+      const result = variant === 'v3' ? await api.v3Explain(payload) : await api.explain(payload)
       setExplain(result)
       setPrediction({
         grade: result.prediction.grade,
@@ -107,6 +292,14 @@ export function PredictPanel() {
       setShowPkgOpt(false)
       setShowWhatIf(false)
       setIngredientSuggestions(null)
+      setRemovalAnalyzed(false)
+
+      if (options?.autoAnalyzeRemoval && result.ingredient_attributions?.length) {
+        setRemovalAnalyzed(true)
+        setIngredientSuggestions(
+          buildRemovalSuggestions(result.ingredient_attributions, result.prediction.grade),
+        )
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Prediction request failed')
     } finally {
@@ -117,13 +310,21 @@ export function PredictPanel() {
   async function runPackagingOptimization() {
     setLoadingPkgOpt(true)
     try {
-      const result = await api.optimizePackaging({
-        ingredients,
-        packaging,
-        category: category.trim() || undefined,
-        labels: labels.trim() || undefined,
-        nutrition: Object.keys(nutrition).length ? nutrition : undefined,
-      })
+      const result = variant === 'v3'
+        ? await api.v3OptimizePackaging({
+            ingredients,
+            packaging,
+            category: category.trim() || undefined,
+            labels: labels.trim() || undefined,
+            nutrition: Object.keys(nutrition).length ? nutrition : undefined,
+          })
+        : await api.optimizePackaging({
+            ingredients,
+            packaging,
+            category: category.trim() || undefined,
+            labels: labels.trim() || undefined,
+            nutrition: Object.keys(nutrition).length ? nutrition : undefined,
+          })
       setPackagingOpt(result)
       setShowPkgOpt(true)
     } catch (e) {
@@ -134,32 +335,21 @@ export function PredictPanel() {
   }
   
   async function generateIngredientSuggestions() {
-    if (!explain || !explain.ingredient_attributions || explain.ingredient_attributions.length === 0) {
-      setError('Please run a prediction first to analyze ingredients')
+    if (!explain) {
+      setError('Please run Predict & Explain first')
       return
     }
-    
+
     setLoadingSuggestions(true)
+    setRemovalAnalyzed(true)
     try {
-      // Use the ingredient attributions we already have from the explain endpoint
-      const gradeOrder = ['e', 'd', 'c', 'b', 'a']
-      const currentGradeIdx = gradeOrder.indexOf(prediction?.grade.toLowerCase() || 'c')
-      
-      const suggestions = explain.ingredient_attributions
-        .filter(attr => attr.grade_flipped || attr.delta_confidence < -0.05)
-        .map(attr => {
-          const newGradeIdx = gradeOrder.indexOf(attr.grade_if_removed.toLowerCase())
-          const improvement = newGradeIdx - currentGradeIdx
-          return {
-            ingredient: attr.ingredient,
-            predicted_grade: attr.grade_if_removed,
-            grade_improved: improvement > 0,
-            improvement_level: improvement,
-          }
-        })
-        .sort((a, b) => b.improvement_level - a.improvement_level)
-      
-      setIngredientSuggestions(suggestions)
+      const attrs = explain.ingredient_attributions ?? []
+      if (attrs.length === 0) {
+        setIngredientSuggestions([])
+        return
+      }
+
+      setIngredientSuggestions(buildRemovalSuggestions(attrs, prediction?.grade ?? 'c'))
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Failed to generate suggestions')
     } finally {
@@ -170,16 +360,27 @@ export function PredictPanel() {
   async function applyIngredientRemoval(ingredient: string) {
     setLoadingWhatIf(true)
     try {
-      const result = await api.whatIf({
-        ingredients,
-        packaging,
-        category: category.trim() || undefined,
-        labels: labels.trim() || undefined,
-        nutrition: Object.keys(nutrition).length ? nutrition : undefined,
-        modifications: {
-          remove_ingredient: ingredient,
-        },
-      })
+      const result = variant === 'v3'
+        ? await api.v3WhatIf({
+            ingredients,
+            packaging,
+            category: category.trim() || undefined,
+            labels: labels.trim() || undefined,
+            nutrition: Object.keys(nutrition).length ? nutrition : undefined,
+            modifications: {
+              remove_ingredient: ingredient,
+            },
+          })
+        : await api.whatIf({
+            ingredients,
+            packaging,
+            category: category.trim() || undefined,
+            labels: labels.trim() || undefined,
+            nutrition: Object.keys(nutrition).length ? nutrition : undefined,
+            modifications: {
+              remove_ingredient: ingredient,
+            },
+          })
       setWhatIf(result)
       setShowWhatIf(true)
     } catch (e) {
@@ -189,7 +390,29 @@ export function PredictPanel() {
     }
   }
 
+  function applyRemovalImpactDemo() {
+    setSelectedFixture(null)
+    setRemovalDemoActive(true)
+    setIngredients(REMOVAL_IMPACT_DEMO.ingredients)
+    setPackaging(REMOVAL_IMPACT_DEMO.packaging)
+    setCategory(REMOVAL_IMPACT_DEMO.category)
+    setLabels(REMOVAL_IMPACT_DEMO.labels)
+    setNutrition({ ...REMOVAL_IMPACT_DEMO.nutrition })
+    setShowAdvanced(true)
+    runExplain(
+      {
+        ingredients: REMOVAL_IMPACT_DEMO.ingredients,
+        packaging: REMOVAL_IMPACT_DEMO.packaging,
+        category: REMOVAL_IMPACT_DEMO.category,
+        labels: REMOVAL_IMPACT_DEMO.labels,
+        nutrition: REMOVAL_IMPACT_DEMO.nutrition,
+      },
+      { autoAnalyzeRemoval: true },
+    )
+  }
+
   function applyFixture(p: IngredientFixture) {
+    setRemovalDemoActive(false)
     setSelectedFixture(p)
     setIngredients(p.ingredients)
     setPackaging(p.packaging)
@@ -217,6 +440,33 @@ export function PredictPanel() {
         <p className="text-[11px] text-slate-500">
           Mix of plant foods, sweets, dairy, and meats. Nutrition per 100g is loaded with each product.
         </p>
+
+        <button
+          type="button"
+          onClick={applyRemovalImpactDemo}
+          className={`w-full text-left rounded-2xl border p-4 transition-all cursor-pointer ${
+            removalDemoActive
+              ? 'border-cyan-500 bg-cyan-500/10 ring-2 ring-cyan-500/25'
+              : 'border-cyan-500/40 bg-cyan-500/[0.06] dark:bg-cyan-500/[0.08] hover:border-cyan-500/70'
+          }`}
+        >
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="space-y-1">
+              <span className="text-xs font-bold text-cyan-900 dark:text-cyan-100 flex items-center gap-1.5">
+                <Lightbulb className="h-3.5 w-3.5" />
+                {REMOVAL_IMPACT_DEMO.title}
+              </span>
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                {REMOVAL_IMPACT_DEMO.blurb}
+              </p>
+            </div>
+            <Badge variant="info">Load &amp; analyze</Badge>
+          </div>
+          <p className="mt-2 text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate">
+            {REMOVAL_IMPACT_DEMO.ingredients}
+          </p>
+        </button>
+
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
           {fixtures.map((p) => {
             const isSelected = selectedFixture?.id === p.id
@@ -266,10 +516,16 @@ export function PredictPanel() {
                   <Sliders className="h-4 w-4 text-emerald-500" />
                   Product Configuration
                 </h2>
-                <Badge variant="emerald">XGBoost Enhanced</Badge>
+                <Badge variant={isV3 ? 'info' : 'emerald'}>
+                  {isV3 ? (hybrid ? 'LaBSE Hybrid v3' : 'LaBSE + CORAL v3') : 'XGBoost Enhanced'}
+                </Badge>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Multi-stage text encoder + 224 structured packaging & category features
+                {isV3
+                  ? hybrid
+                    ? 'Hybrid LaBSE: salient-first ingredients + sentence & max-pool embeddings + 228 structured features'
+                    : 'LaBSE sentence embeddings + Stage 1 soft_probs + 228 structured packaging & nutrition features'
+                  : 'Multi-stage text encoder + 224 structured packaging & category features'}
               </p>
             </CardHeader>
 
@@ -361,12 +617,15 @@ export function PredictPanel() {
                 variant="glow"
                 size="lg"
                 className="w-full"
-                onClick={() => runExplain()}
+                onClick={() => {
+                  setRemovalDemoActive(false)
+                  runExplain()
+                }}
                 isLoading={loading}
                 disabled={!ingredients.trim()}
               >
                 <Sparkles className="h-4 w-4" />
-                {loading ? 'Analyzing Environmental Impact…' : 'Predict Eco-Score & Explain'}
+                {loading ? 'Analyzing Environmental Impact…' : isV3 ? 'Predict with LaBSE v3 & Explain' : 'Predict Eco-Score & Explain'}
               </Button>
 
               {error && (
@@ -493,7 +752,7 @@ export function PredictPanel() {
                       <div className="flex items-center justify-between">
                         <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                           <Layers className="h-4 w-4 text-emerald-500" />
-                          SHAP Feature Drivers (Why this Grade?)
+                          {isV3 ? 'Feature Drivers (LaBSE v3 XAI)' : 'SHAP Feature Drivers (Why this Grade?)'}
                         </h3>
                         <span className="text-[11px] text-slate-500 dark:text-slate-400">
                           Directional Feature Impact
@@ -504,11 +763,11 @@ export function PredictPanel() {
                       </p>
                     </CardHeader>
                     <CardContent className="space-y-3">
-                      {explain.shap_top_features.length === 0 ? (
+                      {(explain.shap_top_features ?? []).length === 0 ? (
                         <p className="text-xs text-slate-500">No SHAP explanations available for this formulation.</p>
                       ) : (
                         <div className="space-y-2.5">
-                          {explain.shap_top_features.slice(0, 6).map((f) => {
+                          {(explain.shap_top_features ?? []).slice(0, 6).map((f) => {
                             const supports =
                               (f.direction ?? (f.shap_value > 0 ? 'supports' : 'opposes')) === 'supports'
                             return (
@@ -565,7 +824,7 @@ export function PredictPanel() {
                     </CardHeader>
                     <CardContent>
                       {explain.ingredient_attributions.length === 0 ? (
-                        <p className="text-xs text-slate-500">No ingredient attributions available.</p>
+                        <InsightEmptyState {...sensitivityEmptyReason(ingredients)} />
                       ) : (
                         <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
                           {explain.ingredient_attributions.slice(0, 7).map((row) => (
@@ -714,90 +973,137 @@ export function PredictPanel() {
                         </Button>
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        See which ingredients you can remove to improve your eco-score
+                        Leave-one-out: see which removals improve, worsen, or leave the predicted letter grade unchanged
                       </p>
                     </CardHeader>
 
-                    {ingredientSuggestions && ingredientSuggestions.length > 0 && (
+                    {!removalAnalyzed && (
+                      <CardContent>
+                        <InsightEmptyState
+                          {...removalEmptyReason(
+                            ingredients,
+                            explain?.ingredient_attributions,
+                            prediction?.grade ?? 'c',
+                            false,
+                          )}
+                        />
+                      </CardContent>
+                    )}
+
+                    {removalAnalyzed && ingredientSuggestions && ingredientSuggestions.length > 0 && (
                       <CardContent className="space-y-4">
                         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 p-3">
                           <div className="flex items-center justify-between">
                             <div>
                               <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Current Grade</span>
                               <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                                Click on any ingredient below to apply the removal
+                                Click any row to run what-if with that ingredient removed
                               </p>
                             </div>
                             <GradeBadge grade={prediction?.grade || 'c'} size="sm" />
                           </div>
                         </div>
 
-                        <div className="space-y-2">
-                          <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                            Suggested Ingredient Removals
-                          </p>
-                          {ingredientSuggestions.map((suggestion, idx) => {
-                            const isImprovement = suggestion.grade_improved
-                            const isSame = suggestion.improvement_level === 0
-                            return (
-                              <button
-                                key={idx}
-                                type="button"
-                                onClick={() => applyIngredientRemoval(suggestion.ingredient)}
-                                disabled={loadingWhatIf}
-                                className={`w-full rounded-xl border p-3 transition-all text-left hover:shadow-md ${
-                                  isImprovement
-                                    ? 'border-emerald-500/30 bg-emerald-500/[0.04] dark:bg-emerald-500/[0.08] hover:bg-emerald-500/[0.08]'
-                                    : isSame
-                                    ? 'border-slate-200 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 hover:bg-slate-50'
-                                    : 'border-rose-500/30 bg-rose-500/[0.04] dark:bg-rose-500/[0.08] hover:bg-rose-500/[0.08]'
-                                } ${loadingWhatIf ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
-                              >
-                                <div className="flex items-center justify-between gap-3">
-                                  <div className="flex-1">
-                                    <div className="flex items-center gap-2">
-                                      {isImprovement ? (
-                                        <TrendingUp className="h-4 w-4 text-emerald-500 shrink-0" />
-                                      ) : isSame ? (
-                                        <Minus className="h-4 w-4 text-slate-500 shrink-0" />
-                                      ) : (
-                                        <TrendingDown className="h-4 w-4 text-rose-500 shrink-0" />
-                                      )}
-                                      <span className="font-semibold text-xs text-slate-900 dark:text-slate-100 capitalize">
-                                        Remove: {suggestion.ingredient}
-                                      </span>
-                                    </div>
-                                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 pl-6">
-                                      Would change grade to: <strong>{suggestion.predicted_grade.toUpperCase()}</strong>
-                                      {isImprovement && ` (+${suggestion.improvement_level} grade${suggestion.improvement_level > 1 ? 's' : ''})`}
-                                    </p>
-                                  </div>
-                                  <div className="text-right shrink-0">
-                                    {isImprovement && (
-                                      <Badge variant="emerald">
-                                        +{suggestion.improvement_level} grade{suggestion.improvement_level > 1 ? 's' : ''}
-                                      </Badge>
-                                    )}
-                                    {isSame && <Badge variant="outline">No change</Badge>}
-                                    {!isImprovement && !isSame && (
-                                      <Badge variant="rose">
-                                        {suggestion.improvement_level} grade{Math.abs(suggestion.improvement_level) > 1 ? 's' : ''}
-                                      </Badge>
-                                    )}
-                                  </div>
-                                </div>
-                              </button>
-                            )
-                          })}
-                        </div>
+                        {(
+                          [
+                            {
+                              key: 'improve',
+                              title: 'Would improve grade if removed',
+                              items: ingredientSuggestions.filter((s) => s.grade_improved),
+                            },
+                            {
+                              key: 'same',
+                              title: 'Letter grade unchanged',
+                              items: ingredientSuggestions.filter((s) => !s.grade_improved && !s.grade_worsened),
+                            },
+                            {
+                              key: 'worsen',
+                              title: 'Would worsen grade if removed (keep these)',
+                              items: ingredientSuggestions.filter((s) => s.grade_worsened),
+                            },
+                          ] as const
+                        ).map(
+                          (section) =>
+                            section.items.length > 0 && (
+                              <div key={section.key} className="space-y-2">
+                                <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                                  {section.title}
+                                </p>
+                                {section.items.map((suggestion) => {
+                                  const isImprovement = suggestion.grade_improved
+                                  const isSame = suggestion.improvement_level === 0
+                                  return (
+                                    <button
+                                      key={suggestion.ingredient}
+                                      type="button"
+                                      onClick={() => applyIngredientRemoval(suggestion.ingredient)}
+                                      disabled={loadingWhatIf}
+                                      className={`w-full rounded-xl border p-3 transition-all text-left hover:shadow-md ${
+                                        isImprovement
+                                          ? 'border-emerald-500/30 bg-emerald-500/[0.04] dark:bg-emerald-500/[0.08] hover:bg-emerald-500/[0.08]'
+                                          : isSame
+                                            ? 'border-slate-200 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 hover:bg-slate-50'
+                                            : 'border-rose-500/30 bg-rose-500/[0.04] dark:bg-rose-500/[0.08] hover:bg-rose-500/[0.08]'
+                                      } ${loadingWhatIf ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
+                                    >
+                                      <div className="flex items-center justify-between gap-3">
+                                        <div className="flex-1">
+                                          <div className="flex items-center gap-2">
+                                            {isImprovement ? (
+                                              <TrendingUp className="h-4 w-4 text-emerald-500 shrink-0" />
+                                            ) : isSame ? (
+                                              <Minus className="h-4 w-4 text-slate-500 shrink-0" />
+                                            ) : (
+                                              <TrendingDown className="h-4 w-4 text-rose-500 shrink-0" />
+                                            )}
+                                            <span className="font-semibold text-xs text-slate-900 dark:text-slate-100 capitalize">
+                                              Remove: {suggestion.ingredient}
+                                            </span>
+                                          </div>
+                                          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 pl-6">
+                                            Predicted grade:{' '}
+                                            <strong>{suggestion.predicted_grade.toUpperCase()}</strong>
+                                            {isImprovement &&
+                                              ` (+${suggestion.improvement_level} letter step${suggestion.improvement_level > 1 ? 's' : ''})`}
+                                            {suggestion.grade_worsened &&
+                                              ` (${suggestion.improvement_level} letter step${Math.abs(suggestion.improvement_level) > 1 ? 's' : ''})`}
+                                          </p>
+                                        </div>
+                                        <div className="text-right shrink-0">
+                                          {isImprovement && (
+                                            <Badge variant="emerald">
+                                              +{suggestion.improvement_level} grade
+                                              {suggestion.improvement_level > 1 ? 's' : ''}
+                                            </Badge>
+                                          )}
+                                          {isSame && <Badge variant="outline">No change</Badge>}
+                                          {suggestion.grade_worsened && (
+                                            <Badge variant="rose">
+                                              Worse · {Math.abs(suggestion.improvement_level)} step
+                                              {Math.abs(suggestion.improvement_level) > 1 ? 's' : ''}
+                                            </Badge>
+                                          )}
+                                        </div>
+                                      </div>
+                                    </button>
+                                  )
+                                })}
+                              </div>
+                            ),
+                        )}
                       </CardContent>
                     )}
 
-                    {ingredientSuggestions && ingredientSuggestions.length === 0 && (
+                    {removalAnalyzed && ingredientSuggestions && ingredientSuggestions.length === 0 && (
                       <CardContent>
-                        <p className="text-xs text-slate-500 text-center py-4">
-                          No significant ingredient removal opportunities found. Your formulation is already well-optimized!
-                        </p>
+                        <InsightEmptyState
+                          {...removalEmptyReason(
+                            ingredients,
+                            explain?.ingredient_attributions,
+                            prediction?.grade ?? 'c',
+                            true,
+                          )}
+                        />
                       </CardContent>
                     )}
 
@@ -879,7 +1185,7 @@ export function PredictPanel() {
                 </div>
                 <h3 className="font-bold text-slate-900 dark:text-white">Ready for Environmental Analysis</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
-                  Pick an A or B product from the pretest above, or type ingredients, to generate the live Eco-Score, 5-class probabilities, and SHAP explainability.
+                  Pick an A or B product from the pretest above, or type ingredients, to generate the live Eco-Score, 5-class probabilities, and {isV3 ? 'perturbation-based feature drivers' : 'SHAP explainability'}.
                 </p>
                 {fixtures[0] && (
                   <Button variant="outline" size="sm" onClick={() => applyFixture(fixtures[0])}>

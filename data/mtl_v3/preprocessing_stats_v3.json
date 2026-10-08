@@ -1,0 +1,19 @@
+{
+  "source_splits": "data/mtl_v2",
+  "output_splits": "data/mtl_v3",
+  "added_features": [
+    "ingredient_count",
+    "ingredient_count_zscore"
+  ],
+  "ingredient_count_stats": {
+    "train_mean": 6.58,
+    "train_std": 5.32,
+    "train_median": 5,
+    "train_min": 0,
+    "train_max": 102
+  },
+  "train_rows": 26804,
+  "val_rows": 5000,
+  "test_rows": 5000,
+  "note": "Same products as data/mtl_v2; added ingredient_count feature."
+}

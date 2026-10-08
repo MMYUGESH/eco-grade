@@ -1,0 +1,29 @@
+/Users/yugesh/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+10:39:26 │ Training LaBSE + CORAL v3 with full structured pipeline (device=mps, mode=ingredients)...
+10:39:26 │ Use pytorch device_name: mps
+10:39:26 │ Load pretrained SentenceTransformer: sentence-transformers/LaBSE
+10:39:32 │   Loading cached LaBSE embeddings: data/cache/v3/labse_train.npy
+10:39:32 │   Loading cached LaBSE embeddings: data/cache/v3/labse_val.npy
+10:39:32 │   Loading cached LaBSE embeddings: data/cache/v3/labse_test.npy
+10:39:34 │   LaBSE epoch 01 | val acc 53.78%
+10:39:35 │   LaBSE epoch 02 | val acc 57.10%
+10:39:35 │   LaBSE epoch 03 | val acc 56.70%
+10:39:36 │   LaBSE epoch 04 | val acc 58.30%
+10:39:36 │   LaBSE epoch 05 | val acc 60.16%
+10:39:37 │   LaBSE epoch 06 | val acc 60.54%
+10:39:37 │   LaBSE epoch 07 | val acc 61.64%
+10:39:37 │   LaBSE epoch 08 | val acc 61.80%
+10:39:38 │   LaBSE epoch 09 | val acc 62.32%
+10:39:38 │   LaBSE epoch 10 | val acc 61.98%
+10:39:39 │   LaBSE epoch 11 | val acc 62.66%
+10:39:39 │   LaBSE epoch 12 | val acc 62.94%
+10:39:40 │   LaBSE epoch 13 | val acc 63.40%
+10:39:40 │   LaBSE epoch 14 | val acc 62.62%
+10:39:40 │   LaBSE epoch 15 | val acc 62.90%
+10:39:41 │   LaBSE epoch 16 | val acc 63.02%
+10:39:41 │   LaBSE epoch 17 | val acc 62.36%
+10:39:42 │   LaBSE epoch 18 | val acc 62.54%
+10:39:42 │   Saved LaBSE model -> models/stage2_labse_coral_v3.pkl
+Saved model + results/v3/labse_coral_v3_results.json
+Test accuracy: 61.80%
