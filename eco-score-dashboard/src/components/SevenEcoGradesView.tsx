@@ -10,15 +10,17 @@ import {
   Legend,
 } from 'recharts'
 import { CheckCircle2, AlertTriangle, ShieldCheck, Layers, FlaskConical, Cpu, GitBranch, Sparkles, Globe, Trophy, Zap, ArrowRight } from 'lucide-react'
-import { api, type Phase2aM1Result, type Phase2aM2Result, type Phase2aM3Result, type Phase2aM3bResult, type Phase2aM4Result, type Phase2aM5Result, type Phase2aM6aResult, type Phase2aM6bResult, type Phase2aE2M1Result } from '../lib/api'
+import { api, type Phase2aM1Result, type Phase2aM2Result, type Phase2aM3Result, type Phase2aM3bResult, type Phase2aM4Result, type Phase2aM5Result, type Phase2aM6aResult, type Phase2aM6bResult, type Phase2aE2M1Result, type Phase2aE2M2Result, type Phase2aE2M3Result } from '../lib/api'
 import { Card, CardHeader, CardContent, Badge, Tabs, type TabItem } from './ui/primitives'
 import { E1IngredientsPredictPanel } from './E1IngredientsPredictPanel'
 import { E2ProductM1Panel, FALLBACK_E2_M1 } from './E2ProductM1Panel'
+import { E2ProductM2Panel, FALLBACK_E2_M2 } from './E2ProductM2Panel'
+import { E2ProductM3Panel, FALLBACK_E2_M3 } from './E2ProductM3Panel'
 import { FinalModalityComparisonPanel } from './FinalModalityComparisonPanel'
 
 const MODALITY_TABS: TabItem[] = [
   { id: 'ingredients-modality', label: 'Ingredients Only', icon: <FlaskConical className="h-4 w-4" />, badge: '5 Done' },
-  { id: 'product-modality', label: 'Product Name Only', icon: <GitBranch className="h-4 w-4" />, badge: '1 Done' },
+  { id: 'product-modality', label: 'Product Name Only', icon: <GitBranch className="h-4 w-4" />, badge: '3 Done' },
   { id: 'both-modality', label: 'Ingredients + Product (Both)', icon: <Layers className="h-4 w-4" />, badge: 'Planned' },
   { id: 'final-comparison', label: 'Final Comparison', icon: <Trophy className="h-4 w-4" />, badge: 'Winner' },
 ]
@@ -1056,6 +1058,8 @@ export function SevenEcoGradesView() {
   const [m6aData] = useState<Phase2aM6aResult>(FALLBACK_M6A)
   const [m6bData, setM6bData] = useState<Phase2aM6bResult>(FALLBACK_M6B)
   const [e2m1Data, setE2m1Data] = useState<Phase2aE2M1Result>(FALLBACK_E2_M1)
+  const [e2m2Data, setE2m2Data] = useState<Phase2aE2M2Result>(FALLBACK_E2_M2)
+  const [e2m3Data, setE2m3Data] = useState<Phase2aE2M3Result>(FALLBACK_E2_M3)
   const [cmNormalized, setCmNormalized] = useState(false)
 
   useEffect(() => {
@@ -1092,6 +1096,18 @@ export function SevenEcoGradesView() {
     api
       .phase2aE2M1()
       .then((res) => setE2m1Data(res))
+      .catch(() => {
+        // Keep verified fallback
+      })
+    api
+      .phase2aE2M2()
+      .then((res) => setE2m2Data(res))
+      .catch(() => {
+        // Keep verified fallback
+      })
+    api
+      .phase2aE2M3()
+      .then((res) => setE2m3Data(res))
       .catch(() => {
         // Keep verified fallback
       })
@@ -1202,8 +1218,8 @@ export function SevenEcoGradesView() {
           <Tabs
             tabs={[
               { id: 'e2-m1', label: 'TF-IDF + LogReg', icon: <FlaskConical className="h-4 w-4" />, badge: 'Done' },
-              { id: 'e2-m2', label: 'TF-IDF + XGBoost', icon: <GitBranch className="h-4 w-4" />, badge: 'Pending' },
-              { id: 'e2-m3', label: 'LaBSE + CORAL', icon: <Cpu className="h-4 w-4" />, badge: 'Pending' },
+              { id: 'e2-m2', label: 'TF-IDF + XGBoost', icon: <GitBranch className="h-4 w-4" />, badge: 'Done' },
+              { id: 'e2-m3', label: 'LaBSE + CORAL', icon: <Cpu className="h-4 w-4" />, badge: 'Done' },
               { id: 'e2-m4', label: 'LaBSE + TF-IDF SVD (Unified)', icon: <Zap className="h-4 w-4" />, badge: 'Pending' },
               { id: 'e2-m5', label: 'Multilingual MPNet', icon: <Globe className="h-4 w-4" />, badge: 'Pending' },
             ]}
@@ -1212,6 +1228,10 @@ export function SevenEcoGradesView() {
           />
           {e2SubTab === 'e2-m1' ? (
             <E2ProductM1Panel e2m1={e2m1Data} />
+          ) : e2SubTab === 'e2-m2' ? (
+            <E2ProductM2Panel e2m2={e2m2Data} />
+          ) : e2SubTab === 'e2-m3' ? (
+            <E2ProductM3Panel e2m3={e2m3Data} />
           ) : (
             <Card>
               <CardContent className="p-6 text-sm text-slate-600 dark:text-slate-300 space-y-2">
@@ -1220,7 +1240,7 @@ export function SevenEcoGradesView() {
                   E2 Model Not Yet Trained
                 </p>
                 <p className="text-xs">
-                  Only <strong>E2 Model 1 (Product-Only TF-IDF + Multinomial Logistic Regression)</strong> is completed. Approve execution of the next E2 model to populate this tab with verified test and <code>test_name_unseen</code> results.
+                  E2 Models 1–3 (TF-IDF + LogReg, TF-IDF + XGBoost, and LaBSE + Dual CORAL/Softmax) are completed. Approve execution of the next E2 model to populate this tab with verified test and <code>test_name_unseen</code> results.
                 </p>
               </CardContent>
             </Card>
@@ -1277,6 +1297,8 @@ export function SevenEcoGradesView() {
           e1LogRegQwk={tm.qwk}
           e1LogRegEce={tm.ece}
           e2m1={e2m1Data}
+          e2m2={e2m2Data}
+          e2m3={e2m3Data}
         />
       )}
 

@@ -1,0 +1,192 @@
+{
+  "fairness_note": "E2 M1 uses uncapped TF-IDF (55,437 features) with linear Multinomial LogReg; E2 M2 uses capped TF-IDF (30,000 features: 15k word + 15k char) with 5-seed tree-based XGBoost.",
+  "full_test": {
+    "n_rows": 6826,
+    "e2_m2_point": {
+      "exact_accuracy": 0.4658658072077351,
+      "adjacent_accuracy_pm1": 0.8123351889832992,
+      "three_tier_accuracy": 0.7314679167887489,
+      "macro_f1": 0.4659054689842286,
+      "ordinal_mae": 0.7957808379724582,
+      "qwk": 0.7216039696452385,
+      "multiclass_log_loss": 1.411658892866077,
+      "multiclass_brier_score": 0.6776102590554918
+    },
+    "comparator_point": {
+      "exact_accuracy": 0.4992675065924407,
+      "adjacent_accuracy_pm1": 0.8488133606797539,
+      "three_tier_accuracy": 0.768678581892763,
+      "macro_f1": 0.5055410381460171,
+      "ordinal_mae": 0.6977732200410196,
+      "qwk": 0.7845630976785163,
+      "multiclass_log_loss": 1.242811005509166,
+      "multiclass_brier_score": 0.6313805127706806
+    },
+    "delta_e2m2_minus_comp": {
+      "exact_accuracy_pp": -3.3402,
+      "adjacent_accuracy_pp": -3.6478,
+      "three_tier_accuracy_pp": -3.7211,
+      "macro_f1": -0.039636,
+      "ordinal_mae": 0.098008,
+      "qwk": -0.062959,
+      "multiclass_log_loss": 0.168848,
+      "multiclass_brier_score": 0.04623
+    },
+    "mcnemar": {
+      "both_correct": 2637,
+      "both_incorrect": 2875,
+      "only_e2_m2_correct": 543,
+      "only_comparator_correct": 771,
+      "chi2_continuity_corrected": 39.2154,
+      "exact_binomial_p_value": 3.4392550008780624e-10
+    },
+    "paired_bootstrap_95_ci": {
+      "exact_accuracy": {
+        "mean_diff": -0.033474362730735424,
+        "ci_95_low": -0.043956929387635506,
+        "ci_95_high": -0.023000292997363024
+      },
+      "adjacent_accuracy_pm1": {
+        "mean_diff": -0.036544096103135075,
+        "ci_95_low": -0.04453559917960739,
+        "ci_95_high": -0.028274245531790212
+      },
+      "three_tier_accuracy": {
+        "mean_diff": -0.037028567242894814,
+        "ci_95_low": -0.04614708467623791,
+        "ci_95_high": -0.028274245531790212
+      },
+      "ordinal_mae": {
+        "mean_diff": 0.0980234397890419,
+        "ci_95_low": 0.07881629065338412,
+        "ci_95_high": 0.11749560503955464
+      }
+    }
+  },
+  "test_name_unseen": {
+    "n_rows": 4650,
+    "e2_m2_point": {
+      "exact_accuracy": 0.4447311827956989,
+      "adjacent_accuracy_pm1": 0.7959139784946236,
+      "three_tier_accuracy": 0.7111827956989247,
+      "macro_f1": 0.4363899532267502,
+      "ordinal_mae": 0.8488172043010753,
+      "qwk": 0.6845099100934766,
+      "multiclass_log_loss": 1.4550044512626081,
+      "multiclass_brier_score": 0.6939053971519339
+    },
+    "comparator_point": {
+      "exact_accuracy": 0.4821505376344086,
+      "adjacent_accuracy_pm1": 0.8356989247311828,
+      "three_tier_accuracy": 0.7511827956989248,
+      "macro_f1": 0.4810287275552519,
+      "ordinal_mae": 0.7404301075268818,
+      "qwk": 0.7559425494530866,
+      "multiclass_log_loss": 1.2895791457073371,
+      "multiclass_brier_score": 0.6463739065936982
+    },
+    "delta_e2m2_minus_comp": {
+      "exact_accuracy_pp": -3.7419,
+      "adjacent_accuracy_pp": -3.9785,
+      "three_tier_accuracy_pp": -4.0,
+      "macro_f1": -0.044639,
+      "ordinal_mae": 0.108387,
+      "qwk": -0.071433,
+      "multiclass_log_loss": 0.165425,
+      "multiclass_brier_score": 0.047531
+    },
+    "mcnemar": {
+      "both_correct": 1639,
+      "both_incorrect": 1979,
+      "only_e2_m2_correct": 429,
+      "only_comparator_correct": 603,
+      "chi2_continuity_corrected": 29.001,
+      "exact_binomial_p_value": 6.755459896645018e-08
+    },
+    "paired_bootstrap_95_ci": {
+      "exact_accuracy": {
+        "mean_diff": -0.03735978494623656,
+        "ci_95_low": -0.051182795698924734,
+        "ci_95_high": -0.024295698924731185
+      },
+      "adjacent_accuracy_pm1": {
+        "mean_diff": -0.039680430107526886,
+        "ci_95_low": -0.05011290322580645,
+        "ci_95_high": -0.02881182795698925
+      },
+      "three_tier_accuracy": {
+        "mean_diff": -0.04006623655913978,
+        "ci_95_low": -0.05139784946236559,
+        "ci_95_high": -0.029026881720430112
+      },
+      "ordinal_mae": {
+        "mean_diff": 0.10848150537634409,
+        "ci_95_low": 0.08386559139784946,
+        "ci_95_high": 0.13333870967741934
+      }
+    }
+  },
+  "test_name_seen": {
+    "n_rows": 2154,
+    "e2_m2_point": {
+      "exact_accuracy": 0.5148560817084494,
+      "adjacent_accuracy_pm1": 0.8519034354688951,
+      "three_tier_accuracy": 0.7780872794800371,
+      "macro_f1": 0.5281759662050808,
+      "ordinal_mae": 0.6727019498607242,
+      "qwk": 0.8003655106915473,
+      "multiclass_log_loss": 1.3133362930337473,
+      "multiclass_brier_score": 0.6406513513224961
+    },
+    "comparator_point": {
+      "exact_accuracy": 0.5399257195914577,
+      "adjacent_accuracy_pm1": 0.8816155988857939,
+      "three_tier_accuracy": 0.8096564531104921,
+      "macro_f1": 0.5579078009172804,
+      "ordinal_mae": 0.596100278551532,
+      "qwk": 0.846497082656686,
+      "multiclass_log_loss": 1.1351518037340653,
+      "multiclass_brier_score": 0.596706148007606
+    },
+    "delta_e2m2_minus_comp": {
+      "exact_accuracy_pp": -2.507,
+      "adjacent_accuracy_pp": -2.9712,
+      "three_tier_accuracy_pp": -3.1569,
+      "macro_f1": -0.029732,
+      "ordinal_mae": 0.076602,
+      "qwk": -0.046132,
+      "multiclass_log_loss": 0.178184,
+      "multiclass_brier_score": 0.043945
+    },
+    "mcnemar": {
+      "both_correct": 995,
+      "both_incorrect": 877,
+      "only_e2_m2_correct": 114,
+      "only_comparator_correct": 168,
+      "chi2_continuity_corrected": 9.961,
+      "exact_binomial_p_value": 0.0015531302152038344
+    },
+    "paired_bootstrap_95_ci": {
+      "exact_accuracy": {
+        "mean_diff": -0.024879758588672238,
+        "ci_95_low": -0.040401578458681524,
+        "ci_95_high": -0.009749303621169917
+      },
+      "adjacent_accuracy_pm1": {
+        "mean_diff": -0.029773909006499538,
+        "ci_95_low": -0.040401578458681524,
+        "ci_95_high": -0.018570102135561744
+      },
+      "three_tier_accuracy": {
+        "mean_diff": -0.03169730733519034,
+        "ci_95_low": -0.04410399257195915,
+        "ci_95_high": -0.019498607242339833
+      },
+      "ordinal_mae": {
+        "mean_diff": 0.07638440111420612,
+        "ci_95_low": 0.049663416898792945,
+        "ci_95_high": 0.10353992571959145
+      }
+    }
+  }
+}

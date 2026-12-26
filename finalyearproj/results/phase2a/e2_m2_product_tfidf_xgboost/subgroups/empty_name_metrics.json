@@ -1,0 +1,36 @@
+{
+  "n_rows": 22,
+  "pct_of_test": 0.3223,
+  "all_zero_tfidf_verified": true,
+  "note": "Empty names yield all-zero sparse vectors; XGBoost routes all 22 rows through the default/missing split path identically from learned leaf priors.",
+  "exact_accuracy": 0.13636363636363635,
+  "adjacent_accuracy_pm1": 0.4090909090909091,
+  "three_tier_accuracy": 0.45454545454545453,
+  "true_grade_distribution": {
+    "A+": 3,
+    "A": 4,
+    "B": 3,
+    "C": 2,
+    "D": 6,
+    "E": 4,
+    "F": 0
+  },
+  "predicted_grade_distribution": {
+    "A+": 0,
+    "A": 0,
+    "B": 22,
+    "C": 0,
+    "D": 0,
+    "E": 0,
+    "F": 0
+  },
+  "mean_predicted_prob_per_class": {
+    "A+": 0.116257,
+    "A": 0.198299,
+    "B": 0.220265,
+    "C": 0.1886,
+    "D": 0.164949,
+    "E": 0.089122,
+    "F": 0.022509
+  }
+}

@@ -1,0 +1,27 @@
+model_id: E2_M3_Product_LaBSE_DualCoral_Softmax
+input_column: product_name_normalized
+target_column: environmental_score_grade
+encoder_model_id: sentence-transformers/LaBSE
+pinned_revision: 836121a0533e5664b21c7aacc5d22951f2b8b25b
+embedding_dim: 768
+max_seq_length: 256
+normalize_embeddings: true
+architecture: 768 -> 512 -> 256 (ReLU + Dropout) -> Dual CORAL (6 thresholds) + Softmax
+  (7 classes)
+optimizer: Adam
+lr: 0.001
+weight_decay: 0.0001
+batch_size: 256
+max_epochs: 100
+patience: 10
+lambda_coral: 1.0
+selected_dropout: 0.4
+selected_w_coral: 0.1
+selected_temperature: 1.162035
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+device: cpu

@@ -1,0 +1,59 @@
+{
+  "baseline_val_macro_f1": 0.482345,
+  "block_macro_f1_drop": {
+    "word_block": 0.26618,
+    "char_block": 0.473267
+  },
+  "top10_feature_macro_f1_drop": [
+    {
+      "feature_text": "yao",
+      "feature_index": 29505,
+      "val_macro_f1_drop": 0.000766
+    },
+    {
+      "feature_text": "sardi",
+      "feature_index": 27493,
+      "val_macro_f1_drop": 0.003549
+    },
+    {
+      "feature_text": " yao",
+      "feature_index": 17513,
+      "val_macro_f1_drop": 0.005641
+    },
+    {
+      "feature_text": "onfi",
+      "feature_index": 25393,
+      "val_macro_f1_drop": 0.008828
+    },
+    {
+      "feature_text": "bio",
+      "feature_index": 19395,
+      "val_macro_f1_drop": 0.074166
+    },
+    {
+      "feature_text": "nbo",
+      "feature_index": 24525,
+      "val_macro_f1_drop": 0.016432
+    },
+    {
+      "feature_text": "elei",
+      "feature_index": 20834,
+      "val_macro_f1_drop": 0.006186
+    },
+    {
+      "feature_text": " fari",
+      "feature_index": 15992,
+      "val_macro_f1_drop": 0.012596
+    },
+    {
+      "feature_text": "ieur ",
+      "feature_index": 22488,
+      "val_macro_f1_drop": 0.002581
+    },
+    {
+      "feature_text": "hoc",
+      "feature_index": 22190,
+      "val_macro_f1_drop": 0.000146
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+feature_index,feature_type,feature_text,mean_gain_importance,rank
+8796,word,maquereaux,42.917259,1
+7661,word,jambon cru,28.587619,2
+11736,word,quatre,28.11409,3
+13981,word,tomates séchées,24.38919,4
+9137,word,miel de,24.2331,5
+6644,word,fromage blanc,24.078749,6
+13804,word,thon blanc,24.064642,7
+11276,word,poulet,23.565825,8
+11007,word,pois,22.072861,9
+3534,word,colin alaska,21.51826,10
+7847,word,kouign,21.300457,11
+4858,word,de riz,20.502833,12
+4565,word,de cajou,18.690358,13
+14490,word,vinaigrette,18.36258,14
+13510,word,séchées,18.240779,15
+13698,word,tartines,17.729627,16
+7011,word,gelée,17.530745,17
+9436,word,morue,17.388331,18
+4546,word,de blé,16.997314,19
+1672,word,beurre tendre,16.347616,20

@@ -1,0 +1,29 @@
+model_id: E2_M2_Product_TFIDF_XGBoost
+input_column: product_name_normalized
+target_column: environmental_score_grade
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+xgboost_version: 2.1.4
+early_stopping_api: XGBClassifier constructor (early_stopping_rounds=25, eval_metric='mlogloss')
+  + fit(eval_set=[(X_va, y_va)])
+xgb_params:
+  objective: multi:softprob
+  num_class: 7
+  n_estimators: 250
+  max_depth: 6
+  learning_rate: 0.08
+  subsample: 0.85
+  colsample_bytree: 0.75
+  reg_lambda: 1.0
+  min_child_weight: 3
+  eval_metric: mlogloss
+  tree_method: hist
+  early_stopping_rounds: 25
+  n_jobs: -1
+word_vocab_size: 15000
+char_vocab_size: 15000
+combined_features: 30000

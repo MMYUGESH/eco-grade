@@ -2315,3 +2315,27 @@ def phase2a_e2_m1() -> dict:
         )
     with open(p) as f:
         return json.load(f)
+
+
+@app.get("/phase2a/e2-m2")
+def phase2a_e2_m2() -> dict:
+    p = ROOT / "finalyearproj" / "results" / "phase2a" / "e2_m2_product_tfidf_xgboost" / "e2_m2_summary.json"
+    if not p.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="E2 M2 results not found under finalyearproj/results/phase2a/e2_m2_product_tfidf_xgboost",
+        )
+    with open(p) as f:
+        return json.load(f)
+
+
+@app.get("/phase2a/e2-m3")
+def phase2a_e2_m3() -> dict:
+    p = ROOT / "finalyearproj" / "results" / "phase2a" / "e2_m3_product_labse_coral_softmax" / "e2_m3_summary.json"
+    if not p.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="E2 M3 results not found under finalyearproj/results/phase2a/e2_m3_product_labse_coral_softmax",
+        )
+    with open(p) as f:
+        return json.load(f)

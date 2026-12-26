@@ -1,0 +1,66 @@
+{
+  "fit_transform_sec": 0.9297,
+  "word_tfidf": {
+    "analyzer": "word",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 15000,
+    "min_df": 2,
+    "max_df": 1.0,
+    "sublinear_tf": true,
+    "lowercase": true,
+    "strip_accents": null,
+    "dtype": "float64",
+    "vocab_size": 15000
+  },
+  "char_tfidf": {
+    "analyzer": "char_wb",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "max_features": 15000,
+    "min_df": 2,
+    "max_df": 1.0,
+    "sublinear_tf": true,
+    "lowercase": true,
+    "strip_accents": null,
+    "dtype": "float64",
+    "vocab_size": 15000
+  },
+  "combined_features": 30000,
+  "matrices": {
+    "train": {
+      "shape": [
+        31850,
+        30000
+      ],
+      "dtype": "float64",
+      "nnz": 1779043,
+      "nbytes": 21475920,
+      "mb": 20.481
+    },
+    "validation": {
+      "shape": [
+        6826,
+        30000
+      ],
+      "dtype": "float64",
+      "nnz": 374812,
+      "nbytes": 4525052,
+      "mb": 4.315
+    },
+    "test": {
+      "shape": [
+        6826,
+        30000
+      ],
+      "dtype": "float64",
+      "nnz": 379489,
+      "nbytes": 4581176,
+      "mb": 4.369
+    }
+  }
+}

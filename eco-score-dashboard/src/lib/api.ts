@@ -988,6 +988,8 @@ export const api = {
   phase2aE1Predict: (payload: { ingredients: string }) =>
     post<Phase2aE1PredictResult>('/phase2a/e1-predict', payload),
   phase2aE2M1: () => get<Phase2aE2M1Result>('/phase2a/e2-m1'),
+  phase2aE2M2: () => get<Phase2aE2M2Result>('/phase2a/e2-m2'),
+  phase2aE2M3: () => get<Phase2aE2M3Result>('/phase2a/e2-m3'),
 }
 
 export type BootstrapCI = {
@@ -1544,7 +1546,7 @@ export type Phase2aE1PredictResult = {
 
 export type Phase2aE2M1SubsetMetrics = Omit<
   Phase2aMetrics,
-  'never_predicted_grades' | 'confusion_matrix_7class_normalized'
+  'never_predicted_grades' | 'confusion_matrix_7class_normalized' | 'bootstrap_95_ci'
 > & {
   never_predicted_grades?: string[]
   confusion_matrix_7class_normalized?: number[][]
@@ -1633,5 +1635,137 @@ export type Phase2aE2M1Result = {
   }
   per_class_metrics: Phase2aM3PerClassRow[]
   timings_sec: { inference_sec: number; total_execution_sec: number }
+  peak_rss_mb: number
+}
+
+export type Phase2aE2M2Result = {
+  model_name: string
+  experiment_id: string
+  split_strategy: string
+  input_column: string
+  xgboost_version: string
+  seeds: number[]
+  tfidf: {
+    combined_features: number
+    word_tfidf: { vocab_size: number; max_features: number }
+    char_tfidf: { vocab_size: number; max_features: number }
+  }
+  per_seed_runs: Array<{
+    seed: number
+    best_iteration: number
+    best_n_estimators: number
+    fit_sec: number
+    val_exact_accuracy: number
+    val_macro_f1: number
+    val_mlogloss: number
+    test_exact_accuracy: number
+    test_adjacent_accuracy_pm1: number
+    test_three_tier_accuracy: number
+    test_macro_f1: number
+    test_ordinal_mae: number
+    test_qwk: number
+  }>
+  per_seed_summary_stats: Record<string, { mean: number; std: number }>
+  ensemble_validation_metrics: Phase2aE2M1SubsetMetrics
+  full_test_metrics: Phase2aE2M1SubsetMetrics
+  test_name_unseen_metrics: Phase2aE2M1SubsetMetrics
+  test_name_seen_metrics: Phase2aE2M1SubsetMetrics
+  empty_name_metrics: Phase2aE2M1Result['empty_name_metrics']
+  organic_cue_analysis: Phase2aE2M1Result['organic_cue_analysis']
+  paired_vs_e1_m1: {
+    full_test: Phase2aE2M1PairedSlice & { delta_e2m2_minus_comp?: Record<string, number> }
+    test_name_unseen: Phase2aE2M1PairedSlice & { delta_e2m2_minus_comp?: Record<string, number> }
+    test_name_seen: Phase2aE2M1PairedSlice & { delta_e2m2_minus_comp?: Record<string, number> }
+  }
+  paired_vs_e2_m1: {
+    fairness_note: string
+    full_test: { n_rows: number; e2_m2_point: Record<string, number>; comparator_point: Record<string, number>; delta_e2m2_minus_comp: Record<string, number>; mcnemar: { only_e2_m2_correct: number; only_comparator_correct: number; exact_binomial_p_value: number } }
+    test_name_unseen: { n_rows: number; e2_m2_point: Record<string, number>; comparator_point: Record<string, number>; delta_e2m2_minus_comp: Record<string, number>; mcnemar: { only_e2_m2_correct: number; only_comparator_correct: number; exact_binomial_p_value: number } }
+    test_name_seen: { n_rows: number; e2_m2_point: Record<string, number>; comparator_point: Record<string, number>; delta_e2m2_minus_comp: Record<string, number>; mcnemar: { only_e2_m2_correct: number; only_comparator_correct: number; exact_binomial_p_value: number } }
+  }
+  top20_gain_word: Array<{ rank: number; feature_text: string; mean_gain_importance: number }>
+  top20_char_gain: Array<{ rank: number; feature_text: string; mean_gain_importance: number }>
+  val_permutation_importance: {
+    baseline_val_macro_f1: number
+    block_macro_f1_drop: { word_block: number; char_block: number }
+  }
+  per_class_metrics: Phase2aM3PerClassRow[]
+  timings_sec: { total_execution_sec: number; total_fit_sec: number }
+  peak_rss_mb: number
+}
+
+export type Phase2aE2M3PairedSlice = {
+  n_rows: number
+  delta_e2m2_minus_comp: Record<string, number>
+  mcnemar: {
+    both_correct: number
+    both_incorrect: number
+    only_e2_m2_correct: number
+    only_comparator_correct: number
+    exact_binomial_p_value: number
+  }
+}
+
+export type Phase2aE2M3Result = {
+  model_name: string
+  experiment_id: string
+  split_strategy: string
+  config: {
+    encoder_model_id: string
+    pinned_revision: string
+    embedding_dim: number
+    max_seq_length: number
+    lambda_coral: number
+    selected_dropout: number
+    selected_w_coral: number
+    selected_temperature: number
+    seeds: number[]
+    device: string
+  }
+  embedding_metadata: {
+    total_prepare_sec: number
+    empty_string_embedding_diagnostic: {
+      empty_test_rows: number
+      raw_norm_l2: number
+      normalized_l2_norm: number
+      identical_across_all_empty_rows: boolean
+    }
+  }
+  per_seed_runs: Array<{
+    seed: number
+    best_epoch: number
+    best_val_loss: number
+    fit_sec: number
+    test_blend_exact_accuracy: number
+    test_blend_adjacent_accuracy_pm1: number
+    test_blend_three_tier_accuracy: number
+    test_blend_macro_f1: number
+    test_blend_qwk: number
+    test_softmax_exact_accuracy: number
+    test_coral_exact_accuracy: number
+  }>
+  per_seed_summary_stats: Record<string, { mean: number; std: number }>
+  calibration_diagnostics: {
+    val_pre_temp: { log_loss: number; brier: number; ece: number }
+    val_post_temp: { log_loss: number; brier: number; ece: number }
+    test_pre_temp: { log_loss: number; brier: number; ece: number }
+    test_post_temp: { log_loss: number; brier: number; ece: number }
+    coral_monotonicity_violations: number
+  }
+  head_diagnostics_test: Record<
+    'coral' | 'softmax' | 'blend',
+    { exact_accuracy: number; adjacent_accuracy_pm1: number; three_tier_accuracy: number; macro_f1: number; ordinal_mae: number; qwk: number; log_loss: number; ece: number }
+  >
+  ensemble_validation_metrics: Phase2aE2M1SubsetMetrics
+  full_test_metrics: Phase2aE2M1SubsetMetrics
+  test_name_unseen_metrics: Phase2aE2M1SubsetMetrics
+  test_name_seen_metrics: Phase2aE2M1SubsetMetrics
+  empty_name_metrics: Phase2aE2M1Result['empty_name_metrics']
+  organic_cue_analysis: Phase2aE2M1Result['organic_cue_analysis']
+  paired_vs_e1_m1: Record<'full_test' | 'test_name_unseen' | 'test_name_seen', Phase2aE2M3PairedSlice>
+  paired_vs_e2_m1: Record<'full_test' | 'test_name_unseen' | 'test_name_seen', Phase2aE2M3PairedSlice>
+  paired_vs_e2_m2: Record<'full_test' | 'test_name_unseen' | 'test_name_seen', Phase2aE2M3PairedSlice>
+  per_class_metrics: Phase2aM3PerClassRow[]
+  timings_sec: { embedding_sec: number; total_fit_sec: number; total_execution_sec: number }
   peak_rss_mb: number
 }

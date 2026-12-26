@@ -1,0 +1,21 @@
+feature_index,feature_type,feature_text,mean_gain_importance,rank
+29505,char,yao,130.305885,1
+27493,char,sardi,86.549486,2
+17513,char, yao,82.537566,3
+25393,char,onfi,63.608878,4
+19395,char,bio,61.192234,5
+24525,char,nbo,52.694299,6
+20834,char,elei,50.185694,7
+15992,char, fari,48.982329,8
+22488,char,ieur ,45.97234,9
+22190,char,hoc,45.252258,10
+19859,char,choc,45.195966,11
+24694,char,nfitu,44.32305,12
+27492,char,sard,43.492281,13
+21346,char,evet,42.556018,14
+26169,char,pois ,42.296948,15
+29195,char,uètes,41.053607,16
+16947,char, puré,40.979165,17
+22194,char,hoco,39.67869,18
+16279,char, jamb,38.524283,19
+26185,char,pom,38.26436,20
