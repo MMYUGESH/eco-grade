@@ -1,0 +1,30 @@
+{
+  "subset_name": "name_unseen_test",
+  "key_column": "product_name_key",
+  "output_parquet": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/splits/test_name_unseen.parquet",
+  "primary_test_rows": 6826,
+  "empty_or_missing_in_test_excluded": 22,
+  "exact_overlap_with_train_before_filtering": 2154,
+  "retained_rows": 4650,
+  "excluded_total_rows": 2176,
+  "exact_overlap_with_train_after_filtering": 0,
+  "retained_grade_counts": {
+    "a-plus": 733,
+    "a": 812,
+    "b": 949,
+    "c": 817,
+    "d": 742,
+    "e": 438,
+    "f": 159
+  },
+  "empty_excluded_grade_counts": {
+    "a-plus": 3,
+    "a": 4,
+    "b": 3,
+    "c": 2,
+    "d": 6,
+    "e": 4,
+    "f": 0
+  },
+  "semantic_limitation_note": "Eliminates exact normalized-string overlap with training only; does NOT claim elimination of semantic similarity or all forms of leakage."
+}

@@ -1,0 +1,45 @@
+experiment_id: E1_M1
+model_name: Ingredients-Only TF-IDF + Multinomial Logistic Regression
+split_strategy: A_conservative
+split_hashes:
+  train: 15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a
+  validation: 1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda
+  test: a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b
+input_feature: ingredients_normalized
+target_column: environmental_score_grade
+classes:
+- a-plus
+- a
+- b
+- c
+- d
+- e
+- f
+word_tfidf:
+  analyzer: word
+  ngram_range:
+  - 1
+  - 2
+  lowercase: true
+  strip_accents: null
+  min_df: 2
+  sublinear_tf: true
+char_tfidf:
+  analyzer: char_wb
+  ngram_range:
+  - 3
+  - 5
+  lowercase: true
+  strip_accents: null
+  min_df: 2
+  sublinear_tf: true
+selected_hyperparameters:
+  C: 1.0
+  class_weight: null
+  solver: saga
+  max_iter: 1000
+  random_state: 0
+seeds:
+  solver_seed: 0
+  sanity_seed: 42
+  bootstrap_seed: 42

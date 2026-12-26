@@ -1,0 +1,15 @@
+{
+  "source_table": "master_7grade_provenance.parquet (NEVER loaded into feature pipeline)",
+  "total_rows": 45502,
+  "non_empty_labels_en": 35499,
+  "explicit_eco_score_strings": 42,
+  "explicit_planet_score_strings": 24,
+  "explicit_nutri_score_strings": 7239,
+  "certification_related_strings": {
+    "organic_or_bio": 8384,
+    "fair_trade": 963,
+    "msc_or_asc": 395,
+    "rainforest_or_utz": 714,
+    "pdo_pgi_label_rouge": 1466
+  }
+}

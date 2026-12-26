@@ -1,0 +1,42 @@
+{
+  "source": "Reused verified fitted vectorizers from e1_xgboost_baseline/vectorizers/",
+  "word_vectorizer_sha256": "8191ddc9cc323e04d40999614731dc5e34493f4c793377125682c3a9c777b3ae",
+  "char_vectorizer_sha256": "bc4f7cde4f75797b3e343080539112662e177dff3ca9cbf831ce0192faa02446",
+  "word_vocab_size": 15000,
+  "char_vocab_size": 15000,
+  "total_combined_features": 30000,
+  "shapes": {
+    "train": [
+      31850,
+      30000
+    ],
+    "validation": [
+      6826,
+      30000
+    ],
+    "test": [
+      6826,
+      30000
+    ]
+  },
+  "sparse_nnz": {
+    "train": 10662090,
+    "validation": 1443695,
+    "test": 1452748
+  },
+  "sparsity": {
+    "train": 0.9888413500784929,
+    "validation": 0.9929500195331575,
+    "test": 0.9929058111143666
+  },
+  "sparse_storage_bytes": {
+    "train": 128072484,
+    "validation": 17351648,
+    "test": 17460284
+  },
+  "timings_sec": {
+    "word_transform_all": 0.588,
+    "char_transform_all": 3.918,
+    "total_vectorization_sec": 4.507
+  }
+}

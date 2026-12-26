@@ -1,0 +1,41 @@
+{
+  "required_token_roundtrip": {
+    "bl\u00e9": {
+      "normalize_text_unchanged": true,
+      "model_text_unchanged": true
+    },
+    "\u0153ufs": {
+      "normalize_text_unchanged": true,
+      "model_text_unchanged": true
+    },
+    "cr\u00e8me": {
+      "normalize_text_unchanged": true,
+      "model_text_unchanged": true
+    },
+    "ar\u00f4me": {
+      "normalize_text_unchanged": true,
+      "model_text_unchanged": true
+    },
+    "b\u0153uf": {
+      "normalize_text_unchanged": true,
+      "model_text_unchanged": true
+    },
+    "beurre": {
+      "normalize_text_unchanged": true,
+      "model_text_unchanged": true
+    }
+  },
+  "all_required_tokens_preserved": true,
+  "dataset_non_ascii_loss_rows": {
+    "ingredients": 0,
+    "product_name": 0
+  },
+  "dataset_token_occurrence_counts": {
+    "bl\u00e9": 8280,
+    "\u0153ufs": 2687,
+    "cr\u00e8me": 2899,
+    "ar\u00f4me": 11601,
+    "b\u0153uf": 203,
+    "beurre": 6206
+  }
+}

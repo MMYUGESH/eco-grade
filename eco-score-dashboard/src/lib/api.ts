@@ -977,4 +977,661 @@ export const api = {
   review2ProductNameComparison: () => get<ComparisonSummary>('/review2/stats/product-name'),
   review2CrossComparison: () => get<Review2CrossComparison>('/review2/stats/cross'),
   review2ModelsDetail: () => get<Review2ModelsDetail>('/review2/stats/models-detail'),
+  phase2aE1M1: () => get<Phase2aM1Result>('/phase2a/e1-m1'),
+  phase2aE1M2: () => get<Phase2aM2Result>('/phase2a/e1-m2'),
+  phase2aE1M3: () => get<Phase2aM3Result>('/phase2a/e1-m3'),
+  phase2aE1M3b: () => get<Phase2aM3bResult>('/phase2a/e1-m3b'),
+  phase2aE1M4: () => get<Phase2aM4Result>('/phase2a/e1-m4'),
+  phase2aE1M5: () => get<Phase2aM5Result>('/phase2a/e1-m5'),
+  phase2aE1M6a: () => get<Phase2aM6aResult>('/phase2a/e1-m6a'),
+  phase2aE1M6b: () => get<Phase2aM6bResult>('/phase2a/e1-m6b'),
+  phase2aE1Predict: (payload: { ingredients: string }) =>
+    post<Phase2aE1PredictResult>('/phase2a/e1-predict', payload),
+  phase2aE2M1: () => get<Phase2aE2M1Result>('/phase2a/e2-m1'),
+}
+
+export type BootstrapCI = {
+  mean: number
+  std: number
+  ci_95_low: number
+  ci_95_high: number
+}
+
+export type Phase2aMetrics = {
+  n_samples: number
+  exact_accuracy: number
+  adjacent_accuracy_pm1: number
+  three_tier_accuracy: number
+  macro_precision: number
+  macro_recall: number
+  macro_f1: number
+  weighted_precision: number
+  weighted_recall: number
+  weighted_f1: number
+  three_tier_macro_precision: number
+  three_tier_macro_recall: number
+  three_tier_macro_f1: number
+  never_predicted_grades: string[]
+  ordinal_mae: number
+  off_by_2_or_more_pct: number
+  qwk: number
+  multiclass_log_loss: number
+  multiclass_brier_score: number
+  ece: number
+  bootstrap_95_ci: Record<string, BootstrapCI>
+  confusion_matrix_7class_counts: number[][]
+  confusion_matrix_7class_normalized: number[][]
+  confusion_matrix_3tier_counts: number[][]
+}
+
+export type Phase2aM1HyperparamRow = {
+  C: number
+  class_weight: string
+  val_exact_accuracy: number
+  val_adjacent_accuracy: number
+  val_three_tier_accuracy: number
+  val_macro_precision: number
+  val_macro_recall: number
+  val_macro_f1: number
+  val_mae: number
+  val_qwk: number
+  val_log_loss: number
+  val_brier_score: number
+  val_ece: number
+  n_iter_: number
+  converged: boolean
+  has_convergence_warning: boolean
+  training_time_sec: number
+}
+
+export type Phase2aM1PerClassRow = {
+  grade: string
+  display: string
+  ordinal: number
+  val_precision: number
+  val_recall: number
+  val_f1: number
+  val_support: number
+  test_precision: number
+  test_recall: number
+  test_f1: number
+  test_support: number
+  test_predicted_count: number
+}
+
+export type Phase2aM1Result = {
+  model_name: string
+  experiment_id: string
+  split_strategy: string
+  validation_metrics: Phase2aMetrics
+  test_metrics: Phase2aMetrics
+  hyperparameter_search: Phase2aM1HyperparamRow[]
+  per_class_metrics: Phase2aM1PerClassRow[]
+  training_log: {
+    split_hashes_verified: Record<string, string>
+    empty_ingredients: Record<string, { count: number; pct: number; total: number }>
+    vectorization: {
+      word_vocab_size: number
+      char_vocab_size: number
+      total_combined_features: number
+      shapes: Record<string, number[]>
+      timings_sec: Record<string, number>
+    }
+    shuffled_label_sanity_check: {
+      train_majority_class: string
+      train_majority_class_rate: number
+      shuffled_model_val_exact_accuracy: number
+      abs_diff_vs_train_majority: number
+      passed: boolean
+    }
+    hyperparameter_selection: {
+      selected: { C: number; class_weight: string | null }
+    }
+    final_model_fit: {
+      n_iter_: number[]
+      converged_within_max_iter: boolean
+      training_time_sec: number
+    }
+  }
+}
+
+export type Phase2aM2MeanStd = {
+  mean: number
+  std: number
+}
+
+export type Phase2aM2FiveSeedSummary = Record<string, Phase2aM2MeanStd>
+
+export type Phase2aM2DropoutRow = {
+  dropout: number
+  best_epoch: number
+  best_val_loss: number
+  val_coral_macro_f1: number
+  val_coral_mae: number
+  val_softmax_macro_f1: number
+  val_softmax_mae: number
+  selected_w_coral: number
+  selected_temperature: number
+  val_blend_macro_f1: number
+  val_blend_mae: number
+  val_blend_log_loss: number
+  val_blend_exact_acc: number
+  training_duration_sec: number
+}
+
+export type Phase2aM2BlendRow = {
+  dropout: number
+  w_coral: number
+  w_softmax: number
+  temperature: number
+  val_exact_accuracy: number
+  val_adjacent_accuracy: number
+  val_three_tier_accuracy: number
+  val_macro_f1: number
+  val_mae: number
+  val_qwk: number
+  val_log_loss: number
+  val_brier_score: number
+  val_ece: number
+}
+
+export type Phase2aM2PerClassRow = {
+  variant: string
+  grade: string
+  display: string
+  ordinal: number
+  test_seed0_precision: number
+  test_seed0_recall: number
+  test_seed0_f1: number
+  test_5seed_f1_mean: number
+  test_5seed_f1_std: number
+  support: number
+  seed0_predicted_count: number
+}
+
+export type Phase2aM2SeedRun = {
+  seed: number
+  dropout: number
+  best_epoch: number
+  stopped_epoch: number
+  best_val_loss: number
+  training_duration_sec: number
+  test_blend_acc: number
+  test_blend_macro_f1: number
+}
+
+export type Phase2aM2SplitSummary = {
+  coral: Phase2aM2FiveSeedSummary
+  softmax: Phase2aM2FiveSeedSummary
+  blend: Phase2aM2FiveSeedSummary
+  blend_seed0: Phase2aMetrics
+}
+
+export type Phase2aM2Result = {
+  model_name: string
+  experiment_id: string
+  split_strategy: string
+  architecture: string
+  selected_config: {
+    selected_dropout: number
+    selected_w_coral: number
+    selected_temperature: number
+  }
+  validation_summary: Phase2aM2SplitSummary
+  test_summary: Phase2aM2SplitSummary
+  dropout_selection: Phase2aM2DropoutRow[]
+  blend_search: Phase2aM2BlendRow[]
+  per_class_metrics: Phase2aM2PerClassRow[]
+  five_seed_runs: Phase2aM2SeedRun[]
+  embedding_manifests: Record<string, {
+    row_count: number
+    unique_text_count_within_split: number
+    generation_duration_sec: number
+    device_used: string
+  }>
+}
+
+export type Phase2aM3SeedRun = {
+  seed: number
+  n_estimators: number
+  fit_sec: number
+  val_inf_sec: number
+  test_inf_sec: number
+  val_exact_accuracy: number
+  val_macro_f1: number
+  test_exact_accuracy: number
+  test_adjacent_accuracy_pm1: number
+  test_three_tier_accuracy: number
+  test_macro_f1: number
+  test_ordinal_mae: number
+  test_qwk: number
+  test_multiclass_log_loss: number
+  test_ece: number
+}
+
+export type Phase2aM3PerClassRow = {
+  grade: string
+  display: string
+  ordinal: number
+  precision: number
+  recall: number
+  f1: number
+  support: number
+  predicted_count: number
+}
+
+export type Phase2aM3GainFeature = {
+  rank: number
+  feature_index: number
+  feature_text: string
+  feature_type: string
+  gain_importance: number
+}
+
+export type Phase2aM3Result = {
+  model_name: string
+  experiment_id: string
+  split_strategy: string
+  architecture: string
+  xgboost_version: string
+  seed0_selection: {
+    seed: number
+    max_n_estimators: number
+    early_stopping_rounds: number
+    best_iteration_0_indexed: number
+    best_n_estimators_frozen: number
+    best_val_mlogloss: number
+    seed0_selection_train_sec: number
+  }
+  vectorization: {
+    word_vocab_size: number
+    char_vocab_size: number
+    total_combined_features: number
+    timings_sec: Record<string, number>
+  }
+  timings_sec: {
+    vectorization_sec: number
+    seed0_selection_sec: number
+    five_seed_total_sec: number
+    total_execution_sec: number
+  }
+  peak_rss_mb: number
+  validation_seed0: {
+    exact_accuracy: number
+    macro_f1: number
+    qwk: number
+    multiclass_log_loss: number
+  }
+  five_seed_summary: Phase2aM2FiveSeedSummary
+  seed0_test: Phase2aMetrics
+  five_seed_runs: Phase2aM3SeedRun[]
+  per_class_metrics: Phase2aM3PerClassRow[]
+  top30_gain_features: Phase2aM3GainFeature[]
+}
+
+export type Phase2aM3bSeedRun = {
+  seed: number
+  fit_sec: number
+  val_inf_sec: number
+  test_inf_sec: number
+  val_violation_pct: number
+  test_violation_pct: number
+  val_exact_accuracy: number
+  val_macro_f1: number
+  test_exact_accuracy: number
+  test_adjacent_accuracy_pm1: number
+  test_three_tier_accuracy: number
+  test_macro_f1: number
+  test_ordinal_mae: number
+  test_qwk: number
+  test_multiclass_log_loss: number
+  test_ece: number
+}
+
+export type Phase2aM3bThresholdMetric = {
+  threshold: number
+  name: string
+  positive_support: number
+  negative_support: number
+  positive_rate: number
+  accuracy: number
+  precision: number
+  recall: number
+  f1: number
+  roc_auc: number
+  binary_log_loss: number
+}
+
+export type Phase2aM3bResult = {
+  model_name: string
+  experiment_id: string
+  split_strategy: string
+  architecture: string
+  xgboost_version: string
+  best_n_estimators_by_threshold: number[]
+  timings_sec: {
+    vectorization_sec: number
+    seed0_selection_sec: number
+    five_seed_total_sec: number
+    total_execution_sec: number
+  }
+  peak_rss_mb: number
+  validation_seed0: {
+    exact_accuracy: number
+    macro_f1: number
+    qwk: number
+    multiclass_log_loss: number
+  }
+  seed0_monotonicity: {
+    n_rows: number
+    rows_with_violation: number
+    rows_with_violation_pct: number
+    adjacent_pair_violations: number[]
+    max_violation_magnitude: number
+  }
+  five_seed_summary: Phase2aM2FiveSeedSummary
+  seed0_test: Phase2aMetrics
+  five_seed_runs: Phase2aM3bSeedRun[]
+  threshold_test_metrics: Phase2aM3bThresholdMetric[]
+  per_class_metrics: Phase2aM3PerClassRow[]
+}
+
+export type Phase2aM4SeedRun = {
+  seed: number
+  dropout: number
+  best_epoch: number
+  stopped_epoch: number
+  best_val_loss: number
+  training_duration_sec: number
+  test_exact_accuracy: number
+  test_adjacent_accuracy_pm1: number
+  test_three_tier_accuracy: number
+  test_macro_f1: number
+  test_ordinal_mae: number
+  test_qwk: number
+  test_multiclass_log_loss: number
+  test_ece: number
+}
+
+export type Phase2aM4Result = {
+  model_name: string
+  experiment_id: string
+  split_strategy: string
+  architecture: string
+  selected_dropout: number
+  timings_sec: {
+    cache_load_sec: number
+    five_seed_total_sec: number
+    total_execution_sec: number
+  }
+  peak_rss_mb: number
+  validation_seed0: {
+    exact_accuracy: number
+    macro_f1: number
+    qwk: number
+    multiclass_log_loss: number
+  }
+  five_seed_summary: Phase2aM2FiveSeedSummary
+  seed0_test: Phase2aMetrics
+  five_seed_runs: Phase2aM4SeedRun[]
+  per_class_metrics: Phase2aM3PerClassRow[]
+}
+
+export type Phase2aM5Result = {
+  model_name: string
+  experiment_id: string
+  split_strategy: string
+  architecture: string
+  encoder: {
+    model_id: string
+    pinned_revision: string
+    tokenizer_class: string
+    max_seq_length: number
+    embedding_dim: number
+    normalize_embeddings: boolean
+  }
+  selected_dropout: number
+  timings_sec: {
+    embedding_gen_total_sec: number
+    cache_load_sec: number
+    five_seed_total_sec: number
+    total_execution_sec: number
+  }
+  peak_rss_mb: number
+  validation_seed0: {
+    exact_accuracy: number
+    macro_f1: number
+    qwk: number
+    multiclass_log_loss: number
+  }
+  five_seed_summary: Phase2aM2FiveSeedSummary
+  seed0_test: Phase2aMetrics
+  five_seed_runs: Phase2aM4SeedRun[]
+  per_class_metrics: Phase2aM3PerClassRow[]
+}
+
+export type Phase2aM6aAblationRow = {
+  code: string
+  description: string
+  branches: number
+  dim: number
+  val_macro_f1_mean: number
+  val_macro_f1_std: number
+  val_exact_acc_mean: number
+  val_mae_mean: number
+  val_qwk_mean: number
+  runtime_sec: number
+}
+
+export type Phase2aM6aResult = {
+  model_name: string
+  experiment_id: string
+  split_strategy: string
+  selected_config: string
+  best_pooling_variant: string
+  m4_reproduction: {
+    m6a_5seed_acc: number
+    m4_ref_acc: number
+    diff_pp: number
+    passed: boolean
+  }
+  ablation_validation_3seed: Phase2aM6aAblationRow[]
+  five_seed_summary: Phase2aM2FiveSeedSummary
+  seed0_test: Phase2aMetrics
+  five_seed_runs: Array<{
+    seed: number
+    best_epoch: number
+    fit_sec: number
+    test_exact_accuracy: number
+    test_adjacent_accuracy_pm1: number
+    test_three_tier_accuracy: number
+    test_macro_f1: number
+    test_weighted_f1: number
+    test_ordinal_mae: number
+    test_qwk: number
+    test_multiclass_log_loss: number
+    test_ece: number
+  }>
+  per_class_metrics: Phase2aM3PerClassRow[]
+  paired_vs_m4: {
+    mcnemar: {
+      m4_correct_m6_wrong: number
+      m4_wrong_m6_correct: number
+      exact_binomial_p_value: number
+    }
+    paired_bootstrap_diff_m6_minus_m4: Record<string, { mean_diff: number; ci_95_low: number; ci_95_high: number }>
+  }
+  timings_sec: { five_seed_total_sec: number; total_execution_sec: number }
+  peak_rss_mb: number
+}
+
+export type Phase2aM6bResult = {
+  model_name: string
+  experiment_id: string
+  split_strategy: string
+  selected_config: string
+  ablation_validation_3seed: Array<{
+    code: string
+    description: string
+    components: number
+    dim: number
+    val_macro_f1_mean: number
+    val_macro_f1_std: number
+    val_exact_acc_mean: number
+    val_mae_mean: number
+    val_qwk_mean: number
+    runtime_sec: number
+  }>
+  five_seed_summary: Phase2aM2FiveSeedSummary
+  seed0_test: Phase2aMetrics
+  five_seed_runs: Array<{
+    seed: number
+    best_epoch: number
+    fit_sec: number
+    test_exact_accuracy: number
+    test_adjacent_accuracy_pm1: number
+    test_three_tier_accuracy: number
+    test_macro_f1: number
+    test_weighted_f1: number
+    test_ordinal_mae: number
+    test_qwk: number
+    test_multiclass_log_loss: number
+    test_ece: number
+  }>
+  per_class_metrics: Phase2aM3PerClassRow[]
+  paired_vs_m4: {
+    mcnemar: { ref_correct_new_wrong: number; ref_wrong_new_correct: number; exact_binomial_p_value: number }
+    paired_bootstrap_diff_new_minus_ref: Record<string, { mean_diff: number; ci_95_low: number; ci_95_high: number }>
+  }
+  paired_vs_m6a: {
+    mcnemar: { ref_correct_new_wrong: number; ref_wrong_new_correct: number; exact_binomial_p_value: number }
+    paired_bootstrap_diff_new_minus_ref: Record<string, { mean_diff: number; ci_95_low: number; ci_95_high: number }>
+  }
+  subgroup_analysis: {
+    organic_cue_present: { n: number; exact_accuracy: number }
+    organic_cue_absent: { n: number; exact_accuracy: number }
+    origin_cue_present: { n: number; exact_accuracy: number }
+    origin_cue_absent: { n: number; exact_accuracy: number }
+  }
+  permutation_importance: Array<{ group: string; val_macro_f1_drop: number }>
+  timings_sec: { total_execution_sec: number }
+  peak_rss_mb: number
+}
+
+export type Phase2aE1PredictResult = {
+  model_name: string
+  input_policy: string
+  grade: string
+  confidence: number
+  tier: 'good' | 'mid' | 'bad'
+  tier_label: string
+  probabilities: Record<string, number>
+  parsed_ingredients: Array<{
+    rank: number
+    ingredient: string
+    position_weight: number
+  }>
+  leave_one_out: Array<{
+    rank: number
+    ingredient: string
+    position_weight: number
+    grade_if_removed: string
+    confidence_if_removed: number
+    grade_shift: number
+    prob_delta_current: number
+  }>
+}
+
+export type Phase2aE2M1SubsetMetrics = Omit<
+  Phase2aMetrics,
+  'never_predicted_grades' | 'confusion_matrix_7class_normalized'
+> & {
+  never_predicted_grades?: string[]
+  confusion_matrix_7class_normalized?: number[][]
+  bootstrap_95_ci?: Record<string, BootstrapCI>
+}
+
+export type Phase2aE2M1PairedSlice = {
+  n_rows: number
+  e2_m1_point: Record<string, number>
+  e1_m1_point: Record<string, number>
+  delta_e2_minus_e1: {
+    exact_accuracy_pp: number
+    adjacent_accuracy_pp: number
+    three_tier_accuracy_pp: number
+    macro_f1: number
+    ordinal_mae: number
+    qwk: number
+    multiclass_log_loss: number
+  }
+  mcnemar: {
+    e1_wrong_e2_correct: number
+    e1_correct_e2_wrong: number
+    exact_binomial_p_value: number
+  }
+}
+
+export type Phase2aE2M1Result = {
+  model_name: string
+  experiment_id: string
+  split_strategy: string
+  input_column: string
+  selected_config: {
+    C: number
+    solver: string
+    random_state: number
+    final_max_iter: number
+    final_n_iter: number
+    converged: boolean
+    word_vocab_size: number
+    char_vocab_size: number
+    combined_features: number
+  }
+  preprocessing_stats: Record<
+    'train' | 'validation' | 'test',
+    { n_rows: number; missing_na_count: number; total_empty_count: number; empty_pct: number; rows_with_non_ascii_accents: number }
+  >
+  hyperparameter_search: Array<{
+    C: number
+    val_exact_accuracy: number
+    val_adjacent_accuracy: number
+    val_three_tier_accuracy: number
+    val_macro_f1: number
+    val_mae: number
+    val_qwk: number
+    final_n_iter: number
+    final_max_iter: number
+    converged: boolean
+    training_time_sec: number
+  }>
+  val_word_vs_char_ablation: {
+    word_only: { vocab: number; val_exact_acc: number; val_macro_f1: number; val_qwk: number }
+    char_only: { vocab: number; val_exact_acc: number; val_macro_f1: number; val_qwk: number }
+    combined: { vocab: number; val_exact_acc: number; val_macro_f1: number; val_qwk: number }
+  }
+  full_test_metrics: Phase2aE2M1SubsetMetrics
+  test_name_unseen_metrics: Phase2aE2M1SubsetMetrics
+  test_name_seen_metrics: Phase2aE2M1SubsetMetrics
+  empty_name_metrics: {
+    n_rows: number
+    pct_of_test: number
+    exact_accuracy: number
+    adjacent_accuracy_pm1: number
+    three_tier_accuracy: number
+    true_grade_distribution: Record<string, number>
+    predicted_grade_distribution: Record<string, number>
+  }
+  e1_m1_paired_comparison: {
+    full_test: Phase2aE2M1PairedSlice
+    test_name_unseen: Phase2aE2M1PairedSlice
+    test_name_seen: Phase2aE2M1PairedSlice
+  }
+  organic_cue_analysis: {
+    prevalence: Record<'train' | 'validation' | 'test', { count: number; total: number; pct: number }>
+    test_organic_cue_present: { n: number; exact_accuracy: number; adjacent_accuracy_pm1: number; three_tier_accuracy: number; qwk: number }
+    test_organic_cue_absent: { n: number; exact_accuracy: number; adjacent_accuracy_pm1: number; three_tier_accuracy: number; qwk: number }
+  }
+  per_class_metrics: Phase2aM3PerClassRow[]
+  timings_sec: { inference_sec: number; total_execution_sec: number }
+  peak_rss_mb: number
 }

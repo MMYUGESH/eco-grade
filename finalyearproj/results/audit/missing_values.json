@@ -1,0 +1,527 @@
+{
+  "row_id": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "code": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "brands": {
+    "null_count": 0,
+    "empty_string_count": 312,
+    "literal_nan_or_unknown_count": 4
+  },
+  "brand_tokens": {
+    "null_count": 0,
+    "empty_string_count": 312,
+    "literal_nan_or_unknown_count": 4
+  },
+  "raw_row_idx": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "raw_line_no": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "legacy_split": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "legacy_split_row_idx": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "matching_candidate_count": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "matching_provenance_status": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "had_multi_candidate_tie_on_old_fields": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "matching_selection_rule": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "environmental_score_grade": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "grade_ordinal": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "product_name_raw": {
+    "null_count": 0,
+    "empty_string_count": 282,
+    "literal_nan_or_unknown_count": 0
+  },
+  "product_name_normalized": {
+    "null_count": 0,
+    "empty_string_count": 282,
+    "literal_nan_or_unknown_count": 0
+  },
+  "product_name_model_text": {
+    "null_count": 0,
+    "empty_string_count": 282,
+    "literal_nan_or_unknown_count": 0
+  },
+  "product_name_key": {
+    "null_count": 0,
+    "empty_string_count": 282,
+    "literal_nan_or_unknown_count": 0
+  },
+  "product_name_char_len": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "product_name_token_len": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "ingredients_raw": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "ingredients_normalized": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "ingredients_model_text": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "ingredients_key": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "ingredients_char_len": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "ingredients_token_len": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "packaging_raw": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 1
+  },
+  "packaging_normalized": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 1
+  },
+  "packaging_model_text": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 1
+  },
+  "packaging_key": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 1
+  },
+  "packaging_char_len": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "packaging_token_len": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "main_category_en": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "categories_en": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "energy-kcal_100g": {
+    "null_count": 0,
+    "empty_string_count": 240,
+    "literal_nan_or_unknown_count": 0
+  },
+  "proteins_100g": {
+    "null_count": 0,
+    "empty_string_count": 239,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fat_100g": {
+    "null_count": 0,
+    "empty_string_count": 239,
+    "literal_nan_or_unknown_count": 0
+  },
+  "saturated-fat_100g": {
+    "null_count": 0,
+    "empty_string_count": 283,
+    "literal_nan_or_unknown_count": 0
+  },
+  "carbohydrates_100g": {
+    "null_count": 0,
+    "empty_string_count": 253,
+    "literal_nan_or_unknown_count": 0
+  },
+  "sugars_100g": {
+    "null_count": 0,
+    "empty_string_count": 250,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fiber_100g": {
+    "null_count": 0,
+    "empty_string_count": 6965,
+    "literal_nan_or_unknown_count": 0
+  },
+  "salt_100g": {
+    "null_count": 0,
+    "empty_string_count": 239,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fruits-vegetables-legumes_100g": {
+    "null_count": 0,
+    "empty_string_count": 721,
+    "literal_nan_or_unknown_count": 0
+  },
+  "product_name_lang": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "product_name_lang_conf": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "product_name_lang_status": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "ingredients_lang": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "ingredients_lang_conf": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "ingredients_lang_status": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "energy-kcal_100g_raw": {
+    "null_count": 240,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "energy-kcal_100g_validated": {
+    "null_count": 272,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "energy-kcal_100g_invalid_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "energy-kcal_100g_suspicious_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "energy-kcal_100g_missing": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "proteins_100g_raw": {
+    "null_count": 239,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "proteins_100g_validated": {
+    "null_count": 240,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "proteins_100g_invalid_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "proteins_100g_suspicious_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "proteins_100g_missing": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fat_100g_raw": {
+    "null_count": 239,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fat_100g_validated": {
+    "null_count": 240,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fat_100g_invalid_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fat_100g_suspicious_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fat_100g_missing": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "saturated-fat_100g_raw": {
+    "null_count": 283,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "saturated-fat_100g_validated": {
+    "null_count": 283,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "saturated-fat_100g_invalid_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "saturated-fat_100g_suspicious_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "saturated-fat_100g_missing": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "carbohydrates_100g_raw": {
+    "null_count": 253,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "carbohydrates_100g_validated": {
+    "null_count": 262,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "carbohydrates_100g_invalid_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "carbohydrates_100g_suspicious_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "carbohydrates_100g_missing": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "sugars_100g_raw": {
+    "null_count": 250,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "sugars_100g_validated": {
+    "null_count": 256,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "sugars_100g_invalid_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "sugars_100g_suspicious_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "sugars_100g_missing": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fiber_100g_raw": {
+    "null_count": 6965,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fiber_100g_validated": {
+    "null_count": 6974,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fiber_100g_invalid_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fiber_100g_suspicious_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fiber_100g_missing": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "salt_100g_raw": {
+    "null_count": 239,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "salt_100g_validated": {
+    "null_count": 239,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "salt_100g_invalid_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "salt_100g_suspicious_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "salt_100g_missing": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fruits-vegetables-legumes_100g_raw": {
+    "null_count": 721,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fruits-vegetables-legumes_100g_validated": {
+    "null_count": 813,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fruits-vegetables-legumes_100g_invalid_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fruits-vegetables-legumes_100g_suspicious_flag": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "fruits-vegetables-legumes_100g_missing": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "nutrition_any_invalid": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "nutrition_any_suspicious": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "exact_dup_group_id": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "near_dup_group_id_085": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "near_dup_group_id_090": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "near_dup_group_id_095": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "ingredient_group_id": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "primary_group_id": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "split": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "brand_heldout_assignment": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  },
+  "category_heldout_assignment": {
+    "null_count": 0,
+    "empty_string_count": 0,
+    "literal_nan_or_unknown_count": 0
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "group": "Full-list LaBSE (768)",
+    "val_macro_f1_drop": 0.1143
+  },
+  {
+    "group": "Position-Weighted Pooling 1/i (768)",
+    "val_macro_f1_drop": 0.12223
+  },
+  {
+    "group": "M6b Enhancement (256)",
+    "val_macro_f1_drop": 0.26315
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "word_tfidf_params": {
+    "analyzer": "word",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 15000,
+    "min_df": 2,
+    "max_df": 1.0,
+    "sublinear_tf": true,
+    "strip_accents": null,
+    "lowercase": true,
+    "dtype": "float64"
+  },
+  "char_tfidf_params": {
+    "analyzer": "char_wb",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "max_features": 15000,
+    "min_df": 2,
+    "max_df": 1.0,
+    "sublinear_tf": true,
+    "strip_accents": null,
+    "lowercase": true,
+    "dtype": "float64"
+  },
+  "stats": {
+    "word_vocab_size": 15000,
+    "char_vocab_size": 15000,
+    "total_combined_features": 30000,
+    "shapes": {
+      "train": [
+        31850,
+        30000
+      ],
+      "validation": [
+        6826,
+        30000
+      ],
+      "test": [
+        6826,
+        30000
+      ]
+    },
+    "sparse_nnz": {
+      "train": 10662090,
+      "validation": 1443695,
+      "test": 1452748
+    },
+    "sparsity": {
+      "train": 0.9888413500784929,
+      "validation": 0.9929500195331575,
+      "test": 0.9929058111143666
+    },
+    "sparse_storage_bytes": {
+      "train": 128072484,
+      "validation": 17351648,
+      "test": 17460284
+    },
+    "timings_sec": {
+      "word_fit_train": 0.604,
+      "word_transform_val_test": 0.136,
+      "char_fit_train": 3.447,
+      "char_transform_val_test": 0.877,
+      "total_vectorization_sec": 5.063
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "total_rows": 45502,
+  "rows_with_any_invalid": 140,
+  "rows_with_any_suspicious": 369,
+  "cross_column_suspicious_counts": {
+    "sugars_gt_carbs_plus_tol": 14,
+    "sat_fat_gt_fat_plus_tol": 9,
+    "macro_sum_gt_105": 159,
+    "energy_inconsistency": 179
+  },
+  "per_column": {
+    "energy-kcal_100g": {
+      "bounds": {
+        "min": 0.0,
+        "max": 920.0,
+        "unit": "kcal/100g",
+        "justification": "Theoretical maximum is 900 kcal/100g (pure fat at 9 kcal/g under EU 1169/2011 Annex XIV), plus a ~2% rounding tolerance (920 kcal/100g)."
+      },
+      "original_missing_count": 240,
+      "non_numeric_non_empty_count": 0,
+      "invalid_count": 32,
+      "corrected_or_nullified_count": 32,
+      "suspicious_single_col_count": 0,
+      "retained_count": 45230,
+      "final_missing_count": 272,
+      "suspicious_total_count": 179
+    },
+    "proteins_100g": {
+      "bounds": {
+        "min": 0.0,
+        "max": 100.0,
+        "unit": "g/100g",
+        "justification": "Mass fraction per 100g cannot be negative or exceed 100g."
+      },
+      "original_missing_count": 239,
+      "non_numeric_non_empty_count": 0,
+      "invalid_count": 1,
+      "corrected_or_nullified_count": 1,
+      "suspicious_single_col_count": 0,
+      "retained_count": 45262,
+      "final_missing_count": 240,
+      "suspicious_total_count": 159
+    },
+    "fat_100g": {
+      "bounds": {
+        "min": 0.0,
+        "max": 100.0,
+        "unit": "g/100g",
+        "justification": "Mass fraction per 100g cannot be negative or exceed 100g."
+      },
+      "original_missing_count": 239,
+      "non_numeric_non_empty_count": 0,
+      "invalid_count": 1,
+      "corrected_or_nullified_count": 1,
+      "suspicious_single_col_count": 0,
+      "retained_count": 45262,
+      "final_missing_count": 240,
+      "suspicious_total_count": 168
+    },
+    "saturated-fat_100g": {
+      "bounds": {
+        "min": 0.0,
+        "max": 100.0,
+        "unit": "g/100g",
+        "justification": "Mass fraction per 100g cannot be negative or exceed 100g."
+      },
+      "original_missing_count": 283,
+      "non_numeric_non_empty_count": 0,
+      "invalid_count": 0,
+      "corrected_or_nullified_count": 0,
+      "suspicious_single_col_count": 0,
+      "retained_count": 45219,
+      "final_missing_count": 283,
+      "suspicious_total_count": 9
+    },
+    "carbohydrates_100g": {
+      "bounds": {
+        "min": 0.0,
+        "max": 100.0,
+        "unit": "g/100g",
+        "justification": "Mass fraction per 100g cannot be negative or exceed 100g."
+      },
+      "original_missing_count": 253,
+      "non_numeric_non_empty_count": 0,
+      "invalid_count": 9,
+      "corrected_or_nullified_count": 9,
+      "suspicious_single_col_count": 0,
+      "retained_count": 45240,
+      "final_missing_count": 262,
+      "suspicious_total_count": 173
+    },
+    "sugars_100g": {
+      "bounds": {
+        "min": 0.0,
+        "max": 100.0,
+        "unit": "g/100g",
+        "justification": "Mass fraction per 100g cannot be negative or exceed 100g."
+      },
+      "original_missing_count": 250,
+      "non_numeric_non_empty_count": 0,
+      "invalid_count": 6,
+      "corrected_or_nullified_count": 6,
+      "suspicious_single_col_count": 0,
+      "retained_count": 45246,
+      "final_missing_count": 256,
+      "suspicious_total_count": 14
+    },
+    "fiber_100g": {
+      "bounds": {
+        "min": 0.0,
+        "max": 100.0,
+        "unit": "g/100g",
+        "justification": "Mass fraction per 100g cannot be negative or exceed 100g."
+      },
+      "original_missing_count": 6965,
+      "non_numeric_non_empty_count": 0,
+      "invalid_count": 9,
+      "corrected_or_nullified_count": 9,
+      "suspicious_single_col_count": 0,
+      "retained_count": 38528,
+      "final_missing_count": 6974,
+      "suspicious_total_count": 159
+    },
+    "salt_100g": {
+      "bounds": {
+        "min": 0.0,
+        "max": 100.0,
+        "unit": "g/100g",
+        "justification": "Mass fraction cannot be negative or exceed 100g (pure salt = 100g/100g); >25g/100g flagged as suspicious unless pure condiment/bouillon."
+      },
+      "original_missing_count": 239,
+      "non_numeric_non_empty_count": 0,
+      "invalid_count": 0,
+      "corrected_or_nullified_count": 0,
+      "suspicious_single_col_count": 14,
+      "retained_count": 45263,
+      "final_missing_count": 239,
+      "suspicious_total_count": 14
+    },
+    "fruits-vegetables-legumes_100g": {
+      "bounds": {
+        "min": 0.0,
+        "max": 100.0,
+        "unit": "% (g/100g equivalent)",
+        "justification": "Ingredient percentage bounded by [0, 100]%."
+      },
+      "original_missing_count": 721,
+      "non_numeric_non_empty_count": 0,
+      "invalid_count": 92,
+      "corrected_or_nullified_count": 92,
+      "suspicious_single_col_count": 0,
+      "retained_count": 44689,
+      "final_missing_count": 813,
+      "suspicious_total_count": 0
+    }
+  }
+}

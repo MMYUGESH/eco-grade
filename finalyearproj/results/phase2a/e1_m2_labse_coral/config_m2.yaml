@@ -1,0 +1,44 @@
+experiment_id: E1_M2
+model_name: Ingredients-Only Frozen LaBSE + MLP (Dual CORAL + Softmax)
+split_strategy: A_conservative
+split_hashes:
+  train: 15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a
+  validation: 1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda
+  test: a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b
+input_feature: ingredients_normalized
+encoder:
+  model_id: sentence-transformers/LaBSE
+  pinned_revision: 836121a0533e5664b21c7aacc5d22951f2b8b25b
+  embedding_dim: 768
+  max_seq_length: 256
+  normalize_embeddings: true
+  frozen: true
+architecture:
+  trunk:
+  - 768
+  - 512
+  - 256
+  coral_head: shared linear weights + 6 monotonically ordered biases (b_0 >= ... >=
+    b_5)
+  softmax_head: 7-class linear logits
+  lambda_coral: 1.0
+training:
+  optimizer: Adam
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 256
+  max_epochs: 100
+  patience: 10
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+frozen_selected:
+  dropout: 0.2
+  w_coral: 0.1
+  w_softmax: 0.9
+  temperature: 1.237699
+  temperature_method: softmax(log(clip(w*p_coral + (1-w)*p_softmax, 1e-15, 1.0)) /
+    T)

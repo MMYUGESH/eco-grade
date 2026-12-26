@@ -1,0 +1,62 @@
+{
+  "fit_split": "train",
+  "n_fit_rows": 31850,
+  "train_row_ids_sha256": "414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd",
+  "validated_columns": [
+    "energy-kcal_100g_validated",
+    "proteins_100g_validated",
+    "fat_100g_validated",
+    "saturated-fat_100g_validated",
+    "carbohydrates_100g_validated",
+    "sugars_100g_validated",
+    "fiber_100g_validated",
+    "salt_100g_validated",
+    "fruits-vegetables-legumes_100g_validated"
+  ],
+  "missing_indicator_columns": [
+    "energy-kcal_100g_missing",
+    "proteins_100g_missing",
+    "fat_100g_missing",
+    "saturated-fat_100g_missing",
+    "carbohydrates_100g_missing",
+    "sugars_100g_missing",
+    "fiber_100g_missing",
+    "salt_100g_missing",
+    "fruits-vegetables-legumes_100g_missing"
+  ],
+  "medians": {
+    "energy-kcal_100g_validated": 270.0,
+    "proteins_100g_validated": 5.8,
+    "fat_100g_validated": 8.6,
+    "saturated-fat_100g_validated": 2.2,
+    "carbohydrates_100g_validated": 15.2,
+    "sugars_100g_validated": 5.1,
+    "fiber_100g_validated": 1.5,
+    "salt_100g_validated": 0.5,
+    "fruits-vegetables-legumes_100g_validated": 0.0
+  },
+  "means": {
+    "energy-kcal_100g_validated": 282.6977726291985,
+    "proteins_100g_validated": 7.469732841121616,
+    "fat_100g_validated": 14.786387054670348,
+    "saturated-fat_100g_validated": 5.9331452756636605,
+    "carbohydrates_100g_validated": 29.00024107825076,
+    "sugars_100g_validated": 14.773489711570079,
+    "fiber_100g_validated": 2.3411263892662566,
+    "salt_100g_validated": 0.910172891232844,
+    "fruits-vegetables-legumes_100g_validated": 18.336135953878166
+  },
+  "scales": {
+    "energy-kcal_100g_validated": 187.14490577794837,
+    "proteins_100g_validated": 7.354879690299086,
+    "fat_100g_validated": 17.126147123206493,
+    "saturated-fat_100g_validated": 8.426170462346063,
+    "carbohydrates_100g_validated": 27.78841030158941,
+    "sugars_100g_validated": 19.46117098767183,
+    "fiber_100g_validated": 3.239734793919663,
+    "salt_100g_validated": 1.8918171584578924,
+    "fruits-vegetables-legumes_100g_validated": 32.83124866710023
+  },
+  "target_used": false,
+  "fitted_at_utc": "2026-12-17T16:15:10.000598+00:00"
+}

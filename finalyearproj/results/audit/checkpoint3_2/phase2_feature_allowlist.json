@@ -1,0 +1,1182 @@
+[
+  {
+    "feature_name": "row_id",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "int64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "code",
+    "feature_group": "excluded_target_or_leakage",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "critical_forbidden",
+    "reason": "Product barcode identifier; grouping/provenance only"
+  },
+  {
+    "feature_name": "brands",
+    "feature_group": "excluded_target_or_leakage",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "critical_forbidden",
+    "reason": "Brand identifier; secondary grouping only"
+  },
+  {
+    "feature_name": "brand_tokens",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "raw_row_idx",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "int64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "raw_line_no",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "int64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "legacy_split",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "legacy_split_row_idx",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "int64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "matching_candidate_count",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "int64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "matching_provenance_status",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "had_multi_candidate_tie_on_old_fields",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "matching_selection_rule",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "environmental_score_grade",
+    "feature_group": "excluded_target_or_leakage",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "critical_forbidden",
+    "reason": "Target label; never allowed as predictive feature"
+  },
+  {
+    "feature_name": "grade_ordinal",
+    "feature_group": "excluded_target_or_leakage",
+    "data_type": "int64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "critical_forbidden",
+    "reason": "Ordinal target encoding; never allowed as predictive feature"
+  },
+  {
+    "feature_name": "product_name_raw",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "product_name_normalized",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "product_name_model_text",
+    "feature_group": "product_name",
+    "data_type": "object",
+    "permitted_experiment_ids": [
+      "E2",
+      "E3",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "product_name_key",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "product_name_char_len",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "int64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "product_name_token_len",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "int64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "ingredients_raw",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "ingredients_normalized",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "ingredients_model_text",
+    "feature_group": "ingredients",
+    "data_type": "object",
+    "permitted_experiment_ids": [
+      "E1",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "ingredients_key",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "ingredients_char_len",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "int64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "ingredients_token_len",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "int64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "packaging_raw",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "packaging_normalized",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "packaging_model_text",
+    "feature_group": "packaging",
+    "data_type": "object",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "medium_formula_proxy",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "packaging_key",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "packaging_char_len",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "int64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "packaging_token_len",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "int64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "main_category_en",
+    "feature_group": "category",
+    "data_type": "object",
+    "permitted_experiment_ids": [
+      "E5_metadata_regime_only"
+    ],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "medium_formula_proxy",
+    "reason": "Category drives official Agribalyse base score; allowed ONLY in Regime 2 (metadata-enabled), excluded from Regime 1 (strict)."
+  },
+  {
+    "feature_name": "categories_en",
+    "feature_group": "category",
+    "data_type": "object",
+    "permitted_experiment_ids": [
+      "E5_metadata_regime_only"
+    ],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "medium_formula_proxy",
+    "reason": "Category drives official Agribalyse base score; allowed ONLY in Regime 2 (metadata-enabled), excluded from Regime 1 (strict)."
+  },
+  {
+    "feature_name": "energy-kcal_100g",
+    "feature_group": "raw_source_nutrition",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "unvalidated_raw",
+    "reason": "Unvalidated raw string nutrition column; use `<col>_validated` + `<col>_missing` instead."
+  },
+  {
+    "feature_name": "proteins_100g",
+    "feature_group": "raw_source_nutrition",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "unvalidated_raw",
+    "reason": "Unvalidated raw string nutrition column; use `<col>_validated` + `<col>_missing` instead."
+  },
+  {
+    "feature_name": "fat_100g",
+    "feature_group": "raw_source_nutrition",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "unvalidated_raw",
+    "reason": "Unvalidated raw string nutrition column; use `<col>_validated` + `<col>_missing` instead."
+  },
+  {
+    "feature_name": "saturated-fat_100g",
+    "feature_group": "raw_source_nutrition",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "unvalidated_raw",
+    "reason": "Unvalidated raw string nutrition column; use `<col>_validated` + `<col>_missing` instead."
+  },
+  {
+    "feature_name": "carbohydrates_100g",
+    "feature_group": "raw_source_nutrition",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "unvalidated_raw",
+    "reason": "Unvalidated raw string nutrition column; use `<col>_validated` + `<col>_missing` instead."
+  },
+  {
+    "feature_name": "sugars_100g",
+    "feature_group": "raw_source_nutrition",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "unvalidated_raw",
+    "reason": "Unvalidated raw string nutrition column; use `<col>_validated` + `<col>_missing` instead."
+  },
+  {
+    "feature_name": "fiber_100g",
+    "feature_group": "raw_source_nutrition",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "unvalidated_raw",
+    "reason": "Unvalidated raw string nutrition column; use `<col>_validated` + `<col>_missing` instead."
+  },
+  {
+    "feature_name": "salt_100g",
+    "feature_group": "raw_source_nutrition",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "unvalidated_raw",
+    "reason": "Unvalidated raw string nutrition column; use `<col>_validated` + `<col>_missing` instead."
+  },
+  {
+    "feature_name": "fruits-vegetables-legumes_100g",
+    "feature_group": "raw_source_nutrition",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "unvalidated_raw",
+    "reason": "Unvalidated raw string nutrition column; use `<col>_validated` + `<col>_missing` instead."
+  },
+  {
+    "feature_name": "product_name_lang",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "product_name_lang_conf",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "float64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "product_name_lang_status",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "ingredients_lang",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "ingredients_lang_conf",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "float64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "ingredients_lang_status",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "energy-kcal_100g_raw",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "float64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "energy-kcal_100g_validated",
+    "feature_group": "nutrition",
+    "data_type": "float64",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "energy-kcal_100g_invalid_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "energy-kcal_100g_suspicious_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "energy-kcal_100g_missing",
+    "feature_group": "nutrition",
+    "data_type": "bool",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "proteins_100g_raw",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "float64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "proteins_100g_validated",
+    "feature_group": "nutrition",
+    "data_type": "float64",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "proteins_100g_invalid_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "proteins_100g_suspicious_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "proteins_100g_missing",
+    "feature_group": "nutrition",
+    "data_type": "bool",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "fat_100g_raw",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "float64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "fat_100g_validated",
+    "feature_group": "nutrition",
+    "data_type": "float64",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "fat_100g_invalid_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "fat_100g_suspicious_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "fat_100g_missing",
+    "feature_group": "nutrition",
+    "data_type": "bool",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "saturated-fat_100g_raw",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "float64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "saturated-fat_100g_validated",
+    "feature_group": "nutrition",
+    "data_type": "float64",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "saturated-fat_100g_invalid_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "saturated-fat_100g_suspicious_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "saturated-fat_100g_missing",
+    "feature_group": "nutrition",
+    "data_type": "bool",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "carbohydrates_100g_raw",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "float64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "carbohydrates_100g_validated",
+    "feature_group": "nutrition",
+    "data_type": "float64",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "carbohydrates_100g_invalid_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "carbohydrates_100g_suspicious_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "carbohydrates_100g_missing",
+    "feature_group": "nutrition",
+    "data_type": "bool",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "sugars_100g_raw",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "float64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "sugars_100g_validated",
+    "feature_group": "nutrition",
+    "data_type": "float64",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "sugars_100g_invalid_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "sugars_100g_suspicious_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "sugars_100g_missing",
+    "feature_group": "nutrition",
+    "data_type": "bool",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "fiber_100g_raw",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "float64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "fiber_100g_validated",
+    "feature_group": "nutrition",
+    "data_type": "float64",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "fiber_100g_invalid_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "fiber_100g_suspicious_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "fiber_100g_missing",
+    "feature_group": "nutrition",
+    "data_type": "bool",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "salt_100g_raw",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "float64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "salt_100g_validated",
+    "feature_group": "nutrition",
+    "data_type": "float64",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "salt_100g_invalid_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "salt_100g_suspicious_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "salt_100g_missing",
+    "feature_group": "nutrition",
+    "data_type": "bool",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "fruits-vegetables-legumes_100g_raw",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "float64",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "fruits-vegetables-legumes_100g_validated",
+    "feature_group": "nutrition",
+    "data_type": "float64",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "fruits-vegetables-legumes_100g_invalid_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "fruits-vegetables-legumes_100g_suspicious_flag",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "fruits-vegetables-legumes_100g_missing",
+    "feature_group": "nutrition",
+    "data_type": "bool",
+    "permitted_experiment_ids": [
+      "E4",
+      "E5"
+    ],
+    "strict_regime_eligible": true,
+    "metadata_regime_eligible": true,
+    "leakage_risk": "low",
+    "reason": "Approved strict composition/text feature."
+  },
+  {
+    "feature_name": "nutrition_any_invalid",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "nutrition_any_suspicious",
+    "feature_group": "derived_audit_or_raw",
+    "data_type": "bool",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "audit_only_or_redundant",
+    "reason": "Raw unvalidated value, quality flag, language diagnostic, length, or grouping key; reporting/audit only."
+  },
+  {
+    "feature_name": "exact_dup_group_id",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "near_dup_group_id_085",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "near_dup_group_id_090",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "near_dup_group_id_095",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "ingredient_group_id",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "primary_group_id",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "split",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "brand_heldout_assignment",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "category_heldout_assignment",
+    "feature_group": "identifier_or_grouping",
+    "data_type": "object",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "high_identifier_or_split_leak",
+    "reason": "Identifier, provenance metadata, or split/duplicate group ID; never a predictive feature."
+  },
+  {
+    "feature_name": "labels_en",
+    "feature_group": "excluded_target_or_leakage",
+    "data_type": "provenance_only",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "critical_forbidden",
+    "reason": "Contains explicit Eco-Score/Planet-Score/Nutri-Score strings and Eco-Score bonus certifications"
+  },
+  {
+    "feature_name": "origins_en",
+    "feature_group": "excluded_target_or_leakage",
+    "data_type": "provenance_only",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "critical_forbidden",
+    "reason": "Origin-related Eco-Score formula proxy"
+  },
+  {
+    "feature_name": "manufacturing_places",
+    "feature_group": "excluded_target_or_leakage",
+    "data_type": "provenance_only",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "critical_forbidden",
+    "reason": "Origin-related Eco-Score formula proxy"
+  },
+  {
+    "feature_name": "nova_group",
+    "feature_group": "excluded_target_or_leakage",
+    "data_type": "provenance_only",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "critical_forbidden",
+    "reason": "Excluded auxiliary processing score for initial experiments"
+  },
+  {
+    "feature_name": "nutriscore_grade",
+    "feature_group": "excluded_target_or_leakage",
+    "data_type": "provenance_only",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "critical_forbidden",
+    "reason": "Excluded auxiliary nutritional grade"
+  },
+  {
+    "feature_name": "environmental_score_score",
+    "feature_group": "excluded_target_or_leakage",
+    "data_type": "provenance_only",
+    "permitted_experiment_ids": [],
+    "strict_regime_eligible": false,
+    "metadata_regime_eligible": false,
+    "leakage_risk": "critical_forbidden",
+    "reason": "Direct numeric target leakage"
+  }
+]

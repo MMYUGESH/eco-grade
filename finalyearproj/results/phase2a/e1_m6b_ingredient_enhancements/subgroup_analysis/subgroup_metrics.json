@@ -1,0 +1,54 @@
+{
+  "organic_cue_present": {
+    "n": 468,
+    "exact_accuracy": 0.655982905982906,
+    "adjacent_accuracy_pm1": 0.9316239316239316,
+    "three_tier_accuracy": 0.8760683760683761,
+    "macro_f1": 0.408310091199985,
+    "ordinal_mae": 0.4465811965811966
+  },
+  "organic_cue_absent": {
+    "n": 6358,
+    "exact_accuracy": 0.5358603334381881,
+    "adjacent_accuracy_pm1": 0.8938345391632588,
+    "three_tier_accuracy": 0.7963195973576597,
+    "macro_f1": 0.5467432645033139,
+    "ordinal_mae": 0.6038062283737025
+  },
+  "origin_cue_present": {
+    "n": 701,
+    "exact_accuracy": 0.6718972895863052,
+    "adjacent_accuracy_pm1": 0.9457917261055635,
+    "three_tier_accuracy": 0.8145506419400856,
+    "macro_f1": 0.5945713703668952,
+    "ordinal_mae": 0.4051355206847361
+  },
+  "origin_cue_absent": {
+    "n": 6125,
+    "exact_accuracy": 0.529469387755102,
+    "adjacent_accuracy_pm1": 0.8907755102040816,
+    "three_tier_accuracy": 0.8003265306122449,
+    "macro_f1": 0.5414165363365422,
+    "ordinal_mae": 0.6145306122448979
+  },
+  "prevalence": {
+    "train": {
+      "organic_cue_count": 3361,
+      "organic_cue_pct": 10.55,
+      "origin_cue_count": 3193,
+      "origin_cue_pct": 10.03
+    },
+    "validation": {
+      "organic_cue_count": 565,
+      "organic_cue_pct": 8.28,
+      "origin_cue_count": 683,
+      "origin_cue_pct": 10.01
+    },
+    "test": {
+      "organic_cue_count": 468,
+      "organic_cue_pct": 6.86,
+      "origin_cue_count": 701,
+      "origin_cue_pct": 10.27
+    }
+  }
+}

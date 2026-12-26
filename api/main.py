@@ -1467,3 +1467,851 @@ def stats_product_name_comparison_v3() -> dict:
         )
     with open(path) as f:
         return json.load(f)
+
+
+@app.get("/phase2a/e1-m1")
+def phase2a_e1_m1() -> dict:
+    import csv
+
+    base = ROOT / "finalyearproj" / "results" / "phase2a" / "e1_m1_ingredients"
+    if not base.exists():
+        raise HTTPException(status_code=404, detail="M1 results not found under finalyearproj/results/phase2a/e1_m1_ingredients")
+
+    with open(base / "metrics" / "m1_validation_metrics.json") as f:
+        val_metrics = json.load(f)
+    with open(base / "metrics" / "m1_test_metrics.json") as f:
+        test_metrics = json.load(f)
+    with open(base / "training_log.json") as f:
+        training_log = json.load(f)
+
+    with open(base / "hyperparameter_search" / "m1_validation_results.csv") as f:
+        hp_rows = []
+        for r in csv.DictReader(f):
+            hp_rows.append({
+                "C": float(r["C"]),
+                "class_weight": r["class_weight"],
+                "val_exact_accuracy": float(r["val_exact_accuracy"]),
+                "val_adjacent_accuracy": float(r["val_adjacent_accuracy"]),
+                "val_three_tier_accuracy": float(r["val_three_tier_accuracy"]),
+                "val_macro_precision": float(r["val_macro_precision"]),
+                "val_macro_recall": float(r["val_macro_recall"]),
+                "val_macro_f1": float(r["val_macro_f1"]),
+                "val_mae": float(r["val_mae"]),
+                "val_qwk": float(r["val_qwk"]),
+                "val_log_loss": float(r["val_log_loss"]),
+                "val_brier_score": float(r["val_brier_score"]),
+                "val_ece": float(r["val_ece"]),
+                "n_iter_": int(r["n_iter_"]),
+                "converged": r["converged"].strip().lower() == "true",
+                "has_convergence_warning": r["has_convergence_warning"].strip().lower() == "true",
+                "training_time_sec": float(r["training_time_sec"]),
+            })
+
+    with open(base / "per_class_metrics.csv") as f:
+        per_class_rows = []
+        for r in csv.DictReader(f):
+            per_class_rows.append({
+                "grade": r["grade"],
+                "display": r["display"],
+                "ordinal": int(r["ordinal"]),
+                "val_precision": float(r["val_precision"]),
+                "val_recall": float(r["val_recall"]),
+                "val_f1": float(r["val_f1"]),
+                "val_support": int(r["val_support"]),
+                "test_precision": float(r["test_precision"]),
+                "test_recall": float(r["test_recall"]),
+                "test_f1": float(r["test_f1"]),
+                "test_support": int(r["test_support"]),
+                "test_predicted_count": int(r["test_predicted_count"]),
+            })
+
+    return {
+        "model_name": "M1 — Ingredients-Only TF-IDF + Multinomial Logistic Regression",
+        "experiment_id": "E1 / Model 1",
+        "split_strategy": "Strategy A (A_conservative)",
+        "validation_metrics": val_metrics,
+        "test_metrics": test_metrics,
+        "hyperparameter_search": hp_rows,
+        "per_class_metrics": per_class_rows,
+        "training_log": training_log,
+    }
+
+
+def _compact_seed0(s0: dict) -> dict:
+    return {k: v for k, v in s0.items() if k != "calibration_spec"}
+
+
+@app.get("/phase2a/e1-m2")
+def phase2a_e1_m2() -> dict:
+    import csv
+
+    base = ROOT / "finalyearproj" / "results" / "phase2a" / "e1_m2_labse_coral"
+    if not base.exists():
+        raise HTTPException(status_code=404, detail="M2 results not found under finalyearproj/results/phase2a/e1_m2_labse_coral")
+
+    with open(base / "metrics" / "m2_validation_metrics.json") as f:
+        val_raw = json.load(f)
+    with open(base / "metrics" / "m2_test_metrics.json") as f:
+        test_raw = json.load(f)
+    with open(base / "training_log.json") as f:
+        training_log = json.load(f)
+
+    with open(base / "hyperparameter_search" / "m2_validation_results.csv") as f:
+        dropout_rows = [
+            {
+                "dropout": float(r["dropout"]),
+                "best_epoch": int(r["best_epoch"]),
+                "best_val_loss": float(r["best_val_loss"]),
+                "val_coral_macro_f1": float(r["val_coral_macro_f1"]),
+                "val_coral_mae": float(r["val_coral_mae"]),
+                "val_softmax_macro_f1": float(r["val_softmax_macro_f1"]),
+                "val_softmax_mae": float(r["val_softmax_mae"]),
+                "selected_w_coral": float(r["selected_w_coral"]),
+                "selected_temperature": float(r["selected_temperature"]),
+                "val_blend_macro_f1": float(r["val_blend_macro_f1"]),
+                "val_blend_mae": float(r["val_blend_mae"]),
+                "val_blend_log_loss": float(r["val_blend_log_loss"]),
+                "val_blend_exact_acc": float(r["val_blend_exact_acc"]),
+                "training_duration_sec": float(r["training_duration_sec"]),
+            }
+            for r in csv.DictReader(f)
+        ]
+
+    with open(base / "hyperparameter_search" / "m2_blend_search.csv") as f:
+        blend_rows = [
+            {
+                "dropout": float(r["dropout"]),
+                "w_coral": float(r["w_coral"]),
+                "w_softmax": float(r["w_softmax"]),
+                "temperature": float(r["temperature"]),
+                "val_exact_accuracy": float(r["val_exact_accuracy"]),
+                "val_adjacent_accuracy": float(r["val_adjacent_accuracy"]),
+                "val_three_tier_accuracy": float(r["val_three_tier_accuracy"]),
+                "val_macro_f1": float(r["val_macro_f1"]),
+                "val_mae": float(r["val_mae"]),
+                "val_qwk": float(r["val_qwk"]),
+                "val_log_loss": float(r["val_log_loss"]),
+                "val_brier_score": float(r["val_brier_score"]),
+                "val_ece": float(r["val_ece"]),
+            }
+            for r in csv.DictReader(f)
+        ]
+
+    with open(base / "per_class_metrics.csv") as f:
+        per_class_rows = [
+            {
+                "variant": r["variant"],
+                "grade": r["grade"],
+                "display": r["display"],
+                "ordinal": int(r["ordinal"]),
+                "test_seed0_precision": float(r["test_seed0_precision"]),
+                "test_seed0_recall": float(r["test_seed0_recall"]),
+                "test_seed0_f1": float(r["test_seed0_f1"]),
+                "test_5seed_f1_mean": float(r["test_5seed_f1_mean"]),
+                "test_5seed_f1_std": float(r["test_5seed_f1_std"]),
+                "support": int(r["support"]),
+                "seed0_predicted_count": int(r["seed0_predicted_count"]),
+            }
+            for r in csv.DictReader(f)
+        ]
+
+    per_seed_test = test_raw["blend"]["per_seed"]
+    five_seed_runs = []
+    for run in training_log.get("five_seed_runs", []):
+        s_key = str(run["seed"])
+        sd = per_seed_test.get(s_key, {})
+        five_seed_runs.append({
+            **run,
+            "test_blend_acc": float(sd.get("exact_accuracy", 0.0)),
+            "test_blend_macro_f1": float(sd.get("macro_f1", 0.0)),
+        })
+
+    return {
+        "model_name": "M2 — Ingredients-Only Frozen LaBSE + MLP (Dual CORAL + Softmax)",
+        "experiment_id": "E1 / Model 2",
+        "split_strategy": "Strategy A (A_conservative)",
+        "architecture": "768-d Frozen LaBSE (ingredients_normalized, max_seq_length=256) → MLP (768 → 512 → 256, ReLU, Dropout 0.2) → Dual CORAL (w=0.1) + 7-class Softmax (w=0.9), T=1.2377",
+        "selected_config": training_log.get("dropout_selection", {}),
+        "validation_summary": {
+            "coral": val_raw["coral"]["five_seed_summary"],
+            "softmax": val_raw["softmax"]["five_seed_summary"],
+            "blend": val_raw["blend"]["five_seed_summary"],
+            "blend_seed0": _compact_seed0(val_raw["blend"]["seed_0_full"]),
+        },
+        "test_summary": {
+            "coral": test_raw["coral"]["five_seed_summary"],
+            "softmax": test_raw["softmax"]["five_seed_summary"],
+            "blend": test_raw["blend"]["five_seed_summary"],
+            "blend_seed0": _compact_seed0(test_raw["blend"]["seed_0_full"]),
+        },
+        "dropout_selection": dropout_rows,
+        "blend_search": blend_rows,
+        "per_class_metrics": per_class_rows,
+        "five_seed_runs": five_seed_runs,
+        "embedding_manifests": training_log.get("embedding_manifests", {}),
+    }
+
+
+@app.get("/phase2a/e1-m3")
+def phase2a_e1_m3() -> dict:
+    import csv
+
+    base = ROOT / "finalyearproj" / "results" / "phase2a" / "e1_xgboost_baseline"
+    if not base.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="XGBoostBaseline (M3) results not found under finalyearproj/results/phase2a/e1_xgboost_baseline",
+        )
+
+    with open(base / "metrics" / "xgb_validation_metrics.json") as f:
+        val_raw = json.load(f)
+    with open(base / "metrics" / "xgb_test_metrics.json") as f:
+        test_raw = json.load(f)
+    with open(base / "training_log.json") as f:
+        training_log = json.load(f)
+
+    with open(base / "metrics" / "xgb_seed_summary.csv") as f:
+        five_seed_runs = [
+            {
+                "seed": int(r["seed"]),
+                "n_estimators": int(r["n_estimators"]),
+                "fit_sec": float(r["fit_sec"]),
+                "val_inf_sec": float(r["val_inf_sec"]),
+                "test_inf_sec": float(r["test_inf_sec"]),
+                "val_exact_accuracy": float(r["val_exact_accuracy"]),
+                "val_macro_f1": float(r["val_macro_f1"]),
+                "test_exact_accuracy": float(r["test_exact_accuracy"]),
+                "test_adjacent_accuracy_pm1": float(r["test_adjacent_accuracy_pm1"]),
+                "test_three_tier_accuracy": float(r["test_three_tier_accuracy"]),
+                "test_macro_f1": float(r["test_macro_f1"]),
+                "test_ordinal_mae": float(r["test_ordinal_mae"]),
+                "test_qwk": float(r["test_qwk"]),
+                "test_multiclass_log_loss": float(r["test_multiclass_log_loss"]),
+                "test_ece": float(r["test_ece"]),
+            }
+            for r in csv.DictReader(f)
+        ]
+
+    with open(base / "per_class_metrics.csv") as f:
+        per_class_rows = [
+            {
+                "grade": r["grade"],
+                "display": r["display"],
+                "ordinal": int(r["ordinal"]),
+                "precision": float(r["precision"]),
+                "recall": float(r["recall"]),
+                "f1": float(r["f1"]),
+                "support": int(r["support"]),
+                "predicted_count": int(r["predicted_count"]),
+            }
+            for r in csv.DictReader(f)
+        ]
+
+    with open(base / "top30_gain_features.csv") as f:
+        top30_features = [
+            {
+                "rank": int(r["rank"]),
+                "feature_index": int(r["feature_index"]),
+                "feature_text": r["feature_text"],
+                "feature_type": r["feature_type"],
+                "gain_importance": float(r["gain_importance"]),
+            }
+            for r in csv.DictReader(f)
+        ]
+
+    s0_test = dict(test_raw["seed_0_full"])
+    s0_test["bootstrap_95_ci"] = test_raw["bootstrap_95_cis_seed_0"]
+
+    return {
+        "model_name": "M3 — XGBoostBaseline (Ingredients-Only TF-IDF + Multiclass XGBoost)",
+        "experiment_id": "E1 / Model 3 (XGBoostBaseline)",
+        "split_strategy": "Strategy A (A_conservative)",
+        "architecture": "15,000 word (1,2) + 15,000 char_wb (3,5) TF-IDF (30,000 sparse) → XGBClassifier (multi:softprob, max_depth=6, lr=0.08, subsample=0.85, colsample_bytree=0.75, reg_lambda=1.0, min_child_weight=3, hist, n_estimators=200 from Seed-0 early stop)",
+        "xgboost_version": training_log.get("environment", {}).get("xgboost", "2.1.4"),
+        "seed0_selection": training_log.get("seed0_selection", {}),
+        "vectorization": training_log.get("vectorization", {}),
+        "timings_sec": training_log.get("timings_sec", {}),
+        "peak_rss_mb": training_log.get("peak_rss_mb", 0.0),
+        "validation_seed0": val_raw["seed_0_early_stop"],
+        "five_seed_summary": test_raw["five_seed_summary"],
+        "seed0_test": s0_test,
+        "five_seed_runs": five_seed_runs,
+        "per_class_metrics": per_class_rows,
+        "top30_gain_features": top30_features,
+    }
+
+
+@app.get("/phase2a/e1-m3b")
+def phase2a_e1_m3b() -> dict:
+    import csv
+
+    base = ROOT / "finalyearproj" / "results" / "phase2a" / "e1_m3b_ordinal_xgboost"
+    if not base.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="M3b Ordinal XGBoost results not found under finalyearproj/results/phase2a/e1_m3b_ordinal_xgboost",
+        )
+
+    with open(base / "metrics" / "m3b_validation_metrics.json") as f:
+        val_raw = json.load(f)
+    with open(base / "metrics" / "m3b_test_metrics.json") as f:
+        test_raw = json.load(f)
+    with open(base / "training_log.json") as f:
+        training_log = json.load(f)
+
+    with open(base / "metrics" / "m3b_seed_summary.csv") as f:
+        five_seed_runs = [
+            {
+                "seed": int(r["seed"]),
+                "fit_sec": float(r["fit_sec"]),
+                "val_inf_sec": float(r["val_inf_sec"]),
+                "test_inf_sec": float(r["test_inf_sec"]),
+                "val_violation_pct": float(r["val_violation_pct"]),
+                "test_violation_pct": float(r["test_violation_pct"]),
+                "val_exact_accuracy": float(r["val_exact_accuracy"]),
+                "val_macro_f1": float(r["val_macro_f1"]),
+                "test_exact_accuracy": float(r["test_exact_accuracy"]),
+                "test_adjacent_accuracy_pm1": float(r["test_adjacent_accuracy_pm1"]),
+                "test_three_tier_accuracy": float(r["test_three_tier_accuracy"]),
+                "test_macro_f1": float(r["test_macro_f1"]),
+                "test_ordinal_mae": float(r["test_ordinal_mae"]),
+                "test_qwk": float(r["test_qwk"]),
+                "test_multiclass_log_loss": float(r["test_multiclass_log_loss"]),
+                "test_ece": float(r["test_ece"]),
+            }
+            for r in csv.DictReader(f)
+        ]
+
+    with open(base / "metrics" / "m3b_seed0_threshold_test_metrics.csv") as f:
+        threshold_test = [
+            {
+                "threshold": int(r["threshold"]),
+                "name": r["name"],
+                "positive_support": int(r["positive_support"]),
+                "negative_support": int(r["negative_support"]),
+                "positive_rate": float(r["positive_rate"]),
+                "accuracy": float(r["accuracy"]),
+                "precision": float(r["precision"]),
+                "recall": float(r["recall"]),
+                "f1": float(r["f1"]),
+                "roc_auc": float(r["roc_auc"]),
+                "binary_log_loss": float(r["binary_log_loss"]),
+            }
+            for r in csv.DictReader(f)
+        ]
+
+    with open(base / "per_class_metrics.csv") as f:
+        per_class_rows = [
+            {
+                "grade": r["grade"],
+                "display": r["display"],
+                "ordinal": int(r["ordinal"]),
+                "precision": float(r["precision"]),
+                "recall": float(r["recall"]),
+                "f1": float(r["f1"]),
+                "support": int(r["support"]),
+                "predicted_count": int(r["predicted_count"]),
+            }
+            for r in csv.DictReader(f)
+        ]
+
+    s0_test = dict(test_raw["seed_0_full"])
+    s0_test["bootstrap_95_ci"] = test_raw["bootstrap_95_cis_seed_0"]
+
+    return {
+        "model_name": "M3b — Ingredients-Only TF-IDF + Ordinal XGBoost (6 Cumulative Binary Thresholds)",
+        "experiment_id": "E1 / Model M3b (Ordinal XGBoost)",
+        "split_strategy": "Strategy A (A_conservative)",
+        "architecture": "15,000 word (1,2) + 15,000 char_wb (3,5) TF-IDF (30,000 sparse) → 6 binary XGBClassifier (binary:logistic, max_depth=6, lr=0.08, n_estimators=200) + row-wise non-increasing PAVA monotonicity projection",
+        "xgboost_version": training_log.get("environment", {}).get("xgboost", "2.1.4"),
+        "best_n_estimators_by_threshold": training_log.get("seed0_selection", {}).get("best_n_estimators_by_threshold", [200] * 6),
+        "timings_sec": training_log.get("timings_sec", {}),
+        "peak_rss_mb": training_log.get("peak_rss_mb", 0.0),
+        "validation_seed0": val_raw["seed_0_early_stop"],
+        "seed0_monotonicity": test_raw["seed_0_monotonicity"],
+        "five_seed_summary": test_raw["five_seed_summary"],
+        "seed0_test": s0_test,
+        "five_seed_runs": five_seed_runs,
+        "threshold_test_metrics": threshold_test,
+        "per_class_metrics": per_class_rows,
+    }
+
+
+@app.get("/phase2a/e1-m4")
+def phase2a_e1_m4() -> dict:
+    import csv
+
+    base = ROOT / "finalyearproj" / "results" / "phase2a" / "e1_m4_labse_softmax"
+    if not base.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="M4 results not found under finalyearproj/results/phase2a/e1_m4_labse_softmax",
+        )
+
+    with open(base / "metrics" / "m4_validation_metrics.json") as f:
+        val_raw = json.load(f)
+    with open(base / "metrics" / "m4_test_metrics.json") as f:
+        test_raw = json.load(f)
+    with open(base / "training_log.json") as f:
+        training_log = json.load(f)
+
+    with open(base / "metrics" / "m4_seed_summary.csv") as f:
+        five_seed_runs = [
+            {
+                "seed": int(r["seed"]),
+                "dropout": float(r["dropout"]),
+                "best_epoch": int(r["best_epoch"]),
+                "stopped_epoch": int(r["stopped_epoch"]),
+                "best_val_loss": float(r["best_val_loss"]),
+                "training_duration_sec": float(r["training_duration_sec"]),
+                "test_exact_accuracy": float(r["test_exact_accuracy"]),
+                "test_adjacent_accuracy_pm1": float(r["test_adjacent_accuracy_pm1"]),
+                "test_three_tier_accuracy": float(r["test_three_tier_accuracy"]),
+                "test_macro_f1": float(r["test_macro_f1"]),
+                "test_ordinal_mae": float(r["test_ordinal_mae"]),
+                "test_qwk": float(r["test_qwk"]),
+                "test_multiclass_log_loss": float(r["test_multiclass_log_loss"]),
+                "test_ece": float(r["test_ece"]),
+            }
+            for r in csv.DictReader(f)
+        ]
+
+    with open(base / "per_class_metrics.csv") as f:
+        per_class_rows = [
+            {
+                "grade": r["grade"],
+                "display": r["display"],
+                "ordinal": int(r["ordinal"]),
+                "precision": float(r["precision"]),
+                "recall": float(r["recall"]),
+                "f1": float(r["f1"]),
+                "support": int(r["support"]),
+                "predicted_count": int(r["predicted_count"]),
+            }
+            for r in csv.DictReader(f)
+        ]
+
+    s0_test = dict(test_raw["seed_0_full"])
+    s0_test["bootstrap_95_ci"] = test_raw["bootstrap_95_cis_seed_0"]
+
+    return {
+        "model_name": "M4 — Ingredients-Only Frozen LaBSE + MLP (Softmax-Only)",
+        "experiment_id": "E1 / Model 4 (LaBSE Softmax-Only)",
+        "split_strategy": "Strategy A (A_conservative)",
+        "architecture": "768-d Frozen LaBSE (ingredients_normalized, max_seq_length=256) → MLP (768 → 512 → 256, ReLU, Dropout 0.4) → 7-class Softmax (CrossEntropyLoss only)",
+        "selected_dropout": training_log.get("dropout_selection", {}).get("selected_dropout", 0.4),
+        "timings_sec": training_log.get("timings_sec", {}),
+        "peak_rss_mb": training_log.get("peak_rss_mb", 0.0),
+        "validation_seed0": val_raw["seed_0_full"],
+        "five_seed_summary": test_raw["five_seed_summary"],
+        "seed0_test": s0_test,
+        "five_seed_runs": five_seed_runs,
+        "per_class_metrics": per_class_rows,
+    }
+
+
+@app.get("/phase2a/e1-m5")
+def phase2a_e1_m5() -> dict:
+    import csv
+
+    base = ROOT / "finalyearproj" / "results" / "phase2a" / "e1_m5_multilingual_mpnet"
+    if not base.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="M5 results not found under finalyearproj/results/phase2a/e1_m5_multilingual_mpnet",
+        )
+
+    try:
+        with open(base / "metrics" / "m5_validation_metrics.json") as f:
+            val_raw = json.load(f)
+        with open(base / "metrics" / "m5_test_metrics.json") as f:
+            test_raw = json.load(f)
+        with open(base / "training_log.json") as f:
+            training_log = json.load(f)
+
+        with open(base / "metrics" / "m5_seed_summary.csv") as f:
+            five_seed_runs = [
+                {
+                    "seed": int(r["seed"]),
+                    "dropout": float(r["dropout"]),
+                    "best_epoch": int(r["best_epoch"]),
+                    "stopped_epoch": int(r["stopped_epoch"]),
+                    "best_val_loss": float(r["best_val_loss"]),
+                    "training_duration_sec": float(r["training_duration_sec"]),
+                    "test_exact_accuracy": float(r["test_exact_accuracy"]),
+                    "test_adjacent_accuracy_pm1": float(r["test_adjacent_accuracy_pm1"]),
+                    "test_three_tier_accuracy": float(r["test_three_tier_accuracy"]),
+                    "test_macro_f1": float(r["test_macro_f1"]),
+                    "test_ordinal_mae": float(r["test_ordinal_mae"]),
+                    "test_qwk": float(r["test_qwk"]),
+                    "test_multiclass_log_loss": float(r["test_multiclass_log_loss"]),
+                    "test_ece": float(r["test_ece"]),
+                }
+                for r in csv.DictReader(f)
+            ]
+
+        with open(base / "per_class_metrics.csv") as f:
+            per_class_rows = [
+                {
+                    "grade": r["grade"],
+                    "display": r["display"],
+                    "ordinal": int(r["ordinal"]),
+                    "precision": float(r["precision"]),
+                    "recall": float(r["recall"]),
+                    "f1": float(r["f1"]),
+                    "support": int(r["support"]),
+                    "predicted_count": int(r["predicted_count"]),
+                }
+                for r in csv.DictReader(f)
+            ]
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=f"Missing M5 artifact: {exc.filename}") from exc
+    except (json.JSONDecodeError, KeyError, ValueError) as exc:
+        raise HTTPException(status_code=500, detail=f"Malformed M5 metrics artifact: {exc}") from exc
+
+    s0_test = dict(test_raw["seed_0_full"])
+    s0_test["bootstrap_95_ci"] = test_raw["bootstrap_95_cis_seed_0"]
+
+    return {
+        "model_name": "M5 — Ingredients-Only Multilingual MPNet + MLP (Softmax-Only)",
+        "experiment_id": "E1 / Model 5 (Multilingual MPNet Softmax-Only)",
+        "split_strategy": "Strategy A (A_conservative)",
+        "architecture": "768-d Frozen paraphrase-multilingual-mpnet-base-v2 (ingredients_normalized, max_seq_length=128) → MLP (768 → 512 → 256, ReLU, Dropout 0.4) → 7-class Softmax (CrossEntropyLoss only)",
+        "encoder": {
+            "model_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+            "pinned_revision": "4328cf26390c98c5e3c738b4460a05b95f4911f5",
+            "tokenizer_class": "XLMRobertaTokenizerFast",
+            "max_seq_length": 128,
+            "embedding_dim": 768,
+            "normalize_embeddings": True,
+        },
+        "selected_dropout": training_log.get("dropout_selection", {}).get("selected_dropout", 0.4),
+        "timings_sec": training_log.get("timings_sec", {}),
+        "peak_rss_mb": training_log.get("peak_rss_mb", 0.0),
+        "validation_seed0": val_raw["seed_0_full"],
+        "five_seed_summary": test_raw["five_seed_summary"],
+        "seed0_test": s0_test,
+        "five_seed_runs": five_seed_runs,
+        "per_class_metrics": per_class_rows,
+    }
+
+
+@app.get("/phase2a/e1-m6a")
+def phase2a_e1_m6a() -> dict:
+    import csv
+
+    base = ROOT / "finalyearproj" / "results" / "phase2a" / "e1_m6a_ingredient_aware_labse"
+    if not base.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="M6a results not found under finalyearproj/results/phase2a/e1_m6a_ingredient_aware_labse",
+        )
+
+    with open(base / "metrics" / "m6a_summary.json") as f:
+        summary = json.load(f)
+    with open(base / "metrics" / "m6a_final_seed_summary.csv") as f:
+        five_seed_runs = [
+            {
+                "seed": int(r["seed"]),
+                "best_epoch": int(r["best_epoch"]),
+                "fit_sec": float(r["fit_sec"]),
+                "test_exact_accuracy": float(r["test_exact_accuracy"]),
+                "test_adjacent_accuracy_pm1": float(r["test_adjacent_accuracy_pm1"]),
+                "test_three_tier_accuracy": float(r["test_three_tier_accuracy"]),
+                "test_macro_f1": float(r["test_macro_f1"]),
+                "test_weighted_f1": float(r["test_weighted_f1"]),
+                "test_ordinal_mae": float(r["test_ordinal_mae"]),
+                "test_qwk": float(r["test_qwk"]),
+                "test_multiclass_log_loss": float(r["test_multiclass_log_loss"]),
+                "test_ece": float(r["test_ece"]),
+            }
+            for r in csv.DictReader(f)
+        ]
+    with open(base / "per_class_metrics.csv") as f:
+        per_class_rows = [
+            {
+                "grade": r["grade"],
+                "display": r["display"],
+                "ordinal": int(r["ordinal"]),
+                "precision": float(r["precision"]),
+                "recall": float(r["recall"]),
+                "f1": float(r["f1"]),
+                "support": int(r["support"]),
+                "predicted_count": int(r["predicted_count"]),
+            }
+            for r in csv.DictReader(f)
+        ]
+
+    s0_test = dict(summary["seed_0_test"])
+    s0_test["bootstrap_95_ci"] = summary["bootstrap_95_cis_seed_0"]
+    return {
+        "model_name": "M6a — Ingredient-Aware LaBSE Hybrid (Full-List + 1/i Position-Weighted Pooling)",
+        "experiment_id": "E1 / Model M6a (M6-F Selected)",
+        "split_strategy": "Strategy A (A_conservative)",
+        "selected_config": summary["selected_config"],
+        "best_pooling_variant": summary["best_pooling_variant"],
+        "m4_reproduction": summary["m4_reproduction"],
+        "ablation_validation_3seed": summary["ablation_validation_3seed"],
+        "five_seed_summary": summary["five_seed_summary"],
+        "seed0_test": s0_test,
+        "five_seed_runs": five_seed_runs,
+        "per_class_metrics": per_class_rows,
+        "paired_vs_m4": summary["paired_vs_m4"],
+        "organic_cue_analysis": summary["organic_cue_analysis"],
+        "permutation_importance_val": summary["permutation_importance_val"],
+        "timings_sec": summary["timings_sec"],
+        "peak_rss_mb": summary["peak_rss_mb"],
+    }
+
+
+@app.get("/phase2a/e1-m6b")
+def phase2a_e1_m6b() -> dict:
+    import csv
+
+    base = ROOT / "finalyearproj" / "results" / "phase2a" / "e1_m6b_ingredient_enhancements"
+    if not base.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="M6b results not found under finalyearproj/results/phase2a/e1_m6b_ingredient_enhancements",
+        )
+
+    with open(base / "m6b_summary.json") as f:
+        summary = json.load(f)
+    with open(base / "final_model" / "m6b_final_seed_summary.csv") as f:
+        five_seed_runs = [
+            {
+                "seed": int(r["seed"]),
+                "best_epoch": int(r["best_epoch"]),
+                "fit_sec": float(r["fit_sec"]),
+                "test_exact_accuracy": float(r["test_exact_accuracy"]),
+                "test_adjacent_accuracy_pm1": float(r["test_adjacent_accuracy_pm1"]),
+                "test_three_tier_accuracy": float(r["test_three_tier_accuracy"]),
+                "test_macro_f1": float(r["test_macro_f1"]),
+                "test_weighted_f1": float(r["test_weighted_f1"]),
+                "test_ordinal_mae": float(r["test_ordinal_mae"]),
+                "test_qwk": float(r["test_qwk"]),
+                "test_multiclass_log_loss": float(r["test_multiclass_log_loss"]),
+                "test_ece": float(r["test_ece"]),
+            }
+            for r in csv.DictReader(f)
+        ]
+
+    s0_test = dict(summary["seed_0_test"])
+    s0_test["bootstrap_95_ci"] = summary["bootstrap_95_cis_seed_0"]
+    per_class_rows = [
+        {"grade": g, **d}
+        for g, d in s0_test["per_class"].items()
+    ]
+    return {
+        "model_name": "M6b — Ingredient-Aware LaBSE + Word/Char TF-IDF SVD-256 (M6b-E Selected)",
+        "experiment_id": "E1 / Model M6b (M6b-E Winner)",
+        "split_strategy": "Strategy A (A_conservative)",
+        "selected_config": summary["selection_rule"]["selected_code"],
+        "ablation_validation_3seed": summary["ablation_validation_3seed"],
+        "five_seed_summary": summary["five_seed_summary"],
+        "seed0_test": s0_test,
+        "five_seed_runs": five_seed_runs,
+        "per_class_metrics": per_class_rows,
+        "paired_vs_m4": summary["paired_vs_m4"],
+        "paired_vs_m6a": summary["paired_vs_m6a"],
+        "subgroup_analysis": summary["subgroup_analysis"],
+        "permutation_importance": summary["permutation_importance"],
+        "tfidf_svd": summary["tfidf_svd"],
+        "clustering": summary["clustering"],
+        "compaction": summary["compaction"]["stats"],
+        "timings_sec": summary["timings_sec"],
+        "peak_rss_mb": summary["peak_rss_mb"],
+    }
+
+
+_E1_WINNER_CACHE: Optional[Dict[str, Any]] = None
+
+
+class E1PredictRequest(BaseModel):
+    ingredients: str = Field(..., min_length=1)
+
+
+def _get_e1_winner_bundle() -> Dict[str, Any]:
+    global _E1_WINNER_CACHE
+    if _E1_WINNER_CACHE is not None:
+        return _E1_WINNER_CACHE
+
+    import importlib.util
+    import joblib
+    import numpy as np
+    import torch
+    import torch.nn as nn
+
+    feat_path = ROOT / "finalyearproj" / "src" / "models" / "m6a_ingredient_features.py"
+    spec = importlib.util.spec_from_file_location("m6a_ingredient_features", feat_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Could not load {feat_path}")
+    feat_mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(feat_mod)
+
+    class _M6bHybridMLP(nn.Module):
+        def __init__(self, in_dim: int = 1792, dropout: float = 0.4, num_classes: int = 7) -> None:
+            super().__init__()
+            self.trunk = nn.Sequential(
+                nn.Linear(in_dim, 512),
+                nn.ReLU(),
+                nn.Dropout(dropout),
+                nn.Linear(512, 256),
+                nn.ReLU(),
+                nn.Dropout(dropout),
+            )
+            self.classifier = nn.Linear(256, num_classes)
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            return self.classifier(self.trunk(x))
+
+    m6b_dir = ROOT / "finalyearproj" / "results" / "phase2a" / "e1_m6b_ingredient_enhancements"
+    word_vec = joblib.load(m6b_dir / "tfidf" / "word_tfidf_1_3.joblib")
+    char_vec = joblib.load(m6b_dir / "tfidf" / "char_tfidf_3_5.joblib")
+    svd_both = joblib.load(m6b_dir / "tfidf" / "svd_both_256.joblib")
+
+    from eco_predict import get_sentence_encoder
+
+    encoder = get_sentence_encoder("sentence-transformers/LaBSE")
+    encoder.max_seq_length = 256
+
+    models: List[nn.Module] = []
+    for seed in range(5):
+        ckpt = m6b_dir / "final_model" / "checkpoints" / f"seed_{seed}.pt"
+        if ckpt.exists():
+            m = _M6bHybridMLP(in_dim=1792, dropout=0.4, num_classes=7)
+            state = torch.load(ckpt, map_location="cpu")
+            m.load_state_dict(state)
+            m.eval()
+            models.append(m)
+
+    if not models:
+        raise HTTPException(status_code=500, detail="No trained M6b checkpoints found.")
+
+    _E1_WINNER_CACHE = {
+        "encoder": encoder,
+        "word_vec": word_vec,
+        "char_vec": char_vec,
+        "svd_both": svd_both,
+        "models": models,
+        "parse_ingredients": feat_mod.parse_ingredients,
+        "pool_position_weighted": feat_mod.pool_position_weighted,
+        "np": np,
+    }
+    return _E1_WINNER_CACHE
+
+
+def _e1_predict_probs(bundle: Dict[str, Any], text: str) -> tuple[Dict[str, float], List[Dict[str, Any]]]:
+    import torch
+    import torch.nn.functional as F
+    from scipy.sparse import hstack
+
+    np = bundle["np"]
+    encoder = bundle["encoder"]
+    items, _fallback = bundle["parse_ingredients"](text)
+
+    to_encode = [text] + list(items)
+    embs = encoder.encode(
+        to_encode,
+        show_progress_bar=False,
+        normalize_embeddings=True,
+        convert_to_numpy=True,
+    ).astype(np.float32)
+
+    full_emb = embs[0]
+    if len(items) > 0:
+        pos_emb = bundle["pool_position_weighted"](embs[1:])
+        raw_weights = [1.0 / (idx + 1) for idx in range(len(items))]
+        w_sum = sum(raw_weights)
+        parsed_meta = [
+            {
+                "rank": idx + 1,
+                "ingredient": item,
+                "position_weight": round(raw_weights[idx] / w_sum, 4),
+            }
+            for idx, item in enumerate(items)
+        ]
+    else:
+        pos_emb = np.zeros(768, dtype=np.float32)
+        parsed_meta = []
+
+    Xw = bundle["word_vec"].transform([text])
+    Xc = bundle["char_vec"].transform([text])
+    X_svd = bundle["svd_both"].transform(hstack([Xw, Xc], format="csr")).astype(np.float32)[0]
+
+    X = np.concatenate([full_emb, pos_emb, X_svd], axis=0).astype(np.float32)
+    xt = torch.from_numpy(X).unsqueeze(0)
+
+    probs_sum = np.zeros(7, dtype=np.float64)
+    with torch.no_grad():
+        for m in bundle["models"]:
+            p = F.softmax(m(xt), dim=-1)[0].cpu().numpy()
+            probs_sum += p
+    avg_probs = probs_sum / len(bundle["models"])
+
+    grades = ["A+", "A", "B", "C", "D", "E", "F"]
+    prob_map = {g: round(float(avg_probs[i]), 4) for i, g in enumerate(grades)}
+    return prob_map, parsed_meta
+
+
+@app.post("/phase2a/e1-predict")
+def phase2a_e1_predict(req: E1PredictRequest) -> dict:
+    """Predict 7-class Eco-Grade strictly from ingredients using the winning E1 model."""
+    text = req.ingredients.strip()
+    if not text:
+        raise HTTPException(status_code=400, detail="Ingredients text cannot be empty.")
+
+    bundle = _get_e1_winner_bundle()
+    probs, parsed_meta = _e1_predict_probs(bundle, text)
+
+    grades = ["A+", "A", "B", "C", "D", "E", "F"]
+    top_grade = max(grades, key=lambda g: probs[g])
+    confidence = probs[top_grade]
+    tier = "good" if top_grade in ("A+", "A", "B") else ("mid" if top_grade in ("C", "D") else "bad")
+    tier_label = "Good (A+ / A / B)" if tier == "good" else ("Mid (C / D)" if tier == "mid" else "Bad (E / F)")
+
+    # Leave-one-out ingredient impact (ingredients-only, up to 10 items)
+    leave_one_out: List[Dict[str, Any]] = []
+    items = [p["ingredient"] for p in parsed_meta]
+    base_rank = grades.index(top_grade)
+    if len(items) >= 2:
+        for idx, item in enumerate(items[:10]):
+            reduced = ", ".join(items[:idx] + items[idx + 1 :])
+            alt_probs, _ = _e1_predict_probs(bundle, reduced)
+            alt_grade = max(grades, key=lambda g: alt_probs[g])
+            alt_rank = grades.index(alt_grade)
+            # Positive step means grade got greener (lower ordinal index = better grade)
+            grade_shift = base_rank - alt_rank
+            leave_one_out.append({
+                "rank": idx + 1,
+                "ingredient": item,
+                "position_weight": parsed_meta[idx]["position_weight"],
+                "grade_if_removed": alt_grade,
+                "confidence_if_removed": alt_probs[alt_grade],
+                "grade_shift": grade_shift,
+                "prob_delta_current": round(alt_probs[top_grade] - probs[top_grade], 4),
+            })
+
+    return {
+        "model_name": "LaBSE + TF-IDF SVD (Unified · 5-Seed Ensemble)",
+        "input_policy": "ingredients_normalized only (no packaging, category, nutrition, or origin metadata)",
+        "grade": top_grade,
+        "confidence": confidence,
+        "tier": tier,
+        "tier_label": tier_label,
+        "probabilities": probs,
+        "parsed_ingredients": parsed_meta,
+        "leave_one_out": leave_one_out,
+    }
+
+
+@app.get("/phase2a/e2-m1")
+def phase2a_e2_m1() -> dict:
+    p = ROOT / "finalyearproj" / "results" / "phase2a" / "e2_m1_product_tfidf_logreg" / "e2_m1_summary.json"
+    if not p.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="E2 M1 results not found under finalyearproj/results/phase2a/e2_m1_product_tfidf_logreg",
+        )
+    with open(p) as f:
+        return json.load(f)

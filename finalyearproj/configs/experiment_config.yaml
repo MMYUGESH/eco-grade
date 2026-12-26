@@ -1,0 +1,297 @@
+random_seed: 42
+
+paths:
+  raw_openfoodfacts: "../en.openfoodfacts.org.products.csv"
+  legacy_7grade_dir: "data/mtl"
+  legacy_7grade_z_stats: "data/z_stats.json"
+  master_parquet: "data/raw_extracted/master_7grade.parquet"
+  provenance_parquet: "data/raw_extracted/master_7grade_provenance.parquet"
+  splits_dir: "data/splits"
+  artifacts_dir: "data/artifacts"
+  audit_dir: "results/audit"
+
+target:
+  column: environmental_score_grade
+  ordinal_column: grade_ordinal
+  classes:
+    - a-plus
+    - a
+    - b
+    - c
+    - d
+    - e
+    - f
+  display:
+    - "A+"
+    - "A"
+    - "B"
+    - "C"
+    - "D"
+    - "E"
+    - "F"
+  ordinal:
+    a-plus: 0
+    a: 1
+    b: 2
+    c: 3
+    d: 4
+    e: 5
+    f: 6
+  expected_counts:
+    a-plus: 7205
+    a: 8194
+    b: 8844
+    c: 8063
+    d: 7178
+    e: 4525
+    f: 1493
+  expected_total: 45502
+
+identifiers_and_grouping:
+  - code
+  - brands
+  - raw_row_idx
+  - raw_line_no
+  - row_id
+  - legacy_split
+  - legacy_split_row_idx
+  - matching_candidate_count
+  - matching_provenance_status
+  - had_multi_candidate_tie_on_old_fields
+  - matching_selection_rule
+  - exact_dup_group_id
+  - near_dup_group_id_085
+  - near_dup_group_id_090
+  - near_dup_group_id_095
+  - ingredient_group_id
+  - primary_group_id
+  - split
+  - brand_heldout_assignment
+  - category_heldout_assignment
+  - brand_tokens
+
+excluded_features:
+  environmental_score_grade: "Target label; never allowed as predictive feature"
+  grade_ordinal: "Ordinal target encoding; never allowed as predictive feature"
+  environmental_score_score: "Direct numeric target leakage"
+  nutriscore_grade: "Excluded auxiliary nutritional grade"
+  labels_en: "Contains explicit Eco-Score/Planet-Score/Nutri-Score strings and Eco-Score bonus certifications"
+  origins_en: "Origin-related Eco-Score formula proxy"
+  manufacturing_places: "Origin-related Eco-Score formula proxy"
+  nova_group: "Excluded auxiliary processing score for initial experiments"
+  code: "Product barcode identifier; grouping/provenance only"
+  brands: "Brand identifier; secondary grouping only"
+
+provenance_only_columns:
+  - labels_en
+  - origins_en
+  - manufacturing_places
+  - nova_group
+  - nutriscore_grade
+  - environmental_score_score
+
+non_feature_derived_columns:
+  - product_name_raw
+  - ingredients_raw
+  - packaging_raw
+  - product_name_normalized
+  - ingredients_normalized
+  - packaging_normalized
+  - product_name_key
+  - ingredients_key
+  - packaging_key
+  - product_name_lang
+  - product_name_lang_conf
+  - product_name_lang_status
+  - ingredients_lang
+  - ingredients_lang_conf
+  - ingredients_lang_status
+  - product_name_char_len
+  - product_name_token_len
+  - ingredients_char_len
+  - ingredients_token_len
+  - packaging_char_len
+  - packaging_token_len
+  - energy-kcal_100g_raw
+  - proteins_100g_raw
+  - fat_100g_raw
+  - saturated-fat_100g_raw
+  - carbohydrates_100g_raw
+  - sugars_100g_raw
+  - fiber_100g_raw
+  - salt_100g_raw
+  - fruits-vegetables-legumes_100g_raw
+  - energy-kcal_100g_invalid_flag
+  - proteins_100g_invalid_flag
+  - fat_100g_invalid_flag
+  - saturated-fat_100g_invalid_flag
+  - carbohydrates_100g_invalid_flag
+  - sugars_100g_invalid_flag
+  - fiber_100g_invalid_flag
+  - salt_100g_invalid_flag
+  - fruits-vegetables-legumes_100g_invalid_flag
+  - energy-kcal_100g_suspicious_flag
+  - proteins_100g_suspicious_flag
+  - fat_100g_suspicious_flag
+  - saturated-fat_100g_suspicious_flag
+  - carbohydrates_100g_suspicious_flag
+  - sugars_100g_suspicious_flag
+  - fiber_100g_suspicious_flag
+  - salt_100g_suspicious_flag
+  - fruits-vegetables-legumes_100g_suspicious_flag
+  - nutrition_any_invalid
+  - nutrition_any_suspicious
+
+allowed_feature_groups:
+  product_name:
+    - product_name_model_text
+  ingredients:
+    - ingredients_model_text
+  packaging:
+    - packaging_model_text
+  category:
+    - main_category_en
+    - categories_en
+  nutrition:
+    - energy-kcal_100g_validated
+    - proteins_100g_validated
+    - fat_100g_validated
+    - saturated-fat_100g_validated
+    - carbohydrates_100g_validated
+    - sugars_100g_validated
+    - fiber_100g_validated
+    - salt_100g_validated
+    - fruits-vegetables-legumes_100g_validated
+    - energy-kcal_100g_missing
+    - proteins_100g_missing
+    - fat_100g_missing
+    - saturated-fat_100g_missing
+    - carbohydrates_100g_missing
+    - sugars_100g_missing
+    - fiber_100g_missing
+    - salt_100g_missing
+    - fruits-vegetables-legumes_100g_missing
+
+feature_regimes:
+  regime_0_ingredients_only:
+    groups:
+      - ingredients
+    disclosure: "Ingredients text only; zero packaging, category, or label metadata."
+  regime_N_product_name_only:
+    groups:
+      - product_name
+    disclosure: "Product name text only; zero ingredients, packaging, category, or label metadata."
+  name_plus_ingredients:
+    groups:
+      - product_name
+      - ingredients
+    disclosure: "Product name and ingredients only; no packaging or official Eco-Score formula metadata."
+  ingredients_plus_packaging:
+    groups:
+      - ingredients
+      - packaging
+    disclosure: "Packaging contributes directly to the official Eco-Score packaging malus; not a purely independent impact estimate."
+  name_ingredients_packaging:
+    groups:
+      - product_name
+      - ingredients
+      - packaging
+    disclosure: "Packaging contributes directly to the official Eco-Score packaging malus; not a purely independent impact estimate."
+  regime_A_composition_packaging:
+    groups:
+      - product_name
+      - ingredients
+      - packaging
+      - nutrition
+    disclosure: "Packaging contributes to the official Eco-Score formula, so this is not an independent impact estimate."
+  regime_B_metadata_assisted:
+    groups:
+      - product_name
+      - ingredients
+      - packaging
+      - nutrition
+      - category
+    disclosure: "Category drives the official Agribalyse base score and packaging contributes to the Eco-Score malus; this regime does not independently calculate environmental impact or perform a full LCA."
+
+evaluation_overrides:
+  category_heldout:
+    force_exclude_groups:
+      - category
+
+nutrition_bounds:
+  columns:
+    energy-kcal_100g:
+      min: 0.0
+      max: 920.0
+      unit: "kcal/100g"
+      justification: "Theoretical maximum is 900 kcal/100g (pure fat at 9 kcal/g under EU 1169/2011 Annex XIV), plus a ~2% rounding tolerance (920 kcal/100g)."
+    fat_100g:
+      min: 0.0
+      max: 100.0
+      unit: "g/100g"
+      justification: "Mass fraction per 100g cannot be negative or exceed 100g."
+    saturated-fat_100g:
+      min: 0.0
+      max: 100.0
+      unit: "g/100g"
+      justification: "Mass fraction per 100g cannot be negative or exceed 100g."
+    proteins_100g:
+      min: 0.0
+      max: 100.0
+      unit: "g/100g"
+      justification: "Mass fraction per 100g cannot be negative or exceed 100g."
+    carbohydrates_100g:
+      min: 0.0
+      max: 100.0
+      unit: "g/100g"
+      justification: "Mass fraction per 100g cannot be negative or exceed 100g."
+    sugars_100g:
+      min: 0.0
+      max: 100.0
+      unit: "g/100g"
+      justification: "Mass fraction per 100g cannot be negative or exceed 100g."
+    fiber_100g:
+      min: 0.0
+      max: 100.0
+      unit: "g/100g"
+      justification: "Mass fraction per 100g cannot be negative or exceed 100g."
+    salt_100g:
+      min: 0.0
+      max: 100.0
+      suspicious_max: 25.0
+      unit: "g/100g"
+      justification: "Mass fraction cannot be negative or exceed 100g (pure salt = 100g/100g); >25g/100g flagged as suspicious unless pure condiment/bouillon."
+    fruits-vegetables-legumes_100g:
+      min: 0.0
+      max: 100.0
+      unit: "% (g/100g equivalent)"
+      justification: "Ingredient percentage bounded by [0, 100]%."
+  cross_column_rules:
+    sugars_vs_carbs_tol: 0.5
+    sat_fat_vs_fat_tol: 0.5
+    macro_sum_max: 105.0
+    energy_abs_tol: 100.0
+    energy_rel_tol: 0.5
+
+duplicate_detection:
+  radius_cutoff: 0.20
+  thresholds:
+    - 0.85
+    - 0.90
+    - 0.95
+  operational_threshold: 0.95
+  ingredients_char_guard: 0.80
+  packaging_char_guard: 0.50
+  oversized_component_threshold: 50
+  chunk_size: 5000
+  working_memory_mb: 1024
+  review_sample_high_n: 50
+  review_sample_mid_n: 50
+
+split:
+  ratios:
+    train: 0.70
+    validation: 0.15
+    test: 0.15
+  heldout_target_ratio: 0.15
+  category_heldout_tolerance: 0.05

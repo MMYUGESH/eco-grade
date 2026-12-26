@@ -1,0 +1,407 @@
+{
+  "methodology": {
+    "candidate_generation": "Exact sparse brute-force radius_neighbors (metric='cosine', radius=0.20, chunk_size=5000) on L2-normalized combined_char (char_wb 3-5, min_df=2, max_features=300k) and combined_word (1-2, min_df=2).",
+    "exhaustiveness_note": "Exhaustive for all pairs with cosine >= 0.80 WITHIN combined_char and combined_word TF-IDF representations; does NOT claim exhaustive discovery of all human semantic duplicates.",
+    "operational_edge_rule": "combined_char >= t AND ingredients_char >= 0.8 AND packaging_char >= 0.5",
+    "vectorizer_leakage_note": "TF-IDF vectorizers were fit on all 45,502 records prior to splitting solely for target-blind duplicate grouping, are NOT saved as model artifacts, and are NEVER used as predictive features.",
+    "primary_group_rule": "primary_group_id = union(exact_dup_group_id, near_dup_095 operational edges, identical non-empty ingredients_key)"
+  },
+  "exact_groups": {
+    "num_groups": 45288,
+    "groups_size_gt_1": 184,
+    "rows_in_groups_gt_1": 398,
+    "groups_size_gt_50": 0,
+    "rows_in_groups_gt_50": 0,
+    "max_group_size": 6,
+    "top_10_sizes": [
+      6,
+      6,
+      5,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3
+    ],
+    "histogram": {
+      "size_1": 45104,
+      "size_2_5": 182,
+      "size_6_20": 2,
+      "size_21_50": 0,
+      "size_gt_50": 0
+    }
+  },
+  "near_duplicate_pairs": {
+    "total_candidate_pairs_ge_080": 23431,
+    "by_threshold": {
+      "0.85": {
+        "combined_char_ge_t": 10889,
+        "combined_word_ge_t": 4614,
+        "operational_edges_passing_guards": 4853,
+        "combined_char_rejected_by_field_guards": 6036
+      },
+      "0.90": {
+        "combined_char_ge_t": 4590,
+        "combined_word_ge_t": 2270,
+        "operational_edges_passing_guards": 2668,
+        "combined_char_rejected_by_field_guards": 1922
+      },
+      "0.95": {
+        "combined_char_ge_t": 1367,
+        "combined_word_ge_t": 946,
+        "operational_edges_passing_guards": 1042,
+        "combined_char_rejected_by_field_guards": 325
+      }
+    }
+  },
+  "near_duplicate_components": {
+    "0.85": {
+      "num_groups": 42571,
+      "groups_size_gt_1": 1701,
+      "rows_in_groups_gt_1": 4632,
+      "groups_size_gt_50": 0,
+      "rows_in_groups_gt_50": 0,
+      "max_group_size": 43,
+      "top_10_sizes": [
+        43,
+        38,
+        30,
+        26,
+        24,
+        19,
+        18,
+        16,
+        15,
+        15
+      ],
+      "histogram": {
+        "size_1": 40870,
+        "size_2_5": 1612,
+        "size_6_20": 84,
+        "size_21_50": 5,
+        "size_gt_50": 0
+      }
+    },
+    "0.90": {
+      "num_groups": 43736,
+      "groups_size_gt_1": 1111,
+      "rows_in_groups_gt_1": 2877,
+      "groups_size_gt_50": 0,
+      "rows_in_groups_gt_50": 0,
+      "max_group_size": 32,
+      "top_10_sizes": [
+        32,
+        29,
+        20,
+        20,
+        17,
+        16,
+        13,
+        13,
+        12,
+        11
+      ],
+      "histogram": {
+        "size_1": 42625,
+        "size_2_5": 1065,
+        "size_6_20": 44,
+        "size_21_50": 2,
+        "size_gt_50": 0
+      }
+    },
+    "0.95": {
+      "num_groups": 44706,
+      "groups_size_gt_1": 589,
+      "rows_in_groups_gt_1": 1385,
+      "groups_size_gt_50": 0,
+      "rows_in_groups_gt_50": 0,
+      "max_group_size": 14,
+      "top_10_sizes": [
+        14,
+        13,
+        12,
+        8,
+        8,
+        7,
+        6,
+        6,
+        6,
+        6
+      ],
+      "histogram": {
+        "size_1": 44117,
+        "size_2_5": 575,
+        "size_6_20": 14,
+        "size_21_50": 0,
+        "size_gt_50": 0
+      }
+    }
+  },
+  "ingredient_only_groups": {
+    "num_groups": 39247,
+    "groups_size_gt_1": 2462,
+    "rows_in_groups_gt_1": 8717,
+    "groups_size_gt_50": 3,
+    "rows_in_groups_gt_50": 240,
+    "max_group_size": 87,
+    "top_10_sizes": [
+      87,
+      87,
+      66,
+      44,
+      41,
+      39,
+      39,
+      38,
+      35,
+      33
+    ],
+    "histogram": {
+      "size_1": 36785,
+      "size_2_5": 2170,
+      "size_6_20": 267,
+      "size_21_50": 22,
+      "size_gt_50": 3
+    },
+    "conflicting_grade_groups_count": 1275,
+    "conflicting_grade_fraction_of_multi_groups": 0.5179,
+    "legacy_cross_split_overlap": {
+      "val_in_train_rows": 873,
+      "test_in_train_rows": 838,
+      "test_in_val_rows": 378
+    }
+  },
+  "primary_groups": {
+    "num_groups": 38945,
+    "groups_size_gt_1": 2518,
+    "rows_in_groups_gt_1": 9075,
+    "groups_size_gt_50": 4,
+    "rows_in_groups_gt_50": 353,
+    "max_group_size": 132,
+    "top_10_sizes": [
+      132,
+      99,
+      66,
+      56,
+      48,
+      47,
+      41,
+      40,
+      40,
+      35
+    ],
+    "histogram": {
+      "size_1": 36427,
+      "size_2_5": 2226,
+      "size_6_20": 261,
+      "size_21_50": 27,
+      "size_gt_50": 4
+    }
+  },
+  "oversized_components_gt_50": {
+    "near_dup_085": [],
+    "near_dup_090": [],
+    "near_dup_095": [],
+    "ingredient_group": [
+      {
+        "group_id": "ING_00441",
+        "size": 87,
+        "representative_examples": [
+          {
+            "row_id": 444,
+            "code": "3051800141254",
+            "product_name": "Jus d'orange avec pulpe",
+            "ingredients": "Jus d'orange.",
+            "packaging": "Fresh,fr:bouchon-plastique,fr:brique-carton"
+          },
+          {
+            "row_id": 798,
+            "code": "7610807105926",
+            "product_name": "Jus d'orange doux",
+            "ingredients": "Jus d'orange",
+            "packaging": "Plastic,Bottle"
+          },
+          {
+            "row_id": 1629,
+            "code": "3256223027851",
+            "product_name": "Pur jus d'orange des Am\u00e9riques",
+            "ingredients": "Jus d'orange",
+            "packaging": "Brick,Fresh,fr:bouchon-plastique,fr:brik-carton"
+          }
+        ]
+      },
+      {
+        "group_id": "ING_00113",
+        "size": 87,
+        "representative_examples": [
+          {
+            "row_id": 113,
+            "code": "4056489608264",
+            "product_name": "Huile d'olive bio",
+            "ingredients": "Huile d'olive vierge extra.",
+            "packaging": "Bouteille"
+          },
+          {
+            "row_id": 197,
+            "code": "3250390006411",
+            "product_name": "Huile d'olive vierge extra",
+            "ingredients": "HUILE D'OLIVE VIERGE EXTRA.",
+            "packaging": "Bottle or vial,Bottle"
+          },
+          {
+            "row_id": 1566,
+            "code": "5200101804582",
+            "product_name": "Huile D'Olive Vierge Extra De Cr\u00e8te",
+            "ingredients": "Huile d'olive vierge extra",
+            "packaging": "Glass-bottle,fr:bouteille-en-verre"
+          }
+        ]
+      },
+      {
+        "group_id": "ING_00656",
+        "size": 66,
+        "representative_examples": [
+          {
+            "row_id": 662,
+            "code": "3256225426768",
+            "product_name": "Pur jus de pomme fili\u00e8re pet 1,5 litre",
+            "ingredients": "Jus de pomme.",
+            "packaging": "Bottle,fr:bouteille-en-plastique"
+          },
+          {
+            "row_id": 1203,
+            "code": "3258561301563",
+            "product_name": "Jus de pomme",
+            "ingredients": "Jus de pomme.",
+            "packaging": "Plastic,Bottle,Bottle cap,Wine cork"
+          },
+          {
+            "row_id": 1985,
+            "code": "3523680308244",
+            "product_name": "100% pur jus de pomme artisanal Elsar",
+            "ingredients": "jus de pomme",
+            "packaging": "Glass,Bottle"
+          }
+        ]
+      }
+    ],
+    "primary_group": [
+      {
+        "group_id": "PRI_00113",
+        "size": 132,
+        "representative_examples": [
+          {
+            "row_id": 113,
+            "code": "4056489608264",
+            "product_name": "Huile d'olive bio",
+            "ingredients": "Huile d'olive vierge extra.",
+            "packaging": "Bouteille"
+          },
+          {
+            "row_id": 159,
+            "code": "3281717000010",
+            "product_name": "Huile D'olive Vierge Extra",
+            "ingredients": "Huile d'olive vierge extra 100 %.",
+            "packaging": "Plastic,Bottle"
+          },
+          {
+            "row_id": 197,
+            "code": "3250390006411",
+            "product_name": "Huile d'olive vierge extra",
+            "ingredients": "HUILE D'OLIVE VIERGE EXTRA.",
+            "packaging": "Bottle or vial,Bottle"
+          }
+        ]
+      },
+      {
+        "group_id": "PRI_00440",
+        "size": 99,
+        "representative_examples": [
+          {
+            "row_id": 444,
+            "code": "3051800141254",
+            "product_name": "Jus d'orange avec pulpe",
+            "ingredients": "Jus d'orange.",
+            "packaging": "Fresh,fr:bouchon-plastique,fr:brique-carton"
+          },
+          {
+            "row_id": 798,
+            "code": "7610807105926",
+            "product_name": "Jus d'orange doux",
+            "ingredients": "Jus d'orange",
+            "packaging": "Plastic,Bottle"
+          },
+          {
+            "row_id": 1629,
+            "code": "3256223027851",
+            "product_name": "Pur jus d'orange des Am\u00e9riques",
+            "ingredients": "Jus d'orange",
+            "packaging": "Brick,Fresh,fr:bouchon-plastique,fr:brik-carton"
+          }
+        ]
+      },
+      {
+        "group_id": "PRI_00653",
+        "size": 66,
+        "representative_examples": [
+          {
+            "row_id": 662,
+            "code": "3256225426768",
+            "product_name": "Pur jus de pomme fili\u00e8re pet 1,5 litre",
+            "ingredients": "Jus de pomme.",
+            "packaging": "Bottle,fr:bouteille-en-plastique"
+          },
+          {
+            "row_id": 1203,
+            "code": "3258561301563",
+            "product_name": "Jus de pomme",
+            "ingredients": "Jus de pomme.",
+            "packaging": "Plastic,Bottle,Bottle cap,Wine cork"
+          },
+          {
+            "row_id": 1985,
+            "code": "3523680308244",
+            "product_name": "100% pur jus de pomme artisanal Elsar",
+            "ingredients": "jus de pomme",
+            "packaging": "Glass,Bottle"
+          }
+        ]
+      },
+      {
+        "group_id": "PRI_01309",
+        "size": 56,
+        "representative_examples": [
+          {
+            "row_id": 1343,
+            "code": "3033610070757",
+            "product_name": "Saumon fum\u00e9",
+            "ingredients": "Saumon atlantique (Salmo salar), sel.",
+            "packaging": "Tray"
+          },
+          {
+            "row_id": 1951,
+            "code": "3033616081399",
+            "product_name": "Saumon fum\u00e9 L'\u00c9cosse",
+            "ingredients": "_saumon_ Atlantique (salmo salar), sel.",
+            "packaging": "Plastic"
+          },
+          {
+            "row_id": 2745,
+            "code": "3033610071136",
+            "product_name": "SAUMON ATLANTIQUE DE NORVEGE FUME 4 TRANCHES",
+            "ingredients": "Saumon atlantique (Salmo salar), sel.",
+            "packaging": "Film"
+          }
+        ]
+      }
+    ]
+  },
+  "review_sample": {
+    "path": "/Users/yugesh/Documents/AI/case study/finalyearproj/results/audit/near_duplicate_review_sample.csv",
+    "ge_0_90_count": 50,
+    "0_80_to_0_90_count": 50,
+    "requires_human_review": true
+  }
+}

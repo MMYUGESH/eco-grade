@@ -1,0 +1,13 @@
+model_id: E2_M1_Product_TFIDF_LogReg
+input_column: product_name_normalized
+target_column: environmental_score_grade
+C: 1.0
+solver: saga
+class_weight: null
+random_state: 0
+final_max_iter: 1000
+final_n_iter: 28
+converged: true
+word_vocab_size: 15373
+char_vocab_size: 40064
+combined_features: 55437

@@ -1,0 +1,244 @@
+ingredient_group_id,row_id,code,product_name_normalized,ingredients_normalized,packaging_normalized,environmental_score_grade
+ING_00608,613,3255420011069,750G MAROILLES FAUQUET,lait de vache pasteurisé,"Plastic,Fresh",b
+ING_00608,1022,3272320012576,Nuage Léger - Fromage à pâte molle allégé,_Lait_ de vache pasteurisé.,"Plastic,Film,Fresh",b
+ING_00608,3608,3529380017622,Tome blanche lait de vache,LAIT de vache pasteurisé.,Plastic,d
+ING_00608,4258,11411417,Petit Brie,lait de vache pasteurisé,"Paper,fr:feuille-papier",c
+ING_00608,6279,3155250324462,Camembert (21 % MG),_Lait_ de vache pasteurisé.,"Fresh,fr:papier-plastifie",c
+ING_00608,9514,3263859347918,Petit Pont l'Évêque,lait de vache pasteurisé,Wood,b
+ING_00608,17590,3228023980070,La Brique Fondante,_Lait_ de vache pasteurisé,"Paper,Box,Cardboard,Sheet",c
+ING_00608,18466,3272320013207,Intense,_lait_ de vache pasteurisé,Fresh,c
+ING_00608,18724,3564709001364,Bleu d'Auvergne au lait de vache pasteurisé,Lait de vache pasteurisé,Plastic,c
+ING_00608,20991,3250553103995,Munster,Lait de vache pasteurisé.,"Box,Cardboard,Fresh,fr:papier-plastifie",b
+ING_00608,21282,3387270141242,Buchette d'Yssingeaux,_lait_ de vache pasteurisé.,"Metal,Recyclable Metals,Aluminium",c
+ING_00608,44406,3184670002117,La faisselle douce,Lait de vache pasteurisé.,Plastic,a-plus
+ING_00668,674,9268114697733,Beurre doux,"beurre, eau, ferments lactiques (lait)",Fresh,c
+ING_00668,22570,3451790011269,Beurre à teneur réduite en matières grasses,"Beurre, eau, ferments lactiques (lait)","fr:film-plastique,fr:motte",d
+ING_00668,26855,3451790010514,Le Beurre 60% doux,"_Beurre_, eau, ferments lactiques (_lait_).","Plastic,Tray,fr:barquette-en-plastique",c
+ING_00668,42929,3451790957451,Beurre doux (60% MG),"_Beurre_, eau, ferments lactiques (_lait_)","Film,Fresh,fr:point-vert",d
+ING_00856,869,3700152400228,Chocolat Noir Hacienda,"Cacao, beurre de cacao, sucre.",Paper,d
+ING_00856,1847,3700152400532,Cacao Cusco,"Cacao, beurre de cacao, sucre.","Paper,Tray",e
+ING_00856,8359,3700152400617,Kaori - Chocolat pur beurre de cacao,"cacao, beurre de cacao, sucre.","Metal,Paper,Sheet",e
+ING_00856,18153,3700152400051,Chocolat Equateur,"cacao, beurre de cacao, sucre",fr:tablette-papier-et-aluminium,e
+ING_00856,25295,3700152400389,Chocolat Madagascar,"cacao, beurre de cacao, sucre.",Papier,e
+ING_00856,29236,3700152400013,Chocolat noir 75% de cacao,"Cacao, beurre de cacao, sucre.","Paper,Tray",d
+ING_00856,35178,3700152400037,Chocolat Bonnat Ceylan,"cacao, beurre de cacao, sucre","Paper,Tray",e
+ING_00856,42526,3700152400440,Vale do Juliana,"Cacao, beurre de cacao, sucre.","Metal,Paper",e
+ING_00856,42621,3700152400648,Tablette Maragnan,"cacao, beurre de cacao, sucre.","Metal,Paper,Recyclable Metals,Aluminium,Sheet",e
+ING_00919,936,3252920012305,Beurre de baratte doux,"Crème de lait pasteurisé, ferments lactiques.","Plastic,Fresh",c
+ING_00919,4081,3258561423036,Beurre fin doux,"crème de _lait_ pasteurisé, ferments _lactiques_.",Paper,c
+ING_00919,17167,8271771788677,Crème fraiche fluide,"Crème de lait pasteurisé, ferments lactiques","Plastic,Bottle",b
+ING_00919,17292,8480017094094,"Beurre Moulé Doux (82,5 % MG)","Crème de _lait_ pasteurisé, ferments lactiques.","Paper,Fresh",d
+ING_00919,18055,3250391314539,Beurre d'Isigny extra-fin doux,"_Crème_ de _lait_ pasteurisé, ferments lactiques.","Plastic,Fresh",c
+ING_00944,961,3068110380266,Farine de blé,farine de blé type 45,Bag,a
+ING_00944,5345,3560071174576,Farine de blé T45,Farine de _blé_ Type 45.,Paper,a-plus
+ING_00944,5752,3250391306145,Farine fluide 1kg,Farine de blé Type 45,"Paper,Bag",a
+ING_00944,6183,3068110702310,Farine de Blé,Farine de_ blé_ type 45,"Paper,Bag,fr:sachet-papier",a-plus
+ING_00944,8017,3068110760235,Farine de Blé,Farine de _blé_ type 45,"Paper,Bag",a-plus
+ING_00944,15723,3068110702235,Farine de blé T45,Farine de _blé_ type 45,"Paper,Bag,fr:sachet-papier",a-plus
+ING_00944,18375,3068110780233,Farine de blé - tous usages,Farine de blé type 45,"Paper,Pack",a-plus
+ING_00944,19725,3068110801235,Farine de blé fluide T45,Farine de blé type 45.,"Plastic,Paper,Bag,fr:product,fr:sachet-refermable",a-plus
+ING_00944,21590,3483050001864,Cœur de blé,Farine de blé type 45,"Bag,Cardboard",a-plus
+ING_00944,32352,3051100180304,Farine de blé T45,Farine de _blé_ type 45.,"Plastic,Bag",a-plus
+ING_00944,36169,3258561100074,Farine de Blé T45,Farine de _blé_ Type 45.,"Paper,Bag",a-plus
+ING_00944,37318,3068110702259,"Farine de blé, tous usages",Farine de blé type 45,fr:sachets-papiers-sous-film-plastique,a
+ING_00944,38450,3068110380259,Ma farine de blé fluide - T45,Farine de blé type 45,"Bag,Packaging",a
+ING_00944,39198,3068110880230,Farine de blé fluide,Farine de _blé_ type 45,Paper,a-plus
+ING_00944,42977,3068110810282,Farine de blé fluide garantie anti-grumeaux (format familial),Farine de _blé_ type 45.,"Paper,Bag",a-plus
+ING_00944,43852,3068110860232,Ma farine de blé Fluide (+10% offert),Farine de _blé_ type 45.,Bag,a
+ING_00944,45081,3068110380235,Farine a pizza,FARINE DE BLÉ TYPE 45,Pack,a
+ING_00949,966,7610216112003,FEUILLETY'S SEL 75G - KAMBLY - 75g,"Farine de BLE, BEURRE (28%), LAIT ecreme en poudre, sel de guerande (1.7%), levure, sucre, farine de malt d'orge.","Film,fr:boite-carton,fr:sachet-plastique",b
+ING_00949,8923,7610216530234,FEUILLETY'S SEL 80G - KAMBLY - 80g,"Farine de BLE, BEURRE (28%), LAIT ecreme en poudre, sel de guerande (1.7%), levure, sucre, farine de malt d'orge.","Plastic,Cardboard,Film",a-plus
+ING_01296,1324,3178050000725,Huile d'Olive Vierge Extra,Huile d'olive,"Plastic,Glass,Bottle,Bottle cap,Wine cork,fr:bouteille-en-verre,fr:etiquette-papier",d
+ING_01296,1993,3760081691517,"Huile d'olive, A.O.C., Aix en Provence, vierge extra",Huile d'olive.,"Glass,Bottle",b
+ING_01296,2185,8410179018416,Huilde d’olive vierge extra,Huile d'olive,Plastic,c
+ING_01296,2224,5601252111039,Réserve huile d'olive vierge extra,huile d'olive,"Glass,Bottle",d
+ING_01296,2728,3265474099005,Huile d'Olive Vierge Extra - Extraite à Froid,huile d'olive,fr:bouteille-plastique,d
+ING_01296,2761,8423397141965,Rincón de la Subbetica,Huile d'olive,fr:produkt,e
+ING_01296,3476,3760039604163,Huile d'olive Le moulin de l'olivette,huile d'olive,"Glass,Bottle",b
+ING_01296,8012,07187124,Huile d'olive vierge extra,Huile d'olive,fr:bouteille-en-verre,b
+ING_01296,10009,3265478459003,Bidon 5L Puget Restauration,Huile d'olive.,"Plastic,Jug",d
+ING_01296,12220,8034034680848,Huile d'olive vierge extra,Huile d'olive.,Glass,b
+ING_01296,14716,8410179009391,Huile d'olive vierge extra,huile d'olive,"Glass,fr:bouteille-en-verre",d
+ING_01296,15084,8410179003139,Olivella,huile d'olive,fr:bouteille-plastique,c
+ING_01296,15608,3433110000207,Huile d'olive vierge extra monovariétale,Huile d'olive,"Glass,Bottle",d
+ING_01296,15815,5400247020918,Huile d'Olive Vierge Extra,Huile d'olive.,"Plastic,Bottle",d
+ING_01296,16515,8002470024823,Huile d'olive,huile d'olive,fr:bouteille-verre,b
+ING_01296,17140,8412498002817,Huile d'olive vierge extra,huile d'olive,"Plastic,Pet-polyethylene-terephthalate,fr:bouteille-plastique",c
+ING_01296,19457,3262880102039,Huile d'Olive vierge extra 1L,huile d'olive,Glass,d
+ING_01296,19693,80508670,huile d'olive vierge extra,huile d'olive,fr:bouteille-en-verre,d
+ING_01296,20585,3496710000138,huile olive vierge extra,huile d'olive,Bottle,c
+ING_01296,22649,3265475437004,Huile d'olive Vierge Extra,Huile d'olive.,Plastic,d
+ING_01296,26352,3445020123709,Huile d'olive douce vierge extra,huile d'olive,"Glass,Bottle",c
+ING_01296,26368,19103082,huile d'olive vierge extra,huile d'olive,Bottle,d
+ING_01296,27471,3265479432005,Huile d'olive vierge extra - Bio,Huile d'olive,"fr:bouchon-plastique,fr:bouteille-verre,fr:bouteille-verre-et-son-bouchon-a-recycler",c
+ING_01296,28031,11915096,Huile d'olive vierge extra,Huile d'olive,Glass,d
+ING_01296,30707,8024303000705,Bio olio extra vergine di oliva,Huile d'olive.,"Glass,Bottle,Bottle cap,Wine cork",b
+ING_01296,31543,7613356573147,Huile d'olive grecque bio,Huile d'olive,"Bottle,fr:bouteille-verre",b
+ING_01296,31828,3760211460198,Huile d'olive de Corse,Huile d'olive,"fr:bouchon-plastique,fr:bouteille-metal",c
+ING_01296,32229,3261415100205,Huile D'olive Aop De Nyons,Huile d'olive,Glass,b
+ING_01296,34625,3760142290048,Huile d'Olive Vierge Extra Bio,Huile d'olive,"Metal,Jug",c
+ING_01296,34683,3265475009003,HUILE D'OLIVE SQUEEZE,Huile d'olive,"fr:bouchon-plastique,fr:bouteille-pet,fr:point-vert",e
+ING_01296,35749,0070645900022,Huiled'olive - extra vierge,huile d'olive,"Bottle cap,Wine cork,fr:bouteille-en-verre",b
+ING_01296,36498,3245270003840,Huile d'olive vierges extra,Huile d'olive,Bottle,c
+ING_01296,37305,3291960007964,Huile d'olive fruitée extraite a froid,Huile d'olive.,Bottle,d
+ING_01296,38459,6111099000254,Huile d'olive,huile d'olive,Plastic-bottle,d
+ING_01296,39678,8410179004686,Huile d'olive vierge extra,Huile d'olive,"Plastic,Bottle",d
+ING_01296,41005,03277924,Huile d'Olive Vierge Extra Classico,Huile d'olive,Bottle,d
+ING_01296,41624,8002470023352,Bio Olio extra vergine Di olivia,huile d'olive,"Bottle,fr:product",c
+ING_01296,41939,3259810020549,Huile d'olive vierge extra bio extraite à froid,Huile d'olive,"Glass,Bottle",b
+ING_01296,42064,3564709176352,Huile d'olive d'Aix en Provence AOP,HUILE D'OLIVE,Bottle,b
+ING_01296,42658,3700036905894,Huile d'olive vierge extra olives de Grèce,Huile d'olive.,fr:bouteille-en-verre,b
+ING_01296,42967,3760187510460,Huile d'olive biologique,Huile d'olive.,"Metal,Jug",b
+ING_01843,1892,3263859435219,Lardon de saumon fumé,Saumon Atlantique (Salmo salar) 97% - sel 3%,"Plastic,Cardboard,Refrigerated",d
+ING_01843,3684,3350033674783,Saumon fumé élevé en Norvège 2 tranches,SAUMON Atlantique (salmo salar) 97% - sel 3%.,"fr:plaque-carton,fr:recycler-film-plastique",c
+ING_01843,5780,3350030175863,"Saumon Atlantique fumé, élevé en Ecosse",Saumon Atlantique (Salmo salar) 97% - sel 3%.,"Recycle,Discard,fr:film-plastique,fr:plaque-carton,fr:etui-carton",e
+ING_01843,7649,3350030175849,"Saumon Atlantique, fumé et élevé en Ecosse",SAUMON Atlantique (salmo salar) 97% - sel 3%.,"Recycle,Discard,fr:film-plastique,fr:plaque-carton,fr:etui-carton",e
+ING_01843,13759,3263859117214,Saumon fumé élevé en Norvège,Saumon Atlantique (Salmo salar) 97% - sel 3%.,fr:plaque-en-carton,d
+ING_01843,15947,3350030175856,"Saumon Atlantique fumé, élevé en Ecosse",SAUMON Atlantique (salmo salar) 97% - sel 3%.,"Recycle,Discard,fr:film-plastique,fr:plaque-carton,fr:etui-carton",d
+ING_01843,19724,3350033225350,Saumon fumé Norvège,Saumon Atlantique (Salmo salar) 97% - sel 3%.,"Recycle,Discard,fr:film-plastique,fr:plaque-carton,fr:etui-carton",c
+ING_01843,23937,3222473152766,Le saumon coeur de filet,Saumon Atlantique (Salmo salar) 97% - sel 3%,"fr:etui-en-carton,fr:film-en-plastique",c
+ING_01843,24080,3350033674790,Saumon fumé,SAUMON Atlantique (salmo salar) 97% - sel 3%.,"Recycle,Discard,fr:film-plastique,fr:plaque-carton",c
+ING_01843,45062,3350030153403,Saumon fumé élevé en Norvège,_Saumon_ Atlantique (Salmo salar) 97% - sel 3%.,"Plastic,Tray",d
+ING_01960,2015,3220034950004,Petits Morceaux de sucre de canne non raffiné 1kg,Sucre de Canne non raffiné,Cardboard,b
+ING_01960,10634,3760091720214,Sucre complet de canne,Sucre de canne non raffiné,"Glass,Jar",a-plus
+ING_01960,17861,3250392209810,Petits morceaux pure canne,Sucre de canne non raffiné.,fr:boite-carton-recyclable,a-plus
+ING_02156,2220,3760253430760,Saumon Fumé de Norvège,"_Saumon_ Atlantique (Salmo salar) 97 %, sel 3 %.","Plastic,Cardboard,Fresh,Unfrozen",d
+ING_02156,3663,3564700649947,Saumon fumé d'Ecosse Label Rouge 2 tranches,"Saumon atlantique (Salmo salar) 97 %, sel 3 %.",Plastic,e
+ING_02156,5452,3564700649862,Saumon fumé de Norvège 6 tranches,"Saumon atlantique (Salmo salar) 97 %, sel 3 %.","Plastic,Fresh",d
+ING_02156,30638,3564700016329,Saumon fumé de Norvège 4 tranches,"Saumon atlantique (Salmo salar) 97 %, sel 3 %.","Plastic,Film",e
+ING_02156,33080,3564700128084,Saumon fumé - Tranches pour toast,"Saumon atlantique (Salmo salar) 97 %, sel 3 %.","Plastic,Tray,Vacuum-packed",d
+ING_02156,43882,3564706552609,Saumon fumé,"Saumon atlantique (Salmo salar) 97 %, sel 3 %.","Protective gas,fr:film-en-plastique,fr:plaque-en-carton",c
+ING_02156,44039,3564706552722,Saumon fumé de Norvège,"Saumon Atlantique (Salmo salar) 97 %, sel 3 %.","Film,fr:film-en-plastique,fr:plaque-en-carton",d
+ING_02558,2647,3262970703818,Crème fraîche épaisse entière,"_Crème_ pasteurisée, ferments lactiques (_lait_).","Plastic,Pot",b
+ING_02558,3330,3396410003227,Beurre de Baratte Doux,"Crème pasteurisée, ferments lactiques (lait).",Fresh,c
+ING_02558,15420,26064628,Crème Fraîche d’Isigny,"Crème pasteurisée, ferments lactiques (lait)",fr:pot-verre,a
+ING_02558,18292,3282380069014,Le beurre,"_crème_ pasteurisée, ferments lactiques (_lait_)",Fresh,d
+ING_03207,3335,3095757625108,Le Torchon Cuit à l'Etouffé,"Jambon de porc, fond de porc (eau, os de porc, viande de porc, échalote, ail, épices, plantes aromatiques), sel, bouillon de légumes (eau, _céleri_, carotte, jus concentré de _céleri_, oignon, poireau), dextrose de maïs, antioxydant : ascorbate de sodium, conservateur : nitrite de sodium.","Plastic,Film,Protective gas,Tray",d
+ING_03207,42554,3095756234011,Le Torchon Cuit à l'Étouffée,"Jambon de porc, fond de porc (eau, os de porc, viande de porc, échalote, ail, épices, plantes aromatiques), sel, bouillon de légumes (eau, _céleri_, carotte, jus concentré de _céleri_, oignon, poireau), dextrose de maïs, antioxydant : ascorbate de sodium, conservateur : nitrite de sodium.","Plastic,Fresh",e
+ING_04476,4696,3257980039965,Jus Pomme,Jus de pomme à base de jus de pomme concentré.,"Tetra Pak,Cardboard,Small brick,fr:film-plastique",b
+ING_04476,4943,3256223028391,Jus à base de concentré de pomme 6 briques de 20cl,Jus de pomme à base de jus de pomme concentré,"Plastic,Brick,Cardboard,Small brick",c
+ING_04476,8429,26001043,Jus de pomme,Jus de pomme À base de jus de pomme concentré,"Brick,Cardboard,fr:brique-en-carton",b
+ING_04476,17738,3256223028377,Jus à base de concentré de pomme 1l,Jus de pomme à base de jus de pomme concentré,"Brick,fr:bouchon-plastique,fr:brique-carton",b
+ING_04476,24869,3516130000201,Jus de Pomme,Jus de pomme à base de jus de pomme concentré.,"Plastic,Pet-polyethylene-terephthalate,fr:bouteille-plastique",b
+ING_04476,24991,3256223028384,Jus de Pomme U,Jus de pomme à base de jus de pomme concentré,"Brick,Cardboard",b
+ING_04476,34848,3350031523137,Jus de pommes 20cl,jus de pomme à base de jus de pomme concentré.,"Plastic,Bag,Brick,Cardboard,Straw",c
+ING_04670,4899,3228021020013,Comté Le Montarlier affiné 6 mois,"LAIT, sel, ferments.","Bag,Fresh,fr:ouverture-facile,fr:sachet-plastique",c
+ING_04670,6552,3228022160053,La Boîte Président à Chaud,"_Lait_, sel, ferments.","Box,Wood",d
+ING_04670,8034,3228024140398,Emmental Coeur de Meule,"Lait, sel, ferments.",Fresh,c
+ING_04670,18289,3267031320058,Petit camembert au lait cru,"_Lait_, sel, ferments",Wood,d
+ING_04670,18551,3228024120178,Coulommiers,"_Lait_, sel, ferments.","Box,Cardboard,Fresh,fr:papier-plastifie",c
+ING_04670,18770,3228024140244,Camembert de Campagne,"_Lait_, sel, ferments.","Plastic,Fresh,Wood",d
+ING_04670,21013,3573230005970,Meule du Besac (34 % MG),"lait, sel, ferments.","Fresh,Protective gas,fr:film-plastique",b
+ING_04670,23235,3228024980024,La Brique - offre spéciale,"_lait_, sel, ferments",Fresh,c
+ING_04670,24392,3228021200156,President comte le montarlier affine 12 mois 200g,"LAIT, sel, ferments",fr:film-en-plastique,c
+ING_04670,32237,3228022050132,Léger (11 % MG),"_Lait_, sel, ferments.","Fresh,fr:boite-carton-et-feuille-papier-a-recycler",c
+ING_04670,33833,3277590311183,Fourme d'Ambert La Mémée,"Lait, sel, ferments.","Fresh,fr:film-plastique",b
+ING_04670,44560,3228024150205,Coulommiers (21 % MG) - (Plaisir 100 % Crémeux),"_Lait_, sel, ferments.","Fresh,Green-dot,fr:boite-carton-a-recycler,fr:feuille-a-jeter,fr:pensez-au-tri",b
+ING_05324,5608,3760099532659,Crème liquide bio,"Crème de lait (origine France), stabilisants : carraghénanes.","Tetra Pak,Cardboard,Small brick",a-plus
+ING_05324,30505,3700819800002,Crème fluide entière,"Crème de lait (origine France), stabilisants : carraghénanes.","Composite material,Tetra Pak,Brick,Small brick,fr:bouchon-en-plastique-dans-le-bac-de-tri-a-recycler",b
+ING_05927,6261,20364625,Reis - Basmati Reis,basmati rice,"Plastic,O 7 - Other plastics,Packet,de:produkt,fr:sachet-plastique",e
+ING_05927,17078,5410673001665,Basmati Rice,basmati rice.,Card,d
+ING_05927,34144,27031384,,basmati rice,fr:boite-en-carton,d
+ING_06111,6474,2860194007548,Bananes Cavendish,Bananes Cavendish,"Plastic,Bag",a
+ING_06111,9253,3661273099503,Bananes 5 doigts Cavendish Cat. 1,bananes cavendish,fr:fruit,a-plus
+ING_06111,41290,3564707141710,Bananes,Bananes Cavendish,fr:ruban-adhesif,a-plus
+ING_06111,43777,3347761000892,Bananes Cavendish,Bananes Cavendish,fr:skotch-jetable,a-plus
+ING_06111,44964,0219616012462,Bananes Cavendish,bananes cavendish,Plastic,a-plus
+ING_06468,6862,3228024160020,CHAUSSEE AUX MOINES 8 TRANCHES 150g,"Lait de vache pasteurisé (origine France), sel, ferments, conservateur E235.","Tray,fr:film-en-plastique,fr:opercule-en-plastique",b
+ING_06468,27787,3228022200056,Raclette president tranches facon brasserie 180g,"Lait de vache pasteurisé (origine France), sel, ferments, conservateur E235.","Tray,fr:opercule-en-plastique,fr:etui-plastique",c
+ING_06566,6965,3273072205100,Assortiment de Chocolats au Lait,"Sucre, beurre de cacao, poudre de _lait_ entier, pâte de cacao, émulsifiant : lécithine de _soja_, arôme (dont dextrose de _blé_).","Metal,Box",e
+ING_06566,19263,3273071207686,Pere Noel En Chocolat,"Sucre, beurre de cacao, poudre de _lait_ entier, pâte de cacao, émulsifiant : lécithine de _soja_, arôme (dont dextrose de _blé_).","Metal,Sheet",d
+ING_06566,22886,3273071237430,Père Noël en chocolat,"Sucre, beurre de cacao, poudre de _lait_ entier, pâte de cacao, émulsifiant : lécithine de _soja_, arôme (dont dextrose de _blé_).","Metal,Plastic,Recyclable Metals,Aluminium,Bag",e
+ING_06566,25500,3273070807283,Moulage &quot;Mouton Frisette&quot; en chocolat blanc ROHAN,"Sucre, beurre de cacao, poudre de _lait_ entier, pâte de cacao, émulsifiant : lécithine de _soja_, arôme (dont dextrose de blé).","Plastic,Bag",e
+ING_06566,42801,3273070238896,Oeuf de Paques,"Sucre, beurre de cacao, poudre de _lait_ entier, pâte de cacao, émulsifiant : lécithine de _soja_, arôme (dont dextrose de blé).","Metal,Plastic,Recyclable Metals,Aluminium,Bag",e
+ING_06681,7092,3250390443711,Moutarde mi-forte,"Eau, huile de tournesol, graines de moutarde, vinaigre d'alcool, sel, épaississant : gomme xanthane, conservateur : disulfite de potassium, acidifiant : acide citrique, sucre, épice, arômes.","Glass,Pot",b
+ING_06681,31665,3596710306381,Moutarde mi forte,"Eau, huile de tournesol, graines de MOUTARDE, vinaigre d'alcool, sel, épaississant : gomme xanthane, conservateur : DISULFITE de potassium, acidifiant : acide citrique, sucre, épice, arômes.","Glass,Jar",a
+ING_06691,7107,2000000025528,Moutarde de Dijon,"Eau, graines de moutarde, vinaigre d'alcool, sel.","Plastic,Bag",b
+ING_06691,23803,20298463,Moutarde à l'ancienne bio,"eau, graines de moutarde, vinaigre d'alcool, sel.","fr:bocal-en-verre,fr:couvercle-en-metal,fr:pot-en-verre",a-plus
+ING_07477,7978,3532300000000,Chocolat noir 64% de cacao PÉROU PURE ORIGINE,"Pâte de cacao, sucre, beurre de cacao, arôme naturel de vanille","Plastic,Cardboard",e
+ING_07477,24972,5411901082623,Congo 60% Dark Origin Chocolate,"Pâte de cacao, sucre, beurre de cacao, arôme naturel de vanille.",Cardboard,d
+ING_07477,32421,3514962711012,Noir Ouganda 80%,"Pâte de cacao, sucre, beurre de cacao, arôme naturel de vanille.","Plastic,Cardboard",e
+ING_07477,33423,3367270009209,Chocolat Vénézuela Noir 72% de cacao,"Pâte de cacao, sucre, beurre de cacao, arôme naturel de vanille.","Plastic,Bag",e
+ING_07720,8251,8028257011466,Prosciutto di San Daniele,"Coscia di suino, sale",Plastic,e
+ING_07720,16030,8028257014313,Gran Crudo,"Coscia di suino, sale","fr:4651-rev-002-g-01-30-negront-dal-1907-l-gran-cru-100-italiano-ne-eleve-et-transforme-en-italif-30-2831-601-sottili-fette-di-prosciutto-dolce-a-lunga-sta-senza-glutine,fr:senza-conservanti-solo-sale-ma",f
+ING_07900,8455,3073781149937,Vache Qui Rit,"LAIT frais écrémé pasteurisé réhydraté 49% (origine : France), FROMAGES, BEURRE, concentré des minéraux du LAIT.","Box,fr:boite-en-carton-a-recycler,fr:carton-et-feuilles-d-aluminium",b
+ING_07900,18460,3073781149913,Hamouddds,"Lait frais écrémé pasteurisé réhydraté 49% (origine : France), fromages, beurre, concentré des minéraux du lait.","Box,fr:24-feuille-aluminium-a-recycler,fr:boite-carton-a-recycler",b
+ING_07900,18794,3073781149852,La Vache qui rit - 16P,"LAIT frais écrémé pasteurisé réhydraté 49% (origine : France), FROMAGES, BEURRE, concentré des minéraux du LAIT.","Box,fr:1-boite-en-carton-a-recycler,fr:16-feuilles-d-aluminium-a-jeter",b
+ING_07900,26889,3073781158830,la vache qui rit,"LAIT frais écrémé pasteurisé réhydraté 49% (origine : France), FROMAGES, BEURRE, concentré des minéraux du LAIT.",Box,c
+ING_07900,29369,3073781149753,La Vache qui rit Originale - 8P,"LAIT frais écrémé pasteurisé réhydraté 49% (origine : France), FROMAGES, BEURRE, concentré des minéraux du LAIT.","Metal,Paper or cardboard,Cardboard,Recyclable Metals,Aluminium,Box",c
+ING_07900,32614,3073781149838,La Vache qui rit,"LAIT frais écrémé pasteurisé réhydraté 49% (origine : France), FROMAGES, BEURRE, concentré des minéraux du LAIT.",Box,b
+ING_08565,9210,5410401011010,Campina - Lait AA Entier,"_Lait_ entier, vitamine D","Brick,Cardboard",b
+ING_08565,12015,3252212910067,Lait entier,"Lait entier, vitamine D",Bottle,d
+ING_08565,42143,3428273940088,Entier avec Vitamine D,"Lait entier, vitamine D.","Plastic,Bottle,Bottle cap,Wine cork",b
+ING_08888,9564,3250392571283,Pj raisin bio brique 75cl,Jus de raisin issu de l'agriculture biologique.,fr:brique-bouchon-bac-de-tri,a
+ING_08888,33289,3289196040527,Raisin pur jus,Jus de raisin issu de l'agriculture biologique.,"Bottle,fr:bouteille-en-verre",a
+ING_08888,34439,8480017043382,Jus de raisin bio,Jus de raisin issu de l'agriculture biologique.,Brick,c
+ING_08888,38926,3564707084161,Pur jus de raisin bio,Jus de raisin issu de l'agriculture biologique,"Plastic,Bottle,fr:bouteille-en-plastique",b
+ING_08888,38993,3263859721114,Pur jus de raisin bio,Jus de raisin issu de l'agriculture biologique.,"Plastic,Bottle,Fresh",b
+ING_08888,44125,3254691586306,Le Pur Jus Raisin Bio,Jus de raisin issu de l'agriculture biologique,"Glass,Bottle",a
+ING_11136,12076,8712566328444,MAGNUM Glace Bâtonnet Chocolat Blanc 8x110ml,"LAIT écrémé réhydraté, sucre, beurre de cacao¹, eau, huile de coco, LAIT en poudre écrémé, BEURRE concentré, sirop de glucose-fructose, sirop de glucose, LAIT en poudre entier, LACTOSE et protéines de LAIT, émulsifiants (E471 (d'origine végétale), lécithines de tournesol), stabilisants (farine de graines de caroube, gomme guar, carraghénanes), gousses de vanille épuisées broyées, arôme naturel de vanille¹ (dont LAIT), arôme, colorant (carotènes). Peut contenir: amandes, soja. Sans gluten. ¹Certifié Rainforest Alliance.","Box,fr:boite-en-carton",a-plus
+ING_11136,36931,8712566331963,Magnum Bâtonnet glace Chocolat Blanc x3 330ml,"LAIT écrémé réhydraté, sucre, beurre de cacao¹, eau, huile de coco, LAIT en poudre écrémé, BEURRE concentré, sirop de glucose-fructose, sirop de glucose, LAIT en poudre entier, LACTOSE et protéines de LAIT, émulsifiants (E471 (d'origine végétale), lécithines de tournesol), stabilisants (farine de graines de caroube, gomme guar, carraghénanes), gousses de vanille épuisées broyées, arôme naturel de vanille¹ (dont LAIT), arôme, colorant (carotènes). Peut contenir: amandes, soja. Sans gluten. ¹Certifié Rainforest Alliance.",Box,a
+ING_11211,12159,3760120530098,Canelés De Bordeaux x 8 x 60g,"sucre, _lait_ demi-écrémé, eau, farine de _blé_, _œufs_, rhum, poudre de _lait_ entier, arôme naturel",fr:barquette-plastique-transparente,a
+ING_11211,12709,3760120534010,Canelés de Bordeaux,"Sucre, _lait_ demi-écrémé, eau, farine de _blé_, _œufs_, rhum, poudre de _lait_ entier, arôme naturel.","Box,Cardboard",a-plus
+ING_11215,12163,3020640006979,Jus d'Orange douce,"Jus d'orange à base de jus concentré, vitamine C",fr:brique-carton-tetra-pak,c
+ING_11215,12738,3123349013337,Le Fruit - Sans Pulpe Orange,"Jus d'orange à base de jus concentré, vitamine C.",fr:bouteille-plastique,d
+ING_11215,17613,3123349015409,Le fruit,"Jus d'orange à base de jus concentré, vitamine C",Brick,d
+ING_11215,19174,3020640146613,Jus d'orange,"Jus d'Orange à base de jus concentré, Vitamine C.","Plastic,Brick,Cardboard",d
+ING_11215,36769,3123340520230,Orange,"Jus d'orange à base de jus concentré, vitamine C.","Can,Drink can",d
+ING_11215,40943,3473360900506,Jus d'Orange,"Jus d'orange à base de jus concentré, vitamine C.","Glass,fr:bouteile",c
+ING_12423,13545,8002004217554,GRAN BIRAGHI FORMAGGIO STAGIONATO GRATTUGIATO FRESCO,"milk, salt, rensure,","Plastic,Fresh,Pouch flask,Sacchettino",c
+ING_12423,39220,8008706602285,PARMIGIANO REGGIANO FORMAGGIO FRESCO DI GRATTUGIA,"milk, salt, rensure,",fr:bossa,d
+ING_12423,41320,8010721000144,Parmigiano Reggiano Grattugiato Fresco,"milk, salt, rensure,",Protective gas,d
+ING_12503,13635,3596710462674,Champignons emincés,Champignons de Paris,"Plastic,Bag,Frozen",e
+ING_12503,25250,3560071429874,CHAMPIGNONS émincés,Champignons de Paris,Plastic,e
+ING_12503,30461,3280220911189,Champignons de paris émincés,Champignons de Paris,fr:barquette-plastique,c
+ING_12503,35959,3083681054286,Champignons de Paris émincés épais,Champignons de Paris,"Plastic,Frozen",e
+ING_12503,38162,8174508005002,Champignons de Paris,Champignons de Paris,Tray,e
+ING_12503,38638,3417960042204,"CHAMPIGNONS DE PARIS sachet coussin ""COOK"" 25g*",Champignons de paris,fr:sachet-papier-pe,e
+ING_12503,45232,3000047047652,Champignons de Paris,CHAMPIGNONS DE PARIS,Canned,d
+ING_13143,14367,3760034601143,Raisin Blanc Italia,Raisin blanc,Plastic,a-plus
+ING_13143,38697,3661030080003,Raisin sans pépin,Raisin blanc,Plastic,a
+ING_13143,44324,26062303,Raisin blanc,Raisin blanc,"Plastic,Tray",a-plus
+ING_13162,14387,3564700997741,Basilic,Basilic déshydraté.,"Bottle or vial,Glass,Vial",a
+ING_13162,42134,3564700610985,Basilic - flacon,basilic déshydraté,"Plastic,Vial",d
+ING_13769,15075,3596710321513,Bloc de foie gras de canard,"Foie gras de canard (origine France), eau, sel, Porto, Armagnac, sucre, poivre, conservateur : nitrite de sodium, antioxydant : ascorbate de sodium.","Metal,Recyclable Metals,Aluminium",d
+ING_13769,44343,3067163615196,Bloc de foie gras de canard Classic,"foie gras de canard (origine france), eau, sel, porto, armagnac, sucre, poivre, conservateur : nitrite de sodium, antioxydant : ascorbate de sodium","Plastic,Fresh,Tray",c
+ING_14429,15837,3228850004048,American Sandwich complet (maxi format),"Farine de blé 55%, eau, son de blé 6,7%, huile de colza, sucre, sel, arôme, gluten de blé, farine de seigle maltée, levure, vinaigre, extrait d'acérola.",Plastic,a-plus
+ING_14429,34822,3228850004307,Ams complet format geant 1200g sa,"Farine de _blé_ 55%, eau, son de _blé_ 6,7%, huile de colza, sucre, sel, arôme, gluten de _blé_, farine de _seigle_ maltée, levure, vinaigre, extrait d'acérola.","Plastic,Bag",a
+ING_14659,16100,3262880103456,Olives noires dénoyautées,"Olives (origine Maroc), eau, sel, acide citrique.",Bag,a
+ING_14659,22520,3262880105122,Olives Vertes Picholine,"Olives (origine Maroc), eau, sel, acide citrique.","Metal,Glass,Jar,Lid",a-plus
+ING_14659,36266,3262880102237,Olives vertes douces,"Olives (origine Maroc), eau, sel, acide citrique","Plastic,Bag",a
+ING_15034,16510,4006814000126,Lapin chocolat,"Sucre, beurre de cacao, LAIT en poudre, pâte de cacao, poudre de petit LAIT, émulsifiant lécithine de SOJA.","Metal,Plastic,Recyclable Metals,Aluminium,Bag",e
+ING_15034,44161,4006814000751,Père Noël en Chocolat au Lait,"Sucre, beurre de cacao, LAIT en poudre, pâte de cacao, poudre de petit LAIT, émulsifiant lécithine de SOJA.","Metal,Recyclable Metals,Aluminium",d
+ING_15590,17151,3250391892792,Bio Miel de fleurs,Mélange de miels de fleurs originaires et non originaires de l'UE.,"Glass,Jar",a-plus
+ING_15590,31351,3559509800019,Miel toutes fleurs 250g royal bourbon,Mélange de miels de fleurs originaires et non originaires de l'UE,"Metal,Glass,Jar",b
+ING_15672,17247,3263240000019,Beure Demi Sel,"_Beurre_, sel.","Plastic,Fresh",e
+ING_15672,22201,5411476001920,Beurre de campagne bio salé,"_beurre_, sel","Fresh,Sheet",c
+ING_15672,29987,3228021920191,Beurre tendre demi-sel,"_Beurre_, sel","Plastic,Tray",e
+ING_15672,33770,3596580004127,"Beurre demi-sel tartinable (80,5 % MG)","_Beurre_, sel.","Paper,Fresh",d
+ING_16266,17948,3095754135013,Rôti de Dinde - 100% filet*,"Filet de dinde 89%, bouillons (eau, os de poulet, plantes aromatiques, carotte, _céleri_, épices, oignon, poireau, sel), sel, concentrés de _céleri_ et betterave, dextrose de maïs, plantes aromatiques 0.2%, épices, ferments, antioxydant : ascorbate de sodium, colorant : caramel ordinaire.","Plastic,Fresh,Tray,fr:film-en-plastique",d
+ING_16266,28701,3095758931109,Rôti de Dinde - 100% filet*,"Filet de dinde 89%, bouillons (eau, os de poulet, plantes aromatiques, carotte, _céleri_, épices, oignon, poireau, sel), sel, concentrés de _céleri_ et betterave, dextrose de maïs, plantes aromatiques 0.2%, épices, ferments, antioxydant : ascorbate de sodium, colorant : caramel ordinaire.","Fresh,Protective gas,Tray,fr:barquette-et-film-plastique-a-jeter,fr:film-en-plastique",f
+ING_17621,19511,3259426012969,Kouign Amann LE GUILLOU,Farine de _blé_ - _Beurre_ pâtissier (29%) - Sucre - Eau - Levure - Sel - Colorant : caroténoïdes,"Plastic,Blister",b
+ING_17621,45292,3259426032127,Kouign Amann Pur Beurre - Le Guillou,Farine de blé - beurre pâtissier (29%) - sucre - eau - levure - sel - colorant : caroténoïdes.,"Plastic,Cardboard,Film,fr:module",a
+ING_18295,20290,3770002316283,Eau de coco Sélection Fraîcheur,Eau de coco.,"Plastic,Bottle cap,Brick,Cardboard,Wine cork",d
+ING_18295,27834,3770002316061,Eau de coco,eau de coco,"Plastic,Bottle cap,Brick,Cardboard,Wine cork,fr:brique-en-carton",b
+ING_18295,29020,3564706567832,Eau de coco brique,Eau de coco,"Jug or canister,Jug",e
+ING_18295,35013,3770002316009,Eau de coco,Eau de coco,"Brick,Cardboard",d
+ING_18296,20292,3421557108426,Tournesol décortiqué,Graines de tournesol grillées,fr:sachet-plastique,a
+ING_18296,34379,3800200451223,Roasted Sunflower Seeds Black,Graines de tournesol grillées,"Plastic,Bag",c
+ING_18660,20727,3256225037285,"Chipolata supérieure gros grain France, 6 pièces, barquette de 330g","Viande de porc (origine France) 86%, gras de porc (origine France), eau, conservateurs: lactate de potassium et acétate de sodium, sel, dextrose, épices, antioxydant : ascorbate de sodium, arômes naturels, boyau de mouton.","Fresh,fr:film-en-plastique",b
+ING_18660,38023,3256224395935,"Chipolata sans colorant, France, 12 pièces, 660g","Viande de porc (origine France) 86%, gras de porc (origine France), eau, conservateurs: lactate de potassium et acétate de sodium, sel, dextrose, épices, antioxydant : ascorbate de sodium, arômes naturels, boyau de mouton.",Fresh,c
+ING_19480,21685,3272770093637,St Morêt Ligne & Plaisir,"LAIT et CREME pasteurisés, protéines du LAIT, inuline, sel. Fabriqué dans un atelier utilisant des fruits à coque et du lait de chèvre","Plastic,Box,Cardboard,Fresh,Lid",c
+ING_19480,25155,3272770097024,St Morêt Ligne & Plaisir,"LAIT et CREME pasteurisés, protéines du LAIT, inuline, sel. Fabriqué dans un atelier utilisant des fruits à coque et du lait de chèvre","Plastic,Tray",d
+ING_20848,23322,3229820784939,Lait de coco fluide,"Noix de coco* 60%, eau, eau de Coco*, épaississant: gomme guar*. *Ingrédients biologiques.","Tetra Pak,Brick,Cardboard,fr:brique-en-carton,Tetra Brik Aseptic",a-plus
+ING_20848,25230,3229820798868,Lait de coco fluide bio,"Noix de coco* 60%, eau, eau de coco*, épaississant: gomme guar*. *Ingrédients biologiques.","Tetra Pak,fr:brique-en-carton",a
+ING_22082,24731,3760159010578,Noix d'Amazonie,noix d'Amazonie,Bag,c
+ING_22082,27430,3270722253153,Noix d'Amazonie,_Noix d'Amazonie_.,"Plastic,fr:film-en-plastique",d
+ING_22082,30507,3760159011605,Noix d'Amazonie,Noix d'Amazonie,Bag,c
+ING_23741,26692,3267110001137,Purée crue Sésame tahin,_Sésame_ dépelliculé ou Tahin.,"Metal,Glass,Jar,Lid",c
+ING_23741,30735,3267110000994,Purée de sésame &quot;tahin&quot;,_Sésame_ dépelliculé ou tahin.,"Jar,fr:bocal-en-verre,fr:capsule-en-metal",b
+ING_27056,30622,3256220020534,Dessert liégeois chocolat et crème fouettée 4x100g,"LAIT entier 69%, CREME 13%, sucre, amidon modifie, chocolat noir 1,7% (pate de cacao, sucre, cacao maigre en poudre, émulsifiant : lecithines), chocolat en poudre 1,4% (cacao en poudre, sucre), épaississants : carraghenanes, gomme guar - cacao maigre en poudre, gelatine bovine, PROTEINES DE LAIT, émulsifiant : esters lactiques des mono - et diglycerides d'acides gras, sel, arome naturel de vanille.","Plastic,Pot,Cardboard,Fresh",a
+ING_27056,45327,3256220141260,Dessert liégeois chocolat et crème fouettée 12x100g,"LAIT entier 69%, CREME 13%, sucre, amidon modifie, chocolat noir 1,7% (pate de cacao, sucre, cacao maigre en poudre, émulsifiant : lecithines), chocolat en poudre 1,4% (cacao en poudre, sucre), épaississants : carraghenanes, gomme guar - cacao maigre en poudre, gelatine bovine, PROTEINES DE LAIT, émulsifiant : esters lactiques des mono - et diglycerides d'acides gras, sel, arome naturel de vanille.","Cardboard,Fresh",a-plus
+ING_29808,33967,3256224801061,Quatre quarts pur beurre 800g,"Farine de ble 27%, oeufs entiers 27%, sucre, beurre pâtissier 21% (soit 25,5% en beurre reconstitué), poudres à lever : diphosphates et carbonates de sodium, sel, arôme naturel de vanille (contient alcool). traces éventuelles de : fruits à coque.","Plastic,Bag,Cardboard",b
+ING_29808,44066,3256224801085,Quatre quarts long pur beurre 500g,"Farine de ble 27%, oeufs entiers 27%, sucre, beurre pâtissier 21% (soit 25,5% en beurre reconstitué), poudres à lever : diphosphates et carbonates de sodium, sel, arôme naturel de vanille (contient alcool). traces éventuelles de : fruits à coque.","Plastic,Bag,Cardboard",c
+ING_29808,44957,3256220174961,Quatre quarts 250g,"Farine de ble 27%, oeufs entiers 27%, sucre, beurre pâtissier 21% (soit 25,5% en beurre reconstitué), poudres à lever : diphosphates et carbonates de sodium, sel, arôme naturel de vanille (contient alcool). traces éventuelles de : fruits à coque.","fr:film-plastique-et-feuille-papier-cuisson-a-jeter,fr:pensez-au-tri,fr:plateau-carton,fr:point-vert,nl:fsc-c113115,nl:fsc-mixte,nl:triman",b

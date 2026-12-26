@@ -1,0 +1,70 @@
+old_global_idx,n_candidates,rank0_code,other_codes,rank0_raw_line_no,other_raw_line_nos,rank0_product_name,other_product_names,ingredients_identical,packaging_identical,grade,grade_identical_across_candidates,product_name_differs,main_category_differs,nutrition_cols_differing
+316,2,3038352397063,3038352397162,1654081,1654082,Semoule fine,Semoule moyenne,True,True,a,True,True,False,
+607,2,3258561210032,3258561210186,1781131,1781140,Petits Pois à l’etuvée - Extra fins,Petits pois à l'étuvé,True,True,a,True,True,False,
+764,2,3660088100077,3660088137561,2068665,2068857,Sardines à L'huile D'olive,Sardines Saint-Georges à l'huile d'olive Millésime de garde,True,True,d,True,True,False,
+1004,2,3263850029462,3263850560217,1790258,1790709,huile d'olive bio,huile olive vierge extra bio,True,True,b,True,True,False,
+1116,2,3350031627576,3350031959042,1883349,1883778,Riz Basmati,Riz Basmati 10 minutes 1 Kg Monoprix,True,True,d,True,True,False,fiber_100g
+1761,2,3256224701606,3256224701613,1765927,1765928,Pommes frites,Frites Traditionnelles,True,True,a-plus,True,True,False,
+2970,2,4048912167103,4048912202101,2418342,2418345,Choco Lolly Hello Kitty,Choco Lolly Cars,True,True,e,True,True,False,
+6563,2,3257983858549,3257983858556,1778038,1778039,Yaourt à boire framboise,Yaourt à boire vanille,True,True,c,True,True,False,
+6695,3,3038353023503,3038353023701|3038353023800,1654149,1654151|1654152,Pz riz indica etuve 5kg /1,Panzani riz indica 25 kg | Panzani riz indica 10 kg,True,True,b,True,True,False,
+7603,3,3222472690207,3256221712254|3257980838933,1718779,1762992|1776467,Huile de colza,Huile de colza Bouteille 1L | Huile De Colza,True,True,c,True,True,False,
+9314,2,3256228423320,3256228423368,1771422,1771425,Jambon cuit de Paris sans couenne VPF 2 tranches 90g,Jambon de Paris sans couenne VPF 12 tranches 540g,True,True,d,True,True,False,
+11168,2,3326120009059,3326120010031,1861405,1861412,6 Galettes de Blé Noir Tradition Bretagne en barquette,4 Galettes de Blé Noir Tradition Bretagne en barquette,True,True,a-plus,True,True,False,
+12174,2,3449850415072,3449862047698,1947217,1947342,Les Belles Tranches Rosette,Rosette,True,True,e,True,True,False,
+12638,2,2000000000619,3354020003303,1256888,1889506,Miel du Jura Acacia,Miel d’acacia,True,True,a-plus,True,True,False,
+13388,4,3222472949275,3263850028618|3336590020027|3661936004011,1719086,1790251|1872550|2074322,Huile de pépins de raisins,Huile de pépins de raisin | Huile de Pépins de Raisin | Huile de pepins de raisin,True,True,a,True,True,False,saturated-fat_100g
+14061,2,3660861024781,3660861027898,2070958,2070980,Semoule de blé dur de qualité supérieure fine,Semoule de blé dur de qualité supérieure grosse,True,True,b,True,True,False,fiber_100g
+16167,2,3265472457005,3265479556008,1799215,1799495,Stop goutte - Coeur de tournesol,Huile Cœur de Tournesol,True,True,a,True,True,False,
+16304,2,3760033150048,3760033150239,2140712,2140716,100% Jus de pommes Golden,100% Jus de pommes Tentation,True,True,b,True,True,False,
+17819,2,3230890196638,3230890376054,1729308,1729325,"Nuggets de poulet -25% sel, 800g",Nuggets de poulet -25% sel 400g,True,True,d,True,True,False,
+21103,2,3500680015266,3700068141239,1973994,2089424,Pois chiche très gros,Légumes secs - pois chiche,True,True,a,True,True,False,
+21462,3,3412290052084,3412290252088|3412290352085,1921896,1921973|1921974,Paysan Breton - Brie Label rouge Grande Sélection 1/4 affiné,Paysan Breton - Brie Label rouge Grande Sélection 1/2 affiné | Paysan Breton - Brie Label rouge Grande Sélection 3/4 affiné,True,True,b,True,True,False,
+22022,2,3266980002213,3571320160790,1804931,2031097,Poulet cuit et fumé s/at,poulet cuit et fumé s/at,True,True,d,True,True,False,
+22292,3,2144583006320,2458987037133|2458988038375,1360838,1499661|1499663,Demi avants de lapin désossés marinés thym citron,Demi avants de lapin désossés thym citron | Demi-avants de lapin désossés thym citron,True,True,d,True,True,False,
+22367,2,6194004641018,6194004641025,3271955,3271956,Couscous Fin,Couscous (Moyen),True,True,b,True,True,False,
+22380,2,3374270060123,3374270060154,1901040,1901041,Gâteau de semoule citron frais,Gâteau de semoule au citron frais,True,True,a-plus,True,True,False,
+22750,2,3760019700519,8030172000203,2135320,3815612,Parmigiano Reggiano AOP,Parmigiano Reggiano,True,True,d,True,True,False,
+22830,2,3519530000086,3519530000116,1984627,1984628,Rillettes de porc francais,Rillettes de porc,True,True,d,True,True,False,salt_100g
+22988,2,3272610000269,3517460121017,1817029,1983341,Fraisoo' Bool,Fraisoo Bool Original,True,True,b,True,True,False,
+23134,2,3327271208261,3327271208322,1861863,1861865,Cacahuètes grillé à sec,Cacahuètes grillées à sec,True,True,d,True,True,False,
+23620,2,3263670399424,3263670399431,1789879,1789880,Thon entier 100% Filets au Naturel,Thon entier 100% Filets au Naturel (+ 25% GRATUIT),True,True,e,True,True,False,
+23964,2,3258561211145,3258561211152,1781183,1781184,Flageolets verts,Flageolets verts,True,True,a,True,False,False,"salt_100g,fruits-vegetables-legumes_100g"
+24080,2,3350033674790,3350033674806,1885580,1885581,Saumon fumé,Saumon fumé élevé en Norvège,True,True,c,True,True,False,
+24727,2,3660088101531,3660088110823,2068705,2068741,Sardines à la luzienne au piment d'Espelette,Sardines à la Luzienne,True,True,d,True,True,False,saturated-fat_100g
+26661,2,3760173130016,3760173130023,2184413,2184414,6 Galettes de blé noir,Galettes blé noir,True,True,a-plus,True,True,False,
+27092,2,3038359002946,3038359002953,1654446,1654447,Le renard couscous moyen kg,Le renard couscous fin kg,True,True,a,True,True,False,
+27347,2,3770009008129,3770009008136,2245056,2245057,Miel de fleurs Crémeux d'été,Miel de fleurs crémeux d'été,True,True,a-plus,True,True,False,
+27602,2,3660902212108,3660902212115,2071164,2071165,Sardine à l'ancienne à l'huile d'olive vierge extra,Sardines à l'ancienne à l'huile d'olive vierge extra,True,True,d,True,True,False,
+27959,2,3250390855835,3250391370283,1742450,1744017,Jambon sup dd 4t 200g,Jambon sup dd 6t 300g,True,True,c,True,True,False,
+28122,2,2000000002971,2000000003041,1257094,1257099,Le Lait Entier,Lait Entier,True,True,c,True,True,False,salt_100g
+28211,2,3588400260370,3588400260554,2041997,2042003,Meringue fantaisie,Meringues fantaisies,True,True,b,True,True,False,salt_100g
+28946,2,3185610983312,3185610993410,1711814,1711817,Boîte collector avec tubo sticks/bretzels - printemps,Sticks et bretzels d'Alsace,True,True,a-plus,True,True,False,
+29041,3,3038359012105,3038359012112|3038359012129,1654931,1654932|1654933,Semoule de blé,Semoule | Semoule,True,True,a,True,True,False,
+29846,3,3185610005151,3185610005403|3185611005075,1711794,1711795|1711818,Sachet assortiment cocktail,Sachet party mix | Sachet assortiment cocktail,True,True,a,True,True,False,salt_100g
+30028,2,3286635900008,3286637500008,1837045,1837057,Croquant aux noix,Le Croquant aux noix,True,True,c,True,True,False,
+30641,2,3596690760449,3596690760463,2045269,2045271,L'authentique nuggets aux filets de poulet,L'original nuggets aux filets de poulet,True,True,d,True,True,False,
+32897,2,3038350013187,3038350213136,1653867,1653945,Macaroni (offre économique),Macaroni (+20% gratuits),True,True,b,True,True,False,
+34223,2,3660088101555,3660088110861,2068707,2068743,Sardines à l'huile de tournesol,Sardines à l'huile de tournedol,True,True,d,True,True,False,
+34598,3,3088544254261,3263620416867|3503740218102,1674851,1788951|1976685,Miel de Fleurs,Miel de Feurs | Miel de toutes fleurs biologique,True,True,a,True,True,False,
+34941,2,3017491794001,3038359008528,1639990,1654742,PZ RIZ BASM TA 5kg MAESTRO,"Panzani riz basmati maestro 2,5kg",True,True,d,True,True,False,
+35682,2,8710908973017,8712566377329,4223454,4238088,Amora Mayonnaise Nature Flacon Souple 415g Offre Saisonnière,Amora 0 Mayonnaise De Dijon 710g,True,True,d,True,True,False,
+36289,6,2205872001997,2205873002627|2205873002757|2205874002602|2205877002883|2205878002615,1385595,1385635|1385636|1385667|1385777|1385808,Jambon traditionnel fumé au bois de hêtre,Jambon Traditionnel Fumé au Bois de Hêtre | Jambon Traditionnel Fumé au Bois de Hêtre | Jambon traditionnel | Jambon Cuit Fumé Tradition | Jambon Cuit Fumé,True,True,e,True,True,True,saturated-fat_100g
+38448,9,3420300000260,3420300013093|3420300016100|3420300019309|3420300019613|3420300019910|3420300029605|3420300029858|3420300029919,1927376,1927377|1927378|1927379|1927381|1927384|1927385|1927386|1927387,Le Bageon de Valorges ovale par 5,Le Bageon de Valorges crème ovales | Le Bageon de Valorges | Le Bageon de Valorges frais rond | Le Bageon de Valorges crème rond | Le Bageon de Valorges bag-apéritif sec | Le Bageon de Valorges affiné ovale | Le Bageon de Valorges affiné rond | Le Bageon de Valorges Bag-apéritif affinés,True,True,b,True,True,False,
+38471,2,3017800207864,3112940147107,1640948,1683420,Petits Pois extra-fins à l'étuvée,Petits pois à l'étuvée très fins,True,True,b,True,True,False,
+38663,3,3075711405090,3439495001433|5400247010148,1669891,1939797|3037775,Huile de tournesol,Huile de tournesol | Huile de tournesol,True,True,c,True,False,False,saturated-fat_100g
+38728,4,3168930158516,3502110009418|3502110009432|3502110010766,1697830,1975364|1975366|1975440,"Tropicana 100% oranges pressées avec pulpe lot de 4 x 1,5 L","Tropicana Orange avec pulpe lot de 2 x 1 L | Tropicana 100% oranges pressées avec pulpe format spécial lot de 4 x 1 L | Tropicana Orange avec pulpe lot de 6 x 1,5 L dont 1 L offert",True,True,d,True,True,False,
+38783,2,3185610005045,3185610025043,1711788,1711803,Sachet vrac bretzels moyennes,Sac vrac bretzels moyennes,True,True,a-plus,True,True,False,
+39212,2,2320504006123,2339891006142,1450495,1456713,2 Rôtis de lapin façon Orloff,2 Rôtis de lapin façon Orloff,True,True,d,True,False,False,sugars_100g
+39243,2,3497911119148,3497917000075,1971936,1971968,Chips Brets la craquante,Chips les natures craquantes,True,True,a-plus,True,True,False,
+40399,2,3266980718633,3266980872854,1805944,1806145,brochettes trad de dinde tomates-poivrons,8 brochettes traditionnelles dinde tomate poivron,True,True,d,True,True,False,
+40886,2,8720182534378,8720182534385,4293709,4293710,Amora Sauce Samouraï 435g,Sauce samouraï,True,True,d,True,True,False,
+41387,2,3417960027669,3417960029175,1925608,1925614,Shiitake coupé,Shiitakes entier,True,True,d,True,True,False,
+42467,3,3228850009043,3228857000265|3228857000272,1726798,1726868|1726869,American Sandwich nature,Ams nature | Ams nature maxi,True,True,a,True,True,False,"salt_100g,fruits-vegetables-legumes_100g"
+42686,2,0253011000006,0253018000009,675681,675759,"Côte de porc échine, France, 1 pièce","Côte de porc échine, France, 2 pièces",True,True,c,True,True,False,
+44408,2,5060191280105,5060191280433,2927930,2927937,Mr. Freeze Big Pop,Classic,True,True,a,True,True,False,fiber_100g
+44677,2,3433871240133,3433871250101,1935992,1936005,Sorbet plein fruit Mangue des Indes,Sorbet plein fruit à la mangue,True,True,a,True,True,False,
+44703,6,3257630000178,3257630005579|3257630007412|3257630011969|3257630012690|3257630543217,1775119,1775190|1775211|1775228|1775244|1775320,Brandade de morue Coudène,Brandade de morue | Brandade de morue Monsieur Madame Coudène | Brandade de morue Coudène | Brandade de morue Coudène | Brandade de morue Coudène,True,True,f,True,True,True,"sugars_100g,salt_100g,fruits-vegetables-legumes_100g"
+44903,3,3360100170100,3360100180109|3360101760102,1891546,1891547|1891577,Sac 1kg anis,Sac 500g anis | Sac 500g anis bio,True,True,b,True,True,True,
+45029,2,3230890736339,3230890736360,1729390,1729393,Brochettes de dinde extra tendre mexicaine x8,Brochettes de dinde extra tendre mexicaine x4,True,True,d,True,True,False,
+45463,2,3619100000000,3619200000009,2067190,2067191,Réauté chocolat - La ferme,Les Pataki - La savane,True,True,e,True,True,False,

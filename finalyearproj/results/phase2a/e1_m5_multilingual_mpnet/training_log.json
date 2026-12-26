@@ -1,0 +1,342 @@
+{
+  "environment": {
+    "python_version": "3.9.6",
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "torch": "2.8.0",
+    "sentence_transformers": "5.1.2",
+    "transformers": "4.57.6",
+    "scikit_learn": "1.6.1",
+    "scipy": "1.13.1",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "device": "cpu"
+  },
+  "split_hashes_verified": {
+    "train": "15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a",
+    "validation": "1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda",
+    "test": "a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b"
+  },
+  "empty_ingredients": {
+    "train": {
+      "count": 0,
+      "pct": 0.0,
+      "total": 31850
+    },
+    "validation": {
+      "count": 0,
+      "pct": 0.0,
+      "total": 6826
+    },
+    "test": {
+      "count": 0,
+      "pct": 0.0,
+      "total": 6826
+    }
+  },
+  "embedding_cache": {
+    "cache_dir": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/cache/m5_multilingual_mpnet",
+    "cache_load_sec": 0.033,
+    "manifests": {
+      "train": {
+        "encoder_name": "paraphrase-multilingual-mpnet-base-v2",
+        "encoder_model_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+        "pinned_revision": "4328cf26390c98c5e3c738b4460a05b95f4911f5",
+        "tokenizer_class": "XLMRobertaTokenizerFast",
+        "embedding_dim": 768,
+        "max_seq_length": 128,
+        "text_field": "ingredients_normalized",
+        "text_preprocessing": "Unicode preserved; fillna(''); no ASCII stripping or translation",
+        "normalize_embeddings": true,
+        "dtype": "float32",
+        "split_name": "train",
+        "row_count": 31850,
+        "row_ids_sha256": "414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd",
+        "split_parquet_sha256": "15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a",
+        "embedding_file_sha256": "cb01d3883acdb83596834db8f443ae003b52bf3220a455c2542929d898552698",
+        "generated_at_utc": "2026-12-20T07:17:25.647466+00:00",
+        "device_used": "cpu",
+        "generation_duration_sec": 181.865,
+        "software_versions": {
+          "sentence_transformers": "5.1.2",
+          "transformers": "4.57.6",
+          "torch": "2.8.0"
+        },
+        "loaded_from_cache": false
+      },
+      "validation": {
+        "encoder_name": "paraphrase-multilingual-mpnet-base-v2",
+        "encoder_model_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+        "pinned_revision": "4328cf26390c98c5e3c738b4460a05b95f4911f5",
+        "tokenizer_class": "XLMRobertaTokenizerFast",
+        "embedding_dim": 768,
+        "max_seq_length": 128,
+        "text_field": "ingredients_normalized",
+        "text_preprocessing": "Unicode preserved; fillna(''); no ASCII stripping or translation",
+        "normalize_embeddings": true,
+        "dtype": "float32",
+        "split_name": "validation",
+        "row_count": 6826,
+        "row_ids_sha256": "b0db0eda1de1a05f7fae29f0dabd01790c12b78ec9a8c555bc86f8be5b2abbce",
+        "split_parquet_sha256": "1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda",
+        "embedding_file_sha256": "a8843cd9269ab2d4b95d00898ba128c4775952cb1fdf23bbb2efeef54f5672a4",
+        "generated_at_utc": "2026-12-20T07:17:51.195026+00:00",
+        "device_used": "cpu",
+        "generation_duration_sec": 25.539,
+        "software_versions": {
+          "sentence_transformers": "5.1.2",
+          "transformers": "4.57.6",
+          "torch": "2.8.0"
+        },
+        "loaded_from_cache": false
+      },
+      "test": {
+        "encoder_name": "paraphrase-multilingual-mpnet-base-v2",
+        "encoder_model_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+        "pinned_revision": "4328cf26390c98c5e3c738b4460a05b95f4911f5",
+        "tokenizer_class": "XLMRobertaTokenizerFast",
+        "embedding_dim": 768,
+        "max_seq_length": 128,
+        "text_field": "ingredients_normalized",
+        "text_preprocessing": "Unicode preserved; fillna(''); no ASCII stripping or translation",
+        "normalize_embeddings": true,
+        "dtype": "float32",
+        "split_name": "test",
+        "row_count": 6826,
+        "row_ids_sha256": "4aa266722dcd8e9dd3c8bf8ca2963cfab86a390310cc4ab288766131e2817e7c",
+        "split_parquet_sha256": "a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b",
+        "embedding_file_sha256": "1f4d4e28683a6356028905c25da1d0a125e3612e5d3e01f0d3a94d0e94ff42ba",
+        "generated_at_utc": "2026-12-20T07:18:16.861899+00:00",
+        "device_used": "cpu",
+        "generation_duration_sec": 25.657,
+        "software_versions": {
+          "sentence_transformers": "5.1.2",
+          "transformers": "4.57.6",
+          "torch": "2.8.0"
+        },
+        "loaded_from_cache": false
+      }
+    },
+    "shapes": {
+      "train": [
+        31850,
+        768
+      ],
+      "validation": [
+        6826,
+        768
+      ],
+      "test": [
+        6826,
+        768
+      ]
+    },
+    "dtype": "float32"
+  },
+  "dropout_selection": {
+    "grid": [
+      0.2,
+      0.4
+    ],
+    "selected_dropout": 0.4,
+    "candidates": [
+      {
+        "dropout": 0.2,
+        "best_epoch": 26,
+        "stopped_epoch": 36,
+        "best_val_loss": 1.206068,
+        "val_exact_accuracy": 0.5061529446234984,
+        "val_adjacent_accuracy_pm1": 0.8595077644301201,
+        "val_three_tier_accuracy": 0.7727805449750952,
+        "val_macro_f1": 0.522466130430426,
+        "val_ordinal_mae": 0.6999707002636977,
+        "val_qwk": 0.7779025706043481,
+        "val_log_loss": 1.2060684503888328,
+        "training_duration_sec": 12.183
+      },
+      {
+        "dropout": 0.4,
+        "best_epoch": 40,
+        "stopped_epoch": 50,
+        "best_val_loss": 1.199152,
+        "val_exact_accuracy": 0.5020509815411661,
+        "val_adjacent_accuracy_pm1": 0.8699091708174627,
+        "val_three_tier_accuracy": 0.7742455317902139,
+        "val_macro_f1": 0.5239382046496911,
+        "val_ordinal_mae": 0.6859068268385584,
+        "val_qwk": 0.7826355404858741,
+        "val_log_loss": 1.1991522891604165,
+        "training_duration_sec": 16.546
+      }
+    ]
+  },
+  "five_seed_runs": [
+    {
+      "seed": 0,
+      "dropout": 0.4,
+      "best_epoch": 40,
+      "stopped_epoch": 50,
+      "best_val_loss": 1.199152,
+      "training_duration_sec": 16.619,
+      "val_inf_sec": 0.012,
+      "test_inf_sec": 0.013,
+      "test_exact_accuracy": 0.49047758570172867,
+      "test_adjacent_accuracy_pm1": 0.8713741576325813,
+      "test_three_tier_accuracy": 0.7676530911221799,
+      "test_macro_f1": 0.4931119349488525,
+      "test_ordinal_mae": 0.7023146791678875,
+      "test_qwk": 0.7669380581220268,
+      "test_multiclass_log_loss": 1.2098160589899158,
+      "test_ece": 0.025717516058339343
+    },
+    {
+      "seed": 1,
+      "dropout": 0.4,
+      "best_epoch": 44,
+      "stopped_epoch": 54,
+      "best_val_loss": 1.203052,
+      "training_duration_sec": 17.978,
+      "val_inf_sec": 0.013,
+      "test_inf_sec": 0.013,
+      "test_exact_accuracy": 0.49589803691766776,
+      "test_adjacent_accuracy_pm1": 0.8672721945502491,
+      "test_three_tier_accuracy": 0.7682390858482274,
+      "test_macro_f1": 0.4992708710766967,
+      "test_ordinal_mae": 0.6987987108116027,
+      "test_qwk": 0.776575600180834,
+      "test_multiclass_log_loss": 1.1982466525194533,
+      "test_ece": 0.033810955825663715
+    },
+    {
+      "seed": 2,
+      "dropout": 0.4,
+      "best_epoch": 47,
+      "stopped_epoch": 57,
+      "best_val_loss": 1.197082,
+      "training_duration_sec": 18.879,
+      "val_inf_sec": 0.013,
+      "test_inf_sec": 0.013,
+      "test_exact_accuracy": 0.4964840316437152,
+      "test_adjacent_accuracy_pm1": 0.8615587459712862,
+      "test_three_tier_accuracy": 0.7707295634339291,
+      "test_macro_f1": 0.4976338445789686,
+      "test_ordinal_mae": 0.7068561382947554,
+      "test_qwk": 0.7697165382105181,
+      "test_multiclass_log_loss": 1.1996289665899764,
+      "test_ece": 0.04483860358486699
+    },
+    {
+      "seed": 3,
+      "dropout": 0.4,
+      "best_epoch": 33,
+      "stopped_epoch": 43,
+      "best_val_loss": 1.198408,
+      "training_duration_sec": 14.217,
+      "val_inf_sec": 0.012,
+      "test_inf_sec": 0.013,
+      "test_exact_accuracy": 0.4881336067975388,
+      "test_adjacent_accuracy_pm1": 0.8570172868444184,
+      "test_three_tier_accuracy": 0.7691180779372986,
+      "test_macro_f1": 0.48661437614022435,
+      "test_ordinal_mae": 0.7232639906240844,
+      "test_qwk": 0.7672578965332653,
+      "test_multiclass_log_loss": 1.1991179927739284,
+      "test_ece": 0.021380305840338294
+    },
+    {
+      "seed": 4,
+      "dropout": 0.4,
+      "best_epoch": 49,
+      "stopped_epoch": 59,
+      "best_val_loss": 1.202139,
+      "training_duration_sec": 19.486,
+      "val_inf_sec": 0.013,
+      "test_inf_sec": 0.013,
+      "test_exact_accuracy": 0.5014649868151186,
+      "test_adjacent_accuracy_pm1": 0.8728391444476999,
+      "test_three_tier_accuracy": 0.7764430120128919,
+      "test_macro_f1": 0.5045644371827632,
+      "test_ordinal_mae": 0.6816583650747143,
+      "test_qwk": 0.7809457721875994,
+      "test_multiclass_log_loss": 1.1985874199389737,
+      "test_ece": 0.03360031985036797
+    }
+  ],
+  "five_seed_summary": {
+    "exact_accuracy": {
+      "mean": 0.49449164957515385,
+      "std": 0.005270492402719783
+    },
+    "adjacent_accuracy_pm1": {
+      "mean": 0.866012305889247,
+      "std": 0.0066649655253889955
+    },
+    "three_tier_accuracy": {
+      "mean": 0.7704365660709054,
+      "std": 0.003552404234685642
+    },
+    "macro_precision": {
+      "mean": 0.5148019804758209,
+      "std": 0.007106042139555925
+    },
+    "macro_recall": {
+      "mean": 0.4889147301618187,
+      "std": 0.007601127248570802
+    },
+    "macro_f1": {
+      "mean": 0.49623909278550105,
+      "std": 0.006761336002273323
+    },
+    "weighted_precision": {
+      "mean": 0.4975729625445,
+      "std": 0.005789273996682428
+    },
+    "weighted_recall": {
+      "mean": 0.49449164957515385,
+      "std": 0.005270492402719783
+    },
+    "weighted_f1": {
+      "mean": 0.49292528990224527,
+      "std": 0.005569708633287688
+    },
+    "three_tier_macro_f1": {
+      "mean": 0.7271783343823511,
+      "std": 0.005906681362917871
+    },
+    "ordinal_mae": {
+      "mean": 0.7025783767946088,
+      "std": 0.014984960499583262
+    },
+    "off_by_2_or_more_pct": {
+      "mean": 13.398769411075302,
+      "std": 0.6664965525388978
+    },
+    "qwk": {
+      "mean": 0.7722867730468487,
+      "std": 0.006202353620894695
+    },
+    "multiclass_log_loss": {
+      "mean": 1.2010794181624493,
+      "std": 0.004912089896391431
+    },
+    "multiclass_brier_score": {
+      "mean": 0.6231052218707503,
+      "std": 0.0017553561529274715
+    },
+    "ece": {
+      "mean": 0.03186954023191526,
+      "std": 0.008983773377622012
+    }
+  },
+  "explainability_limitation": "Multilingual MPNet embeddings are dense 768-d representations; TF-IDF-style token importance is not applicable.",
+  "selective_prediction": {
+    "available_in_prior_models": false,
+    "note": "No prior completed model includes selective prediction."
+  },
+  "timings_sec": {
+    "embedding_gen_total_sec": 233.061,
+    "cache_load_sec": 0.033,
+    "five_seed_total_sec": 87.48,
+    "total_execution_sec": 351.979
+  },
+  "peak_rss_mb": 2207.94
+}

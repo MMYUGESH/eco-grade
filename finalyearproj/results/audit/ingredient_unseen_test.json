@@ -1,0 +1,30 @@
+{
+  "subset_name": "ingredient_unseen_test",
+  "key_column": "ingredients_key",
+  "output_parquet": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/splits/test_ingredient_unseen.parquet",
+  "primary_test_rows": 6826,
+  "empty_or_missing_in_test_excluded": 0,
+  "exact_overlap_with_train_before_filtering": 0,
+  "retained_rows": 6826,
+  "excluded_total_rows": 0,
+  "exact_overlap_with_train_after_filtering": 0,
+  "retained_grade_counts": {
+    "a-plus": 1081,
+    "a": 1229,
+    "b": 1327,
+    "c": 1209,
+    "d": 1077,
+    "e": 679,
+    "f": 224
+  },
+  "empty_excluded_grade_counts": {
+    "a-plus": 0,
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "d": 0,
+    "e": 0,
+    "f": 0
+  },
+  "semantic_limitation_note": "Eliminates exact normalized-string overlap with training only; does NOT claim elimination of semantic similarity or all forms of leakage."
+}

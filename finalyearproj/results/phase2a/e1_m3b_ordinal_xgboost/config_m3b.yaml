@@ -1,0 +1,51 @@
+experiment_id: E1_M3b_OrdinalXGBoost
+model_id: M3b_OrdinalXGBoost
+split_strategy: A_conservative
+split_hashes:
+  train: 15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a
+  validation: 1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda
+  test: a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b
+input_feature: ingredients_normalized
+target_column: environmental_score_grade
+classes:
+- a-plus
+- a
+- b
+- c
+- d
+- e
+- f
+xgboost_version: 2.1.4
+early_stopping_api: XGBClassifier(..., early_stopping_rounds=25, eval_metric='logloss').fit(X_tr,
+  z_tr_k, eval_set=[(X_va, z_va_k)])
+binary_base_hyperparameters:
+  objective: binary:logistic
+  eval_metric: logloss
+  n_estimators: 200
+  max_depth: 6
+  learning_rate: 0.08
+  subsample: 0.85
+  colsample_bytree: 0.75
+  reg_lambda: 1.0
+  min_child_weight: 3
+  tree_method: hist
+  n_jobs: -1
+early_stopping_rounds_seed0: 25
+threshold_best_n_estimators:
+- 200
+- 200
+- 200
+- 200
+- 200
+- 200
+five_seed_protocol: Seeds 0..4 each train 6 independent binary XGBoost classifiers
+  using threshold-specific best_n_estimators selected from Seed-0 validation early
+  stopping, without re-running early stopping.
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+bootstrap_seed: 42
+bootstrap_resamples: 1000

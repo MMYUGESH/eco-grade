@@ -6,11 +6,14 @@ Used by explain_confidence.py, ingredient_sensitivity.py, and the FastAPI backen
 from __future__ import annotations
 
 import json
+import os
 import re
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
 import joblib
 import numpy as np
@@ -25,6 +28,42 @@ import __main__
 # Models pickled when train_stage2_xgboost.py was run as __main__
 if not hasattr(__main__, "StructuredFeatureEncoder"):
     __main__.StructuredFeatureEncoder = _stage2_mod.StructuredFeatureEncoder
+
+
+def _ensure_numpy_pickle_compat() -> None:
+    """Allow NumPy 1.26 to unpickle RandomState/MT19937 objects saved by NumPy 2.x."""
+    import numpy.random as _nr
+    import numpy.random._pickle as _nrp
+    from numpy.random.bit_generator import BitGenerator as _BitGenerator
+
+    if getattr(_nrp, "_eco_compat_patched", False):
+        return
+
+    class _CompatMT19937(_nr.MT19937):
+        def __setstate__(self, state: Any) -> None:
+            try:
+                super().__setstate__(state)
+            except ValueError:
+                pass
+
+    _CompatMT19937.__name__ = "MT19937"
+    _nrp.BitGenerators[_nr.MT19937] = _CompatMT19937
+    _nrp.BitGenerators["MT19937"] = _CompatMT19937
+
+    def _compat_bg_ctor(bit_generator_name: Any = "MT19937") -> Any:
+        if isinstance(bit_generator_name, _BitGenerator):
+            return bit_generator_name
+        if bit_generator_name in _nrp.BitGenerators:
+            return _nrp.BitGenerators[bit_generator_name]()
+        raise ValueError(f"{bit_generator_name} is not a known BitGenerator module.")
+
+    _nrp.__bit_generator_ctor = _compat_bg_ctor
+    _nrp.__randomstate_ctor = lambda bg="MT19937", ctor=_compat_bg_ctor: _nr.RandomState(ctor(bg))
+    _nrp.__generator_ctor = lambda bg="MT19937", ctor=_compat_bg_ctor: _nr.Generator(ctor(bg))
+    _nrp._eco_compat_patched = True
+
+
+_ensure_numpy_pickle_compat()
 
 from prepare_mtl_dataset import build_stage1_text, build_stage1_text_product, clean_text
 from train_stage2_xgboost import (
@@ -76,7 +115,10 @@ def get_sentence_encoder(name: str) -> SentenceTransformer:
         cached = _ENCODER_CACHE.get(name)
         if cached is not None:
             return cached
-        encoder = SentenceTransformer(name)
+        try:
+            encoder = SentenceTransformer(name, local_files_only=True)
+        except Exception:
+            encoder = SentenceTransformer(name)
         _ENCODER_CACHE[name] = encoder
         return encoder
 

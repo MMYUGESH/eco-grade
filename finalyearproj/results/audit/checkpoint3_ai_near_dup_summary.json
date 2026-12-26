@@ -1,0 +1,30 @@
+{
+  "total_pairs_reviewed": 100,
+  "classification_status_all_rows": "AI-proposed, not human-verified",
+  "human_decision_filled_count": 0,
+  "counts_overall": {
+    "Same ingredients but different product": 32,
+    "Near-duplicate product": 26,
+    "Similar category but different product": 16,
+    "Exact duplicate": 2,
+    "Uncertain \u2014 requires manual decision": 12,
+    "False-positive similarity": 12
+  },
+  "counts_by_band": {
+    "ge_0.90": {
+      "Near-duplicate product": 26,
+      "Same ingredients but different product": 18,
+      "Exact duplicate": 2,
+      "Uncertain \u2014 requires manual decision": 2,
+      "Similar category but different product": 1,
+      "False-positive similarity": 1
+    },
+    "0.80_to_0.90": {
+      "Similar category but different product": 15,
+      "Same ingredients but different product": 14,
+      "False-positive similarity": 11,
+      "Uncertain \u2014 requires manual decision": 10
+    }
+  },
+  "csv_path": "/Users/yugesh/Documents/AI/case study/finalyearproj/results/audit/checkpoint3_ai_near_dup_review.csv"
+}

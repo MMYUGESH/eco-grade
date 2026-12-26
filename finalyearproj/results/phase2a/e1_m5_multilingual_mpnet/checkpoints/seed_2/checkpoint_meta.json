@@ -1,0 +1,14 @@
+{
+  "seed": 2,
+  "dropout": 0.4,
+  "best_epoch": 47,
+  "stopped_epoch": 57,
+  "best_val_loss": 1.197082,
+  "training_duration_sec": 18.879,
+  "in_dim": 768,
+  "hidden": [
+    512,
+    256
+  ],
+  "num_classes": 7
+}

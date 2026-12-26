@@ -1,0 +1,99 @@
+{
+  "overall_critical_status": "PASS",
+  "critical_failures": [],
+  "checks": {
+    "primary_barcode_overlap": {
+      "status": "PASS",
+      "details": "train-val=0, train-test=0, val-test=0",
+      "overlaps": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      }
+    },
+    "primary_exact_group_overlap": {
+      "status": "PASS",
+      "details": "train-val=0, train-test=0, val-test=0",
+      "overlaps": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      }
+    },
+    "primary_near_dup_095_overlap": {
+      "status": "PASS",
+      "details": "train-val=0, train-test=0, val-test=0",
+      "overlaps": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      }
+    },
+    "primary_group_overlap": {
+      "status": "PASS",
+      "details": "train-val=0, train-test=0, val-test=0",
+      "overlaps": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      }
+    },
+    "primary_ingredient_key_overlap": {
+      "status": "PASS",
+      "details": "train-val=0, train-test=0, val-test=0",
+      "overlaps": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      }
+    },
+    "high_confidence_conflicts_single_split": {
+      "status": "PASS",
+      "details": "Cross-split high-confidence conflict groups: 0"
+    },
+    "master_excludes_provenance_only_columns": {
+      "status": "PASS",
+      "details": "Provenance-only columns found in master: []"
+    },
+    "all_regimes_allow_list_clean": {
+      "status": "PASS",
+      "details": "All regimes contain strictly allow-listed columns."
+    },
+    "deliberate_feature_and_provenance_rejection": {
+      "status": "PASS",
+      "details": "Rejected bad columns={'environmental_score_grade': True, 'grade_ordinal': True, 'labels_en': True, 'code': True, 'primary_group_id': True, 'nutriscore_grade': True, 'unknown_col': True}, rejected provenance parquet=True"
+    },
+    "preprocessing_train_only_and_no_embeddings_cache": {
+      "status": "PASS",
+      "details": "fit_split=train, target_used=False, hash_match=True, artifacts=['nutrition_preprocessor.joblib', 'nutrition_preprocessor_meta.json'], cache_exists=False"
+    },
+    "seven_class_label_integrity": {
+      "status": "PASS",
+      "details": "counts_match=True, ordinal_ok=True"
+    },
+    "ingredient_unseen_subset": {
+      "status": "PASS",
+      "details": "retained=6826, overlap_with_train=0, empty=0"
+    },
+    "name_unseen_subset": {
+      "status": "PASS",
+      "details": "retained=4650, overlap_with_train=0, empty=0"
+    },
+    "brand_heldout_zero_overlap": {
+      "status": "PASS",
+      "details": "brand_overlap=0, near_dup_095_overlap=0"
+    },
+    "category_heldout_zero_main_overlap_and_excluded_features": {
+      "status": "PASS",
+      "details": "main_cat_overlap=0, near_dup_095_overlap=0, category_fields_excluded=True"
+    },
+    "category_hierarchy_exposure": {
+      "status": "WARNING",
+      "details": "50 held-out main categories appear inside training categories_en hierarchies; strict unseen-category claim disallowed."
+    },
+    "primary_split_oversized_group_review": {
+      "status": "PENDING HUMAN REVIEW",
+      "details": "Max primary_group_id size is 132 (>50); primary split marked provisional."
+    }
+  }
+}

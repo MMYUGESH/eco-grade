@@ -1,0 +1,78 @@
+{
+  "vs_m4": {
+    "n_bootstrap_replicates": 2000,
+    "mcnemar": {
+      "both_correct": 2892,
+      "both_wrong": 2559,
+      "ref_correct_new_wrong": 553,
+      "ref_wrong_new_correct": 822,
+      "continuity_corrected_chi2": 52.23563636363637,
+      "exact_binomial_p_value": 4.162232638195183e-13
+    },
+    "paired_bootstrap_diff_new_minus_ref": {
+      "exact_accuracy": {
+        "mean_diff": 0.03955251977732201,
+        "ci_95_low": 0.029296073835335484,
+        "ci_95_high": 0.05039554644008204
+      },
+      "adjacent_accuracy_pm1": {
+        "mean_diff": 0.018587239964840314,
+        "ci_95_low": 0.011719894520949311,
+        "ci_95_high": 0.02563726926457662
+      },
+      "three_tier_accuracy": {
+        "mean_diff": 0.022169205977146205,
+        "ci_95_low": 0.01377087606211544,
+        "ci_95_high": 0.030325227072956342
+      },
+      "ordinal_mae": {
+        "mean_diff": -0.06706218869030178,
+        "ci_95_low": -0.08453706416642251,
+        "ci_95_high": -0.05039188397304426
+      },
+      "macro_f1": {
+        "mean_diff": 0.04172713489662846,
+        "ci_95_low": 0.028428028606810332,
+        "ci_95_high": 0.05508883687474556
+      }
+    }
+  },
+  "vs_m6a": {
+    "n_bootstrap_replicates": 2000,
+    "mcnemar": {
+      "both_correct": 2914,
+      "both_wrong": 2484,
+      "ref_correct_new_wrong": 628,
+      "ref_wrong_new_correct": 800,
+      "continuity_corrected_chi2": 20.47689075630252,
+      "exact_binomial_p_value": 5.8897201930443045e-06
+    },
+    "paired_bootstrap_diff_new_minus_ref": {
+      "exact_accuracy": {
+        "mean_diff": 0.02539972165250513,
+        "ci_95_low": 0.014060210958101376,
+        "ci_95_high": 0.036185174333431
+      },
+      "adjacent_accuracy_pm1": {
+        "mean_diff": 0.0035265895106944035,
+        "ci_95_low": -0.003369469674772927,
+        "ci_95_high": 0.010401406387342514
+      },
+      "three_tier_accuracy": {
+        "mean_diff": 0.016820905361851744,
+        "ci_95_low": 0.00893641957222385,
+        "ci_95_high": 0.024904775857017288
+      },
+      "ordinal_mae": {
+        "mean_diff": -0.03445370641664225,
+        "ci_95_low": -0.0514283621447407,
+        "ci_95_high": -0.018162174040433656
+      },
+      "macro_f1": {
+        "mean_diff": 0.024838348719174383,
+        "ci_95_low": 0.012396774694442923,
+        "ci_95_high": 0.03765111989840441
+      }
+    }
+  }
+}

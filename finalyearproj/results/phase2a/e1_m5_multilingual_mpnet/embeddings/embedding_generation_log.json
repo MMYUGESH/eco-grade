@@ -1,0 +1,80 @@
+{
+  "train": {
+    "encoder_name": "paraphrase-multilingual-mpnet-base-v2",
+    "encoder_model_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "pinned_revision": "4328cf26390c98c5e3c738b4460a05b95f4911f5",
+    "tokenizer_class": "XLMRobertaTokenizerFast",
+    "embedding_dim": 768,
+    "max_seq_length": 128,
+    "text_field": "ingredients_normalized",
+    "text_preprocessing": "Unicode preserved; fillna(''); no ASCII stripping or translation",
+    "normalize_embeddings": true,
+    "dtype": "float32",
+    "split_name": "train",
+    "row_count": 31850,
+    "row_ids_sha256": "414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd",
+    "split_parquet_sha256": "15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a",
+    "embedding_file_sha256": "cb01d3883acdb83596834db8f443ae003b52bf3220a455c2542929d898552698",
+    "generated_at_utc": "2026-12-20T07:17:25.647466+00:00",
+    "device_used": "cpu",
+    "generation_duration_sec": 181.865,
+    "software_versions": {
+      "sentence_transformers": "5.1.2",
+      "transformers": "4.57.6",
+      "torch": "2.8.0"
+    },
+    "loaded_from_cache": false
+  },
+  "validation": {
+    "encoder_name": "paraphrase-multilingual-mpnet-base-v2",
+    "encoder_model_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "pinned_revision": "4328cf26390c98c5e3c738b4460a05b95f4911f5",
+    "tokenizer_class": "XLMRobertaTokenizerFast",
+    "embedding_dim": 768,
+    "max_seq_length": 128,
+    "text_field": "ingredients_normalized",
+    "text_preprocessing": "Unicode preserved; fillna(''); no ASCII stripping or translation",
+    "normalize_embeddings": true,
+    "dtype": "float32",
+    "split_name": "validation",
+    "row_count": 6826,
+    "row_ids_sha256": "b0db0eda1de1a05f7fae29f0dabd01790c12b78ec9a8c555bc86f8be5b2abbce",
+    "split_parquet_sha256": "1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda",
+    "embedding_file_sha256": "a8843cd9269ab2d4b95d00898ba128c4775952cb1fdf23bbb2efeef54f5672a4",
+    "generated_at_utc": "2026-12-20T07:17:51.195026+00:00",
+    "device_used": "cpu",
+    "generation_duration_sec": 25.539,
+    "software_versions": {
+      "sentence_transformers": "5.1.2",
+      "transformers": "4.57.6",
+      "torch": "2.8.0"
+    },
+    "loaded_from_cache": false
+  },
+  "test": {
+    "encoder_name": "paraphrase-multilingual-mpnet-base-v2",
+    "encoder_model_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "pinned_revision": "4328cf26390c98c5e3c738b4460a05b95f4911f5",
+    "tokenizer_class": "XLMRobertaTokenizerFast",
+    "embedding_dim": 768,
+    "max_seq_length": 128,
+    "text_field": "ingredients_normalized",
+    "text_preprocessing": "Unicode preserved; fillna(''); no ASCII stripping or translation",
+    "normalize_embeddings": true,
+    "dtype": "float32",
+    "split_name": "test",
+    "row_count": 6826,
+    "row_ids_sha256": "4aa266722dcd8e9dd3c8bf8ca2963cfab86a390310cc4ab288766131e2817e7c",
+    "split_parquet_sha256": "a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b",
+    "embedding_file_sha256": "1f4d4e28683a6356028905c25da1d0a125e3612e5d3e01f0d3a94d0e94ff42ba",
+    "generated_at_utc": "2026-12-20T07:18:16.861899+00:00",
+    "device_used": "cpu",
+    "generation_duration_sec": 25.657,
+    "software_versions": {
+      "sentence_transformers": "5.1.2",
+      "transformers": "4.57.6",
+      "torch": "2.8.0"
+    },
+    "loaded_from_cache": false
+  }
+}

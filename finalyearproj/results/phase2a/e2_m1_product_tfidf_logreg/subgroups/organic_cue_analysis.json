@@ -1,0 +1,180 @@
+{
+  "terms_checked": [
+    "agriculture biologique",
+    "issu de l'agriculture biologique",
+    "issue de l'agriculture biologique",
+    "biologiques",
+    "biologique",
+    "bio",
+    "organic",
+    "biologisch",
+    "biologische",
+    "biologischer",
+    "biologisches",
+    "\u00f6kologisch",
+    "\u00f6kologische",
+    "\u00f6ko",
+    "ecol\u00f3gico",
+    "ecol\u00f3gica",
+    "ecologico",
+    "ecologica",
+    "org\u00e1nico",
+    "org\u00e1nica",
+    "organico",
+    "organica"
+  ],
+  "note": "Textual organic/biological cues only; does NOT prove verified organic certification.",
+  "prevalence": {
+    "train": {
+      "count": 1966,
+      "total": 31850,
+      "pct": 6.17
+    },
+    "validation": {
+      "count": 438,
+      "total": 6826,
+      "pct": 6.42
+    },
+    "test": {
+      "count": 405,
+      "total": 6826,
+      "pct": 5.93
+    }
+  },
+  "test_organic_cue_present": {
+    "n": 405,
+    "true_grade_distribution": {
+      "A+": 165,
+      "A": 60,
+      "B": 76,
+      "C": 54,
+      "D": 47,
+      "E": 3,
+      "F": 0
+    },
+    "exact_accuracy": 0.5777777777777777,
+    "adjacent_accuracy_pm1": 0.854320987654321,
+    "three_tier_accuracy": 0.8049382716049382,
+    "macro_f1": 0.38179809149714605,
+    "ordinal_mae": 0.6617283950617284,
+    "qwk": 0.6807088116734965,
+    "bootstrap_95_ci": {
+      "exact_accuracy": {
+        "mean": 0.577037037037037,
+        "std": 0.023795203141902,
+        "ci_95_low": 0.5308641975308642,
+        "ci_95_high": 0.6246913580246913
+      },
+      "adjacent_accuracy_pm1": {
+        "mean": 0.8535234567901234,
+        "std": 0.01763898232129403,
+        "ci_95_low": 0.817283950617284,
+        "ci_95_high": 0.8888888888888888
+      },
+      "three_tier_accuracy": {
+        "mean": 0.8040864197530864,
+        "std": 0.01935169340914529,
+        "ci_95_low": 0.7654320987654321,
+        "ci_95_high": 0.8419753086419753
+      },
+      "macro_f1": {
+        "mean": 0.3728482533910678,
+        "std": 0.04031096574157764,
+        "ci_95_low": 0.3071562845448117,
+        "ci_95_high": 0.4555309063530523
+      },
+      "ordinal_mae": {
+        "mean": 0.6637901234567901,
+        "std": 0.04829394395362774,
+        "ci_95_low": 0.5728395061728395,
+        "ci_95_high": 0.7580246913580246
+      },
+      "multiclass_log_loss": {
+        "mean": 1.1160272261795758,
+        "std": 0.044240292454214736,
+        "ci_95_low": 1.0346352038967734,
+        "ci_95_high": 1.2084384208426822
+      },
+      "multiclass_brier_score": {
+        "mean": 0.554088829703948,
+        "std": 0.021273631457105584,
+        "ci_95_low": 0.5152103454340154,
+        "ci_95_high": 0.5972207741101865
+      },
+      "ece": {
+        "mean": 0.06803686127808174,
+        "std": 0.0156781753869337,
+        "ci_95_low": 0.03954596708642675,
+        "ci_95_high": 0.10000700011223802
+      }
+    }
+  },
+  "test_organic_cue_absent": {
+    "n": 6421,
+    "true_grade_distribution": {
+      "A+": 916,
+      "A": 1169,
+      "B": 1251,
+      "C": 1155,
+      "D": 1030,
+      "E": 676,
+      "F": 224
+    },
+    "exact_accuracy": 0.4943155271764523,
+    "adjacent_accuracy_pm1": 0.8484659710325494,
+    "three_tier_accuracy": 0.7663915277994082,
+    "macro_f1": 0.5020309472287766,
+    "ordinal_mae": 0.7000467216944402,
+    "qwk": 0.784238119678806,
+    "bootstrap_95_ci": {
+      "exact_accuracy": {
+        "mean": 0.4941683538389659,
+        "std": 0.006193685840606541,
+        "ci_95_low": 0.4817006696776203,
+        "ci_95_high": 0.5069342781498208
+      },
+      "adjacent_accuracy_pm1": {
+        "mean": 0.8485263977573587,
+        "std": 0.004412523196065151,
+        "ci_95_low": 0.8392773711259929,
+        "ci_95_high": 0.8570355084877744
+      },
+      "three_tier_accuracy": {
+        "mean": 0.7660549758604578,
+        "std": 0.0053621420416111645,
+        "ci_95_low": 0.7553340601152468,
+        "ci_95_high": 0.7762030836318331
+      },
+      "macro_f1": {
+        "mean": 0.5017784231089742,
+        "std": 0.00722810690601731,
+        "ci_95_low": 0.4878005587762677,
+        "ci_95_high": 0.5165958915277471
+      },
+      "ordinal_mae": {
+        "mean": 0.6999998442610186,
+        "std": 0.01036463161036282,
+        "ci_95_low": 0.6788506463167732,
+        "ci_95_high": 0.7207600062295593
+      },
+      "multiclass_log_loss": {
+        "mean": 1.2510734983950798,
+        "std": 0.009273812599320534,
+        "ci_95_low": 1.232619838018423,
+        "ci_95_high": 1.2697486227904022
+      },
+      "multiclass_brier_score": {
+        "mean": 0.6364051587975016,
+        "std": 0.004504762305768571,
+        "ci_95_low": 0.6274544049230101,
+        "ci_95_high": 0.6453761942428625
+      },
+      "ece": {
+        "mean": 0.027868189243973725,
+        "std": 0.005063387838634926,
+        "ci_95_low": 0.018437836206601044,
+        "ci_95_high": 0.03839389863057403
+      }
+    }
+  }
+}

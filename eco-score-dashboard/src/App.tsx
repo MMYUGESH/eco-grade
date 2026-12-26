@@ -21,11 +21,13 @@ import { PatternInsights } from './components/PatternInsights'
 import { SideBySideCompare } from './components/SideBySideCompare'
 import { V2ExperimentView } from './components/V2ExperimentView'
 import { V3StudioView } from './components/V3StudioView'
+import { SevenEcoGradesView } from './components/SevenEcoGradesView'
 import { Tabs, ThemeToggle, Badge, type TabItem } from './components/ui/primitives'
 import { ThemeProvider } from './context/ThemeContext'
 
 const TABS: TabItem[] = [
   { id: 'overview', label: 'Overview', icon: <Activity className="h-4 w-4" /> },
+  { id: 'seven-grades', label: '7 Eco-Grades', icon: <FlaskConical className="h-4 w-4" />, badge: 'New' },
   { id: 'predict', label: 'Predict & Explain', icon: <Sparkles className="h-4 w-4" />, badge: 'Live XAI' },
   { id: 'patterns', label: 'Pattern Insights', icon: <Lightbulb className="h-4 w-4" />, badge: 'New' },
   { id: 'compare', label: 'Model Battleground', icon: <BarChart2 className="h-4 w-4" /> },
@@ -76,6 +78,7 @@ function AppContent() {
   const isReview2 = currentPath === '/review2'
   const isV2 = currentPath === '/v2'
   const isV3 = currentPath === '/v3'
+  const isSevenGrades = currentPath === '/7-eco-grades'
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-[#0b0f17] text-slate-900 dark:text-slate-100 transition-colors duration-200">
@@ -92,7 +95,9 @@ function AppContent() {
                     ? 'bg-gradient-to-tr from-violet-600 via-violet-500 to-indigo-400 shadow-violet-500/20'
                     : isV3
                       ? 'bg-gradient-to-tr from-cyan-600 via-cyan-500 to-teal-400 shadow-cyan-500/20'
-                      : 'bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 shadow-emerald-500/20'
+                      : isSevenGrades
+                        ? 'bg-gradient-to-tr from-emerald-600 via-teal-500 to-cyan-400 shadow-emerald-500/20'
+                        : 'bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 shadow-emerald-500/20'
               }`}
               onClick={() => navigateTo('/')}
             >
@@ -113,7 +118,9 @@ function AppContent() {
                       ? 'V2 Experiment (isolated)'
                       : isV3
                       ? 'V3 Studio — LaBSE Hybrid'
-                      : 'Review 2 Final (v3 Enhanced)'}
+                      : isSevenGrades
+                        ? '7 Eco-Grades (Phase 2A E1)'
+                        : 'Review 2 Final (v3 Enhanced)'}
                 </Badge>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -121,7 +128,9 @@ function AppContent() {
                   ? 'Baseline & Product-Name Model Comparison'
                   : isV2
                     ? 'V2 nutrition + Phase 3 confidence experiment'
-                    : 'AI Environmental Impact Intelligence & Multi-Stage XAI'}
+                    : isSevenGrades
+                      ? 'Multi-Modality 7 Eco-Grades Benchmark (Ingredients, Product, Both & Final Comparison)'
+                      : 'AI Environmental Impact Intelligence & Multi-Stage XAI'}
               </p>
             </div>
           </div>
@@ -134,12 +143,24 @@ function AppContent() {
                 type="button"
                 onClick={() => navigateTo('/')}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                  !isReview2 && !isV2 && !isV3
+                  !isReview2 && !isV2 && !isV3 && !isSevenGrades
                     ? 'bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-sm border border-slate-200 dark:border-slate-700 font-bold'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
                 Enhanced Studio
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('/7-eco-grades')}
+                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+                  isSevenGrades
+                    ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 shadow-sm border border-emerald-500/30 font-bold'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                <FlaskConical className="h-3 w-3" />
+                /7-eco-grades
               </button>
               <button
                 type="button"
@@ -200,7 +221,7 @@ function AppContent() {
         </div>
 
         {/* Tab Navigation (Enhanced Studio only) */}
-        {!isReview2 && !isV2 && !isV3 && (
+        {!isReview2 && !isV2 && !isV3 && !isSevenGrades && (
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-3">
             <Tabs tabs={TABS} value={tab} onChange={setTab} />
           </div>
@@ -229,6 +250,8 @@ function AppContent() {
           <V2ExperimentView />
         ) : isV3 ? (
           <V3StudioView onNavigateReview2={() => navigateTo('/review2')} />
+        ) : isSevenGrades ? (
+          <SevenEcoGradesView />
         ) : (
           /* STANDARD / REVIEW 2 ROUTE */
           <>
@@ -291,6 +314,8 @@ function AppContent() {
             )}
 
             {tab === 'predict' && <PredictPanel />}
+
+            {tab === 'seven-grades' && <SevenEcoGradesView />}
 
             {tab === 'patterns' && <PatternInsights />}
 

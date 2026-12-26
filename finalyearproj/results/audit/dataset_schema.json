@@ -1,0 +1,886 @@
+{
+  "master_parquet": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/raw_extracted/master_7grade.parquet",
+  "total_rows": 45502,
+  "total_columns": 105,
+  "build_meta": {
+    "total_rows": 45502,
+    "unique_codes": 45502,
+    "codes_all_unique": true,
+    "provenance_status_counts": {
+      "single_match": 44732,
+      "resolved_by_nutrition_tiebreaker": 432,
+      "resolved_first_occurrence_option_a_approved": 288,
+      "resolved_identical_candidates_first_occurrence": 50
+    },
+    "had_multi_candidate_tie_count": 69,
+    "lingua_languages": [
+      "ENGLISH",
+      "FRENCH",
+      "GERMAN",
+      "SPANISH",
+      "ITALIAN",
+      "DUTCH",
+      "PORTUGUESE",
+      "POLISH",
+      "SWEDISH",
+      "DANISH",
+      "FINNISH",
+      "BOKMAL",
+      "CZECH",
+      "ROMANIAN",
+      "HUNGARIAN",
+      "GREEK",
+      "TURKISH",
+      "RUSSIAN",
+      "CATALAN",
+      "CROATIAN",
+      "SLOVAK",
+      "SLOVENE",
+      "ARABIC",
+      "CHINESE",
+      "JAPANESE"
+    ]
+  },
+  "columns": [
+    {
+      "column": "row_id",
+      "dtype": "int64",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 45502
+    },
+    {
+      "column": "code",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 45502
+    },
+    {
+      "column": "brands",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 13636
+    },
+    {
+      "column": "brand_tokens",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 11426
+    },
+    {
+      "column": "raw_row_idx",
+      "dtype": "int64",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 45502
+    },
+    {
+      "column": "raw_line_no",
+      "dtype": "int64",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 45502
+    },
+    {
+      "column": "legacy_split",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 3
+    },
+    {
+      "column": "legacy_split_row_idx",
+      "dtype": "int64",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 35502
+    },
+    {
+      "column": "matching_candidate_count",
+      "dtype": "int64",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 11
+    },
+    {
+      "column": "matching_provenance_status",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 4
+    },
+    {
+      "column": "had_multi_candidate_tie_on_old_fields",
+      "dtype": "bool",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "matching_selection_rule",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 4
+    },
+    {
+      "column": "environmental_score_grade",
+      "dtype": "object",
+      "role": "target",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 7
+    },
+    {
+      "column": "grade_ordinal",
+      "dtype": "int64",
+      "role": "target",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 7
+    },
+    {
+      "column": "product_name_raw",
+      "dtype": "object",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 37056
+    },
+    {
+      "column": "product_name_normalized",
+      "dtype": "object",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 36992
+    },
+    {
+      "column": "product_name_model_text",
+      "dtype": "object",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 36992
+    },
+    {
+      "column": "product_name_key",
+      "dtype": "object",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 34401
+    },
+    {
+      "column": "product_name_char_len",
+      "dtype": "int64",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 119
+    },
+    {
+      "column": "product_name_token_len",
+      "dtype": "int64",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 27
+    },
+    {
+      "column": "ingredients_raw",
+      "dtype": "object",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 41691
+    },
+    {
+      "column": "ingredients_normalized",
+      "dtype": "object",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 41645
+    },
+    {
+      "column": "ingredients_model_text",
+      "dtype": "object",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 41240
+    },
+    {
+      "column": "ingredients_key",
+      "dtype": "object",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 39247
+    },
+    {
+      "column": "ingredients_char_len",
+      "dtype": "int64",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 875
+    },
+    {
+      "column": "ingredients_token_len",
+      "dtype": "int64",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 185
+    },
+    {
+      "column": "packaging_raw",
+      "dtype": "object",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 9889
+    },
+    {
+      "column": "packaging_normalized",
+      "dtype": "object",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 9889
+    },
+    {
+      "column": "packaging_model_text",
+      "dtype": "object",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 9889
+    },
+    {
+      "column": "packaging_key",
+      "dtype": "object",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 9889
+    },
+    {
+      "column": "packaging_char_len",
+      "dtype": "int64",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 208
+    },
+    {
+      "column": "packaging_token_len",
+      "dtype": "int64",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 14
+    },
+    {
+      "column": "main_category_en",
+      "dtype": "object",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 5611
+    },
+    {
+      "column": "categories_en",
+      "dtype": "object",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 15648
+    },
+    {
+      "column": "energy-kcal_100g",
+      "dtype": "object",
+      "role": "raw_source_nutrition_excluded_in_favor_of_validated",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 4713
+    },
+    {
+      "column": "proteins_100g",
+      "dtype": "object",
+      "role": "raw_source_nutrition_excluded_in_favor_of_validated",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 1801
+    },
+    {
+      "column": "fat_100g",
+      "dtype": "object",
+      "role": "raw_source_nutrition_excluded_in_favor_of_validated",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2125
+    },
+    {
+      "column": "saturated-fat_100g",
+      "dtype": "object",
+      "role": "raw_source_nutrition_excluded_in_favor_of_validated",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 1817
+    },
+    {
+      "column": "carbohydrates_100g",
+      "dtype": "object",
+      "role": "raw_source_nutrition_excluded_in_favor_of_validated",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2582
+    },
+    {
+      "column": "sugars_100g",
+      "dtype": "object",
+      "role": "raw_source_nutrition_excluded_in_favor_of_validated",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2340
+    },
+    {
+      "column": "fiber_100g",
+      "dtype": "object",
+      "role": "raw_source_nutrition_excluded_in_favor_of_validated",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 4812
+    },
+    {
+      "column": "salt_100g",
+      "dtype": "object",
+      "role": "raw_source_nutrition_excluded_in_favor_of_validated",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2614
+    },
+    {
+      "column": "fruits-vegetables-legumes_100g",
+      "dtype": "object",
+      "role": "raw_source_nutrition_excluded_in_favor_of_validated",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 5775
+    },
+    {
+      "column": "product_name_lang",
+      "dtype": "object",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 24
+    },
+    {
+      "column": "product_name_lang_conf",
+      "dtype": "float64",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 31599
+    },
+    {
+      "column": "product_name_lang_status",
+      "dtype": "object",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 4
+    },
+    {
+      "column": "ingredients_lang",
+      "dtype": "object",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 24
+    },
+    {
+      "column": "ingredients_lang_conf",
+      "dtype": "float64",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 18172
+    },
+    {
+      "column": "ingredients_lang_status",
+      "dtype": "object",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 3
+    },
+    {
+      "column": "energy-kcal_100g_raw",
+      "dtype": "float64",
+      "role": "derived_audit_only",
+      "non_null_count": 45262,
+      "null_count": 240,
+      "nunique": 4712
+    },
+    {
+      "column": "energy-kcal_100g_validated",
+      "dtype": "float64",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45230,
+      "null_count": 272,
+      "nunique": 4680
+    },
+    {
+      "column": "energy-kcal_100g_invalid_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "energy-kcal_100g_suspicious_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "energy-kcal_100g_missing",
+      "dtype": "bool",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "proteins_100g_raw",
+      "dtype": "float64",
+      "role": "derived_audit_only",
+      "non_null_count": 45263,
+      "null_count": 239,
+      "nunique": 1800
+    },
+    {
+      "column": "proteins_100g_validated",
+      "dtype": "float64",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45262,
+      "null_count": 240,
+      "nunique": 1799
+    },
+    {
+      "column": "proteins_100g_invalid_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "proteins_100g_suspicious_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "proteins_100g_missing",
+      "dtype": "bool",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "fat_100g_raw",
+      "dtype": "float64",
+      "role": "derived_audit_only",
+      "non_null_count": 45263,
+      "null_count": 239,
+      "nunique": 2124
+    },
+    {
+      "column": "fat_100g_validated",
+      "dtype": "float64",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45262,
+      "null_count": 240,
+      "nunique": 2123
+    },
+    {
+      "column": "fat_100g_invalid_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "fat_100g_suspicious_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "fat_100g_missing",
+      "dtype": "bool",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "saturated-fat_100g_raw",
+      "dtype": "float64",
+      "role": "derived_audit_only",
+      "non_null_count": 45219,
+      "null_count": 283,
+      "nunique": 1816
+    },
+    {
+      "column": "saturated-fat_100g_validated",
+      "dtype": "float64",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45219,
+      "null_count": 283,
+      "nunique": 1816
+    },
+    {
+      "column": "saturated-fat_100g_invalid_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 1
+    },
+    {
+      "column": "saturated-fat_100g_suspicious_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "saturated-fat_100g_missing",
+      "dtype": "bool",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "carbohydrates_100g_raw",
+      "dtype": "float64",
+      "role": "derived_audit_only",
+      "non_null_count": 45249,
+      "null_count": 253,
+      "nunique": 2581
+    },
+    {
+      "column": "carbohydrates_100g_validated",
+      "dtype": "float64",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45240,
+      "null_count": 262,
+      "nunique": 2573
+    },
+    {
+      "column": "carbohydrates_100g_invalid_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "carbohydrates_100g_suspicious_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "carbohydrates_100g_missing",
+      "dtype": "bool",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "sugars_100g_raw",
+      "dtype": "float64",
+      "role": "derived_audit_only",
+      "non_null_count": 45252,
+      "null_count": 250,
+      "nunique": 2338
+    },
+    {
+      "column": "sugars_100g_validated",
+      "dtype": "float64",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45246,
+      "null_count": 256,
+      "nunique": 2332
+    },
+    {
+      "column": "sugars_100g_invalid_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "sugars_100g_suspicious_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "sugars_100g_missing",
+      "dtype": "bool",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "fiber_100g_raw",
+      "dtype": "float64",
+      "role": "derived_audit_only",
+      "non_null_count": 38537,
+      "null_count": 6965,
+      "nunique": 4810
+    },
+    {
+      "column": "fiber_100g_validated",
+      "dtype": "float64",
+      "role": "predictive_allow_listed",
+      "non_null_count": 38528,
+      "null_count": 6974,
+      "nunique": 4803
+    },
+    {
+      "column": "fiber_100g_invalid_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "fiber_100g_suspicious_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "fiber_100g_missing",
+      "dtype": "bool",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "salt_100g_raw",
+      "dtype": "float64",
+      "role": "derived_audit_only",
+      "non_null_count": 45263,
+      "null_count": 239,
+      "nunique": 2613
+    },
+    {
+      "column": "salt_100g_validated",
+      "dtype": "float64",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45263,
+      "null_count": 239,
+      "nunique": 2613
+    },
+    {
+      "column": "salt_100g_invalid_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 1
+    },
+    {
+      "column": "salt_100g_suspicious_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "salt_100g_missing",
+      "dtype": "bool",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "fruits-vegetables-legumes_100g_raw",
+      "dtype": "float64",
+      "role": "derived_audit_only",
+      "non_null_count": 44781,
+      "null_count": 721,
+      "nunique": 5773
+    },
+    {
+      "column": "fruits-vegetables-legumes_100g_validated",
+      "dtype": "float64",
+      "role": "predictive_allow_listed",
+      "non_null_count": 44689,
+      "null_count": 813,
+      "nunique": 5710
+    },
+    {
+      "column": "fruits-vegetables-legumes_100g_invalid_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "fruits-vegetables-legumes_100g_suspicious_flag",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 1
+    },
+    {
+      "column": "fruits-vegetables-legumes_100g_missing",
+      "dtype": "bool",
+      "role": "predictive_allow_listed",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "nutrition_any_invalid",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "nutrition_any_suspicious",
+      "dtype": "bool",
+      "role": "derived_audit_only",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    },
+    {
+      "column": "exact_dup_group_id",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 45288
+    },
+    {
+      "column": "near_dup_group_id_085",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 42571
+    },
+    {
+      "column": "near_dup_group_id_090",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 43736
+    },
+    {
+      "column": "near_dup_group_id_095",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 44706
+    },
+    {
+      "column": "ingredient_group_id",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 39247
+    },
+    {
+      "column": "primary_group_id",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 38945
+    },
+    {
+      "column": "split",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 3
+    },
+    {
+      "column": "brand_heldout_assignment",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 3
+    },
+    {
+      "column": "category_heldout_assignment",
+      "dtype": "object",
+      "role": "identifier_or_grouping",
+      "non_null_count": 45502,
+      "null_count": 0,
+      "nunique": 2
+    }
+  ]
+}

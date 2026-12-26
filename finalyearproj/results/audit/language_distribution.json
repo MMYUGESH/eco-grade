@@ -1,0 +1,136 @@
+{
+  "detector": "lingua-language-detector",
+  "lingua_version": "2.0.2",
+  "candidate_languages": [
+    "ENGLISH",
+    "FRENCH",
+    "GERMAN",
+    "SPANISH",
+    "ITALIAN",
+    "DUTCH",
+    "PORTUGUESE",
+    "POLISH",
+    "SWEDISH",
+    "DANISH",
+    "FINNISH",
+    "BOKMAL",
+    "CZECH",
+    "ROMANIAN",
+    "HUNGARIAN",
+    "GREEK",
+    "TURKISH",
+    "RUSSIAN",
+    "CATALAN",
+    "CROATIAN",
+    "SLOVAK",
+    "SLOVENE",
+    "ARABIC",
+    "CHINESE",
+    "JAPANESE"
+  ],
+  "product_name": {
+    "language_counts": {
+      "fr": 31747,
+      "en": 5289,
+      "it": 2075,
+      "de": 1038,
+      "es": 720,
+      "nl": 612,
+      "ca": 567,
+      "pt": 483,
+      "fi": 469,
+      "ro": 427,
+      "da": 423,
+      "sv": 358,
+      "nb": 294,
+      "und": 282,
+      "pl": 138,
+      "hr": 129,
+      "hu": 112,
+      "tr": 104,
+      "sl": 87,
+      "sk": 60,
+      "cs": 56,
+      "ru": 19,
+      "ar": 12,
+      "el": 1
+    },
+    "status_counts": {
+      "short_text_unreliable": 16178,
+      "ok": 16061,
+      "low_confidence": 12981,
+      "empty": 282
+    },
+    "char_length_stats": {
+      "min": 0,
+      "p5": 9.0,
+      "median": 23.0,
+      "mean": 25.6,
+      "p95": 50.0,
+      "max": 164
+    },
+    "token_length_stats": {
+      "min": 0,
+      "p5": 1.0,
+      "median": 4.0,
+      "mean": 4.2,
+      "p95": 9.0,
+      "max": 26
+    }
+  },
+  "ingredients": {
+    "language_counts": {
+      "fr": 38649,
+      "en": 4087,
+      "de": 804,
+      "it": 456,
+      "es": 356,
+      "da": 254,
+      "nl": 142,
+      "ca": 126,
+      "ro": 118,
+      "fi": 111,
+      "pt": 106,
+      "nb": 79,
+      "sv": 54,
+      "cs": 40,
+      "hr": 33,
+      "pl": 29,
+      "tr": 16,
+      "hu": 15,
+      "ru": 11,
+      "sl": 6,
+      "sk": 6,
+      "el": 2,
+      "zh": 1,
+      "ar": 1
+    },
+    "status_counts": {
+      "ok": 38852,
+      "low_confidence": 4019,
+      "short_text_unreliable": 2631
+    },
+    "char_length_stats": {
+      "min": 11,
+      "p5": 18.0,
+      "median": 120.0,
+      "mean": 162.21,
+      "p95": 436.0,
+      "max": 4587
+    },
+    "token_length_stats": {
+      "min": 1,
+      "p5": 3.0,
+      "median": 18.0,
+      "mean": 24.46,
+      "p95": 67.0,
+      "max": 609
+    }
+  },
+  "packaging_char_length_stats": {
+    "min": 3,
+    "median": 16.0,
+    "max": 991
+  },
+  "note": "Language identification is strictly for reporting/auditing; zero records were filtered by language."
+}

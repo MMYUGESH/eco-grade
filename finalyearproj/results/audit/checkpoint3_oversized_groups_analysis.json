@@ -1,0 +1,279 @@
+[
+  {
+    "primary_group_id": "PRI_00113",
+    "size": 132,
+    "sample_codes": [
+      "4056489608264",
+      "3281717000010",
+      "3250390006411",
+      "5200101804582",
+      "3248650026811"
+    ],
+    "sample_product_names": [
+      "Huile d'olive bio",
+      "Huile D'olive Vierge Extra",
+      "Huile d'olive vierge extra",
+      "Huile D'Olive Vierge Extra De Cr\u00e8te",
+      "Huile d'olive Vierge Extra"
+    ],
+    "sample_ingredients": {
+      "Huile d'olive vierge extra": 33,
+      "Huile d'olive vierge extra.": 20,
+      "huile d'olive vierge extra": 11,
+      "HUILE D'OLIVE VIERGE EXTRA": 7
+    },
+    "sample_packaging": {
+      "Glass,Bottle": 23,
+      "Bottle": 15,
+      "Plastic,Bottle": 10,
+      "Glass": 6,
+      "Metal,Jug": 5
+    },
+    "unique_brands": 92,
+    "top_5_brands": {
+      "carapelli": 10,
+      "bouton d'or": 7,
+      "primadonna": 5,
+      "terra delyssa": 5,
+      "puget": 5
+    },
+    "grade_distribution": {
+      "d": 60,
+      "c": 41,
+      "b": 28,
+      "e": 3
+    },
+    "unique_ingredients_keys": 10,
+    "unique_near_dup_095_groups": 106,
+    "similarity_stats": {
+      "pairs_in_component_ge_080": 938,
+      "operational_095_edges": 91,
+      "ing_sim_min_med_max": [
+        0.767,
+        1.0,
+        1.0
+      ],
+      "pkg_sim_min_med_max": [
+        0.0,
+        0.5234,
+        1.0
+      ],
+      "comb_sim_min_med_max": [
+        0.6177,
+        0.8601,
+        1.0
+      ]
+    },
+    "ai_classification": "B. Different products sharing generic ingredient descriptions (+ transitive ND095/ingredient chaining)",
+    "classification_status": "AI-proposed, not human-verified",
+    "reason": "92 distinct brands selling generic single-ingredient commodity in varied packaging; merged via identical ingredients_key (10 keys) and 91 local near_dup_095 edges."
+  },
+  {
+    "primary_group_id": "PRI_00440",
+    "size": 99,
+    "sample_codes": [
+      "3051800141254",
+      "7610807105926",
+      "3256223027851",
+      "3258561301211",
+      "3331930000059"
+    ],
+    "sample_product_names": [
+      "Jus d'orange avec pulpe",
+      "Jus d'orange doux",
+      "Pur jus d'orange des Am\u00e9riques",
+      "Pur Jus d'orange",
+      "Oranges press\u00e9es non pasteuris\u00e9"
+    ],
+    "sample_ingredients": {
+      "Jus d'orange": 39,
+      "Jus d'orange.": 30,
+      "jus d'orange": 9,
+      "Jus d'orange 100%.": 7
+    },
+    "sample_packaging": {
+      "Plastic,Bottle": 8,
+      "Bottle": 4,
+      "Plastic,Bottle cap,Brick,Cardboard,Wine cork": 4,
+      "Glass": 3,
+      "Plastic,Bottle or vial,Bottle": 3
+    },
+    "unique_brands": 40,
+    "top_5_brands": {
+      "tropicana": 16,
+      "u": 14,
+      "leader price": 9,
+      "auchan": 5,
+      "cora": 5
+    },
+    "grade_distribution": {
+      "d": 44,
+      "c": 38,
+      "b": 14,
+      "a": 2,
+      "e": 1
+    },
+    "unique_ingredients_keys": 2,
+    "unique_near_dup_095_groups": 97,
+    "similarity_stats": {
+      "pairs_in_component_ge_080": 58,
+      "operational_095_edges": 2,
+      "ing_sim_min_med_max": [
+        0.8276,
+        1.0,
+        1.0
+      ],
+      "pkg_sim_min_med_max": [
+        0.0,
+        0.6211,
+        1.0
+      ],
+      "comb_sim_min_med_max": [
+        0.6534,
+        0.826,
+        0.9824
+      ]
+    },
+    "ai_classification": "B. Different products sharing generic ingredient descriptions (+ transitive ND095/ingredient chaining)",
+    "classification_status": "AI-proposed, not human-verified",
+    "reason": "40 distinct brands selling generic single-ingredient commodity in varied packaging; merged via identical ingredients_key (2 keys) and 2 local near_dup_095 edges."
+  },
+  {
+    "primary_group_id": "PRI_00653",
+    "size": 66,
+    "sample_codes": [
+      "3256225426768",
+      "3258561301563",
+      "3523680308244",
+      "3266191001463",
+      "3596710417544"
+    ],
+    "sample_product_names": [
+      "Pur jus de pomme fili\u00e8re pet 1,5 litre",
+      "Jus de pomme",
+      "100% pur jus de pomme artisanal Elsar",
+      "100% pur jus pr\u00e9ss\u00e9 de pomme",
+      "100 % Pur Jus Pomme"
+    ],
+    "sample_ingredients": {
+      "Jus de pomme": 29,
+      "Jus de pomme.": 22,
+      "jus de pomme": 9,
+      "JUS DE POMME": 4
+    },
+    "sample_packaging": {
+      "Glass,Bottle": 7,
+      "Brick,Cardboard": 6,
+      "Plastic,Bottle": 4,
+      "Brick": 3,
+      "Glass": 3
+    },
+    "unique_brands": 49,
+    "top_5_brands": {
+      "casino": 6,
+      "carrefour": 5,
+      "marque rep\u00e8re": 5,
+      "u": 4,
+      "auchan": 4
+    },
+    "grade_distribution": {
+      "a": 32,
+      "c": 16,
+      "b": 11,
+      "a-plus": 7
+    },
+    "unique_ingredients_keys": 1,
+    "unique_near_dup_095_groups": 58,
+    "similarity_stats": {
+      "pairs_in_component_ge_080": 41,
+      "operational_095_edges": 9,
+      "ing_sim_min_med_max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pkg_sim_min_med_max": [
+        0.3139,
+        1.0,
+        1.0
+      ],
+      "comb_sim_min_med_max": [
+        0.4946,
+        0.8476,
+        1.0
+      ]
+    },
+    "ai_classification": "B. Different products sharing generic ingredient descriptions (+ transitive ND095/ingredient chaining)",
+    "classification_status": "AI-proposed, not human-verified",
+    "reason": "49 distinct brands selling generic single-ingredient commodity in varied packaging; merged via identical ingredients_key (1 keys) and 9 local near_dup_095 edges."
+  },
+  {
+    "primary_group_id": "PRI_01309",
+    "size": 56,
+    "sample_codes": [
+      "3033610070757",
+      "3033616081399",
+      "3033610071136",
+      "3033610074908",
+      "3033610072010"
+    ],
+    "sample_product_names": [
+      "Saumon fum\u00e9",
+      "Saumon fum\u00e9 L'\u00c9cosse",
+      "SAUMON ATLANTIQUE DE NORVEGE FUME 4 TRANCHES",
+      "Saumon fum\u00e9 Le Norv\u00e8ge",
+      "SAUMON ATLANTIQUE D'ECOSSE FUME 2 TRANCHES"
+    ],
+    "sample_ingredients": {
+      "Saumon atlantique (Salmo salar), sel.": 9,
+      "SAUMON ATLANTIQUE (SALMO SALAR), SEL.": 6,
+      "Saumon atlantique (Salmo salar), sel": 3,
+      "_Saumon_ atlantique (Salmo salar), sel.": 3
+    },
+    "sample_packaging": {
+      "Fresh,Vacuum-packed": 17,
+      "Plastic": 3,
+      "Tray": 2,
+      "Plastic,Cardboard,Fresh,Vacuum-packed": 2,
+      "Plastic,Cardboard": 2
+    },
+    "unique_brands": 13,
+    "top_5_brands": {
+      "labeyrie": 43,
+      "delpierre": 4,
+      "cora": 3,
+      "corrue & deseille": 1,
+      "salaisons maritimes": 1
+    },
+    "grade_distribution": {
+      "d": 31,
+      "e": 11,
+      "f": 8,
+      "c": 6
+    },
+    "unique_ingredients_keys": 3,
+    "unique_near_dup_095_groups": 50,
+    "similarity_stats": {
+      "pairs_in_component_ge_080": 175,
+      "operational_095_edges": 10,
+      "ing_sim_min_med_max": [
+        0.8936,
+        1.0,
+        1.0
+      ],
+      "pkg_sim_min_med_max": [
+        0.0,
+        0.9218,
+        1.0
+      ],
+      "comb_sim_min_med_max": [
+        0.7695,
+        0.8527,
+        1.0
+      ]
+    },
+    "ai_classification": "B. Different products sharing generic ingredient descriptions (+ transitive ND095/ingredient chaining)",
+    "classification_status": "AI-proposed, not human-verified",
+    "reason": "13 distinct brands selling generic single-ingredient commodity in varied packaging; merged via identical ingredients_key (3 keys) and 10 local near_dup_095 edges."
+  }
+]

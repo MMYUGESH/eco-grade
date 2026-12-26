@@ -1,0 +1,416 @@
+{
+  "checkpoint_1_status": "STOP_FOR_REVIEW_UNRESOLVED_AMBIGUITIES",
+  "legacy_inspection": {
+    "label": "legacy_5grade",
+    "directory": "/Users/yugesh/Documents/AI/case study/data/mtl",
+    "z_stats_path": "/Users/yugesh/Documents/AI/case study/data/z_stats.json",
+    "total_rows": 36804,
+    "split_counts": {
+      "train": 26804,
+      "val": 5000,
+      "test": 5000
+    },
+    "columns": [
+      "countries",
+      "main_category_en",
+      "categories_en",
+      "ingredients_text",
+      "clean_ingredients",
+      "packaging_en",
+      "clean_packaging",
+      "labels_en",
+      "stage1_text",
+      "environmental_score_grade",
+      "nutriscore_grade",
+      "energy-kcal_100g",
+      "proteins_100g",
+      "fat_100g",
+      "carbohydrates_100g",
+      "cluster_id",
+      "soft_probs"
+    ],
+    "grade_counts": {
+      "b": 8844,
+      "a": 8194,
+      "c": 8063,
+      "d": 7178,
+      "e": 4525
+    },
+    "z_stats": {
+      "energy-kcal_100g": {
+        "mean": 303.20924476443474,
+        "std": 275.0355341945869
+      },
+      "proteins_100g": {
+        "mean": 8.128030266434017,
+        "std": 8.048669439578868
+      },
+      "fat_100g": {
+        "mean": 16.924734963490643,
+        "std": 19.819921500484547
+      },
+      "carbohydrates_100g": {
+        "mean": 28.1332977481991,
+        "std": 28.432443225611134
+      }
+    },
+    "preprocessing_stats": {
+      "rows_after_france_filter": 813694,
+      "rows_after_metadata_filter": 145854,
+      "rows_after_nutriscore_ae": 74365,
+      "rows_after_english_tags": 39800,
+      "rows_after_english_text": 39488,
+      "rows_after_clean_text": 37767,
+      "rows_after_packaging_required": 37703,
+      "rows_after_dedup": 36804,
+      "duplicates_removed": 899,
+      "total_rows": 36804,
+      "train_rows": 26804,
+      "val_rows": 5000,
+      "test_rows": 5000,
+      "unique_categories": 4817,
+      "rows_with_labels_en": 27856,
+      "cluster_assignment": "run build_ingredient_clusters.py after prepare",
+      "filters": {
+        "country": "france",
+        "english_tags": "no fr/de/es/it/pt/ru/nl/pl/sv/fi/da/no prefixes",
+        "english_text": ">85% ASCII alphabetic chars",
+        "nutriscore": "A-E only",
+        "eco_score": "A-E only",
+        "packaging": "required (rows without packaging dropped)",
+        "labels_en": "stored for Stage 2 train-only auxiliary task",
+        "stage1_input": "ingredients + packaging",
+        "stage2_inference_input": "ingredients + packaging"
+      }
+    },
+    "cross_split_repetition": {
+      "exact_ingredients_packaging_grade": {
+        "duplicate_extra_rows": 0,
+        "val_in_train": 0,
+        "test_in_train": 0,
+        "test_in_val": 0,
+        "unique_keys": 36804
+      },
+      "stripped_ingredients_packaging_grade": {
+        "duplicate_extra_rows": 1,
+        "val_in_train": 1,
+        "test_in_train": 0,
+        "test_in_val": 0,
+        "unique_keys": 36803
+      },
+      "clean_ingredients": {
+        "duplicate_extra_rows": 6830,
+        "val_in_train": 1120,
+        "test_in_train": 1172,
+        "test_in_val": 597,
+        "unique_keys": 29974
+      },
+      "stage1_text": {
+        "duplicate_extra_rows": 1454,
+        "val_in_train": 260,
+        "test_in_train": 283,
+        "test_in_val": 97,
+        "unique_keys": 35350
+      }
+    }
+  },
+  "authoritative_inspection": {
+    "label": "authoritative_7grade",
+    "directory": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/mtl",
+    "z_stats_path": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/z_stats.json",
+    "total_rows": 45502,
+    "split_counts": {
+      "train": 35502,
+      "val": 5000,
+      "test": 5000
+    },
+    "columns": [
+      "countries",
+      "main_category_en",
+      "categories_en",
+      "ingredients_text",
+      "clean_ingredients",
+      "packaging_en",
+      "clean_packaging",
+      "labels_en",
+      "stage1_text",
+      "environmental_score_grade",
+      "nutriscore_grade",
+      "energy-kcal_100g",
+      "proteins_100g",
+      "fat_100g",
+      "carbohydrates_100g"
+    ],
+    "grade_counts": {
+      "b": 8844,
+      "a": 8194,
+      "c": 8063,
+      "a-plus": 7205,
+      "d": 7178,
+      "e": 4525,
+      "f": 1493
+    },
+    "z_stats": {
+      "energy-kcal_100g": {
+        "mean": 282.9592173689615,
+        "std": 266.5145133010241
+      },
+      "proteins_100g": {
+        "mean": 7.83414596051795,
+        "std": 7.899121786254847
+      },
+      "fat_100g": {
+        "mean": 15.125858846177657,
+        "std": 18.94797858126316
+      },
+      "carbohydrates_100g": {
+        "mean": 27.377836251826704,
+        "std": 28.261229228632985
+      }
+    },
+    "preprocessing_stats": {
+      "rows_after_france_filter": 813694,
+      "rows_after_metadata_filter": 145854,
+      "rows_after_grade_filter": 93047,
+      "rows_after_english_tags": 50141,
+      "rows_after_english_text": 49727,
+      "rows_after_clean_text": 46814,
+      "rows_after_packaging_required": 46659,
+      "rows_after_dedup": 45502,
+      "duplicates_removed": 1157,
+      "total_rows": 45502,
+      "train_rows": 35502,
+      "val_rows": 5000,
+      "test_rows": 5000,
+      "eco_grade_counts": {
+        "b": 8844,
+        "a": 8194,
+        "c": 8063,
+        "a-plus": 7205,
+        "d": 7178,
+        "e": 4525,
+        "f": 1493
+      },
+      "unique_categories": 5611,
+      "rows_with_labels_en": 35499,
+      "cluster_assignment": "run build_ingredient_clusters.py after prepare",
+      "filters": {
+        "country": "france",
+        "english_tags": "no fr/de/es/it/pt/ru/nl/pl/sv/fi/da/no prefixes",
+        "english_text": ">85% ASCII alphabetic chars",
+        "nutriscore": "A-E only",
+        "eco_score": "7 grades (a-plus, a, b, c, d, e, f)",
+        "packaging": "required (rows without packaging dropped)",
+        "labels_en": "stored for Stage 2 train-only auxiliary task",
+        "stage1_input": "ingredients + packaging",
+        "stage2_inference_input": "ingredients + packaging"
+      }
+    },
+    "cross_split_repetition": {
+      "exact_ingredients_packaging_grade": {
+        "duplicate_extra_rows": 0,
+        "val_in_train": 0,
+        "test_in_train": 0,
+        "test_in_val": 0,
+        "unique_keys": 45502
+      },
+      "stripped_ingredients_packaging_grade": {
+        "duplicate_extra_rows": 1,
+        "val_in_train": 0,
+        "test_in_train": 0,
+        "test_in_val": 0,
+        "unique_keys": 45501
+      },
+      "clean_ingredients": {
+        "duplicate_extra_rows": 8946,
+        "val_in_train": 1247,
+        "test_in_train": 1202,
+        "test_in_val": 580,
+        "unique_keys": 36556
+      },
+      "stage1_text": {
+        "duplicate_extra_rows": 1956,
+        "val_in_train": 315,
+        "test_in_train": 290,
+        "test_in_val": 79,
+        "unique_keys": 43546
+      }
+    }
+  },
+  "raw_filter_stats": {
+    "raw_total_rows_scanned": 4532767,
+    "rows_after_france_filter": 813694,
+    "rows_after_metadata_filter": 145854,
+    "rows_after_grade_filter": 93047,
+    "rows_after_english_tags": 50141,
+    "rows_after_english_text": 49727,
+    "rows_after_clean_text": 46814,
+    "rows_after_packaging_required": 46659
+  },
+  "summary": {
+    "total_old_records_inspected": 45502,
+    "zero_match_count": 0,
+    "single_match_count": 44732,
+    "single_match_nutrition_mismatch_count": 0,
+    "max_single_match_abs_z_diff": 8.881784197001252e-16,
+    "multiple_match_before_tiebreaker_count": 770,
+    "total_candidates_before_tiebreaker_on_multi": 1927,
+    "total_candidates_after_tiebreaker_on_multi": 1190,
+    "resolved_multiple_match_count": 482,
+    "resolved_by_nutrition_tiebreaker_count": 432,
+    "resolved_identical_candidates_first_occurrence_count": 50,
+    "max_resolved_multi_abs_z_diff": 4.440892098500626e-16,
+    "unresolved_nutrition_mismatch_count": 0,
+    "unresolved_ambiguous_count": 288,
+    "unresolved_differing_field_counts": {
+      "product_name": 258,
+      "salt_100g": 39,
+      "fruits-vegetables-legumes_100g": 10,
+      "saturated-fat_100g": 25,
+      "sugars_100g": 18,
+      "main_category_en": 81,
+      "categories_en": 144,
+      "fiber_100g": 32,
+      "proteins_100g": 6,
+      "fat_100g": 4,
+      "carbohydrates_100g": 4
+    },
+    "crlf_fallback_used_count": 0
+  },
+  "nutrition_transformation": {
+    "artifact_path": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/z_stats.json",
+    "missing_value_rule": "pd.to_numeric(col, errors='coerce').fillna(0.0) prior to global (x - mean) / std",
+    "z_tolerance": 1e-06,
+    "zero_evidence_eps": 1e-12,
+    "stats": {
+      "energy-kcal_100g": {
+        "mean": 282.9592173689615,
+        "std": 266.5145133010241
+      },
+      "proteins_100g": {
+        "mean": 7.83414596051795,
+        "std": 7.899121786254847
+      },
+      "fat_100g": {
+        "mean": 15.125858846177657,
+        "std": 18.94797858126316
+      },
+      "carbohydrates_100g": {
+        "mean": 27.377836251826704,
+        "std": 28.261229228632985
+      }
+    }
+  },
+  "reconciliation": {
+    "expected_total": 45502,
+    "inspected_total": 45502,
+    "total_count_reconciled": true,
+    "strictly_resolved_count": 45214,
+    "unresolved_count": 288,
+    "all_strictly_resolved": false,
+    "per_class": {
+      "a-plus": {
+        "expected": 7205,
+        "inspected_old": 7205,
+        "strictly_resolved": 7150,
+        "single_match": 7083,
+        "resolved_by_nutrition_tiebreaker": 58,
+        "resolved_identical_candidates_first_occurrence": 9,
+        "unresolved_ambiguous": 55,
+        "unresolved_nutrition_mismatch": 0,
+        "zero_match": 0,
+        "old_matches_expected": true,
+        "strictly_resolved_matches_expected": false
+      },
+      "a": {
+        "expected": 8194,
+        "inspected_old": 8194,
+        "strictly_resolved": 8144,
+        "single_match": 8052,
+        "resolved_by_nutrition_tiebreaker": 82,
+        "resolved_identical_candidates_first_occurrence": 10,
+        "unresolved_ambiguous": 50,
+        "unresolved_nutrition_mismatch": 0,
+        "zero_match": 0,
+        "old_matches_expected": true,
+        "strictly_resolved_matches_expected": false
+      },
+      "b": {
+        "expected": 8844,
+        "inspected_old": 8844,
+        "strictly_resolved": 8802,
+        "single_match": 8715,
+        "resolved_by_nutrition_tiebreaker": 83,
+        "resolved_identical_candidates_first_occurrence": 4,
+        "unresolved_ambiguous": 42,
+        "unresolved_nutrition_mismatch": 0,
+        "zero_match": 0,
+        "old_matches_expected": true,
+        "strictly_resolved_matches_expected": false
+      },
+      "c": {
+        "expected": 8063,
+        "inspected_old": 8063,
+        "strictly_resolved": 8027,
+        "single_match": 7940,
+        "resolved_by_nutrition_tiebreaker": 80,
+        "resolved_identical_candidates_first_occurrence": 7,
+        "unresolved_ambiguous": 36,
+        "unresolved_nutrition_mismatch": 0,
+        "zero_match": 0,
+        "old_matches_expected": true,
+        "strictly_resolved_matches_expected": false
+      },
+      "d": {
+        "expected": 7178,
+        "inspected_old": 7178,
+        "strictly_resolved": 7117,
+        "single_match": 7037,
+        "resolved_by_nutrition_tiebreaker": 70,
+        "resolved_identical_candidates_first_occurrence": 10,
+        "unresolved_ambiguous": 61,
+        "unresolved_nutrition_mismatch": 0,
+        "zero_match": 0,
+        "old_matches_expected": true,
+        "strictly_resolved_matches_expected": false
+      },
+      "e": {
+        "expected": 4525,
+        "inspected_old": 4525,
+        "strictly_resolved": 4497,
+        "single_match": 4451,
+        "resolved_by_nutrition_tiebreaker": 37,
+        "resolved_identical_candidates_first_occurrence": 9,
+        "unresolved_ambiguous": 28,
+        "unresolved_nutrition_mismatch": 0,
+        "zero_match": 0,
+        "old_matches_expected": true,
+        "strictly_resolved_matches_expected": false
+      },
+      "f": {
+        "expected": 1493,
+        "inspected_old": 1493,
+        "strictly_resolved": 1477,
+        "single_match": 1454,
+        "resolved_by_nutrition_tiebreaker": 22,
+        "resolved_identical_candidates_first_occurrence": 1,
+        "unresolved_ambiguous": 16,
+        "unresolved_nutrition_mismatch": 0,
+        "zero_match": 0,
+        "old_matches_expected": true,
+        "strictly_resolved_matches_expected": false
+      }
+    }
+  },
+  "artifacts": {
+    "report_json": "/Users/yugesh/Documents/AI/case study/finalyearproj/results/audit/record_matching_report.json",
+    "report_md": "/Users/yugesh/Documents/AI/case study/finalyearproj/results/audit/record_matching_report.md",
+    "unmatched_records_csv": "/Users/yugesh/Documents/AI/case study/finalyearproj/results/audit/unmatched_records.csv",
+    "ambiguous_records_csv": "/Users/yugesh/Documents/AI/case study/finalyearproj/results/audit/ambiguous_records.csv",
+    "multiple_candidate_records_csv": "/Users/yugesh/Documents/AI/case study/finalyearproj/results/audit/multiple_candidate_records.csv",
+    "matching_decision_log_csv": "/Users/yugesh/Documents/AI/case study/finalyearproj/results/audit/matching_decision_log.csv"
+  },
+  "unresolved_issues": [
+    "288 multiple-candidate records still have >1 candidate after approved nutrition tie-breaking and differ in approved source/predictive fields ({'product_name': 258, 'salt_100g': 39, 'fruits-vegetables-legumes_100g': 10, 'saturated-fat_100g': 25, 'sugars_100g': 18, 'main_category_en': 81, 'categories_en': 144, 'fiber_100g': 32, 'proteins_100g': 6, 'fat_100g': 4, 'carbohydrates_100g': 4}). See results/audit/ambiguous_records.csv for full candidate comparison before Task 1.2."
+  ]
+}

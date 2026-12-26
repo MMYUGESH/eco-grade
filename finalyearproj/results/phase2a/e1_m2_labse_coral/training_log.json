@@ -1,0 +1,139 @@
+{
+  "environment": {
+    "python_version": "3.9.6",
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "torch": "2.8.0",
+    "sentence_transformers": "5.1.2",
+    "transformers": "4.57.6",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit_learn": "1.6.1",
+    "device_used_for_mlp": "cpu"
+  },
+  "split_hashes_verified": {
+    "train": "15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a",
+    "validation": "1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda",
+    "test": "a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b"
+  },
+  "empty_ingredients": {
+    "train": {
+      "count": 0,
+      "pct": 0.0,
+      "total": 31850
+    },
+    "validation": {
+      "count": 0,
+      "pct": 0.0,
+      "total": 6826
+    },
+    "test": {
+      "count": 0,
+      "pct": 0.0,
+      "total": 6826
+    }
+  },
+  "embedding_manifests": {
+    "train": {
+      "encoder_name": "LaBSE",
+      "encoder_model_id": "sentence-transformers/LaBSE",
+      "pinned_revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b",
+      "embedding_dim": 768,
+      "max_seq_length": 256,
+      "text_field": "ingredients_normalized",
+      "normalize_embeddings": true,
+      "split_name": "train",
+      "row_count": 31850,
+      "unique_text_count_within_split": 31850,
+      "row_ids_sha256": "414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd",
+      "split_parquet_sha256": "15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a",
+      "embedding_file_sha256": "2377be4d7575add00138226367649059df0243504ff6bd46e977a3896c12722c",
+      "generated_at_utc": "2026-12-18T18:40:16.868381+00:00",
+      "device_used": "mps",
+      "generation_duration_sec": 115.546
+    },
+    "validation": {
+      "encoder_name": "LaBSE",
+      "encoder_model_id": "sentence-transformers/LaBSE",
+      "pinned_revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b",
+      "embedding_dim": 768,
+      "max_seq_length": 256,
+      "text_field": "ingredients_normalized",
+      "normalize_embeddings": true,
+      "split_name": "validation",
+      "row_count": 6826,
+      "unique_text_count_within_split": 4921,
+      "row_ids_sha256": "b0db0eda1de1a05f7fae29f0dabd01790c12b78ec9a8c555bc86f8be5b2abbce",
+      "split_parquet_sha256": "1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda",
+      "embedding_file_sha256": "34ae2fd55b085c1b7cb63accd6af339e00208ed2d40ddd34bd29aa6c6fe932f1",
+      "generated_at_utc": "2026-12-18T18:40:30.954066+00:00",
+      "device_used": "mps",
+      "generation_duration_sec": 14.072
+    },
+    "test": {
+      "encoder_name": "LaBSE",
+      "encoder_model_id": "sentence-transformers/LaBSE",
+      "pinned_revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b",
+      "embedding_dim": 768,
+      "max_seq_length": 256,
+      "text_field": "ingredients_normalized",
+      "normalize_embeddings": true,
+      "split_name": "test",
+      "row_count": 6826,
+      "unique_text_count_within_split": 4874,
+      "row_ids_sha256": "4aa266722dcd8e9dd3c8bf8ca2963cfab86a390310cc4ab288766131e2817e7c",
+      "split_parquet_sha256": "a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b",
+      "embedding_file_sha256": "9c3c868c1979ad589e95118218ef8caeb0c1975161f44fbd7f5a5521c0834a19",
+      "generated_at_utc": "2026-12-18T18:40:45.441630+00:00",
+      "device_used": "mps",
+      "generation_duration_sec": 14.477
+    }
+  },
+  "dropout_selection": {
+    "selected_dropout": 0.2,
+    "selected_w_coral": 0.1,
+    "selected_temperature": 1.237699
+  },
+  "five_seed_runs": [
+    {
+      "seed": 0,
+      "dropout": 0.2,
+      "best_epoch": 37,
+      "stopped_epoch": 47,
+      "best_val_loss": 2.885927,
+      "training_duration_sec": 16.767
+    },
+    {
+      "seed": 1,
+      "dropout": 0.2,
+      "best_epoch": 18,
+      "stopped_epoch": 28,
+      "best_val_loss": 2.904475,
+      "training_duration_sec": 10.027
+    },
+    {
+      "seed": 2,
+      "dropout": 0.2,
+      "best_epoch": 20,
+      "stopped_epoch": 30,
+      "best_val_loss": 2.895855,
+      "training_duration_sec": 10.783
+    },
+    {
+      "seed": 3,
+      "dropout": 0.2,
+      "best_epoch": 29,
+      "stopped_epoch": 39,
+      "best_val_loss": 2.88551,
+      "training_duration_sec": 13.43
+    },
+    {
+      "seed": 4,
+      "dropout": 0.2,
+      "best_epoch": 28,
+      "stopped_epoch": 38,
+      "best_val_loss": 2.890963,
+      "training_duration_sec": 13.092
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "environment": {
+    "python_version": "3.9.6",
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "scikit_learn": "1.6.1"
+  },
+  "split_hashes_verified": {
+    "train": "15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a",
+    "validation": "1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda",
+    "test": "a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b"
+  },
+  "empty_ingredients": {
+    "train": {
+      "count": 0,
+      "pct": 0.0,
+      "total": 31850
+    },
+    "validation": {
+      "count": 0,
+      "pct": 0.0,
+      "total": 6826
+    },
+    "test": {
+      "count": 0,
+      "pct": 0.0,
+      "total": 6826
+    }
+  },
+  "vectorization": {
+    "word_vocab_size": 50762,
+    "char_vocab_size": 86200,
+    "total_combined_features": 136962,
+    "shapes": {
+      "train": [
+        31850,
+        136962
+      ],
+      "validation": [
+        6826,
+        136962
+      ],
+      "test": [
+        6826,
+        136962
+      ]
+    },
+    "sparse_nnz": {
+      "train": 11467779,
+      "validation": 1534213,
+      "test": 1535386
+    },
+    "sparse_storage_bytes": {
+      "train": 137740752,
+      "validation": 18437864,
+      "test": 18451940
+    },
+    "timings_sec": {
+      "word_fit_train": 0.552,
+      "word_transform_val_test": 0.134,
+      "char_fit_train": 3.17,
+      "char_transform_val_test": 0.838,
+      "total_vectorization_sec": 4.694
+    }
+  },
+  "shuffled_label_sanity_check": {
+    "shuffle_seed": 42,
+    "diagnostic_config": {
+      "C": 1.0,
+      "class_weight": null,
+      "solver": "saga",
+      "max_iter": 1000,
+      "random_state": 0
+    },
+    "train_majority_class": "b",
+    "train_majority_class_rate": 0.19434850863422293,
+    "val_majority_class_rate": 0.1944037503662467,
+    "shuffled_model_val_exact_accuracy": 0.17037796659830062,
+    "abs_diff_vs_train_majority": 0.023970542035922304,
+    "tolerance_pp": 0.03,
+    "passed": true,
+    "fit_info": {
+      "n_iter_": [
+        144
+      ],
+      "max_n_iter": 144,
+      "converged_within_max_iter": true,
+      "convergence_warnings": [],
+      "other_warnings": [],
+      "training_time_sec": 26.63
+    }
+  },
+  "hyperparameter_selection": {
+    "criterion_order": [
+      "highest val_macro_f1",
+      "lowest val_mae",
+      "lowest val_log_loss",
+      "smallest C"
+    ],
+    "selected": {
+      "C": 1.0,
+      "class_weight": null
+    }
+  },
+  "final_model_fit": {
+    "n_iter_": [
+      88
+    ],
+    "max_n_iter": 88,
+    "converged_within_max_iter": true,
+    "convergence_warnings": [],
+    "other_warnings": [],
+    "training_time_sec": 16.65
+  },
+  "prediction_verification": {
+    "validation": {
+      "rows": 6826,
+      "unique_row_ids": 6826,
+      "all_finite": true,
+      "min_prob": 1.0420759280332545e-05,
+      "max_prob": 0.9742736677840239,
+      "max_abs_sum_err": 4.440892098500626e-16
+    },
+    "test": {
+      "rows": 6826,
+      "unique_row_ids": 6826,
+      "all_finite": true,
+      "min_prob": 1.9669797990551402e-05,
+      "max_prob": 0.9735249796765338,
+      "max_abs_sum_err": 4.440892098500626e-16
+    }
+  }
+}

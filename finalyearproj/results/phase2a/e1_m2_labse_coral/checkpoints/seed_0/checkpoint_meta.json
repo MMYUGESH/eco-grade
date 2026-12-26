@@ -1,0 +1,17 @@
+{
+  "seed": 0,
+  "dropout": 0.2,
+  "best_epoch": 37,
+  "stopped_epoch": 47,
+  "best_val_loss": 2.885927,
+  "training_duration_sec": 16.767,
+  "frozen_w_coral": 0.1,
+  "frozen_temperature": 1.237699,
+  "lambda_coral": 1.0,
+  "in_dim": 768,
+  "hidden": [
+    512,
+    256
+  ],
+  "num_classes": 7
+}

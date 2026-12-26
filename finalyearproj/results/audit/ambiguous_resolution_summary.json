@@ -1,0 +1,132 @@
+{
+  "task": "Phase 1 - Task 1.2: Ambiguous Record Provenance Verification",
+  "counts": {
+    "ambiguous_groups_total": 288,
+    "ambiguous_candidate_rows_total": 654,
+    "first_occurrence_candidates_verified": 288,
+    "rank0_is_min_raw_row_idx_pre_tiebreak": 288,
+    "complete_original_field_matches": 288,
+    "rank0_unique_on_all_15_original_fields": 219,
+    "rank0_tied_on_all_15_original_fields": 69,
+    "partial_matches_with_discrepancy": 0,
+    "total_field_discrepancies": 0,
+    "groups_with_zero_evidence_nutri_on_rank0": 0,
+    "groups_with_raw_missing_nutri_on_rank0": 3
+  },
+  "per_field_original_verification": {
+    "ingredients_text": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 0
+    },
+    "packaging_en": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 0
+    },
+    "environmental_score_grade": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 0
+    },
+    "main_category_en": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 81
+    },
+    "categories_en": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 144
+    },
+    "countries": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 35
+    },
+    "labels_en": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 171
+    },
+    "nutriscore_grade": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 4
+    },
+    "clean_ingredients": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 0
+    },
+    "clean_packaging": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 0
+    },
+    "stage1_text": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 0
+    },
+    "energy-kcal_100g": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 0
+    },
+    "proteins_100g": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 6
+    },
+    "fat_100g": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 4
+    },
+    "carbohydrates_100g": {
+      "matches": 288,
+      "mismatches": 0,
+      "groups_differing_across_candidates": 4
+    }
+  },
+  "absent_from_original_csv_fields": {
+    "product_name": {
+      "groups_differing_across_candidates": 258
+    },
+    "saturated-fat_100g": {
+      "groups_differing_across_candidates": 25
+    },
+    "sugars_100g": {
+      "groups_differing_across_candidates": 18
+    },
+    "fiber_100g": {
+      "groups_differing_across_candidates": 32
+    },
+    "salt_100g": {
+      "groups_differing_across_candidates": 39
+    },
+    "fruits-vegetables-legumes_100g": {
+      "groups_differing_across_candidates": 10
+    }
+  },
+  "provenance_findings": [
+    "All 288/288 `candidate_rank == 0` rows correspond to the exact minimum `raw_row_idx` among all pre-tiebreak candidates, matching pandas `drop_duplicates(subset=['ingredients_text', 'packaging_en', 'environmental_score_grade'], keep='first')` in `prepare_mtl_dataset.py`.",
+    "All 288/288 `candidate_rank == 0` rows match `categories_en` exactly (and 288/288 match `main_category_en`, `countries`, `labels_en`, `nutriscore_grade`, `ingredients_text`, `packaging_en`, `clean_ingredients`, `clean_packaging`, `stage1_text`, `environmental_score_grade`, and all 4 original nutrition Z-scores).",
+    "Out of 288 groups, 219 groups are UNIQUELY disambiguated to `candidate_rank == 0` when considering all 15 original processed fields (such as `main_category_en`, `categories_en`, `labels_en`, `countries`, `nutriscore_grade`), because competing raw candidates fail on one or more of those original fields.",
+    "For the remaining 69 groups, multiple raw candidates match all 15 original processed fields and differ ONLY on fields absent from the original CSV (`product_name` and/or the 5 extra nutrition columns: `saturated-fat_100g`, `sugars_100g`, `fiber_100g`, `salt_100g`, `fruits-vegetables-legumes_100g`). Because `prepare_mtl_dataset.py` ran `drop_duplicates(..., keep='first')` directly on the raw stream, `candidate_rank == 0` is deterministically the exact row that produced the processed record in all 288/288 groups."
+  ],
+  "unresolved_provenance_issues": [
+    "In 69 groups, >1 candidate barcode satisfies all 15 fields stored in the legacy/authoritative CSV (differing only on `product_name` or the 5 additional nutrition columns not stored in the original CSV). While `candidate_rank == 0` (`keep='first'`) is proven with 100% fidelity to be the exact source occurrence selected by `prepare_mtl_dataset.py`, explicit user approval of Option A is required before locking those 69 + 219 = 288 barcode assignments into `master_7grade.parquet`."
+  ],
+  "recommendation": {
+    "decision": "APPROVE OPTION A (Select candidate_rank == 0 matching keep='first' provenance, with provenance flag)",
+    "rationale": "`candidate_rank == 0` achieves 288/288 (100.0%) exact agreement across ALL 15 columns present in the original processed dataset (including `categories_en`: 288/288, `main_category_en`: 288/288, `labels_en`: 288/288, `countries`: 288/288, `nutriscore_grade`: 288/288, and all 4 Z-scored nutrition columns), and is the exact first raw-file occurrence (`min(raw_row_idx)`) in 288/288 cases. Accepting Option A faithfully reproduces `prepare_mtl_dataset.py` (`45,502` total records, exact 7-class counts preserved) while preserving full auditability via a `matching_provenance_status` / `had_multi_candidate_tie_on_old_fields` flag."
+  },
+  "outputs": {
+    "ambiguous_first_occurrence_audit_csv": "/Users/yugesh/Documents/AI/case study/finalyearproj/results/audit/ambiguous_first_occurrence_audit.csv",
+    "ambiguous_field_comparison_csv": "/Users/yugesh/Documents/AI/case study/finalyearproj/results/audit/ambiguous_field_comparison.csv",
+    "ambiguous_resolution_summary_json": "/Users/yugesh/Documents/AI/case study/finalyearproj/results/audit/ambiguous_resolution_summary.json",
+    "ambiguous_resolution_report_md": "/Users/yugesh/Documents/AI/case study/finalyearproj/results/audit/ambiguous_resolution_report.md"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "total_tie_groups": 69,
+  "total_candidate_rows_in_ties": 167,
+  "all_69_share_identical_target_grade": true,
+  "all_69_share_identical_ingredients_and_packaging": true,
+  "flag_counts": {
+    "different_product_name": 66,
+    "different_nutrition_values": 15,
+    "different_main_category": 3
+  }
+}

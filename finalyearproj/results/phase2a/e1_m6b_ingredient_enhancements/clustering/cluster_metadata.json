@@ -1,0 +1,32 @@
+{
+  "k_candidates": [
+    {
+      "k": 10,
+      "inertia": 12241.15,
+      "silhouette_5k": 0.0404,
+      "val_macro_f1_seed0": 0.5392
+    },
+    {
+      "k": 20,
+      "inertia": 11329.21,
+      "silhouette_5k": 0.0447,
+      "val_macro_f1_seed0": 0.5299
+    },
+    {
+      "k": 30,
+      "inertia": 10820.71,
+      "silhouette_5k": 0.0413,
+      "val_macro_f1_seed0": 0.5365
+    },
+    {
+      "k": 40,
+      "inertia": 10485.75,
+      "silhouette_5k": 0.0409,
+      "val_macro_f1_seed0": 0.5311
+    }
+  ],
+  "selected_k": 10,
+  "temperature": 0.1,
+  "duration_sec": 110.78,
+  "cross_fitting_note": "Unsupervised KMeans uses zero target labels; fitted strictly on train embeddings and applied to val/test."
+}

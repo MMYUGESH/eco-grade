@@ -1,0 +1,594 @@
+grouping_level,group_id,group_size,row_id,code,product_name_normalized,ingredients_normalized,packaging_normalized
+ingredient_group,ING_00441,87,444,3051800141254,Jus d'orange avec pulpe,Jus d'orange.,"Fresh,fr:bouchon-plastique,fr:brique-carton"
+ingredient_group,ING_00441,87,798,7610807105926,Jus d'orange doux,Jus d'orange,"Plastic,Bottle"
+ingredient_group,ING_00441,87,1629,3256223027851,Pur jus d'orange des Amériques,Jus d'orange,"Brick,Fresh,fr:bouchon-plastique,fr:brik-carton"
+ingredient_group,ING_00441,87,2167,3258561301211,Pur Jus d'orange,jus d'orange.,"Plastic,Bottle"
+ingredient_group,ING_00441,87,3390,3596710355082,100% Pur JusOrange - sans pulpe. Riche en vitamine C.Sans sucres ajoutés** Comme tous les jus de fruits. Contient les sucres naturellement présents dans les fruits.,Jus d'orange,"Plastic,Bottle or vial,Bottle"
+ingredient_group,ING_00441,87,4259,3256225426737,Pur jus d'orange sans pulpe filière pet 50cl,Jus d'orange.,"Plastic,Bottle,fr:bouteille-en-plastique"
+ingredient_group,ING_00441,87,4344,3263858011612,Pur jus d'orange pressée sans pulpe,Jus d'orange,Bottle
+ingredient_group,ING_00441,87,4979,3257981174405,100% pur jus d'Orange sans pulpe,Jus d'Orange.,"Plastic,Bottle"
+ingredient_group,ING_00441,87,5227,3263857099819,Pur jus d'orange sans pulpe,jus d'orange,"fr:bouteille-plastique,fr:producto"
+ingredient_group,ING_00441,87,6250,5410188007343,Jus d'orange avec pulpe,Jus d'orange,"Plastic,Bottle or vial,Bottle,Fresh"
+ingredient_group,ING_00441,87,6447,5410188028614,Pure Premium Orange sans pulpe 100% pur fruit pressé,Jus d'orange,fr:brique-carton
+ingredient_group,ING_00441,87,7221,3580283512201,Pur jus orange Brésil,jus d'orange.,"Glass,Bottle"
+ingredient_group,ING_00441,87,7857,3272130311234,Jus d'orange,Jus d'orange,"Glass,Bottle"
+ingredient_group,ING_00441,87,8266,3596710470280,100% pur jus Orange sans pulpe,Jus d'orange,"Cardboard,Elopak,Pure-Pak Classic"
+ingredient_group,ING_00441,87,8451,3608580001430,Oranges Pressées,Jus d'orange.,fr:1-bouteille-en-plastique-a-recycler-1-bouchon-en-plastique-a-recycler
+ingredient_group,ING_00441,87,9015,3274936601809,Premium Pur Jus Orange,Jus d'orange.,"Brick,Cardboard"
+ingredient_group,ING_00441,87,9546,3123340005775,Joker,Jus d'orange.,"Plastic,Bottle,fr:bouteille-plastique-et-son-bouchon-a-recycler,fr:fsc-mixte,fr:point-vert,fr:triman"
+ingredient_group,ING_00441,87,10137,3263855095219,100% PUR JUS ORANGE ORIGINE MÉDITERRANÉE,Jus d'orange.,"Plastic,Bottle cap,Brick,Cardboard,Wine cork"
+ingredient_group,ING_00441,87,10151,3263859722319,Pur jus d'orange sans pulpe 100% purs fruits pressés,Jus d'orange,"Brick,Cardboard,fr:pasteurise"
+ingredient_group,ING_00441,87,10267,3250390001287,Pj orange sans pulpe pet 1l,Jus d'orange,"Plastic,Bottle cap,Wine cork,Bottle,fr:bouchon-en-plastique,fr:bouteille-en-plastique"
+ingredient_group,ING_00441,87,10400,3250391556205,"Pj orange sans pulpe pet 1,5l",Jus d'orange,"Bottle or vial,Bottle"
+ingredient_group,ING_00441,87,10415,5410188030556,"Tropicana Pure premium oranges pressées sans pulpe format familial 1,5 L",Jus d'orange,"Brick,Cardboard,fr:Conteneur,Elopak,fr:brique-en-carton,Pure-Pak Classic"
+ingredient_group,ING_00441,87,10814,5400247033505,Pur jus d'orange flash pasteurisé réfrigéré,Jus d'orange,"Composite material,Tetra Pak,Brick,Tetra Brik"
+ingredient_group,ING_00441,87,11646,3596710379903,100% Pur jusOrangesans pulpeRiche en vitamine CSans sucres ajoutés** Comme tous les jus de fruits. Contient les sucres naturellement présents dans les fruits.,Jus d'orange.,"fr:bouchon-en-plastique-a-recycler,fr:bouteille-en-plastique-a-recycler"
+ingredient_group,ING_00441,87,12000,3502110006806,"Tropicana sans pulpe lot de 2 x 1,5 L",Jus d'orange,"Plastic,Bottle,fr:film-en-plastique"
+ingredient_group,ING_00441,87,12032,3250390769811,Pj orange sans pulpe brique 2l,Jus d'orange,"Brick,fr:bouchon-en-plastique,fr:brique-en-carton"
+ingredient_group,ING_00441,87,12092,3502110007742,Tropicana 100% oranges pressées sans pulpe 1 L,Jus d'orange,"Bottle,fr:bouteille-en-verre"
+ingredient_group,ING_00441,87,12378,3258561301204,Pur jus d'orange,jus d'orange.,"Plastic,Bottle or vial,Bottle"
+ingredient_group,ING_00441,87,13242,3257980189332,Pur Jus D'orange Pack De 4 Fois 20 Centilitres,Jus d'orange,fr:bouteille-plastique
+ingredient_group,ING_00441,87,14257,3222471516881,100% Pur Jus Orange Naturellement source de vitamine C,jus d'orange,"Bottle cap,Wine cork,fr:bouteille-plastique-et-son-bouchon-a-recycler"
+ingredient_group,ING_00441,87,17177,3564700002858,Pur jus d’orange,Jus d'orange,"Plastic,Bottle cap,Brick,Cardboard,Wine cork"
+ingredient_group,ING_00441,87,17317,3123349012392,PUR JUS Orange sans pulpe,jus d'orange,"Cardboard,fr:brique-en-carton"
+ingredient_group,ING_00441,87,17351,3257981411777,100% Pur jus d'orange,Jus d'orange.,"Plastic,Bottle"
+ingredient_group,ING_00441,87,17577,3502110007384,Tropicana Douceur orange sans pulpe 1 L,Jus d'orange,"Plastic,Bottle or vial,Bottle"
+ingredient_group,ING_00441,87,19054,3222473216123,100% Pur Jus Orange Naturellement riche en vitamine C,Jus d'orange.,"Plastic,Bottle,fr:bouteille-en-plastique"
+ingredient_group,ING_00441,87,19246,3257984586274,Pur jus Orange sans pulpe,Jus d'orange.,"Plastic,Bottle,Bottle cap,Wine cork,fr:flash-pasteurise"
+ingredient_group,ING_00441,87,19554,3257981410756,Pur Jus D'orange,Jus d'orange,Bottle
+ingredient_group,ING_00441,87,19917,3256228320599,Pur jus d'orange sans pulpe,Jus d'orange.,"Plastic,Pet-polyethylene-terephthalate"
+ingredient_group,ING_00441,87,20093,3564700629109,Pur jus d'orange Brésil,JUS D'ORANGE,"Plastic,Bottle cap,Brick,Cardboard,Wine cork"
+ingredient_group,ING_00441,87,20199,3263857105312,Pur jus d'orange,Jus d'orange,"Plastic,Bottle,fr:bouchon-plastique"
+ingredient_group,ING_00441,87,21042,5410188025088,Orange sans pulpe (lot de 2 x 1 L) Tropicana,Jus d'orange.,"Fresh,fr:bouchon-plastique,fr:brique-elopak,fr:film-plastique"
+ingredient_group,ING_00441,87,22783,3263857097013,Pur jus d'orange du Brésil,Jus d'orange,"Bottle,fr:couvercle-en-metal"
+ingredient_group,ING_00441,87,23115,3263857289913,Pur jus d'orange bio,jus d'orange,"Plastic,Brick,Cardboard,Film"
+ingredient_group,ING_00441,87,23332,3222472465355,100% Pur Jus Orange,Jus d'orange,Cardboard
+ingredient_group,ING_00441,87,24443,3168930156376,Jus Frais oranges pressées sans pulpe,Jus d'orange,"Bottle,fr:bouteille-en-plastique"
+ingredient_group,ING_00441,87,25358,3580288086653,Orange sans pulpe,jus d'orange,En-bouteille-en-plastique
+ingredient_group,ING_00441,87,25517,3256221671308,Pur jus d'orange des Amériques,Jus d'orange,Brick
+ingredient_group,ING_00441,87,26848,3596710259137,100% Pur jusOrange sans pulpeRiche en vitamine CSans sucres ajoutés** Comme tous les jus de fruits. Contient les sucres naturellement présents dans les fruits.,Jus d'orange,Glass
+ingredient_group,ING_00441,87,26877,3245412373039,100% pur jus orange sans pulpe,Jus d'orange.,"Lid or cap,Plastic,Bottle cap,Cardboard,Wine cork,Brick"
+ingredient_group,ING_00441,87,27298,3222476386434,100% Pur jus orange,Jus d'orange,"Glass,Bottle,Cardboard"
+ingredient_group,ING_00441,87,27531,3257983877649,Pur jus Orange d'Espagne,Jus d'orange,"Brick,Cardboard,Fresh"
+ingredient_group,ING_00441,87,27781,3564700002841,Jus d'orange pour jus,Jus d'orange.,"fr:1-bouteille-en-carton-a-recycler,fr:1-bouchon-en-plastique-a-recycler"
+ingredient_group,ING_00441,87,28614,3250392008918,100% pur jus - jus d'orange sans pulpe,jus d'orange,"Brick,Fresh,fr:brique-en-carton"
+ingredient_group,ING_00441,87,28767,26033594,100% pur jus orange,Jus d'orange,"Brick,Cardboard"
+ingredient_group,ING_00441,87,29608,3263855090412,Pur jus d'orange Cuba Brésil,Jus d'orange.,"Glass,Bottle"
+ingredient_group,ING_00441,87,29744,3564707097963,100% Pur Jus d'orange,Jus d'orange,"Cardboard,Brick"
+ingredient_group,ING_00441,87,29902,3045320104141,jus orange sans pulpe,Jus d'orange,"Plastic,Bottle"
+ingredient_group,ING_00441,87,30008,3289196500502,Pur jus d'orange de Grèce bio,jus d'orange,"fr:bouteille-en-verre,fr:bouteille-verre,fr:couvercle-metal"
+ingredient_group,ING_00441,87,30161,5410188020847,Jus d'Orange sans Pulpe,Jus d'orange.,"Fresh,fr:bouchon-plastique,fr:brique-elopak"
+ingredient_group,ING_00441,87,30256,3560071014353,Bon app' pur jus orange pressée,Jus d'orange.,Tetra Pak
+ingredient_group,ING_00441,87,30335,3258563300021,Jus d'orange de Floride,jus d'orange.,"Plastic,Bottle"
+ingredient_group,ING_00441,87,30371,3556000101607,Jus d'orange blonde Alain Milliat,Jus d'orange,fr:bouteille-en-verre
+ingredient_group,ING_00441,87,30968,3263855091228,100 % jus d'orange,Jus d'orange.,"Elopak,fr:bouchon-en-plastique,fr:brique-en-carton,fr:triman"
+ingredient_group,ING_00441,87,32217,3502110006790,"Tropicana 100% oranges pressées sans pulpe format familial 1,5 L",Jus d'orange,"Plastic,Bottle,fr:bouteille-en-plastique"
+ingredient_group,ING_00441,87,32271,3123349014129,PET 1.5L PUR JUS ORANGE JOKER,Jus d'orange.,"Recycle,fr:bouchon-plastique,fr:bouteille-plastique"
+ingredient_group,ING_00441,87,32301,5410188026054,Jus d'Orange sans pulpe,Jus d'orange.,"fr:bouchon-plastique,fr:brique-carton"
+ingredient_group,ING_00441,87,32835,3256220869621,Pur jus d'orange sans pulpe,Jus d'orange,"Plastic,PET 1 - Polyethylene terephthalate,fr:bouteille-en-plastique"
+ingredient_group,ING_00441,87,34877,3502110119049,lit 6 jus Orange sans pulpe,Jus d'orange,fr:lit-de-6x1-5l
+ingredient_group,ING_00441,87,34928,05027848,tropicana orange sans pulpe,Jus d'orange.,Bottle
+ingredient_group,ING_00441,87,35148,3560070478637,100% pur jus orange sans pulpe,Jus d'orange.,"Composite material,Lid or cap,Bottle cap,Elopak,Pure-Pak,Pure-Pak Sense"
+ingredient_group,ING_00441,87,35311,3560070453276,100% pur jus orange sans pulpe,Jus d'orange.,"Plastic,Bottle,Bottle cap,Wine cork"
+ingredient_group,ING_00441,87,36042,3596710284542,100% Pur jus Orangesans pulpeRiche en vitamines CSans sucres ajoutés** Comme tous les jus de fruits. Contient les sucres naturellement présents dans les fruits.,Jus d'orange,Plastic
+ingredient_group,ING_00441,87,37369,3263855094229,100 % Pur jus Orange,Jus d'orange.,fr:brique-carton-et-son-bouchon-a-recycler
+ingredient_group,ING_00441,87,38037,3256224355137,Pur jus d'orange sans pulpe,Jus d'orange.,"Plastic,Pack"
+ingredient_group,ING_00441,87,40121,3248340056760,Pur Jus Orange sans pulpe,Jus d'orange.,fr:en-france
+ingredient_group,ING_00441,87,40478,3123349011227,1L PUR JUS ORANGE JOKER NEW,Jus d'orange.,fr:le-tri-facile
+ingredient_group,ING_00441,87,41131,8480017027139,Pur jus d'orange,Jus d'Orange.,"Brick,Cardboard"
+ingredient_group,ING_00441,87,41570,3564707152457,Jus d orange à base de concentré,Jus d'orange,fr:brique-en-carton
+ingredient_group,ING_00441,87,41964,8480017352446,Pur Jus d'orange d'Espagne,jus d'orange.,"Plastic,Bottle"
+ingredient_group,ING_00441,87,42294,3556000330595,Jus d'orange blonde,jus d'orange,Glass
+ingredient_group,ING_00441,87,42428,3250391342020,Jus d'orange pressée du Brésil,Jus d'orange.,Brick
+ingredient_group,ING_00441,87,42631,3502110006813,"Tropicana orange sans pulpe pet format familial lot de 2x1,5l",Jus d'orange,"Bottle,fr:film-en-plastique"
+ingredient_group,ING_00441,87,42674,3222474859152,100 % pur jus Orange sans pulpe Flash pasteurisé,Jus d'orange.,fr:brique-en-carton
+ingredient_group,ING_00441,87,43021,5400113529521,Jus d'Orange Bio,jus d'orange,Glass
+ingredient_group,ING_00441,87,43758,3350031888717,Jus d'orange sans pulpe,Jus d'orange,fr:bouteille-en-plastique
+ingredient_group,ING_00441,87,44308,3258561301198,Jus d'orange,jus d'orange.,"Plastic,Bottle cap,Brick,Cardboard,Wine cork"
+ingredient_group,ING_00441,87,45048,3350033191235,Orange Sans Pulpe,Jus d'orange.,"Plastic,Bottle cap,Brick,Cardboard,Fresh"
+ingredient_group,ING_00113,87,113,4056489608264,Huile d'olive bio,Huile d'olive vierge extra.,Bouteille
+ingredient_group,ING_00113,87,197,3250390006411,Huile d'olive vierge extra,HUILE D'OLIVE VIERGE EXTRA.,"Bottle or vial,Bottle"
+ingredient_group,ING_00113,87,1566,5200101804582,Huile D'Olive Vierge Extra De Crète,Huile d'olive vierge extra,"Glass-bottle,fr:bouteille-en-verre"
+ingredient_group,ING_00113,87,2664,3248650026811,Huile d'olive Vierge Extra,Huile d'olive vierge extra.,"Glass,Bottle"
+ingredient_group,ING_00113,87,4115,3760171280010,Huile d'olive vierge extra fruitée douce,huile d'olive vierge extra,"Metal,Jug"
+ingredient_group,ING_00113,87,4277,3445020120708,Huile d'olive Fruitée Medium,Huile d'olive vierge extra,"Glass,fr:capsule-vissante-metal,fr:produkt"
+ingredient_group,ING_00113,87,5043,3350031728785,Huile d'olive vierge extra,Huile d'olive vierge extra,Glass
+ingredient_group,ING_00113,87,5679,8436001252223,Huile d'olive vierge extra,Huile d'olive vierge extra,Bottle
+ingredient_group,ING_00113,87,6111,3505130051177,Huile d'olive non filtrée,huile d'olive vierge extra,fr:bouteille-verre
+ingredient_group,ING_00113,87,6536,3265475200004,Huile d’Olive Vierge Extra,Huile d'olive vierge extra,"Plastic,Bottle"
+ingredient_group,ING_00113,87,8282,3336590090044,HUILE D'OLIVE VIERGE EXTRA ARBEQUINE,Huile d'olive vierge extra,"Glass,Bottle"
+ingredient_group,ING_00113,87,8515,6191509906109,Extra Virgin Tunisian Olive Oil,HUILE D'OLIVE VIERGE EXTRA,fr:bouteille-plastique
+ingredient_group,ING_00113,87,8543,3222476987679,Huile d'olive vierge extra,huile d'olive vierge extra.,Bottle
+ingredient_group,ING_00113,87,9362,20013615,Primadonna huile d'olive vierge extra,Huile d'Olive Vierge Extra,"Plastic,Glass,Pet-polyethylene-terephthalate,Bottle,fr:01,fr:71"
+ingredient_group,ING_00113,87,9817,8002470023727,Huile d'olive vierge extra Bio Classico,Huile d'olive vierge extra,"Bottle,Glass-bottle,Hdpe-cap,fr:bouchon-plastique,fr:film-plastique-souple"
+ingredient_group,ING_00113,87,10019,26033976,Huile d'olive vierge extra,Huile d'olive vierge extra.,"Plastic,Bottle"
+ingredient_group,ING_00113,87,10064,3596710463091,Huile d'olive vierge extra. Origine: Espagne.,Huile d'olive vierge extra.,"Bottle,fr:bouteille-plastique"
+ingredient_group,ING_00113,87,11618,3265470046461,Les récoltes bio,Huile d'Olive vierge extra,"Bottle cap,Wine cork,fr:bouteille-en-verre"
+ingredient_group,ING_00113,87,11709,8009461001016,Olio Extra Vergine di Oliva,HUILE D'OLIVE VIERGE EXTRA,Glass
+ingredient_group,ING_00113,87,12128,3445020123501,Huile D'olive Vierge Douce,huile d'olive vierge extra.,"Glass,Bottle"
+ingredient_group,ING_00113,87,12506,3760096290101,Huile d'olive vierge extra,Huile d'olive vierge extra.,fr:bouteille-en-verre
+ingredient_group,ING_00113,87,12524,3222477013582,Huile d'olive vierge extra,Huile d'olive vierge extra.,"Bottle cap,Wine cork,fr:bouteille-en-verre"
+ingredient_group,ING_00113,87,12696,00001682,Minotaur bio - Huile d'Olive Vierge Extra,Huile d'Olive Vierge Extra,"Metal,Steel"
+ingredient_group,ING_00113,87,12907,8002470023147,Huile d'olive vierge extra Vivace,huile d'olive vierge extra,fr:bouteille-en-verre
+ingredient_group,ING_00113,87,13848,3257980577016,Huile d'olive de Nyons AOP,Huile d'olive vierge extra,"Glass,Bottle"
+ingredient_group,ING_00113,87,14069,6191509907892,Huile d'olive vierge extra,HUILE D'OLIVE VIERGE EXTRA.,"Bottle,Aluminium-cap,Glass-bottle"
+ingredient_group,ING_00113,87,14108,3250390002659,Hulie d'olive vierge extra,huile d'olive vierge extra,Bottle
+ingredient_group,ING_00113,87,14650,3596710418176,Classique - Huile d'olive vierge extra,huile d'olive vierge extra,"Plastic,Bottle,fr:bouteille-en-plastique"
+ingredient_group,ING_00113,87,14865,8002470000674,Huile d'olive vierge extra Classico,Huile d'olive vierge extra,"Glass,Bottle,Tidyman-recycle,fr:bouteille-en-verre-blanche,fr:green-dot"
+ingredient_group,ING_00113,87,15364,3770012239237,Huile d'Olive Vierge Extra Le Moulin Antonin,Huile d'olive vierge extra,fr:bouteille-en-verre
+ingredient_group,ING_00113,87,15798,3250391594245,Huile d'olive Bio BO 75cl,Huile d'olive vierge extra.,"Glass,Bottle,Bottle cap,Wine cork"
+ingredient_group,ING_00113,87,15925,3760096290132,Huile d'Olive Vierge Extra,Huile d'olive vierge extra,"Metal,Jug"
+ingredient_group,ING_00113,87,17039,3222477013599,Huile d'olive 40Cal la cuilleres,HUILE D'OLIVE VIERGE EXTRA,"Bottle cap,Wine cork"
+ingredient_group,ING_00113,87,17787,8423243953391,Huile dolive extra vierge,Huile d'olive vierge extra,"Plastic,Bottle or vial,Bottle,fr:bouchon-en-plastique,fr:bouteille-en-plastique"
+ingredient_group,ING_00113,87,19159,3257984834481,Huile d'olive vierge extra,Huile d'olive vierge extra,Glass-bottle
+ingredient_group,ING_00113,87,19274,26033273,Huile d'olive,Huile d'olive vierge extra,"Plastic,Glass"
+ingredient_group,ING_00113,87,19880,3257984834474,Huile d'olive vierge extra,Huile d'olive vierge extra,"fr:1-bouchon-en-metal-a-recycler,fr:1-bouteille-en-verre-de-1l-a-recycler"
+ingredient_group,ING_00113,87,20821,8714100238349,Maille Huile d'Olive Vierge Extra La Classique 50 cl,Huile d'Olive Vierge Extra,"Bottle or vial,Bottle"
+ingredient_group,ING_00113,87,20845,6191509907472,Huile d'olive vierge extra de Tunisie,Huile d'olive vierge extra,"Plastic,Pet-polyethylene-terephthalate,fr:bouteille-plastique"
+ingredient_group,ING_00113,87,21144,3263850028816,Huile d'olive vierge extra,huile d'olive vierge extra,"Glass,Bottle"
+ingredient_group,ING_00113,87,21352,8002470026803,Huile d'olive vierge extra,huile d'olive vierge extra,"fr:1-bouchon-en-plastique-a-recycler-a-laisser-sur-la-bouteille,fr:1-bouteille-en-verre-d-un-litre-a-recycler,fr:1-capsule-en-plastique-a-recycler"
+ingredient_group,ING_00113,87,22495,3336590080120,Huile d'Olive vierge extra,HUILE D'OLIVE VIERGE EXTRA,"Glass,Bottle"
+ingredient_group,ING_00113,87,22673,3596710474851,Huile d'olive vierge extra Pouce 1L,Huile d'olive vierge extra,"fr:bouchon-en-plastique,fr:bouteille-en-plastique"
+ingredient_group,ING_00113,87,23001,6191533301291,Huile d'olive vierge extra 1ère pression a froid,huile d'olive vierge extra.,fr:bouteille-verre
+ingredient_group,ING_00113,87,23607,3222472824381,Huile d'olive vierge extra,Huile d'olive vierge extra.,"Glass,Bottle"
+ingredient_group,ING_00113,87,23618,3265470046348,Huile d'olive Les Récoltes Bio,Huile d'olive vierge extra,"Metal,Glass,Bottle,Bottle cap,Wine cork"
+ingredient_group,ING_00113,87,23806,6191509906673,Huile d’olive vierge extra,Huile d'olive Vierge Extra,Bottle
+ingredient_group,ING_00113,87,23887,3291960009272,Huile de la Vallée Baux de Provence,Huile d'olive vierge extra.,"Glass,Bottle"
+ingredient_group,ING_00113,87,24612,3258561170145,Huile d'olive vierge extra,Huile d'olive vierge extra.,"Plastic,Bottle"
+ingredient_group,ING_00113,87,24854,3490390101017,Huile d'olive vierge extra,Huile d'olive vierge extra,Plastic
+ingredient_group,ING_00113,87,25092,3265479182009,La Noire Délicate - Huile d'olive vierge extra,Huile d'olive vierge extra.,"Plastic,Glass,Bottle,Bottle cap,Wine cork,fr:bouteille-en-verre"
+ingredient_group,ING_00113,87,25454,3560070973743,Huile d'olive vierge extra,Huile d'olive vierge extra,"Metal,Bottle or vial,Glass,Bottle"
+ingredient_group,ING_00113,87,25811,3564700805244,Huile d’olive,HUILE D'OLIVE VIERGE EXTRA,Bottle
+ingredient_group,ING_00113,87,26049,3250391495955,Bouton d or huile olive 2l pet,Huile d'olive vierge extra,"Plastic,Bottle"
+ingredient_group,ING_00113,87,27809,2006050003549,Huile d’olive extra vierge,Huile d'olive vierge extra,Capsule-en-metal
+ingredient_group,ING_00113,87,28059,8002470023154,Huile d'olive vierge extra Bio Delicato,HUILE D'OLIVE VIERGE EXTRA,"fr:bouchon-en-plastique-et-caoutchouc,fr:bouteille-en-verre"
+ingredient_group,ING_00113,87,28398,3270190008262,Huile d\'olive,Huile d'olive vierge extra.,"Glass,Bottle,fr:bouchon-metallique,fr:bouteille-en-verre-verte,fr:triman"
+ingredient_group,ING_00113,87,28667,8002470025363,Olio Extra Vergine Di Oliva,Huile d'olive vierge extra.,"Glass,Bottle,fr:bouteille-en-verre"
+ingredient_group,ING_00113,87,29038,8002470023895,Huile bio d'olive vierge extra Delicato Carapelli,Huile d'Olive Vierge Extra,"Glass,Bottle"
+ingredient_group,ING_00113,87,29719,5202438598097,Huile d'Olive Vierge Extra,Huile d'olive vierge extra.,"Metal,Jug"
+ingredient_group,ING_00113,87,30544,8008460011675,Huile d olive vierge extra,Huile d'olive vierge extra,"Glass,Bottle,Brown Glass"
+ingredient_group,ING_00113,87,30557,3257981029910,Huile d'Olive vierge extra,Huile d'olive vierge extra.,"Plastic,Glass,Bottle,Bottle cap,Wine cork"
+ingredient_group,ING_00113,87,30643,3564707000031,Huile d'Olive Vierge Extra,Huile d'olive vierge extra,"Glass,Bottle,Bottle cap,Wine cork,fr:bouteille-en-verre"
+ingredient_group,ING_00113,87,31555,3265478039007,Huile d'olive vierge extra,Huile d'olive vierge extra.,Bottle
+ingredient_group,ING_00113,87,32213,3281717000058,Huile d'Olive Vierge Extra,Huile d'Olive Vierge Extra,"Plastic,Jug"
+ingredient_group,ING_00113,87,32496,2006050067893,Huile d'olive vierge extra Hacienda del Sabor,Huile d'olive vierge extra,Bottle
+ingredient_group,ING_00113,87,32527,3256221712162,Huile d'olive Bouteille 50cL,Huile d'olive vierge extra,"fr:bouchon-metal,fr:bouteille-verre,fr:collerette-antimoine"
+ingredient_group,ING_00113,87,33011,3263850028311,Huile d'olive vierge extra,Huile d'olive vierge extra,"Glass,Bottle,fr:bouteille-en-verre,fr:bouteille-verre-et-son-bouchon-a-recycler,fr:triman"
+ingredient_group,ING_00113,87,33253,3560071262020,Huile d'olive vierge extra Fruitée,Huile d'olive vierge extra,"Glass,Bottle,Green Glass"
+ingredient_group,ING_00113,87,33415,3760123660488,Huile d'olive vierge d'extra,Huile d'Olive Vierge Extra.,Glass
+ingredient_group,ING_00113,87,33582,3564706520936,Huile d'olive,Huile d'olive vierge extra,"Plastic,Bottle,fr:bouteille-en-plastique"
+ingredient_group,ING_00113,87,34230,3760077536112,FLORELLI &quot;ORO&quot; Huile d'Olive Vierge Extra,Huile d'olive vierge extra,"Glass,Paper,Bottle"
+ingredient_group,ING_00113,87,35229,8002470030886,Huile d'olive vierge extra,huile d'olive vierge extra,"Bottle or vial,Bottle,fr:bouchon-verseur"
+ingredient_group,ING_00113,87,35241,8031247000180,Huile extra d'olive vierge,HUILE D'OLIVE VIERGE EXTRA,fr:glasflasche
+ingredient_group,ING_00113,87,35832,3250392066529,Huile d'olive vierge extra,Huile d'olive vierge extra,"Glass,Bottle"
+ingredient_group,ING_00113,87,36427,3250393004247,Huile d'olive vierge extra française BIO 75cl,Huile d'olive vierge extra,Glass
+ingredient_group,ING_00113,87,36433,3248650026828,Huile d'olive vierge extra,Huile d'olive vierge extra.,"Glass,Bottle,Glass-bottle"
+ingredient_group,ING_00113,87,36742,8004275001313,Huile d'olive,Huile d'Olive Vierge Extra,"Glass,Bottle"
+ingredient_group,ING_00113,87,38811,2006050061358,Huile d'olive vierge extra,huile d'olive vierge extra,Bottle
+ingredient_group,ING_00113,87,39505,3258561170169,Huile d'olive vierge extra,huile d'olive vierge extra.,"Glass,Bottle"
+ingredient_group,ING_00113,87,40209,3760051729998,Huile d’olive vierge extra,Huile d'olive vierge extra.,"Metal,Glass,Bottle,Bottle cap,Wine cork"
+ingredient_group,ING_00113,87,42551,3560071183684,Huile d'olive vierge extra CARREFOUR EXTRA,Huile d'olive vierge extra,"Plastic,Bottle"
+ingredient_group,ING_00113,87,43849,3660992115037,"Huile d'Olive, vierge extra",Huile d'olive vierge extra.,"fr:bouteille-bouchon-plastique,fr:etiquette-papier"
+ingredient_group,ING_00113,87,44253,8003540072416,Huile d'olive,huile d'olive vierge extra,Jug
+ingredient_group,ING_00113,87,44999,3259810014135,Huile d'olive vierge extra Bio,Huile d'Olive Vierge Extra,Cardboard
+ingredient_group,ING_00113,87,45103,3265470036257,Huile d'olive vierge tgtt,huile d'olive vierge extra,fr:bouteille-en-verre
+ingredient_group,ING_00113,87,45265,6191598700015,Huile d'olive vierge extra,Huile d'olive vierge extra.,Metal
+ingredient_group,ING_00656,66,662,3256225426768,"Pur jus de pomme filière pet 1,5 litre",Jus de pomme.,"Bottle,fr:bouteille-en-plastique"
+ingredient_group,ING_00656,66,1203,3258561301563,Jus de pomme,Jus de pomme.,"Plastic,Bottle,Bottle cap,Wine cork"
+ingredient_group,ING_00656,66,1985,3523680308244,100% pur jus de pomme artisanal Elsar,jus de pomme,"Glass,Bottle"
+ingredient_group,ING_00656,66,2298,3266191001463,100% pur jus préssé de pomme,jus de pomme,Brick
+ingredient_group,ING_00656,66,2563,3596710417544,100 % Pur Jus Pomme,Jus de pomme,"Plastic,Bottle,fr:bouchon-en-plastique,fr:bouteille-en-plastique"
+ingredient_group,ING_00656,66,3894,3560070827909,100% PUR JUS Pomme,Jus de pomme,it:bottiglia-pet
+ingredient_group,ING_00656,66,4150,3700490809448,Jus de pomme 100% non filtré,Jus de pomme.,"Brick,Cardboard,fr:etui-en-carton"
+ingredient_group,ING_00656,66,4500,3271471000609,Jus Pomme nature,JUS DE POMME,"Glass,fr:bouteille-verre-et-son-bouchon-a-recycler"
+ingredient_group,ING_00656,66,5993,3257980978561,Pur Jus de Pomme,Jus de pomme.,"Plastic,Bottle cap,Brick,Cardboard,Wine cork"
+ingredient_group,ING_00656,66,6276,20713539,Pur jus de pomme de Bretagne,jus de pomme.,"Glass,fr:bouteille-en-verre,fr:capsule-aluminium,fr:couvercle-en-metal"
+ingredient_group,ING_00656,66,6426,3123340010106,Le Pur Jus - Pomme,Jus de pomme,"Plastic,Bottle"
+ingredient_group,ING_00656,66,6721,3760032161007,Pur Pus de Pomme,Jus de pomme.,"Glass,Bottle"
+ingredient_group,ING_00656,66,7154,3222476530387,100% Pur jus de Pomme,jus de pomme,"Plastic,Bag"
+ingredient_group,ING_00656,66,8060,4004661021127,Apfelsaft - Jacoby,jus de pomme,Tetra Pak
+ingredient_group,ING_00656,66,8368,3760247080292,Pur jus de pomme,Jus de pomme,"Tray,fr:etui-en-carton,fr:film-en-plastique"
+ingredient_group,ING_00656,66,9033,3596710419524,100% Pur jus de pomme,Jus de pomme,"Bottle,Brick,Cardboard"
+ingredient_group,ING_00656,66,9049,28220824,Pur Jus Pomme,Jus de pomme,Glass
+ingredient_group,ING_00656,66,9195,3564706573178,Pur jus de pommes,Jus de pomme,"Bottle cap,Wine cork,fr:bouteille-en-verre,fr:bouteille-verre"
+ingredient_group,ING_00656,66,10127,3257984346137,Jus de pomme,Jus de pomme,Bottle
+ingredient_group,ING_00656,66,11286,26001036,100% jus de pomme,Jus de pomme.,"Plastic,Bottle,fr:bouteille-plastic"
+ingredient_group,ING_00656,66,11449,3560070591480,100% Pur fruit pressé Pomme,Jus de pomme,"Brick,Cardboard"
+ingredient_group,ING_00656,66,11767,0250870023931,Jus de Pomme,jus de pomme,fr:bouteille-en-verre
+ingredient_group,ING_00656,66,12215,3760262530000,Jus de pomme,Jus de pomme,fr:bouteille-verre
+ingredient_group,ING_00656,66,12254,3150500075552,La Passion du Verger Jus de pomme trouble BIO la bouteille de 75,Jus de pomme,"Glass,Bottle"
+ingredient_group,ING_00656,66,14036,20386451,Jus de Pomme,Jus de pomme.,"Plastic,Bottle,fr:01"
+ingredient_group,ING_00656,66,15190,3596710482726,Jus de pomme zéro résidus de pesticides,Jus de pomme.,Glass
+ingredient_group,ING_00656,66,15493,3560071187781,100% pur jus jus de pomme,Jus de pomme,"Bottle,Cardboard"
+ingredient_group,ING_00656,66,16164,3770003987000,100% Pur Jus de Pomme,Jus de pomme,"Glass,Bottle,fr:bouteille-en-verre"
+ingredient_group,ING_00656,66,16732,3256225426751,Pur jus de pomme filière pet 50cl,Jus de pomme.,"Plastic,Bottle,fr:bouteille-de-25-minimum-de-plastique-recycle,fr:bouteille-en-plastique-de,fr:bouteille-plastique-et-son-bouchon-a-recycler,fr:pensez-au-tri,nl:green-dot"
+ingredient_group,ING_00656,66,16733,3222474224738,100% Pur Jus Pomme,Jus de pomme,fr:bouteille-plastique-et-son-bouchon-a-recycler
+ingredient_group,ING_00656,66,16953,3439495410068,Jus de pomme,jus de pomme,"Brick,Cardboard"
+ingredient_group,ING_00656,66,17340,3250393004209,Pj pomme merci ! brique 1l,Jus de pomme,"Bottle or vial,Bottle,fr:bouchon-en-plastique,fr:brique-en-carton"
+ingredient_group,ING_00656,66,17401,3350031888762,Jus de pomme,Jus de pomme.,"Plastic,fr:bouteille-en-plastique"
+ingredient_group,ING_00656,66,18072,3580283512508,Pur jus de pomme bio,jus de pomme,"Multilayer-composite,Tetra Pak,fr:film-en-plastique,fr:sachet-en-plastique"
+ingredient_group,ING_00656,66,18293,3564700002872,Jus de pomme,Jus de pomme,"Brick,Cardboard"
+ingredient_group,ING_00656,66,18393,3250391676583,Pj pomme verre 1l,Jus de pomme,"Glass,Bottle"
+ingredient_group,ING_00656,66,19808,3257982269407,100 % pur jus Pomme,Jus de pomme.,"Plastic,fr:bouteille-plastique-et-son-bouchon-a-recycler"
+ingredient_group,ING_00656,66,20333,7640140180359,Be Fruits : Pur Pomme,Jus de pomme,"Brick,Cardboard"
+ingredient_group,ING_00656,66,20561,3256220177962,Pur jus de pomme,Jus de pomme,"Plastic,Pet-polyethylene-terephthalate,Bottle,fr:bouteille-de-plastique"
+ingredient_group,ING_00656,66,22896,3700490896639,Pur jus de pomme,Jus de pomme,Small brick
+ingredient_group,ING_00656,66,23279,3760183090010,Jus de pomme Artisanal Pur jus,Jus de pomme,"Bottle or vial,Glass,Bottle"
+ingredient_group,ING_00656,66,23469,3700036900509,Jus de Pomme,jus de pomme,"Glass,Bottle"
+ingredient_group,ING_00656,66,23861,3564706579194,Jus de pomme,JUS DE POMME,Brick
+ingredient_group,ING_00656,66,24946,3523680308220,100 % pur jus de pomme artisanal Gala,Jus de pomme,fr:bouteille-en-verre
+ingredient_group,ING_00656,66,27520,3564700628980,Pur jus de pomme,Jus de pomme.,"Plastic,Bottle,fr:bouteille-en-plastique"
+ingredient_group,ING_00656,66,31031,3222473216338,100 % Pur jus de pomme,Jus de pomme,"Plastic,Bottle,Bottle cap,Wine cork,fr:bouteille-en-plastique,fr:bouteille-plastique-et-son-bouchon-a-recycler"
+ingredient_group,ING_00656,66,31455,3222476707819,100% Pur Jus Pomme,Jus de pomme.,"Plastic,Bottle"
+ingredient_group,ING_00656,66,32151,3760131162554,Jus de pomme bio,Jus de pomme,"Lid or cap,Bottle cap,Metal,Bottle or vial,Glass,Recyclable Metals,Wine cork,Aluminium,Bottle"
+ingredient_group,ING_00656,66,32434,3263856480519,pur jus de pommes bio,Jus de pomme.,"Plastic,Bottle cap,Brick,Cardboard,Wine cork"
+ingredient_group,ING_00656,66,32464,3760153400061,Pur jus de pommes du pays d'Othe,Jus de pomme.,"Glass,Bottle"
+ingredient_group,ING_00656,66,32591,3222476416599,100% Pur Jus Pomme,Jus de pomme,"Plastic,Bottle"
+ingredient_group,ING_00656,66,33859,3256223027837,Pur jus de pomme de Normandie brique de 1l,Jus de pomme.,"Multilayer-composite,Tetra Pak,Brick,fr:bouchon-plastique,fr:brique-en-carton"
+ingredient_group,ING_00656,66,33984,3263855095301,pur jus de pommes,Jus de pomme,"Plastic,Bottle,fr:bouteille-en-plastique"
+ingredient_group,ING_00656,66,34079,3123340008493,Joker- Le pur jus 100% fruits pressés,Jus de pomme.,"Plastic,Bottle"
+ingredient_group,ING_00656,66,34244,3564707007016,jus de pomme,JUS DE POMME,"Cardboard,fr:brique-en-carton"
+ingredient_group,ING_00656,66,35704,3289196040060,pur jus de pomme trouble,jus de pomme.,"Cardboard,Sleeve"
+ingredient_group,ING_00656,66,36970,3258561300207,pur jus de pomme,jus de pomme,Glass
+ingredient_group,ING_00656,66,37602,3505040243020,Pur jus de pomme du lot et Garonne,Jus de pomme,"Bottle,fr:bouteille-en-verre,fr:bouteille-verre,fr:bouteille-verre-1l,fr:capsule-en-metal,fr:capsule-metal-twist-off-avec-bouchon-de-securite"
+ingredient_group,ING_00656,66,37889,3301591000040,Jus de pommes,Jus de pomme,"Glass,Bottle"
+ingredient_group,ING_00656,66,38068,3596710404476,Pur jus de pomme,Jus de pomme.,"Brick,Cardboard"
+ingredient_group,ING_00656,66,41204,3222476924643,Pur jus de pomme,Jus de pomme.,"fr:bouchon-en-plastique,fr:brique-en-carton"
+ingredient_group,ING_00656,66,41515,42058567,Bio Pur jus de pomme,Jus de pomme.,"Brick,Cardboard"
+ingredient_group,ING_00656,66,41525,3514110000104,Jus de pomme,Jus de pomme.,"Metal,Glass,Bottle,Bottle cap,Capsule,Wine cork"
+ingredient_group,ING_00656,66,41627,3263855095233,Pur jus pomme Bretagne,Jus de pomme.,Brick
+ingredient_group,ING_00656,66,42880,3564700719909,Pur jus de pomme,JUS DE POMME,Bottle
+ingredient_group,ING_00656,66,45340,3596710178780,100% pur jus POMMESans sucres ajoutés** Comme tous les jus de fruits. Contient les sucres naturellement présents dans les fruits.,Jus de pomme,"Lid or cap,Plastic,Bottle cap,Bottle or vial,Bottle,Dry"
+primary_group,PRI_00113,132,113,4056489608264,Huile d'olive bio,Huile d'olive vierge extra.,Bouteille
+primary_group,PRI_00113,132,159,3281717000010,Huile D'olive Vierge Extra,Huile d'olive vierge extra 100 %.,"Plastic,Bottle"
+primary_group,PRI_00113,132,197,3250390006411,Huile d'olive vierge extra,HUILE D'OLIVE VIERGE EXTRA.,"Bottle or vial,Bottle"
+primary_group,PRI_00113,132,1566,5200101804582,Huile D'Olive Vierge Extra De Crète,Huile d'olive vierge extra,"Glass-bottle,fr:bouteille-en-verre"
+primary_group,PRI_00113,132,2664,3248650026811,Huile d'olive Vierge Extra,Huile d'olive vierge extra.,"Glass,Bottle"
+primary_group,PRI_00113,132,3411,3250391989836,Huile d'olive vierge extra,Huile d'olive vierge extra 100%,"Plastic,Bottle"
+primary_group,PRI_00113,132,4115,3760171280010,Huile d'olive vierge extra fruitée douce,huile d'olive vierge extra,"Metal,Jug"
+primary_group,PRI_00113,132,4277,3445020120708,Huile d'olive Fruitée Medium,Huile d'olive vierge extra,"Glass,fr:capsule-vissante-metal,fr:produkt"
+primary_group,PRI_00113,132,5043,3350031728785,Huile d'olive vierge extra,Huile d'olive vierge extra,Glass
+primary_group,PRI_00113,132,5679,8436001252223,Huile d'olive vierge extra,Huile d'olive vierge extra,Bottle
+primary_group,PRI_00113,132,6111,3505130051177,Huile d'olive non filtrée,huile d'olive vierge extra,fr:bouteille-verre
+primary_group,PRI_00113,132,6338,20047290,Huile d'Olive Vierge Extra d'Espagne,100 % huile d'olive vierge extra.,"Plastic,Bottle"
+primary_group,PRI_00113,132,6459,5202243000907,Le jus d'olive,Huile d'olive extra vierge.,"Bottle or vial,Glass,Bottle"
+primary_group,PRI_00113,132,6536,3265475200004,Huile d’Olive Vierge Extra,Huile d'olive vierge extra,"Plastic,Bottle"
+primary_group,PRI_00113,132,7389,3518370900167,Abbaye De Barroux - Huile d Olive Extra Vierge . ..,Huile d'olive vierge,Bottle
+primary_group,PRI_00113,132,7580,5200117751436,Huile d'Olive Extra Vierge,Huile d'Olive Extra Vierge,"Glass,Bottle"
+primary_group,PRI_00113,132,8282,3336590090044,HUILE D'OLIVE VIERGE EXTRA ARBEQUINE,Huile d'olive vierge extra,"Glass,Bottle"
+primary_group,PRI_00113,132,8515,6191509906109,Extra Virgin Tunisian Olive Oil,HUILE D'OLIVE VIERGE EXTRA,fr:bouteille-plastique
+primary_group,PRI_00113,132,8543,3222476987679,Huile d'olive vierge extra,huile d'olive vierge extra.,Bottle
+primary_group,PRI_00113,132,9362,20013615,Primadonna huile d'olive vierge extra,Huile d'Olive Vierge Extra,"Plastic,Glass,Pet-polyethylene-terephthalate,Bottle,fr:01,fr:71"
+primary_group,PRI_00113,132,9817,8002470023727,Huile d'olive vierge extra Bio Classico,Huile d'olive vierge extra,"Bottle,Glass-bottle,Hdpe-cap,fr:bouchon-plastique,fr:film-plastique-souple"
+primary_group,PRI_00113,132,10019,26033976,Huile d'olive vierge extra,Huile d'olive vierge extra.,"Plastic,Bottle"
+primary_group,PRI_00113,132,10064,3596710463091,Huile d'olive vierge extra. Origine: Espagne.,Huile d'olive vierge extra.,"Bottle,fr:bouteille-plastique"
+primary_group,PRI_00113,132,11175,3760099550172,Huile d'Olive Vierge Extra,100 % huile d'olive extra vierge.,"Glass,Bottle"
+primary_group,PRI_00113,132,11618,3265470046461,Les récoltes bio,Huile d'Olive vierge extra,"Bottle cap,Wine cork,fr:bouteille-en-verre"
+primary_group,PRI_00113,132,11709,8009461001016,Olio Extra Vergine di Oliva,HUILE D'OLIVE VIERGE EXTRA,Glass
+primary_group,PRI_00113,132,12128,3445020123501,Huile D'olive Vierge Douce,huile d'olive vierge extra.,"Glass,Bottle"
+primary_group,PRI_00113,132,12506,3760096290101,Huile d'olive vierge extra,Huile d'olive vierge extra.,fr:bouteille-en-verre
+primary_group,PRI_00113,132,12524,3222477013582,Huile d'olive vierge extra,Huile d'olive vierge extra.,"Bottle cap,Wine cork,fr:bouteille-en-verre"
+primary_group,PRI_00113,132,12615,8423243013941,Huile d'Olive Vierge Extra Bio Urzante,100% Huile d'olive vierge extra,Jug
+primary_group,PRI_00113,132,12696,00001682,Minotaur bio - Huile d'Olive Vierge Extra,Huile d'Olive Vierge Extra,"Metal,Steel"
+primary_group,PRI_00113,132,12907,8002470023147,Huile d'olive vierge extra Vivace,huile d'olive vierge extra,fr:bouteille-en-verre
+primary_group,PRI_00113,132,13343,3259810009919,HUILE OLIVE VIERGE EXTRA BIO,HUILE D'OLIVE VIERGE EXTRA BIOLOGIQUE,"Tetra Pak,Protective gas,fr:bouchon-plastique,fr:brique-tetra-paq-prisma,fr:brique-en-carton,Tetra Prisma Aseptic"
+primary_group,PRI_00113,132,13848,3257980577016,Huile d'olive de Nyons AOP,Huile d'olive vierge extra,"Glass,Bottle"
+primary_group,PRI_00113,132,14069,6191509907892,Huile d'olive vierge extra,HUILE D'OLIVE VIERGE EXTRA.,"Bottle,Aluminium-cap,Glass-bottle"
+primary_group,PRI_00113,132,14108,3250390002659,Hulie d'olive vierge extra,huile d'olive vierge extra,Bottle
+primary_group,PRI_00113,132,14650,3596710418176,Classique - Huile d'olive vierge extra,huile d'olive vierge extra,"Plastic,Bottle,fr:bouteille-en-plastique"
+primary_group,PRI_00113,132,14835,8013025090798,Olio Extra Vergine Di Oliva,HUILE D'OLIVE EXTRA VIERGE,fr:bouteille-verre-teintee
+primary_group,PRI_00113,132,14865,8002470000674,Huile d'olive vierge extra Classico,Huile d'olive vierge extra,"Glass,Bottle,Tidyman-recycle,fr:bouteille-en-verre-blanche,fr:green-dot"
+primary_group,PRI_00113,132,14931,0657738000316,HUILE D'OLIVE EXTRA VIERGE,Huile d'olive extra vierge,"Glass,Bottle"
+primary_group,PRI_00113,132,15090,3452010446441,Huile d'olive,huile d'olive vierge extra biologique,"Glass,Bottle"
+primary_group,PRI_00113,132,15139,8002470023765,Huile d'olive vierge extra Bio Classico,Huile d'olive extra vierge,Bottle
+primary_group,PRI_00113,132,15229,3178050027371,Huile d'olive vierge extra - La Noire Délicate,Huile d'olive vierge.,"Bottle cap,Wine cork,fr:bouteille-en-verre"
+primary_group,PRI_00113,132,15364,3770012239237,Huile d'Olive Vierge Extra Le Moulin Antonin,Huile d'olive vierge extra,fr:bouteille-en-verre
+primary_group,PRI_00113,132,15509,3760113767982,Huile d'olive extra vierge non filtrée,Huile d'olive extra vierge.,"Glass,Bottle"
+primary_group,PRI_00113,132,15798,3250391594245,Huile d'olive Bio BO 75cl,Huile d'olive vierge extra.,"Glass,Bottle,Bottle cap,Wine cork"
+primary_group,PRI_00113,132,15925,3760096290132,Huile d'Olive Vierge Extra,Huile d'olive vierge extra,"Metal,Jug"
+primary_group,PRI_00113,132,16004,8002470023116,Huile d'olive Il Nobile Carapelli,HUILE D'OLIVE VIERGE,Bottle
+primary_group,PRI_00113,132,16287,3245270000696,Huile d’olive vierge extra,100% huile d'olive vierge extra,"Metal,Jug"
+primary_group,PRI_00113,132,17039,3222477013599,Huile d'olive 40Cal la cuilleres,HUILE D'OLIVE VIERGE EXTRA,"Bottle cap,Wine cork"
+primary_group,PRI_00113,132,17085,3760143532413,Authentique huile d'olive,Huile d'olive vierge,"Glass,Bottle"
+primary_group,PRI_00113,132,17787,8423243953391,Huile dolive extra vierge,Huile d'olive vierge extra,"Plastic,Bottle or vial,Bottle,fr:bouchon-en-plastique,fr:bouteille-en-plastique"
+primary_group,PRI_00113,132,19159,3257984834481,Huile d'olive vierge extra,Huile d'olive vierge extra,Glass-bottle
+primary_group,PRI_00113,132,19217,6191573101578,Huile d'olive vierge extra,100 % huile d'olive vierge extra,"Plastic,Bottle"
+primary_group,PRI_00113,132,19274,26033273,Huile d'olive,Huile d'olive vierge extra,"Plastic,Glass"
+primary_group,PRI_00113,132,19880,3257984834474,Huile d'olive vierge extra,Huile d'olive vierge extra,"fr:1-bouchon-en-metal-a-recycler,fr:1-bouteille-en-verre-de-1l-a-recycler"
+primary_group,PRI_00113,132,20546,3396410216122,Huile d'olive vierge extra,Huile d'olive vierge.,"Glass,Bottle"
+primary_group,PRI_00113,132,20821,8714100238349,Maille Huile d'Olive Vierge Extra La Classique 50 cl,Huile d'Olive Vierge Extra,"Bottle or vial,Bottle"
+primary_group,PRI_00113,132,20845,6191509907472,Huile d'olive vierge extra de Tunisie,Huile d'olive vierge extra,"Plastic,Pet-polyethylene-terephthalate,fr:bouteille-plastique"
+primary_group,PRI_00113,132,21144,3263850028816,Huile d'olive vierge extra,huile d'olive vierge extra,"Glass,Bottle"
+primary_group,PRI_00113,132,21352,8002470026803,Huile d'olive vierge extra,huile d'olive vierge extra,"fr:1-bouchon-en-plastique-a-recycler-a-laisser-sur-la-bouteille,fr:1-bouteille-en-verre-d-un-litre-a-recycler,fr:1-capsule-en-plastique-a-recycler"
+primary_group,PRI_00113,132,22486,3245270001310,Huile d'Olive Vierge Extra,100% huile d'olive vierge extra.,"Metal,Steel"
+primary_group,PRI_00113,132,22495,3336590080120,Huile d'Olive vierge extra,HUILE D'OLIVE VIERGE EXTRA,"Glass,Bottle"
+primary_group,PRI_00113,132,22673,3596710474851,Huile d'olive vierge extra Pouce 1L,Huile d'olive vierge extra,"fr:bouchon-en-plastique,fr:bouteille-en-plastique"
+primary_group,PRI_00113,132,23001,6191533301291,Huile d'olive vierge extra 1ère pression a froid,huile d'olive vierge extra.,fr:bouteille-verre
+primary_group,PRI_00113,132,23607,3222472824381,Huile d'olive vierge extra,Huile d'olive vierge extra.,"Glass,Bottle"
+primary_group,PRI_00113,132,23618,3265470046348,Huile d'olive Les Récoltes Bio,Huile d'olive vierge extra,"Metal,Glass,Bottle,Bottle cap,Wine cork"
+primary_group,PRI_00113,132,23740,8480017001238,Huile d'olive vierge extra bio,Huile d'olive vierge extra biologique,"Glass,Bottle"
+primary_group,PRI_00113,132,23806,6191509906673,Huile d’olive vierge extra,Huile d'olive Vierge Extra,Bottle
+primary_group,PRI_00113,132,23821,20077471,Huile d’olive vierge extra,100% huile d'olive vierge extra.,Canned
+primary_group,PRI_00113,132,23887,3291960009272,Huile de la Vallée Baux de Provence,Huile d'olive vierge extra.,"Glass,Bottle"
+primary_group,PRI_00113,132,24612,3258561170145,Huile d'olive vierge extra,Huile d'olive vierge extra.,"Plastic,Bottle"
+primary_group,PRI_00113,132,24854,3490390101017,Huile d'olive vierge extra,Huile d'olive vierge extra,Plastic
+primary_group,PRI_00113,132,25092,3265479182009,La Noire Délicate - Huile d'olive vierge extra,Huile d'olive vierge extra.,"Plastic,Glass,Bottle,Bottle cap,Wine cork,fr:bouteille-en-verre"
+primary_group,PRI_00113,132,25454,3560070973743,Huile d'olive vierge extra,Huile d'olive vierge extra,"Metal,Bottle or vial,Glass,Bottle"
+primary_group,PRI_00113,132,25811,3564700805244,Huile d’olive,HUILE D'OLIVE VIERGE EXTRA,Bottle
+primary_group,PRI_00113,132,26049,3250391495955,Bouton d or huile olive 2l pet,Huile d'olive vierge extra,"Plastic,Bottle"
+primary_group,PRI_00113,132,27384,8002470030923,Huile d'olive vierge extra Classico,Huile d'olive vierge extra 100 %,"Glass,Green Glass"
+primary_group,PRI_00113,132,27685,26008257,Huile d'olive vierge extra bio,Huile d'olive vierge extra bio,"Glass,Bottle"
+primary_group,PRI_00113,132,27809,2006050003549,Huile d’olive extra vierge,Huile d'olive vierge extra,Capsule-en-metal
+primary_group,PRI_00113,132,28059,8002470023154,Huile d'olive vierge extra Bio Delicato,HUILE D'OLIVE VIERGE EXTRA,"fr:bouchon-en-plastique-et-caoutchouc,fr:bouteille-en-verre"
+primary_group,PRI_00113,132,28398,3270190008262,Huile d\'olive,Huile d'olive vierge extra.,"Glass,Bottle,fr:bouchon-metallique,fr:bouteille-en-verre-verte,fr:triman"
+primary_group,PRI_00113,132,28667,8002470025363,Olio Extra Vergine Di Oliva,Huile d'olive vierge extra.,"Glass,Bottle,fr:bouteille-en-verre"
+primary_group,PRI_00113,132,29038,8002470023895,Huile bio d'olive vierge extra Delicato Carapelli,Huile d'Olive Vierge Extra,"Glass,Bottle"
+primary_group,PRI_00113,132,29719,5202438598097,Huile d'Olive Vierge Extra,Huile d'olive vierge extra.,"Metal,Jug"
+primary_group,PRI_00113,132,29898,14520133,Huile d'olive,HUILE D'OLIVE VIERGE EXTRA BIOLOGIQUE,Glass
+primary_group,PRI_00113,132,30544,8008460011675,Huile d olive vierge extra,Huile d'olive vierge extra,"Glass,Bottle,Brown Glass"
+primary_group,PRI_00113,132,30557,3257981029910,Huile d'Olive vierge extra,Huile d'olive vierge extra.,"Plastic,Glass,Bottle,Bottle cap,Wine cork"
+primary_group,PRI_00113,132,30643,3564707000031,Huile d'Olive Vierge Extra,Huile d'olive vierge extra,"Glass,Bottle,Bottle cap,Wine cork,fr:bouteille-en-verre"
+primary_group,PRI_00113,132,30800,3256221712155,Huile d'olive vierge extra Bouteille 1L,100% huile d'olive vierge extra,"Glass,Bottle,Green-dot,Triman,fr:bouteille-de,fr:bouteille-et-son-bouchon-a-recycler,fr:pensez-au-tri"
+primary_group,PRI_00113,132,30827,3263850029318,huile olive extra vierge,100% huile d'olive vierge extra,"Glass,Bottle"
+primary_group,PRI_00113,132,31047,3261415150101,Huile d'Olive de Nyons AOP,HUILE D'OLIVE VIERGE EXTRA BIOLOGIQUE,fr:bouteille-en-verre
+primary_group,PRI_00113,132,31206,3760211460051,Huile d'olive vierge extra de Corse,HUILE D'OLIVE VIERGE,Metal
+primary_group,PRI_00113,132,31555,3265478039007,Huile d'olive vierge extra,Huile d'olive vierge extra.,Bottle
+primary_group,PRI_00113,132,32084,20083687,Huile d'olive vierge extra,100% Huile d'olive vierge extra.,fr:bouteille-plastique
+primary_group,PRI_00113,132,32213,3281717000058,Huile d'Olive Vierge Extra,Huile d'Olive Vierge Extra,"Plastic,Jug"
+primary_group,PRI_00113,132,32496,2006050067893,Huile d'olive vierge extra Hacienda del Sabor,Huile d'olive vierge extra,Bottle
+primary_group,PRI_00113,132,32527,3256221712162,Huile d'olive Bouteille 50cL,Huile d'olive vierge extra,"fr:bouchon-metal,fr:bouteille-verre,fr:collerette-antimoine"
+primary_group,PRI_00113,132,33011,3263850028311,Huile d'olive vierge extra,Huile d'olive vierge extra,"Glass,Bottle,fr:bouteille-en-verre,fr:bouteille-verre-et-son-bouchon-a-recycler,fr:triman"
+primary_group,PRI_00113,132,33253,3560071262020,Huile d'olive vierge extra Fruitée,Huile d'olive vierge extra,"Glass,Bottle,Green Glass"
+primary_group,PRI_00113,132,33278,3770005080259,Kalamata AOP - Huile d'Olive Extra Vierge,Huile d'olive extra vierge.,"Glass,Bottle"
+primary_group,PRI_00113,132,33415,3760123660488,Huile d'olive vierge d'extra,Huile d'Olive Vierge Extra.,Glass
+primary_group,PRI_00113,132,33582,3564706520936,Huile d'olive,Huile d'olive vierge extra,"Plastic,Bottle,fr:bouteille-en-plastique"
+primary_group,PRI_00113,132,34230,3760077536112,FLORELLI &quot;ORO&quot; Huile d'Olive Vierge Extra,Huile d'olive vierge extra,"Glass,Paper,Bottle"
+primary_group,PRI_00113,132,34840,3452010001091,OLIVE VIERGE EXTRA BIO DC,huile d'olive vierge extra biologique.,"Plastic,Glass,Bottle,Bottle cap,Wine cork"
+primary_group,PRI_00113,132,35229,8002470030886,Huile d'olive vierge extra,huile d'olive vierge extra,"Bottle or vial,Bottle,fr:bouchon-verseur"
+primary_group,PRI_00113,132,35241,8031247000180,Huile extra d'olive vierge,HUILE D'OLIVE VIERGE EXTRA,fr:glasflasche
+primary_group,PRI_00113,132,35832,3250392066529,Huile d'olive vierge extra,Huile d'olive vierge extra,"Glass,Bottle"
+primary_group,PRI_00113,132,36427,3250393004247,Huile d'olive vierge extra française BIO 75cl,Huile d'olive vierge extra,Glass
+primary_group,PRI_00113,132,36433,3248650026828,Huile d'olive vierge extra,Huile d'olive vierge extra.,"Glass,Bottle,Glass-bottle"
+primary_group,PRI_00113,132,36742,8004275001313,Huile d'olive,Huile d'Olive Vierge Extra,"Glass,Bottle"
+primary_group,PRI_00113,132,38161,8423243008695,Huile d'olive,100% Huile d'olive vierge extra,Bottle
+primary_group,PRI_00113,132,38811,2006050061358,Huile d'olive vierge extra,huile d'olive vierge extra,Bottle
+primary_group,PRI_00113,132,39291,8002210127159,Huile d'olive vierge extra bio,Huile d'olive vierge extra bio,"Plastic,Bottle"
+primary_group,PRI_00113,132,39505,3258561170169,Huile d'olive vierge extra,huile d'olive vierge extra.,"Glass,Bottle"
+primary_group,PRI_00113,132,39512,3229820117980,Huile d'Olive Vierge Extra,Huile d'Olive Vierge Extra bio,"Metal,Glass,Bottle,Bottle cap,Wine cork"
+primary_group,PRI_00113,132,40209,3760051729998,Huile d’olive vierge extra,Huile d'olive vierge extra.,"Metal,Glass,Bottle,Bottle cap,Wine cork"
+primary_group,PRI_00113,132,40230,8424536936800,Huile olive vierge,huile d'olive vierge,"fr:bouteille-plastique-et-bouchon-a-recycler,nl:groene-punt,nl:triman"
+primary_group,PRI_00113,132,40794,3760058730119,Huile d'olive de la vallée des baux de Provence,Huile d'olive vierge.,"Metal,Jug"
+primary_group,PRI_00113,132,42551,3560071183684,Huile d'olive vierge extra CARREFOUR EXTRA,Huile d'olive vierge extra,"Plastic,Bottle"
+primary_group,PRI_00113,132,42861,6191423500018,Huile d'olive vierge extra,Huile d'olive extra vierge,fr:bouteille-verre
+primary_group,PRI_00113,132,43095,8013473000196,Huile d'olive vierge extra biologique,HUILE D'OLIVE VIERGE EXTRA BIOLOGIQUE,Bottle
+primary_group,PRI_00113,132,43345,6191509907250,Terra Delyssa,huile d'olive vierge extra biologique.,Bottle
+primary_group,PRI_00113,132,43749,4056489269250,Huile d’olive vierge extra,100% huile d'olive vierge extra.,Glass
+primary_group,PRI_00113,132,43779,3760171280003,Huile d'olive vierge extra,100% huile d'olive vierge extra,Metal
+primary_group,PRI_00113,132,43849,3660992115037,"Huile d'Olive, vierge extra",Huile d'olive vierge extra.,"fr:bouteille-bouchon-plastique,fr:etiquette-papier"
+primary_group,PRI_00113,132,44253,8003540072416,Huile d'olive,huile d'olive vierge extra,Jug
+primary_group,PRI_00113,132,44346,5200118280461,Huile d'olive extra vierge,Huile d'Olive Extra Vierge,Bottle
+primary_group,PRI_00113,132,44999,3259810014135,Huile d'olive vierge extra Bio,Huile d'Olive Vierge Extra,Cardboard
+primary_group,PRI_00113,132,45040,3336590083787,Huile vierge extra biologique,Huile d'olive vierge extra bio,"fr:bouchon-metal,fr:bouteille-verre"
+primary_group,PRI_00113,132,45103,3265470036257,Huile d'olive vierge tgtt,huile d'olive vierge extra,fr:bouteille-en-verre
+primary_group,PRI_00113,132,45265,6191598700015,Huile d'olive vierge extra,Huile d'olive vierge extra.,Metal
+primary_group,PRI_00440,99,444,3051800141254,Jus d'orange avec pulpe,Jus d'orange.,"Fresh,fr:bouchon-plastique,fr:brique-carton"
+primary_group,PRI_00440,99,798,7610807105926,Jus d'orange doux,Jus d'orange,"Plastic,Bottle"
+primary_group,PRI_00440,99,1629,3256223027851,Pur jus d'orange des Amériques,Jus d'orange,"Brick,Fresh,fr:bouchon-plastique,fr:brik-carton"
+primary_group,PRI_00440,99,2167,3258561301211,Pur Jus d'orange,jus d'orange.,"Plastic,Bottle"
+primary_group,PRI_00440,99,2947,3331930000059,Oranges pressées non pasteurisé,Jus d'orange 100%,"Plastic,Bottle,fr:non-pasteurise"
+primary_group,PRI_00440,99,3390,3596710355082,100% Pur JusOrange - sans pulpe. Riche en vitamine C.Sans sucres ajoutés** Comme tous les jus de fruits. Contient les sucres naturellement présents dans les fruits.,Jus d'orange,"Plastic,Bottle or vial,Bottle"
+primary_group,PRI_00440,99,3871,3263859720414,Jus d'Orange 100% pur jus,Jus d'orange 100%,"Plastic,Bottle"
+primary_group,PRI_00440,99,4259,3256225426737,Pur jus d'orange sans pulpe filière pet 50cl,Jus d'orange.,"Plastic,Bottle,fr:bouteille-en-plastique"
+primary_group,PRI_00440,99,4344,3263858011612,Pur jus d'orange pressée sans pulpe,Jus d'orange,Bottle
+primary_group,PRI_00440,99,4979,3257981174405,100% pur jus d'Orange sans pulpe,Jus d'Orange.,"Plastic,Bottle"
+primary_group,PRI_00440,99,5227,3263857099819,Pur jus d'orange sans pulpe,jus d'orange,"fr:bouteille-plastique,fr:producto"
+primary_group,PRI_00440,99,6250,5410188007343,Jus d'orange avec pulpe,Jus d'orange,"Plastic,Bottle or vial,Bottle,Fresh"
+primary_group,PRI_00440,99,6447,5410188028614,Pure Premium Orange sans pulpe 100% pur fruit pressé,Jus d'orange,fr:brique-carton
+primary_group,PRI_00440,99,7221,3580283512201,Pur jus orange Brésil,jus d'orange.,"Glass,Bottle"
+primary_group,PRI_00440,99,7857,3272130311234,Jus d'orange,Jus d'orange,"Glass,Bottle"
+primary_group,PRI_00440,99,8098,3256220862905,"Pur jus d'orange sans pulpe, zéro résidu de pesticides, bouteille 1L",Jus d'orange 100%.,"Plastic,Pet-polyethylene-terephthalate,Bottle,Bottle cap,Wine cork,fr:bouteille-en-plastique"
+primary_group,PRI_00440,99,8158,3254690072015,Oranges pressées Grande Récolte,jus d'orange 100%,Plastic-bottle
+primary_group,PRI_00440,99,8266,3596710470280,100% pur jus Orange sans pulpe,Jus d'orange,"Cardboard,Elopak,Pure-Pak Classic"
+primary_group,PRI_00440,99,8451,3608580001430,Oranges Pressées,Jus d'orange.,fr:1-bouteille-en-plastique-a-recycler-1-bouchon-en-plastique-a-recycler
+primary_group,PRI_00440,99,9015,3274936601809,Premium Pur Jus Orange,Jus d'orange.,"Brick,Cardboard"
+primary_group,PRI_00440,99,9546,3123340005775,Joker,Jus d'orange.,"Plastic,Bottle,fr:bouteille-plastique-et-son-bouchon-a-recycler,fr:fsc-mixte,fr:point-vert,fr:triman"
+primary_group,PRI_00440,99,10137,3263855095219,100% PUR JUS ORANGE ORIGINE MÉDITERRANÉE,Jus d'orange.,"Plastic,Bottle cap,Brick,Cardboard,Wine cork"
+primary_group,PRI_00440,99,10151,3263859722319,Pur jus d'orange sans pulpe 100% purs fruits pressés,Jus d'orange,"Brick,Cardboard,fr:pasteurise"
+primary_group,PRI_00440,99,10267,3250390001287,Pj orange sans pulpe pet 1l,Jus d'orange,"Plastic,Bottle cap,Wine cork,Bottle,fr:bouchon-en-plastique,fr:bouteille-en-plastique"
+primary_group,PRI_00440,99,10400,3250391556205,"Pj orange sans pulpe pet 1,5l",Jus d'orange,"Bottle or vial,Bottle"
+primary_group,PRI_00440,99,10415,5410188030556,"Tropicana Pure premium oranges pressées sans pulpe format familial 1,5 L",Jus d'orange,"Brick,Cardboard,fr:Conteneur,Elopak,fr:brique-en-carton,Pure-Pak Classic"
+primary_group,PRI_00440,99,10814,5400247033505,Pur jus d'orange flash pasteurisé réfrigéré,Jus d'orange,"Composite material,Tetra Pak,Brick,Tetra Brik"
+primary_group,PRI_00440,99,11271,3256227457302,"Pur jus d'orange sans pulpe flash pasteurisé, réfrigéré 1,5l",Jus d'orange 100%,"Bottle,fr:bouteille-en-plastique"
+primary_group,PRI_00440,99,11646,3596710379903,100% Pur jusOrangesans pulpeRiche en vitamine CSans sucres ajoutés** Comme tous les jus de fruits. Contient les sucres naturellement présents dans les fruits.,Jus d'orange.,"fr:bouchon-en-plastique-a-recycler,fr:bouteille-en-plastique-a-recycler"
+primary_group,PRI_00440,99,12000,3502110006806,"Tropicana sans pulpe lot de 2 x 1,5 L",Jus d'orange,"Plastic,Bottle,fr:film-en-plastique"
+primary_group,PRI_00440,99,12032,3250390769811,Pj orange sans pulpe brique 2l,Jus d'orange,"Brick,fr:bouchon-en-plastique,fr:brique-en-carton"
+primary_group,PRI_00440,99,12092,3502110007742,Tropicana 100% oranges pressées sans pulpe 1 L,Jus d'orange,"Bottle,fr:bouteille-en-verre"
+primary_group,PRI_00440,99,12378,3258561301204,Pur jus d'orange,jus d'orange.,"Plastic,Bottle or vial,Bottle"
+primary_group,PRI_00440,99,13203,3256226385682,"Pur jus d'orange sans pulpe, zéro résidu de pesticides, bouteille 2L",Jus d'orange 100%.,"Plastic,Pet-polyethylene-terephthalate,Bottle"
+primary_group,PRI_00440,99,13242,3257980189332,Pur Jus D'orange Pack De 4 Fois 20 Centilitres,Jus d'orange,fr:bouteille-plastique
+primary_group,PRI_00440,99,14257,3222471516881,100% Pur Jus Orange Naturellement source de vitamine C,jus d'orange,"Bottle cap,Wine cork,fr:bouteille-plastique-et-son-bouchon-a-recycler"
+primary_group,PRI_00440,99,17177,3564700002858,Pur jus d’orange,Jus d'orange,"Plastic,Bottle cap,Brick,Cardboard,Wine cork"
+primary_group,PRI_00440,99,17317,3123349012392,PUR JUS Orange sans pulpe,jus d'orange,"Cardboard,fr:brique-en-carton"
+primary_group,PRI_00440,99,17351,3257981411777,100% Pur jus d'orange,Jus d'orange.,"Plastic,Bottle"
+primary_group,PRI_00440,99,17577,3502110007384,Tropicana Douceur orange sans pulpe 1 L,Jus d'orange,"Plastic,Bottle or vial,Bottle"
+primary_group,PRI_00440,99,19054,3222473216123,100% Pur Jus Orange Naturellement riche en vitamine C,Jus d'orange.,"Plastic,Bottle,fr:bouteille-en-plastique"
+primary_group,PRI_00440,99,19246,3257984586274,Pur jus Orange sans pulpe,Jus d'orange.,"Plastic,Bottle,Bottle cap,Wine cork,fr:flash-pasteurise"
+primary_group,PRI_00440,99,19554,3257981410756,Pur Jus D'orange,Jus d'orange,Bottle
+primary_group,PRI_00440,99,19917,3256228320599,Pur jus d'orange sans pulpe,Jus d'orange.,"Plastic,Pet-polyethylene-terephthalate"
+primary_group,PRI_00440,99,20093,3564700629109,Pur jus d'orange Brésil,JUS D'ORANGE,"Plastic,Bottle cap,Brick,Cardboard,Wine cork"
+primary_group,PRI_00440,99,20199,3263857105312,Pur jus d'orange,Jus d'orange,"Plastic,Bottle,fr:bouchon-plastique"
+primary_group,PRI_00440,99,21042,5410188025088,Orange sans pulpe (lot de 2 x 1 L) Tropicana,Jus d'orange.,"Fresh,fr:bouchon-plastique,fr:brique-elopak,fr:film-plastique"
+primary_group,PRI_00440,99,21706,3256220369947,"Pur jus d'orange sans pulpe, zéro résidu de pesticides, brique 1 litre",Jus d'orange 100%.,"Bottle cap,Brick,Cardboard,Wine cork,Fsc-c014047,Fsc-mixte,Green-dot,Tetra Brik Aseptic,Triman,fr:brique-carton-et-son-bouchon-a-recycler,fr:pensez-au-tri"
+primary_group,PRI_00440,99,22783,3263857097013,Pur jus d'orange du Brésil,Jus d'orange,"Bottle,fr:couvercle-en-metal"
+primary_group,PRI_00440,99,23115,3263857289913,Pur jus d'orange bio,jus d'orange,"Plastic,Brick,Cardboard,Film"
+primary_group,PRI_00440,99,23332,3222472465355,100% Pur Jus Orange,Jus d'orange,Cardboard
+primary_group,PRI_00440,99,24443,3168930156376,Jus Frais oranges pressées sans pulpe,Jus d'orange,"Bottle,fr:bouteille-en-plastique"
+primary_group,PRI_00440,99,25358,3580288086653,Orange sans pulpe,jus d'orange,En-bouteille-en-plastique
+primary_group,PRI_00440,99,25517,3256221671308,Pur jus d'orange des Amériques,Jus d'orange,Brick
+primary_group,PRI_00440,99,26139,3256224059066,"Pur jus d'orange sans pulpe pet 1,5L",Jus d'orange 100%.,"Plastic,Pet-polyethylene-terephthalate,Bottle,fr:bouteille-en-plastique"
+primary_group,PRI_00440,99,26848,3596710259137,100% Pur jusOrange sans pulpeRiche en vitamine CSans sucres ajoutés** Comme tous les jus de fruits. Contient les sucres naturellement présents dans les fruits.,Jus d'orange,Glass
+primary_group,PRI_00440,99,26877,3245412373039,100% pur jus orange sans pulpe,Jus d'orange.,"Lid or cap,Plastic,Bottle cap,Cardboard,Wine cork,Brick"
+primary_group,PRI_00440,99,27298,3222476386434,100% Pur jus orange,Jus d'orange,"Glass,Bottle,Cardboard"
+primary_group,PRI_00440,99,27531,3257983877649,Pur jus Orange d'Espagne,Jus d'orange,"Brick,Cardboard,Fresh"
+primary_group,PRI_00440,99,27781,3564700002841,Jus d'orange pour jus,Jus d'orange.,"fr:1-bouteille-en-carton-a-recycler,fr:1-bouchon-en-plastique-a-recycler"
+primary_group,PRI_00440,99,28614,3250392008918,100% pur jus - jus d'orange sans pulpe,jus d'orange,"Brick,Fresh,fr:brique-en-carton"
+primary_group,PRI_00440,99,28767,26033594,100% pur jus orange,Jus d'orange,"Brick,Cardboard"
+primary_group,PRI_00440,99,29608,3263855090412,Pur jus d'orange Cuba Brésil,Jus d'orange.,"Glass,Bottle"
+primary_group,PRI_00440,99,29744,3564707097963,100% Pur Jus d'orange,Jus d'orange,"Cardboard,Brick"
+primary_group,PRI_00440,99,29902,3045320104141,jus orange sans pulpe,Jus d'orange,"Plastic,Bottle"
+primary_group,PRI_00440,99,29991,5410188029475,Tropicana Pure premium oranges pressées sans pulpe 1 L,Jus d'orange 100%.,"fr:1-bouchon-en-plastique-a-recycler,fr:1-brique-a-recycler"
+primary_group,PRI_00440,99,30008,3289196500502,Pur jus d'orange de Grèce bio,jus d'orange,"fr:bouteille-en-verre,fr:bouteille-verre,fr:couvercle-metal"
+primary_group,PRI_00440,99,30161,5410188020847,Jus d'Orange sans Pulpe,Jus d'orange.,"Fresh,fr:bouchon-plastique,fr:brique-elopak"
+primary_group,PRI_00440,99,30256,3560071014353,Bon app' pur jus orange pressée,Jus d'orange.,Tetra Pak
+primary_group,PRI_00440,99,30335,3258563300021,Jus d'orange de Floride,jus d'orange.,"Plastic,Bottle"
+primary_group,PRI_00440,99,30371,3556000101607,Jus d'orange blonde Alain Milliat,Jus d'orange,fr:bouteille-en-verre
+primary_group,PRI_00440,99,30968,3263855091228,100 % jus d'orange,Jus d'orange.,"Elopak,fr:bouchon-en-plastique,fr:brique-en-carton,fr:triman"
+primary_group,PRI_00440,99,32217,3502110006790,"Tropicana 100% oranges pressées sans pulpe format familial 1,5 L",Jus d'orange,"Plastic,Bottle,fr:bouteille-en-plastique"
+primary_group,PRI_00440,99,32271,3123349014129,PET 1.5L PUR JUS ORANGE JOKER,Jus d'orange.,"Recycle,fr:bouchon-plastique,fr:bouteille-plastique"
+primary_group,PRI_00440,99,32301,5410188026054,Jus d'Orange sans pulpe,Jus d'orange.,"fr:bouchon-plastique,fr:brique-carton"
+primary_group,PRI_00440,99,32659,3256227457319,Pur jus d'orange,Jus d'orange 100%,Bottle
+primary_group,PRI_00440,99,32835,3256220869621,Pur jus d'orange sans pulpe,Jus d'orange,"Plastic,PET 1 - Polyethylene terephthalate,fr:bouteille-en-plastique"
+primary_group,PRI_00440,99,33027,3256223027882,"Pur jus orange sans pulpe, brique 2L",Jus d'orange 100%.,"Brick,Elopak,Fsc-mixte,Green-dot,Triman,fr:brique-carton-et-son-bouchon-a-recycler,fr:pensez-au-tri"
+primary_group,PRI_00440,99,34877,3502110119049,lit 6 jus Orange sans pulpe,Jus d'orange,fr:lit-de-6x1-5l
+primary_group,PRI_00440,99,34928,05027848,tropicana orange sans pulpe,Jus d'orange.,Bottle
+primary_group,PRI_00440,99,35148,3560070478637,100% pur jus orange sans pulpe,Jus d'orange.,"Composite material,Lid or cap,Bottle cap,Elopak,Pure-Pak,Pure-Pak Sense"
+primary_group,PRI_00440,99,35311,3560070453276,100% pur jus orange sans pulpe,Jus d'orange.,"Plastic,Bottle,Bottle cap,Wine cork"
+primary_group,PRI_00440,99,36042,3596710284542,100% Pur jus Orangesans pulpeRiche en vitamines CSans sucres ajoutés** Comme tous les jus de fruits. Contient les sucres naturellement présents dans les fruits.,Jus d'orange,Plastic
+primary_group,PRI_00440,99,36692,3256220369954,Pur jus d'orange sans pulpe brique 4X1 litre,Jus d'orange 100%.,"Brick,fr:film-neutre"
+primary_group,PRI_00440,99,37369,3263855094229,100 % Pur jus Orange,Jus d'orange.,fr:brique-carton-et-son-bouchon-a-recycler
+primary_group,PRI_00440,99,38037,3256224355137,Pur jus d'orange sans pulpe,Jus d'orange.,"Plastic,Pack"
+primary_group,PRI_00440,99,40121,3248340056760,Pur Jus Orange sans pulpe,Jus d'orange.,fr:en-france
+primary_group,PRI_00440,99,40478,3123349011227,1L PUR JUS ORANGE JOKER NEW,Jus d'orange.,fr:le-tri-facile
+primary_group,PRI_00440,99,41131,8480017027139,Pur jus d'orange,Jus d'Orange.,"Brick,Cardboard"
+primary_group,PRI_00440,99,41570,3564707152457,Jus d orange à base de concentré,Jus d'orange,fr:brique-en-carton
+primary_group,PRI_00440,99,41964,8480017352446,Pur Jus d'orange d'Espagne,jus d'orange.,"Plastic,Bottle"
+primary_group,PRI_00440,99,42294,3556000330595,Jus d'orange blonde,jus d'orange,Glass
+primary_group,PRI_00440,99,42428,3250391342020,Jus d'orange pressée du Brésil,Jus d'orange.,Brick
+primary_group,PRI_00440,99,42631,3502110006813,"Tropicana orange sans pulpe pet format familial lot de 2x1,5l",Jus d'orange,"Bottle,fr:film-en-plastique"
+primary_group,PRI_00440,99,42674,3222474859152,100 % pur jus Orange sans pulpe Flash pasteurisé,Jus d'orange.,fr:brique-en-carton
+primary_group,PRI_00440,99,43021,5400113529521,Jus d'Orange Bio,jus d'orange,Glass
+primary_group,PRI_00440,99,43758,3350031888717,Jus d'orange sans pulpe,Jus d'orange,fr:bouteille-en-plastique
+primary_group,PRI_00440,99,44308,3258561301198,Jus d'orange,jus d'orange.,"Plastic,Bottle cap,Brick,Cardboard,Wine cork"
+primary_group,PRI_00440,99,45048,3350033191235,Orange Sans Pulpe,Jus d'orange.,"Plastic,Bottle cap,Brick,Cardboard,Fresh"
+primary_group,PRI_00653,66,662,3256225426768,"Pur jus de pomme filière pet 1,5 litre",Jus de pomme.,"Bottle,fr:bouteille-en-plastique"
+primary_group,PRI_00653,66,1203,3258561301563,Jus de pomme,Jus de pomme.,"Plastic,Bottle,Bottle cap,Wine cork"
+primary_group,PRI_00653,66,1985,3523680308244,100% pur jus de pomme artisanal Elsar,jus de pomme,"Glass,Bottle"
+primary_group,PRI_00653,66,2298,3266191001463,100% pur jus préssé de pomme,jus de pomme,Brick
+primary_group,PRI_00653,66,2563,3596710417544,100 % Pur Jus Pomme,Jus de pomme,"Plastic,Bottle,fr:bouchon-en-plastique,fr:bouteille-en-plastique"
+primary_group,PRI_00653,66,3894,3560070827909,100% PUR JUS Pomme,Jus de pomme,it:bottiglia-pet
+primary_group,PRI_00653,66,4150,3700490809448,Jus de pomme 100% non filtré,Jus de pomme.,"Brick,Cardboard,fr:etui-en-carton"
+primary_group,PRI_00653,66,4500,3271471000609,Jus Pomme nature,JUS DE POMME,"Glass,fr:bouteille-verre-et-son-bouchon-a-recycler"
+primary_group,PRI_00653,66,5993,3257980978561,Pur Jus de Pomme,Jus de pomme.,"Plastic,Bottle cap,Brick,Cardboard,Wine cork"
+primary_group,PRI_00653,66,6276,20713539,Pur jus de pomme de Bretagne,jus de pomme.,"Glass,fr:bouteille-en-verre,fr:capsule-aluminium,fr:couvercle-en-metal"
+primary_group,PRI_00653,66,6426,3123340010106,Le Pur Jus - Pomme,Jus de pomme,"Plastic,Bottle"
+primary_group,PRI_00653,66,6721,3760032161007,Pur Pus de Pomme,Jus de pomme.,"Glass,Bottle"
+primary_group,PRI_00653,66,7154,3222476530387,100% Pur jus de Pomme,jus de pomme,"Plastic,Bag"
+primary_group,PRI_00653,66,8060,4004661021127,Apfelsaft - Jacoby,jus de pomme,Tetra Pak
+primary_group,PRI_00653,66,8368,3760247080292,Pur jus de pomme,Jus de pomme,"Tray,fr:etui-en-carton,fr:film-en-plastique"
+primary_group,PRI_00653,66,9033,3596710419524,100% Pur jus de pomme,Jus de pomme,"Bottle,Brick,Cardboard"
+primary_group,PRI_00653,66,9049,28220824,Pur Jus Pomme,Jus de pomme,Glass
+primary_group,PRI_00653,66,9195,3564706573178,Pur jus de pommes,Jus de pomme,"Bottle cap,Wine cork,fr:bouteille-en-verre,fr:bouteille-verre"
+primary_group,PRI_00653,66,10127,3257984346137,Jus de pomme,Jus de pomme,Bottle
+primary_group,PRI_00653,66,11286,26001036,100% jus de pomme,Jus de pomme.,"Plastic,Bottle,fr:bouteille-plastic"
+primary_group,PRI_00653,66,11449,3560070591480,100% Pur fruit pressé Pomme,Jus de pomme,"Brick,Cardboard"
+primary_group,PRI_00653,66,11767,0250870023931,Jus de Pomme,jus de pomme,fr:bouteille-en-verre
+primary_group,PRI_00653,66,12215,3760262530000,Jus de pomme,Jus de pomme,fr:bouteille-verre
+primary_group,PRI_00653,66,12254,3150500075552,La Passion du Verger Jus de pomme trouble BIO la bouteille de 75,Jus de pomme,"Glass,Bottle"
+primary_group,PRI_00653,66,14036,20386451,Jus de Pomme,Jus de pomme.,"Plastic,Bottle,fr:01"
+primary_group,PRI_00653,66,15190,3596710482726,Jus de pomme zéro résidus de pesticides,Jus de pomme.,Glass
+primary_group,PRI_00653,66,15493,3560071187781,100% pur jus jus de pomme,Jus de pomme,"Bottle,Cardboard"
+primary_group,PRI_00653,66,16164,3770003987000,100% Pur Jus de Pomme,Jus de pomme,"Glass,Bottle,fr:bouteille-en-verre"
+primary_group,PRI_00653,66,16732,3256225426751,Pur jus de pomme filière pet 50cl,Jus de pomme.,"Plastic,Bottle,fr:bouteille-de-25-minimum-de-plastique-recycle,fr:bouteille-en-plastique-de,fr:bouteille-plastique-et-son-bouchon-a-recycler,fr:pensez-au-tri,nl:green-dot"
+primary_group,PRI_00653,66,16733,3222474224738,100% Pur Jus Pomme,Jus de pomme,fr:bouteille-plastique-et-son-bouchon-a-recycler
+primary_group,PRI_00653,66,16953,3439495410068,Jus de pomme,jus de pomme,"Brick,Cardboard"
+primary_group,PRI_00653,66,17340,3250393004209,Pj pomme merci ! brique 1l,Jus de pomme,"Bottle or vial,Bottle,fr:bouchon-en-plastique,fr:brique-en-carton"
+primary_group,PRI_00653,66,17401,3350031888762,Jus de pomme,Jus de pomme.,"Plastic,fr:bouteille-en-plastique"
+primary_group,PRI_00653,66,18072,3580283512508,Pur jus de pomme bio,jus de pomme,"Multilayer-composite,Tetra Pak,fr:film-en-plastique,fr:sachet-en-plastique"
+primary_group,PRI_00653,66,18293,3564700002872,Jus de pomme,Jus de pomme,"Brick,Cardboard"
+primary_group,PRI_00653,66,18393,3250391676583,Pj pomme verre 1l,Jus de pomme,"Glass,Bottle"
+primary_group,PRI_00653,66,19808,3257982269407,100 % pur jus Pomme,Jus de pomme.,"Plastic,fr:bouteille-plastique-et-son-bouchon-a-recycler"
+primary_group,PRI_00653,66,20333,7640140180359,Be Fruits : Pur Pomme,Jus de pomme,"Brick,Cardboard"
+primary_group,PRI_00653,66,20561,3256220177962,Pur jus de pomme,Jus de pomme,"Plastic,Pet-polyethylene-terephthalate,Bottle,fr:bouteille-de-plastique"
+primary_group,PRI_00653,66,22896,3700490896639,Pur jus de pomme,Jus de pomme,Small brick
+primary_group,PRI_00653,66,23279,3760183090010,Jus de pomme Artisanal Pur jus,Jus de pomme,"Bottle or vial,Glass,Bottle"
+primary_group,PRI_00653,66,23469,3700036900509,Jus de Pomme,jus de pomme,"Glass,Bottle"
+primary_group,PRI_00653,66,23861,3564706579194,Jus de pomme,JUS DE POMME,Brick
+primary_group,PRI_00653,66,24946,3523680308220,100 % pur jus de pomme artisanal Gala,Jus de pomme,fr:bouteille-en-verre
+primary_group,PRI_00653,66,27520,3564700628980,Pur jus de pomme,Jus de pomme.,"Plastic,Bottle,fr:bouteille-en-plastique"
+primary_group,PRI_00653,66,31031,3222473216338,100 % Pur jus de pomme,Jus de pomme,"Plastic,Bottle,Bottle cap,Wine cork,fr:bouteille-en-plastique,fr:bouteille-plastique-et-son-bouchon-a-recycler"
+primary_group,PRI_00653,66,31455,3222476707819,100% Pur Jus Pomme,Jus de pomme.,"Plastic,Bottle"
+primary_group,PRI_00653,66,32151,3760131162554,Jus de pomme bio,Jus de pomme,"Lid or cap,Bottle cap,Metal,Bottle or vial,Glass,Recyclable Metals,Wine cork,Aluminium,Bottle"
+primary_group,PRI_00653,66,32434,3263856480519,pur jus de pommes bio,Jus de pomme.,"Plastic,Bottle cap,Brick,Cardboard,Wine cork"
+primary_group,PRI_00653,66,32464,3760153400061,Pur jus de pommes du pays d'Othe,Jus de pomme.,"Glass,Bottle"
+primary_group,PRI_00653,66,32591,3222476416599,100% Pur Jus Pomme,Jus de pomme,"Plastic,Bottle"
+primary_group,PRI_00653,66,33859,3256223027837,Pur jus de pomme de Normandie brique de 1l,Jus de pomme.,"Multilayer-composite,Tetra Pak,Brick,fr:bouchon-plastique,fr:brique-en-carton"
+primary_group,PRI_00653,66,33984,3263855095301,pur jus de pommes,Jus de pomme,"Plastic,Bottle,fr:bouteille-en-plastique"
+primary_group,PRI_00653,66,34079,3123340008493,Joker- Le pur jus 100% fruits pressés,Jus de pomme.,"Plastic,Bottle"
+primary_group,PRI_00653,66,34244,3564707007016,jus de pomme,JUS DE POMME,"Cardboard,fr:brique-en-carton"
+primary_group,PRI_00653,66,35704,3289196040060,pur jus de pomme trouble,jus de pomme.,"Cardboard,Sleeve"
+primary_group,PRI_00653,66,36970,3258561300207,pur jus de pomme,jus de pomme,Glass
+primary_group,PRI_00653,66,37602,3505040243020,Pur jus de pomme du lot et Garonne,Jus de pomme,"Bottle,fr:bouteille-en-verre,fr:bouteille-verre,fr:bouteille-verre-1l,fr:capsule-en-metal,fr:capsule-metal-twist-off-avec-bouchon-de-securite"
+primary_group,PRI_00653,66,37889,3301591000040,Jus de pommes,Jus de pomme,"Glass,Bottle"
+primary_group,PRI_00653,66,38068,3596710404476,Pur jus de pomme,Jus de pomme.,"Brick,Cardboard"
+primary_group,PRI_00653,66,41204,3222476924643,Pur jus de pomme,Jus de pomme.,"fr:bouchon-en-plastique,fr:brique-en-carton"
+primary_group,PRI_00653,66,41515,42058567,Bio Pur jus de pomme,Jus de pomme.,"Brick,Cardboard"
+primary_group,PRI_00653,66,41525,3514110000104,Jus de pomme,Jus de pomme.,"Metal,Glass,Bottle,Bottle cap,Capsule,Wine cork"
+primary_group,PRI_00653,66,41627,3263855095233,Pur jus pomme Bretagne,Jus de pomme.,Brick
+primary_group,PRI_00653,66,42880,3564700719909,Pur jus de pomme,JUS DE POMME,Bottle
+primary_group,PRI_00653,66,45340,3596710178780,100% pur jus POMMESans sucres ajoutés** Comme tous les jus de fruits. Contient les sucres naturellement présents dans les fruits.,Jus de pomme,"Lid or cap,Plastic,Bottle cap,Bottle or vial,Bottle,Dry"
+primary_group,PRI_01309,56,1343,3033610070757,Saumon fumé,"Saumon atlantique (Salmo salar), sel.",Tray
+primary_group,PRI_01309,56,1951,3033616081399,Saumon fumé L'Écosse,"_saumon_ Atlantique (salmo salar), sel.",Plastic
+primary_group,PRI_01309,56,2745,3033610071136,SAUMON ATLANTIQUE DE NORVEGE FUME 4 TRANCHES,"Saumon atlantique (Salmo salar), sel.",Film
+primary_group,PRI_01309,56,3370,3033610074908,Saumon fumé Le Norvège,"_saumon_ atlantique (Salmo salar), sel.",Tray
+primary_group,PRI_01309,56,3456,3033610072010,SAUMON ATLANTIQUE D'ECOSSE FUME 2 TRANCHES,"_Saumon_ atlantique (Salmo salar), sel.","Plastic,Cardboard,Fresh,fr:film-en-plastique"
+primary_group,PRI_01309,56,4089,3033610064213,Saumon fumé l'Irlande,"_Saumon_ atlantique (Salmo salar), sel","Plastic,Tray,Vacuum-packed"
+primary_group,PRI_01309,56,4302,3033610064459,Saumon fumé Bio,"_saumon_ atlantique bio (Salmo salar), sel.","Plastic,Backing,Film"
+primary_group,PRI_01309,56,5273,3038680051934,"Saumon Fumé Norvège, 6 tranches","Saumon atlantique (Salmo salar), sel",Fresh
+primary_group,PRI_01309,56,5299,3033610070962,Plaisir Extra - Saumon Fumé en Émincés,"_Saumon_ atlantique (Salmo salar), sel.","Plastic,Fresh,Tray"
+primary_group,PRI_01309,56,5686,3033615771741,Le Norvège - Saumon fumé,"Saumon atlantique (Salmo salar), sel","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,6060,3033610065913,Saumon fumé - Bio,"Saumon Atlantique bio (Salmo salar), sel.","Plastic,Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,11114,3033610076629,Saumon fumé dégustation - Irlande,"Saumon Atlantique (Salmo salar), sel.","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,11354,3033610070726,Saumon fumé dégustation de Norvège Ľéquilibré,"SAUMON ATLANTIQUE (SALMO SALAR), SEL.","fr:carton-plastique,fr:etui-en-carton"
+primary_group,PRI_01309,56,11441,3033610072959,Saumon fumé Ecosse,"Saumon atlantique (Salmo salar), sel.","Plastic,Fresh"
+primary_group,PRI_01309,56,14816,3257980974594,Saumon fumé d'Ecosse,"_Saumon_ Atlantique (Salmo Salar), sel.","Plastic,Cardboard"
+primary_group,PRI_01309,56,15223,3033610063254,Suamon fumé bio,"Saumon atlantique bio (Salmo salar), sel.","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,15734,3033610072478,Saumon de Norvège Fumé,"Saumon atlantique (Salmo salar), sel.","Recycle,Discard,fr:film-plastique,fr:plaque-carton"
+primary_group,PRI_01309,56,15742,3033610088004,Saumon fumé le Norvège,"saumon atlantique (Salmo salar), sel.","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,15746,3033610067573,Pavés de saumon fumé,"_Saumon_ Atlantique (Salmo salar), sel","Plastic,Unfrozen"
+primary_group,PRI_01309,56,16687,3394270004316,Saumon Atlantique Fumé,"Saumon Atlantique (Salmo salar), sel.","Plastic,Vacuum-packed"
+primary_group,PRI_01309,56,16907,3033610070733,Saumon fumé dégustation le boisé d'écosse,"SAUMON ATLANTIQUE (SALMO SALAR), SEL.","fr:14-tranches,fr:etui-en-carton,fr:film-en-plastique"
+primary_group,PRI_01309,56,17941,3033610080831,Saumon fumé Highlands d'Ecosse,"SAUMON ATLANTIQUE (SALMO SALAR), SEL.",fr:tranches
+primary_group,PRI_01309,56,19277,3033610072355,Saumon Fumé- Le Norvège,"_saumon_ atlantique (Salmo salar), sel.","Plastic,Tray"
+primary_group,PRI_01309,56,20773,3033610083177,"Saumon fumé de dégustation - Ecosse, boisé et généreux","_Saumon_ atlantique (Salmo salar), sel","Plastic,Tray"
+primary_group,PRI_01309,56,20820,3033610076360,Saumon de Norvège fumé au bois de chêne,"SAUMON ATLANTIQUE (SALMO SALAR), SEL.","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,20980,3033610080916,Saumon Fumé Ecosse 4 tranches,"saumon atlantique (salmo salar), sel.","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,21116,3038680704823,Saumon fumé Norvège 4 tranches Delpierre,"Saumon atlantique (Salmo salar), sel.","Recycle,Discard,Tray,fr:film-plastique,fr:plaque-carton"
+primary_group,PRI_01309,56,21609,3033610079408,Saumon fumé Le Subtil,"_saumon atlantique_ (salmo salar), sel.","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,23313,3033610072348,Saumon Fumée Atlantique 100 Gr,"Saumon atlantique (salmo salar), sel.","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,23459,3033610076766,Saumon fume degustation,"SAUMON ATLANTIQUE (SALMO SALAR), SEL.","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,25225,3701008802203,Saumon Atlantique Fumé Bio de Norvège,"SAUMON Atlantique Bio (Salmo salar), sel.","Plastic,Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,26641,3033610064305,Saumon fumé BIO,"saumon atlantique bio (Salmo salar), sel.","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,27077,3033610062806,Saumon fumé bio,"_Saumon_ atlantique Bio (Salmo salar), sel.","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,29019,3257980974624,Saumon fumé de Norvège,"_Saumon_ atlantique (salmo salar), sel","Plastic,Cardboard,Tray"
+primary_group,PRI_01309,56,30072,3257983779400,Saumon Atlantique bio,"_Saumon_ Atlantique (Salmo salar), sel.","Plastic,Film,Tray"
+primary_group,PRI_01309,56,30434,3033610076377,Saumon fumé boisé d'Ecosse,"SAUMON ATLANTIQUE (SALMO SALAR), SEL.","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,31773,3033610076346,Saumon fumé grandes origines,"SAUMON ATLANTIQUE BIO (SALMO SALAR), SEL 2,9%","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,31957,3033610073284,Saumon fumé Le Norvège - Doux & Délicat,"Saumon atlantique (Salmo salar), sel.","Plastic,Cardboard,Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,32023,3257981172616,Saumon Atlantique fumé,"_Saumon_ atlantique (salmo salar), sel","Plastic,Film,Tray,fr:film-en-plastique"
+primary_group,PRI_01309,56,32476,3576142500229,Chutes de saumon atlantique,"_Saumon_ atlantique (salmo salar), sel.",Plastic
+primary_group,PRI_01309,56,33169,3038680053440,Saumon fumé écosse,"saumon atlantique (salmo salar), sel",Plastic
+primary_group,PRI_01309,56,33522,3038680704922,Saumon fumé écosse 4 tranches Delpierre,"_Saumon_ atlantique (Salmo salar), sel.","Recycle,Discard,fr:film-en-plastique,fr:film-plastique,fr:plaque-carton,fr:plaque-en-carton"
+primary_group,PRI_01309,56,35507,3033610070764,Saumon fumé le savoureux de Norvège,"Saumon atlantique (Salmo salar), sel.",Vacuum-packed
+primary_group,PRI_01309,56,35526,3033610081425,"Saumon fumé des Higlands d'Ecosse, fumé au bois de chêne","_Saumon_ Atlantique (Salmo Salar), Sel.","Plastic,Fresh"
+primary_group,PRI_01309,56,36401,3033610063629,Saumon fumé,"Saumon atlantique (Salmo salar), sel.","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,36453,3033610075028,Saumon fumé Dégustation Le Norvège,"saumon atlantique (Salmo salar), sel","Unfrozen,fr:film-et-plaque-a-jeter"
+primary_group,PRI_01309,56,37709,3033610063858,Saumon fumé Bio - Doux et Equilibré (4 tranches),"Saumon Atlantique bio (salmo salar), sel.","Plastic,Cardboard,Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,37981,3033610072935,Saumon fumé grandes origines,"_saumon_ atlantique (salmo salar), sel.","Plastic,Cardboard,Fresh,Tray"
+primary_group,PRI_01309,56,39114,3250391181469,Saumon Fumé Norvège salé au sel sec et fumé au bois de hêtre,"saumon Atlantique (Salmo salar), sel","Plastic,Cardboard"
+primary_group,PRI_01309,56,39938,3033610062738,saumon fumé bio,"SAUMON atlantique Bio (Salmo salar), sel","Bag,Unfrozen"
+primary_group,PRI_01309,56,41241,3033610074892,Saumon fume norvege 6 tranches labeyrie,"saumon atlantique (Salmo salar), sel.","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,41626,3033610070917,Saumon fumé Le Norvège,"Saumon atlantique (Salmo salar), sel","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,42110,3033610073208,Saumon fumé Norvège,"Saumon atlantique (Salmo salar), sel.","Fresh,Tray"
+primary_group,PRI_01309,56,43277,3033610076407,Saumon fumé Grandes Origines,"SAUMON ATLANTIQUE BIO (SALMO SALAR), SEL","Fresh,Vacuum-packed"
+primary_group,PRI_01309,56,43895,3033610076599,Emincés saumon fumé,"SAUMON ATLANTIQUE BIO (SALMO SALAR), SEL.","fr:etui-en-carton,fr:film-en-plastique"
+primary_group,PRI_01309,56,45097,3033610076643,Saumon fumé Dégustation,"_Saumon_ atlantique bio (Salmo salar), sel.","Cardboard,Fresh"

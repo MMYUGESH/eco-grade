@@ -1,0 +1,13 @@
+{
+  "previous_csv_incomplete_reason": "checkpoint3_provenance_ties_69.csv contains 69 summary rows (1 per tie group) rather than full candidate-level rows; independent recovery from raw Open Food Facts TSV performed.",
+  "recovered_from_raw_off": "/Users/yugesh/Documents/AI/case study/en.openfoodfacts.org.products.csv",
+  "tie_groups_count": 69,
+  "total_candidate_rows_recovered": 167,
+  "identical_ingredients_groups": 69,
+  "identical_packaging_groups": 69,
+  "identical_target_grade_groups": 69,
+  "groups_with_differing_product_names": 66,
+  "groups_with_differing_secondary_nutrition": 15,
+  "discrepancies_vs_previous_audit": [],
+  "human_approval_note": "Provenance ties recovered and verified; NOT automatically approved."
+}

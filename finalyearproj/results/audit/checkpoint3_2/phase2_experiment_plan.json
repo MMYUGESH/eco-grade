@@ -1,0 +1,194 @@
+{
+  "primary_split": "Strategy A \u2014 Conservative (31,850 train / 6,826 val / 6,826 test)",
+  "secondary_evaluations": [
+    "test_name_unseen (4,652 rows in Strategy A)",
+    "brand_heldout (6,784 rows)",
+    "category_heldout_exploratory (7,107 rows, category features excluded, hierarchy exposure disclosed)",
+    "Strategy B refined sensitivity comparison"
+  ],
+  "regimes": {
+    "Regime_1_Strict_Text_Composition": {
+      "role": "Primary scientific comparison",
+      "permitted_groups": [
+        "product_name",
+        "ingredients",
+        "packaging",
+        "nutrition"
+      ],
+      "excluded": [
+        "code",
+        "brands",
+        "row_id",
+        "environmental_score_score",
+        "environmental_score_grade",
+        "grade_ordinal",
+        "nutriscore_grade",
+        "labels_en",
+        "origins_en",
+        "manufacturing_places",
+        "nova_group",
+        "main_category_en",
+        "categories_en"
+      ],
+      "disclosure": "Packaging contributes to the official Eco-Score packaging malus; E4/E5 are composition+packaging estimates rather than pure LCA."
+    },
+    "Regime_2_Metadata_Enabled": {
+      "role": "Secondary metadata-assisted benchmark (must be labelled separately)",
+      "permitted_groups": [
+        "product_name",
+        "ingredients",
+        "packaging",
+        "nutrition",
+        "category"
+      ],
+      "note": "Category (`main_category_en`, `categories_en`) drives the official Agribalyse base score. `labels_en` remains excluded unless explicitly de-leaked and audited separately."
+    }
+  },
+  "experiment_matrix": [
+    {
+      "id": "E0",
+      "regime": "Reference",
+      "inputs": [],
+      "purpose": "Majority-class (and stratified) reference baseline"
+    },
+    {
+      "id": "E1",
+      "regime": "Regime_1_Strict",
+      "inputs": [
+        "ingredients_model_text"
+      ],
+      "purpose": "Measure ingredient-only signal"
+    },
+    {
+      "id": "E2",
+      "regime": "Regime_1_Strict",
+      "inputs": [
+        "product_name_model_text"
+      ],
+      "purpose": "Measure product-name-only signal (evaluate on full test + test_name_unseen)"
+    },
+    {
+      "id": "E3",
+      "regime": "Regime_1_Strict",
+      "inputs": [
+        "product_name_model_text",
+        "ingredients_model_text"
+      ],
+      "purpose": "Measure combined vs. separate text fusion"
+    },
+    {
+      "id": "E4",
+      "regime": "Regime_1_Strict",
+      "inputs": [
+        "ingredients_model_text",
+        "packaging_model_text",
+        "nutrition_validated+missing"
+      ],
+      "purpose": "Measure composition + packaging + nutrition"
+    },
+    {
+      "id": "E5",
+      "regime": "Regime_1_Strict",
+      "inputs": [
+        "product_name_model_text",
+        "ingredients_model_text",
+        "packaging_model_text",
+        "nutrition_validated+missing"
+      ],
+      "purpose": "Complete strict multi-feature fusion"
+    },
+    {
+      "id": "E5_meta",
+      "regime": "Regime_2_Metadata_Enabled",
+      "inputs": [
+        "E5_inputs",
+        "main_category_en",
+        "categories_en"
+      ],
+      "purpose": "Metadata-assisted benchmark (explicitly disclosed)"
+    }
+  ],
+  "multilingual_text_preparation": {
+    "policy": "Preserve Unicode NFC accents and original ingredient ordering; NO ASCII stripping; NO LLM translation.",
+    "input_views": [
+      "ingredients_only: ingredients_model_text",
+      "product_name_only: product_name_model_text",
+      "product_name_plus_ingredients: separate embeddings AND formatted combined string `product: {name} | ingredients: {ing}`",
+      "ingredients_plus_packaging: separate embeddings AND formatted combined string `ingredients: {ing} | packaging: {pkg}`"
+    ],
+    "language_distribution_summary": {
+      "ingredients_top": {
+        "fr": 38649,
+        "en": 4087,
+        "de": 804,
+        "it": 456,
+        "es": 356,
+        "da": 254
+      },
+      "product_name_top": {
+        "fr": 31747,
+        "en": 5289,
+        "it": 2075,
+        "de": 1038,
+        "es": 720,
+        "nl": 612
+      }
+    },
+    "missing_text_rates": {
+      "product_name_missing_or_empty": 282,
+      "product_name_missing_pct": 0.6198,
+      "ingredients_missing_or_empty": 0,
+      "packaging_missing_or_empty": 0
+    },
+    "candidate_multilingual_encoders": [
+      {
+        "model_id": "sentence-transformers/LaBSE",
+        "embedding_dim": 768,
+        "max_seq_tokens": 256,
+        "pooling": "CLS / SentenceTransformers default pooling",
+        "normalization": "L2-normalized embeddings; no prefix required"
+      },
+      {
+        "model_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+        "embedding_dim": 768,
+        "max_seq_tokens": 128,
+        "pooling": "Mean pooling",
+        "normalization": "L2-normalized embeddings; no prefix required"
+      },
+      {
+        "model_id": "intfloat/multilingual-e5-base",
+        "embedding_dim": 768,
+        "max_seq_tokens": 512,
+        "pooling": "Mean pooling",
+        "normalization": "L2-normalized embeddings; REQUIRES `'passage: '` prefix for product texts"
+      }
+    ]
+  },
+  "candidate_baseline_models": [
+    {
+      "name": "Majority-Class Baseline",
+      "family": "Dummy",
+      "objective": "Most frequent train grade (`b`)"
+    },
+    {
+      "name": "Multilingual TF-IDF (word 1-2 + char_wb 3-5) + Logistic Regression",
+      "family": "Linear",
+      "objective": "Balanced Multinomial Cross-Entropy"
+    },
+    {
+      "name": "TF-IDF + Structured + XGBoost (Multiclass)",
+      "family": "GBDT",
+      "objective": "multi:softprob (7 classes)"
+    },
+    {
+      "name": "TF-IDF + Structured + XGBoost (CORAL Ordinal)",
+      "family": "GBDT-Ordinal",
+      "objective": "6 binary ordinal threshold classifiers (y > k)"
+    },
+    {
+      "name": "Multilingual Dense Encoder + MLP (CORAL + Softmax, val-tuned blend)",
+      "family": "Neural-Ordinal",
+      "objective": "6-threshold CORAL BCE + Weighted CE with validation-tuned blend & temperature"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "word_vocab_size": 15000,
+  "char_vocab_size": 15000,
+  "svd_components": 256,
+  "explained_variance_ratio_sum": {
+    "word_svd": 0.3711,
+    "char_svd": 0.5909,
+    "both_svd": 0.4547
+  },
+  "duration_sec": 28.3
+}

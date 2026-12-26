@@ -1,0 +1,876 @@
+{
+  "experiment_id": "E1_M6b_IngredientEnhancements",
+  "reused_m6a_config": "M6-F (Full-list LaBSE 768 + 1/i position-weighted pooling 768 = 1,536-d)",
+  "compaction": {
+    "token_budget_whitespace": 180,
+    "encoding_changed_rows_sec": 1.667,
+    "changed_rows_total": 22,
+    "cache_keys": {
+      "train": "8763e8e5ebc8b9eec58490040f46b0149da8c1c66c9981b3250dec0aee871f4d",
+      "validation": "3b5228b267e7d148d6cb2a3d0bf84f709b4ea6b3303248fa56d8e1a9dea33613",
+      "test": "47e48fb5bcb44811f4e6b931176b61b9aaa5822929ec5f900d52919a891b0560"
+    },
+    "stats": {
+      "train": {
+        "rows": 31850,
+        "compacted_changed_count": 20,
+        "compacted_changed_pct": 0.0628,
+        "avg_original_tokens": 27.7,
+        "avg_compacted_tokens": 27.64,
+        "avg_retained_items": 7.56,
+        "truncation_rate_pct": 0.0628
+      },
+      "validation": {
+        "rows": 6826,
+        "compacted_changed_count": 0,
+        "compacted_changed_pct": 0.0,
+        "avg_original_tokens": 16.83,
+        "avg_compacted_tokens": 16.83,
+        "avg_retained_items": 4.84,
+        "truncation_rate_pct": 0.0146
+      },
+      "test": {
+        "rows": 6826,
+        "compacted_changed_count": 2,
+        "compacted_changed_pct": 0.0293,
+        "avg_original_tokens": 16.95,
+        "avg_compacted_tokens": 16.93,
+        "avg_retained_items": 4.89,
+        "truncation_rate_pct": 0.0293
+      }
+    },
+    "examples": [
+      {
+        "split": "train",
+        "index": 4184,
+        "original": ")ille de les sortir du cong\u00e9lateUr quelques minutes avant de les d\u00e9guster. *** \u00e0 - 180C jusqu'\u00e0 la date de durabilit\u00e9 minimale. NE JAMAIS RECONGELER ;ERVATION : au cong\u00e9lateur 'IODUIT DECONGELE. A consommer de pr\u00e9f\u00e9rence avant fin : voir sur c\u00f4t\u00e9. Bourbon vanilla dairy ice-cream (54.4%), caramel and sea salt iced Isse (32.3%), caramel sauce (1 1.8%) and golden sugar chips (1.4%). :EDIENTS: water, cream, carameEsauce 11.8% [glucose-fructose syrup, water, sugar, dextrose, entrated skimmed milk, modified corn starch, aromatic caramel 0.4%(sugar, water; acid: E330), stabilizer: copra vegetable fat, caramelized sugar syrup; gelling agent: E415; emulsifier:E471; natural flavouring, saltl, )se-fructose syrup, sugar, glucose syrup, lactose and milk pfoteins, concentrated skimmed milk, copra table fat, aromatic caramel 2.2% (sugar, water, acid: E330), skimmed milk powder, golden sugar chips 1.4% ar, water; colours: E171, El 72; coating agent: E904; glucose syrup); emulsifiers: E471 and E472b; gelling Its: E410, E412 and E415; stabiliser: E422; caramelized sugar syrup, s\u00e9a sait 0.1%, _Bourbon vanilla extract; urs: El 50a and El 60a; natural flavouring, salt. Percentages are giyen for the finished product. May contain of egg, gluten, soya, peanuts and nuts. TO PREPARE: to appreciate fully the flavour of your frozen dessert, PILPA Cr\u00e9ation recommends you to them out ofthe freezer a ew minutes before serving. - 180C. NEVER REFREEZE A PRODUCT THAT HAS BEEN DEFROSTED. Best before RAGE: in the freezer at **",
+        "compacted": ")ille de les sortir du cong\u00e9lateUr quelques minutes avant de les d\u00e9guster. *** \u00e0, 180C jusqu'\u00e0 la date de durabilit\u00e9 minimale. NE JAMAIS RECONGELER, ERVATION : au cong\u00e9lateur 'IODUIT DECONGELE. A consommer de pr\u00e9f\u00e9rence avant fin : voir sur c\u00f4t\u00e9. Bourbon vanilla dairy ice-cream (54.4%), caramel and sea salt iced Isse (32.3%), caramel sauce (1 1.8%) and golden sugar chips (1.4%). :EDIENTS: water, carameEsauce 11.8% [glucose-fructose syrup, water, sugar, dextrose, entrated skimmed milk, modified corn starch, aromatic caramel 0.4%(sugar, water; acid: E330), stabilizer: copra vegetable fat, caramelized sugar syrup; gelling agent: E415; emulsifier:E471; natural flavouring, saltl, )se-fructose syrup, lactose and milk pfoteins, copra table fat, aromatic caramel 2.2% (sugar, water, acid: E330), golden sugar chips 1.4% ar, coating agent: E904, emulsifiers: E471 and E472b, gelling Its: E410, urs: El 50a and El 60a, salt. Percentages are giyen for the finished product. May contain of egg, peanuts and nuts. TO PREPARE: to appreciate fully the flavour of your frozen dessert, PILPA Cr\u00e9ation recommends you to them out ofthe freezer a ew minutes before serving, cream, sugar, glucose syrup, concentrated skimmed milk",
+        "changed": true,
+        "orig_tokens": 227,
+        "compacted_tokens": 180,
+        "orig_items": 35,
+        "retained_items": 21,
+        "truncated": true
+      },
+      {
+        "split": "train",
+        "index": 6161,
+        "original": "Blanc de poulet r\u00f4ti d'origine britannique (25 %) \u2022 Farine de bl\u00e9 contient _Gluten_ (avec Farine de bl\u00e9, Carbonate de calcium, Fer, Niacine, Thiamine) \u2022 Eau \u2022 Bacon d'origine britannique fum\u00e9 (11 %) (Poitrine de porc (\u00e9labor\u00e9 avec 265 g de viande de porc crue pour 100 g de bacon cuit) \u2022 Sels de salaison (Sel \u2022 Conservateur : Nitrite de sodium) \u2022 Antioxydant : E301) \u2022 P\u00e9tales de bl\u00e9 malt\u00e9 (contient Gluten) \u2022 Huile de colza \u2022 Son de bl\u00e9 (contient _Gluten_) \u2022 Bouillon de poulet (Eau \u2022 Os de poulet \u2022 Algues \u2022 Extrait de levure \u2022 Champignons shiitak\u00e9) \u2022 F\u00e9cule de ma\u00efs \u2022 Sel, Vinaigre \u2022 Huile de colza press\u00e9e \u00e0 froid \u2022 Jaune d'_\u0153ufs_ de poules \u00e9lev\u00e9es en plein air pasteuris\u00e9s \u2022 Levure (Levure \u2022 Levure enrichie en vitamine D) \u2022 Farine d'orge malt\u00e9 (contient _Gluten_) \u2022 _\u0152ufs_ de poules \u00e9lev\u00e9es en plein air pasteuris\u00e9s \u2022 _Gluten_ de bl\u00e9 \u2022 \u00c9mulsifiant : E471 E472e \u2022 Farine de bl\u00e9 malt\u00e9 (contient _Gluten_) \u2022 Poivre noir concass\u00e9 \u2022 F\u00e9cule de pomme de terre \u2022 Jus de citron concentr\u00e9 \u2022 Graines de _moutarde_ noire \u2022 Farine de _moutarde_ \u2022 Sucre Agent de traitement de la farine : Acide ascorbique \u2022 Huile de palme \u2022 Graisse de palme \u2022 : Amidon de bl\u00e9 (contient _Gluten_).",
+        "compacted": "Blanc de poulet r\u00f4ti d'origine britannique (25 %), Farine de bl\u00e9 contient _Gluten_ (avec Farine de bl\u00e9, Carbonate de calcium, Fer, Niacine, Thiamine), Bacon d'origine britannique fum\u00e9 (11 %) (Poitrine de porc (\u00e9labor\u00e9 avec 265 g de viande de porc crue pour 100 g de bacon cuit) \u2022 Sels de salaison (Sel \u2022 Conservateur : Nitrite de sodium) \u2022 Antioxydant : E301), P\u00e9tales de bl\u00e9 malt\u00e9 (contient Gluten), Son de bl\u00e9 (contient _Gluten_), Bouillon de poulet (Eau \u2022 Os de poulet \u2022 Algues \u2022 Extrait de levure \u2022 Champignons shiitak\u00e9), Huile de colza press\u00e9e \u00e0 froid, Jaune d'_\u0153ufs_ de poules \u00e9lev\u00e9es en plein air pasteuris\u00e9s, Levure (Levure \u2022 Levure enrichie en vitamine D), Farine d'orge malt\u00e9 (contient _Gluten_), _\u0152ufs_ de poules \u00e9lev\u00e9es en plein air pasteuris\u00e9s, Farine de bl\u00e9 malt\u00e9 (contient _Gluten_), Sucre Agent de traitement de la farine : Acide ascorbique, : Amidon de bl\u00e9 (contient _Gluten_), Eau, Huile de colza, F\u00e9cule de ma\u00efs, Sel, Vinaigre, _Gluten_ de bl\u00e9, \u00c9mulsifiant : E471 E472e, Poivre noir concass\u00e9, F\u00e9cule de pomme de terre, Jus de citron concentr\u00e9, Graines de _moutarde_ noire",
+        "changed": true,
+        "orig_tokens": 215,
+        "compacted_tokens": 180,
+        "orig_items": 28,
+        "retained_items": 25,
+        "truncated": true
+      },
+      {
+        "split": "train",
+        "index": 7239,
+        "original": "Wheat Flour, WHOLEGRAIN CEREALS (17%) (Buckwheat Groats, Oat Flakes, Wholegrain Barley Flour, Wholegrain Wheat Flour, Wholegrain Spelt (Wheat) Flour), CHOCOLATE & HAZELNUT FLAVOUR FILLING (16%) (Sugar, Palm Fat, Cocoa Powder*, Cocoa Mass*, Flavouring, Emulsifier: Lecithins (Soya)), Rapeseed Oil, Isomaltulose***, Humectant: Glycerol; Fructo-Oligosaccharides, Bulking Agent: Maltitol; Corn Starch, Sugar, Rice Flour, Salt, Wheat Gluten, Emulsifier: Lecithins (Rapeseed), Vitamin and Mineral Mix (Magnesium Oxide, Iron, Vitamin B6, Folic Acid), Flavouring, Malted Wheat Flour, Raising Agents: Sodium Carbonates, Ammonium Carbonates; Skimmed Milk Powder, Pasteurised Egg, Wheat Starch, Acid: Citric Acid. *Rainforest Alliance Certified. Find out more at ra.org. isomaltulose is a source of glucose and fructose. ALLERGY ADVICE: For allergens, see ingredients in bold. May also contain nuts, peanuts and other gluten sources. DIETARY ADVICE: Suitable for vegetarians. No artificial colours, flavourings or preservatives. Source of Vitamin B6, Folic acid, Iron and Magnesium. If you are not entirely satisfied with this product please return it to the store where it was purchased and we will be pleased to replace or refund it. This does not affect your statutory rights. SPECIALLY PRODUCED FOR: Aldi Stores Ltd., PO Box 26, N TY En Fat of Car of v Fibr Prot Salt VITA Vitar Folic Mag Iron **RI= BEST See ba STORA dry pla",
+        "compacted": "WHOLEGRAIN CEREALS (17%) (Buckwheat Groats, Oat Flakes, Wholegrain Barley Flour, Wholegrain Wheat Flour, Wholegrain Spelt (Wheat) Flour), CHOCOLATE & HAZELNUT FLAVOUR FILLING (16%) (Sugar, Palm Fat, Cocoa Powder*, Cocoa Mass*, Flavouring, Emulsifier: Lecithins (Soya)), Bulking Agent: Maltitol, Emulsifier: Lecithins (Rapeseed), Vitamin and Mineral Mix (Magnesium Oxide, Iron, Vitamin B6, Folic Acid), Malted Wheat Flour, Raising Agents: Sodium Carbonates, Pasteurised Egg, Acid: Citric Acid. *Rainforest Alliance Certified. Find out more at ra.org. isomaltulose is a source of glucose and fructose. ALLERGY ADVICE: For allergens, see ingredients in bold. May also contain nuts, peanuts and other gluten sources. DIETARY ADVICE: Suitable for vegetarians. No artificial colours, flavourings or preservatives. Source of Vitamin B6, Iron and Magnesium. If you are not entirely satisfied with this product please return it to the store where it was purchased and we will be pleased to replace or refund it. This does not affect your statutory rights. SPECIALLY PRODUCED FOR: Aldi Stores Ltd, PO Box 26, Wheat Flour, Rapeseed Oil, Isomaltulose***, Humectant: Glycerol, Fructo-Oligosaccharides, Corn Starch, Sugar, Rice Flour, Salt, Wheat Gluten, Flavouring, Ammonium Carbonates, Wheat Starch",
+        "changed": true,
+        "orig_tokens": 208,
+        "compacted_tokens": 180,
+        "orig_items": 30,
+        "retained_items": 27,
+        "truncated": true
+      },
+      {
+        "split": "train",
+        "index": 8485,
+        "original": "chocolat au lait (49%) (sucre beurre de cacao. beurre au chocolat recouverts de chocolat au lait masse de cacao lait en poudre \u00e9cr\u00e9m\u00e9 mati\u00e8re grasse laiti\u00e8re (lait) lactose (lait) emulsifiant : l\u00e9cithine de soja) sucre farine de bl\u00e9 contient gluten (avec farine de bl\u00e9, carbonate de calcium, fer, niacine, thiamine) \u00b7 beurre (lait). \u0153ufs de poules \u00e9lev\u00e9es en plein air pasteuris\u00e9s chocolat noir (2%) (masse de \u2022 \u25cf . \u25cf cacao sucre beurre de cacao cacao maigre en poudre emulsifiant: l\u00e9cithine de soja). cacao maigre en poudre blanc d'\u0153ufs de poules \u00e9lev\u00e9es en plein air pasteuris\u00e9s humectant: glyc\u00e9rol lait en poudre \u00e9cr\u00e9m\u00e9 sirop de glucose d\u00e9shydrat\u00e9 emulsifiant: e471, l\u00e9cithine de soja poudre \u00e0 lever: e450, bicarbonate de soude \u2022 sel huile de palme. pour les allerg\u00e8nes, voir les ingr\u00e9dients indiqu\u00e9s en gras. ne convient pas aux personnes allergiques aux arachides et aux fruits \u00e0 coque en raison des m\u00e9thodes de fabrication. information ce produit peut se tasser pendant le transport. conservation a consommer de pr\u00e9f\u00e9rence avant le : voir sur le c\u00f4t\u00e9 de l'emballage. conserver dans un endroit frais et sec. ne pas congeler. minirall no",
+        "compacted": "chocolat au lait (49%) (sucre beurre de cacao. beurre au chocolat recouverts de chocolat au lait masse de cacao lait en poudre \u00e9cr\u00e9m\u00e9 mati\u00e8re grasse laiti\u00e8re (lait) lactose (lait) emulsifiant : l\u00e9cithine de soja) sucre farine de bl\u00e9 contient gluten (avec farine de bl\u00e9, carbonate de calcium, fer, niacine, thiamine), beurre (lait). \u0153ufs de poules \u00e9lev\u00e9es en plein air pasteuris\u00e9s chocolat noir (2%) (masse de \u2022 \u25cf . \u25cf cacao sucre beurre de cacao cacao maigre en poudre emulsifiant: l\u00e9cithine de soja). cacao maigre en poudre blanc d'\u0153ufs de poules \u00e9lev\u00e9es en plein air pasteuris\u00e9s humectant: glyc\u00e9rol lait en poudre \u00e9cr\u00e9m\u00e9 sirop de glucose d\u00e9shydrat\u00e9 emulsifiant: e471, voir les ingr\u00e9dients indiqu\u00e9s en gras. ne convient pas aux personnes allergiques aux arachides et aux fruits \u00e0 coque en raison des m\u00e9thodes de fabrication. information ce produit peut se tasser pendant le transport. conservation a consommer de pr\u00e9f\u00e9rence avant le : voir sur le c\u00f4t\u00e9 de l'emballage. conserver dans un endroit frais et sec. ne pas congeler. minirall no, l\u00e9cithine de soja poudre \u00e0 lever: e450, bicarbonate de soude",
+        "changed": true,
+        "orig_tokens": 186,
+        "compacted_tokens": 177,
+        "orig_items": 6,
+        "retained_items": 5,
+        "truncated": true
+      },
+      {
+        "split": "train",
+        "index": 9366,
+        "original": "pour la belgique : votre avis nous int\u00e9resse, n'h\u00e9sitez pas \u00e0 nous \u00e9crire : service consommateurs adelie, wm,intermarch\u00e9,work to indicate that the lesson dates, and codes an extra sur cet emballage, @salted butter caramel ice cream, 34% in the us and nougat was 33.9%, melkchocoladeomhulling 30, stukjesamandel ingredient or additive of 2%, ingredi\u00e9nten : water, sugar, cocoa butter, vegetable fat (coconut), lactose*, and milk protein, nougat paste (almonds), egg, salted butter* caramel and 2.7%, skimmed milk powder, glucose syrup, cocoa mass, wheat and almond nouga 2% (0.6% of the almonds, egg), milk fat, whey*, emulsifiers: lecithin (soya), e471, e476, stabilizer: guar gum locust bean gum, colours: el, 50c, flavoring, and salt, of which milk, if any, traces of other cereals containing gluten and other tree nuts, info: out of stock / lotnr, see the ziikant of-the-pack, in - 180 \u00b0 c up to ziikant of-the-box aangegeve storage: several months in the freezer, the date, and after will not be re-frozen, customer service department adelie: your opinion interests us, don't hesitate to schriiven go to: www,intermarch\u00e9,be given of the data and the codes on the box, @ gelado de caramelo 34%, gelado de nogado 33,904 cobertura de chocolate de leite 30,1% com peda\u00e7os, o nogado com am\u00eandoas% and 2%, ingredientes: agua, a\u00e7\u00fccar, manteiga de cacau,\u2022 mat\u00e9ria gorda, vegetat (coco), lactose*, e proteinas do leite, pasta nogado, a 3% (am\u00eandoas, focus), caramelo, and a 2.7% (leite), leite em p\u00e9 magro, xarope de glucose, pasta is the cacau, peda\u00e7os nogado com am\u00eandoas 2% (am\u00eandoas focus), mat\u00e9ria gorda do leite, lactossoro*, emulsionantes: lecitinas (so)\u2022 e471, e476, estabilizadores: goma de guar, farinha de sementes de alfarroba, corante: the 50c, strength, will, *, dos quais leite, pode with vestigios de gl\u00fcten e outros frutos de casca riia, informa\u00e7\u00f4es: consumir de prefer\u00eancia antes de : ver na lateral da da da da da embatagem, conserva\u00e7\u00e2o: pode ser conservado v\u00e9rios months, no-congelador *** p - 180 \u00b0 c up to \u00e0 data de durabilidade minimum indicada no lateral da da da da da embalagem, n\u00e2o voltara congelar uma vez iniciado o processo de descongela\u00e7\u00e2o, servi\u00e7o de apoio ao consumidor adelie: a sua opini\u00e2o interessa-nos, ndt hesite em contactar o nosso servi\u00e7o de apoio ao consumidor adelie apartado 159 bugalhos - 2384-004 alcanena - portugal &quot; por favor, indique na sua carta as datas e c\u00e9digos que figuram na embalagem,",
+        "compacted": "pour la belgique : votre avis nous int\u00e9resse, n'h\u00e9sitez pas \u00e0 nous \u00e9crire : service consommateurs adelie, work to indicate that the lesson dates, and codes an extra sur cet emballage, @salted butter caramel ice cream, 34% in the us and nougat was 33.9%, stukjesamandel ingredient or additive of 2%, ingredi\u00e9nten : water, vegetable fat (coconut), and milk protein, nougat paste (almonds), salted butter* caramel and 2.7%, wheat and almond nouga 2% (0.6% of the almonds, egg), emulsifiers: lecithin (soya), stabilizer: guar gum locust bean gum, of which milk, traces of other cereals containing gluten and other tree nuts, info: out of stock / lotnr, see the ziikant of-the-pack, 180 \u00b0 c up to ziikant of-the-box aangegeve storage: several months in the freezer, and after will not be re-frozen, customer service department adelie: your opinion interests us, don't hesitate to schriiven go to: www, be given of the data and the codes on the box, @ gelado de caramelo 34%, gelado de nogado 33,904 cobertura de chocolate de leite 30,1% com peda\u00e7os, o nogado com am\u00eandoas% and 2%, wm, intermarch\u00e9",
+        "changed": true,
+        "orig_tokens": 391,
+        "compacted_tokens": 180,
+        "orig_items": 88,
+        "retained_items": 29,
+        "truncated": true
+      },
+      {
+        "split": "train",
+        "index": 10251,
+        "original": "ro cu razele prajitur\u0103 cu ciocolat\u0103 (5 %), ciocolat\u0103 cu lapte alpin (9%), ciocolat\u0103 cu lapte (2,5 %) \u015fi buc\u0103\u0163ele de ciocolat\u0103 cu lapte alpin (6%), ingrediente: zah\u00e1r, oua, ulei de palmier, f\u0103in\u0103 de grau, ulei de rapita, mas\u0103 de cacao, unt de cacao, sirop de glucoz\u0103, agent de umezire (glicerol), lapte praf integral, cacao cu continut redus de gr\u0103sime, lapte praf degresat, emulsifianti (e492, leditine din soia, e476), lapte condensat indulcit, degresat, zer praf (din lapte), gr\u0103sime din lapte, amidon, sare, conservant (sorbat de potasiu), corector de aciditate (acid citric), agent gelatinizant (alginat de sodiu), agenti de af\u00e2nare (carbona\u021bi de sodiu, difosfati), arome, poate con\u021bine fructe cu coaja\u0103 lemnoas\u0103 \u0219i semin\u021be de susan, a se p\u0103stra la loc uscat, a se feri de c\u0103ldur\u0103, expunerea la c\u0103ldur\u0103 sau contactul solare poate determina apartitia unor pete albe pe suprafata ciocolatei, chocolate cupcake (5%), milk chocolate with alpine milk (9%), milk chocolate (2,5%) and pieces of milk chocolate with alpine milk (6%), ingredients: sugar, eggs, palm oil, wheat flour, rapeseed oil, cocoa mass, cocoa syrup, moisture-retaining agent (glycerol), whole milk powder, low-fat cocoa powder, skimmed milk powder, emulsifiers (e492, condensed milk, whey powder (from milk), dehydrated milk fat, starch, salt, preservative (potassium sorbate), acidity regulator alginate), raising agents (sodium carbonates, diphosphates), flavourings, may contain nuts and sesame seeds, store in a dry place, protected or exposed to direct sunlight is possible graying, which does not damage the product, d fini pekovski izdelek, mehki biskvit s \u010dokolado (5 %), mle\u010dno \u010dokolado z alpskim mlekom oil, glucose soy lecithins, e476), sweetened (citric acid), gelling defatted agent (sodium from heat, when heated",
+        "compacted": "ro cu razele prajitur\u0103 cu ciocolat\u0103 (5 %), ciocolat\u0103 cu lapte alpin (9%), ciocolat\u0103 cu lapte (2,5 %) \u015fi buc\u0103\u0163ele de ciocolat\u0103 cu lapte alpin (6%), ulei de rapita, agent de umezire (glicerol), cacao cu continut redus de gr\u0103sime, emulsifianti (e492, leditine din soia, e476), lapte condensat indulcit, zer praf (din lapte), conservant (sorbat de potasiu), corector de aciditate (acid citric), agent gelatinizant (alginat de sodiu), agenti de af\u00e2nare (carbona\u021bi de sodiu, difosfati), poate con\u021bine fructe cu coaja\u0103 lemnoas\u0103 \u0219i semin\u021be de susan, a se p\u0103stra la loc uscat, a se feri de c\u0103ldur\u0103, expunerea la c\u0103ldur\u0103 sau contactul solare poate determina apartitia unor pete albe pe suprafata ciocolatei, chocolate cupcake (5%), milk chocolate with alpine milk (9%), milk chocolate (2,5%) and pieces of milk chocolate with alpine milk (6%), emulsifiers (e492, condensed milk, whey powder (from milk), dehydrated milk fat, starch, salt, preservative (potassium sorbate), acidity regulator alginate), raising agents (sodium carbonates, diphosphates), may contain nuts and sesame seeds, store in a dry place, protected or exposed to direct sunlight is possible graying, which does not damage the product",
+        "changed": true,
+        "orig_tokens": 268,
+        "compacted_tokens": 180,
+        "orig_items": 59,
+        "retained_items": 26,
+        "truncated": true
+      },
+      {
+        "split": "train",
+        "index": 10544,
+        "original": "3 \u041c\u043b\u0435\u0447\u0435\u043d \u0448\u043e\u043a\u043e\u043b\u0430\u0434 \u0441\u0430\u043b\u043f\u0438\u0439\u0441\u043a\u043e \u043c\u043b\u044f\u043a\u043e \u0441 \u043f\u044a\u043b\u043d\u0435\u0436 (45%) \u0441 \u0430\u0440\u043e\u043c\u0430\u0442 \u043d\u0430 \u0432\u0430\u043d\u0438\u043b\u0438\u044f \u0438 \u0441\u043b\u043e\u0439 \u043e\u0442 \u0431\u0438\u0441\u043a\u0432\u0438\u0442\u0438 (14%) \u0441 \u043f\u043e\u0434\u043f\u0440\u0430\u0432\u043a\u0438. \u0421\u044a\u0441\u0442\u0430\u0432\u043a\u0438: \u0437\u0430\u0445\u0430\u0440, \u043f\u0430\u043b\u043c\u043e\u0432\u043e \u043c\u0430\u0441\u043b\u043e, \u043e\u0431\u0435\u0437\u043c\u0430\u0441\u043b\u0435\u043d\u043e \u041c\u041b\u042f\u041a\u041e \u043d\u0430 \u043f\u0440\u0430\u0445, \u041f\u0428\u0415\u041d\u0418\u0427\u041d\u041e \u0431\u0440\u0430\u0448\u043d\u043e, \u043a\u0430\u043a\u0430\u043e\u0432\u043e \u043c\u0430\u0441\u043b\u043e, \u043a\u0430\u043a\u0430\u043e\u0432\u0430 \u043c\u0430\u0441\u0430, \u0434\u0435\u0445\u0438\u0434\u0440\u0430\u0442\u0438\u0440\u0430\u043d\u0430 \u041c\u041b\u0415\u0427\u041d\u0410 \u043c\u0430\u0437\u043d\u0438\u043d\u0430, \u0441\u0443\u0440\u043e\u0432\u0430\u0442\u043a\u0430 \u043d\u0430 \u043f\u0440\u0430\u0445 (\u043e\u0442 \u041c\u041b\u042f\u041a\u041e), \u041f\u0428\u0415\u041d\u0418\u0427\u0415\u041d\u041e \u043d\u0438\u0448\u0435\u0441\u0442\u0435, \u0435\u043c\u0443\u043b\u0433\u0430\u0442\u043e\u0440 (\u0421\u041e\u0415\u0412\u0418 \u043b\u0435\u0446\u0438\u0442\u0438\u043d\u0438), \u043f\u043e\u0434\u043f\u0440\u0430\u0432\u043a\u0438 0,3% [\u043a\u0430\u043d\u0435\u043b\u0430 (0,1%), \u043a\u0430\u0440\u0430\u043c\u0444\u0438\u043b, \u043c\u0443\u0441\u043a\u0430\u0442\u043e\u0432 \u0446\u0432\u044f\u0442, \u043a\u043e\u0440\u0438\u0430\u043d\u0434\u044a\u0440, \u0434\u0436\u0438\u043d\u0434\u0436\u0438\u0444\u0438\u043b, \u0438\u043d\u0434\u0438\u0439\u0441\u043a\u043e \u043e\u0440\u0435\u0445\u0447\u0435, \u0431\u0430\u0445\u0430\u0440], \u043a\u0430\u0440\u0430\u043c\u0435\u043b\u0438\u0437\u0438\u0440\u0430\u043d \u0437\u0430\u0445\u0430\u0440\u0435\u043d \u0441\u0438\u0440\u043e\u043f, \u0433\u043b\u044e\u043a\u043e\u0437\u0435\u043d \u0441\u0438\u0440\u043e\u043f, \u043d\u0430\u0431\u0443\u0445\u0432\u0430\u0442\u0435\u043b\u0438 (\u0430\u043c\u043e\u043d\u0438\u0435\u0432\u0438 \u043a\u0430\u0440\u0431\u043e\u043d\u0430\u0442\u0438, \u043d\u0430\u0442\u0440\u0438\u0435\u0432\u0438 \u043a\u0430\u0440\u0431\u043e\u043d\u0430\u0442\u0438), \u041b\u0415\u0428\u041d\u0418\u041a\u041e\u0412\u0410 \u041f\u0430\u0441\u0442\u0430, \u0430\u0440\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u043d\u0442\u0438. MO\u0436E\u0414\u0410 \u0421\u044c\u0434\u044c\u0420\u0436\u0410\u044f\u0439\u0448\u0410\u0438\u0434\u0420\u0443\u0433\u0438\u044f\u0434\u043a\u0418. Biscotto speziato (14%) ricoperto di crema (45%) al gusto vaniglia e di cioccolato al latte delle Alpi. Ingredienti: zucchero, olio di palma, LATTE scremato in polvere, farina di FRUMENTO, burro di cacao, pasta di cacao, BURRO concentrato, siero di LATTE in polvere, amido di FRUMENTO, emulsionante (lecitine di SOIA), spezie 0,3% [cannella (0,1%), chiodi di garofano, macis, coriandolo, zenzero, noce moscata, pepe della Giamaica], sciroppo di zucchero caramellato, sciroppo di glucosio, agenti lievitanti (carbonati di ammonio, carbonati di sodio), pasta di NOCCIOLE, aromi. PU\u00d2 CONTENERE UOVA ED ALTRA FRUTTA A GUSCIO. Rispetta l'ambiente! Incarto PP5-Raccolta Plastica. Verifica le disposizioni del tuo comune. MK M\u043b\u0435\u0447\u043d\u0430\u0447\u043e\u043a\u043e\u043b\u0430\u0434\u0430 \u0441\u043e \u0430\u043b\u043f\u0441\u043a\u043e \u043c\u043b\u0435\u043a\u043e \u0441\u043e \u043f\u043e\u043b\u043d\u0435\u045a\u0435 (45%) \u0441\u043e \u0432\u043a\u0443\u0441 \u043d\u0430 \u0432\u0430\u043d\u0438\u043b\u0430 \u0438 \u0437\u0430\u0447\u0438\u043d\u0435\u0442 \u043a\u0435\u043a\u0441 (14%). \u0421\u043e\u0441\u0442\u043e\u0458\u043a\u0438: \u0448\u0435\u045c\u0435\u0440, \u043f\u0430\u043b\u043c\u0438\u043d\u043e \u043c\u0430\u0441\u043b\u043e, \u043e\u0431\u0435\u0437\u043c\u0430\u0441\u0442\u0435\u043d\u043e \u041c\u041b\u0415\u041a\u041e \u0432\u043e \u043f\u0440\u0430\u0432, \u041f\u0427\u0415\u041d\u0418\u0427\u041d\u041e \u0431\u0440\u0430\u0448\u043d\u043e, \u043a\u0430\u043a\u0430\u043e \u043f\u0443\u0442\u0435\u0440, \u043a\u0430\u043a\u0430\u043e \u043c\u0430\u0441\u0430, \u041c\u041b\u0415\u0427\u041d\u0410 \u043c\u0430\u0441\u0442, \u0441\u0443\u0440\u0443\u0442\u043a\u0430 \u0432\u043e \u043f\u0440\u0430\u0432 (\u043e\u0434 \u041c\u041b\u0415\u041a\u041e), \u041f\u0427\u0415\u041d\u0418\u0427\u0415\u041d \u0441\u043a\u0440\u043e\u0431, \u0435\u043c\u0443\u043b\u0433\u0430\u0442\u043e\u0440 (\u043b\u0435\u0446\u0438\u0442\u0438\u043d\u0438 \u043e\u0434 \u0421\u041e\u0408\u0410), \u0437\u0430\u0447\u0438\u043d\u0438 0,3% (\u0446\u0438\u043c\u0435\u0442 (0,1%), \u043a\u0430\u0440\u0430\u043d\u0444\u0438\u043b\u0447\u0435, \u043c\u0443\u0441\u043a\u0430\u0442\u0435\u043d \u0446\u0432\u0435\u0442, \u043a\u043e\u0440\u0438\u0430\u043d\u0434\u0435\u0440, \u0453\u0443\u043c\u0431\u0438\u0440, \u043c\u0443\u0441\u043a\u0430\u0442\u0435\u043d \u043e\u0440\u0435\u0432, \u043f\u0438\u043c\u0435\u043d\u0442), \u043a\u0430\u0440\u0430\u043c\u0435\u043b\u0438\u0437\u0438\u0440\u0430\u043d \u0448\u0435\u045c\u0435\u0440\u0435\u043d \u0441\u0438\u0440\u0443\u043f, \u0433\u043b\u0438\u043a\u043e\u0437\u0435\u043d \u0441\u0438\u0440\u0443\u043f, \u0430\u0433\u0435\u043d\u0441\u0438 \u0437\u0430 \u043d\u0430\u0440\u0430\u0441\u043d\u0443\u0432\u0430\u045a\u0435 (\u0430\u043c\u043e\u043d\u0438\u0443\u043c \u043a\u0430\u0440\u0431\u043e\u043d\u0430\u0442\u0438, \u043d\u0430\u0442\u0440\u0438\u0443\u043c \u043a\u0430\u0440\u0431\u043e\u043d\u0430\u0442\u0438), \u043f\u0430\u0441\u0442\u0430 \u043e\u0434 \u041b\u0415\u0428\u041d\u0418\u0426\u0418, \u0430\u0440\u043e\u043c\u0438. \u041c\u043b\u0435\u0447\u043d\u0430\u0442\u0430 \u0447\u043e\u043a\u043e\u043b\u0430\u0434\u0430 \u0441\u043e\u0434\u0440\u0436\u0438: \u043a\u0430\u043a\u0430\u043e \u0434\u0435\u043b\u043e\u0432\u0438 \u043c\u0438\u043d. 33%. \u041c\u041e\u0416\u0415 \u0414\u0410 C\u043e\u0434\u0420\u0436\u0418 \u0434\u0420\u0443\u0433O JATKACTO OBOLJE MJAJUE. SI Mle\u010dna \u010dokolada z alpskim mlekom s punjenjem (45%) z okusom vanilije in plastjo za\u010dinjenih pi\u0161kotov (14%). Sestavine: sladkor, palmino olje, posneto MLEKO v prahu, P\u0160ENI\u010cNA moka, kakavovo maslo, kakavova masa, MLE\u010cNA ma\u0161\u010doba, sirotka v prahu (iz MLEKA), P\u0160ENI\u010cN\u00cd \u0161krob, emulgator (SOJINI lecitini), za\u010dimbe 0,3% (cimet 0,1%, klin\u010dki, mu\u0161katni cvet, korijander, ingver, mu\u0161katni ore\u0161\u010dek, piment), sirup karameliziranega sladkorja, glukozni sirup, sredstva za vzhajanje (amonijevi karbonati, natrijevi karbonati), LE\u0160NIKOVA pasta, arome. Mle\u010dna \u010dokolada vsebuje: kakavovi deli najmanj 33%. LAHKO VSEBUJE JAJCA IN DRUGE ORE\u0160\u010cKE. HR BIH ME Mlije\u010dna \u010dokolada s alpskim mlijekom s punjenjem (45%) okusa vanilije/ukusa vanile i slojem za\u010dinjenog keksa (14%). Sastojci: \u0161e\u0107er, palmino ulje, obrano MLIJEKO u prahu, P\u0160ENI\u010cNO bra\u0161no, kakaov maslac, kakaova masa, MLIJE\u010cNA mast, sirutka/surutka u prahu (iz MLIJEK\u00c1), P\u0160ENI\u010cNI \u0161krob/skrob, emulgator (SOJINI lecitini), za\u010dini 0,3% (cimet 0,1%, klin\u010di\u0107i/karanfili\u0107, mu\u0161katni cvijet, korijandar/korijander, \u0111umbir, mu\u0161katni ora\u0161\u010di\u0107, piment), karamelizirani \u0161e\u0107erni sirup, glukozni sirup, tvari za rahljenje/sredstva za dizanje tijesta (amonijevi/amonij/amonijum karbonati, natrijevi/natrij/natrijum karbonati), pasta LJE\u0160NJAKA/LJE\u0160NIKA, arome. Mlije\u010dna \u010dokolada sadr\u017ei: kakaovi dijelovi/ukupne suve materije kakao djelova min 33%. MO\u017dE SADR\u017dAVATI JAJE I DRUGO ORA\u0160ASTO/KO\u0160TUNJ\u00c1VO VO\u0106E/PLODOVE.RS Keks (14%) sa za\u010dinima u punjenju (45%) ukusa vanile preliven mle\u010dnom \u010dokoladom (40%) sa alpskim mlekom. Sastojci: \u0161e\u0107er, palmino ulje, obrano MLEKO u prahu, P\u0160ENI\u010cNO bra\u0161no, kakao maslac, kakao masa, MLE\u010cNA mast, surutka u prahu (od MLEKA), P\u0160ENI\u010cNI skrob, emulgator (SOJINI lecitini), za\u010dini 0,3% [cimet (0,1%), karanfili\u0107, muskatni cvet, korijander, \u0111umbir, muskatni ora\u0161\u010di\u0107, piment], sirup karamelizovanog \u0161e\u0107era, glukozni sirup, sredstva za dizanje testa (amonijum karbonati, natrijum karbonati), pasta od LE\u0160NIKA, arome. Mle\u010dna \u010dokolada sadr\u017ei: kakao delovi 33% min. MO\u017dE DA SADR\u017dI DRUGO JEZGRASTO VO\u0106E I JAJE. AL \u00c7okollat\u00eb qum\u00ebshti me qum\u00ebsht alpin me mbushje (45%) me shije vanilje me biskot\u00eb me er\u00ebza (14 %). P\u00ebrb\u00ebr\u00ebsit: sheqer, vaj-palme, QUM\u00cbSHT pluhur i skremuar, miell GRURI, gjalp\u00eb kakaoje, mas\u00eb kakaoje, yndyr\u00eb QUM\u00cbSHTI, pluhur hirr\u00eb (nga QUM\u00cbSHTI), niseshte GRURI, emulsifikator (lecitina SOJE), er\u00ebza 0,3% [kanell\u00eb (0,1%), karafil, l\u00ebkur\u00eb arr\u00ebmyshku, koriander, xhenxhefil, arr\u00ebmyshk, piper Xhamajke), shurup shegeri i karamelizuar, shurup glukoze, agjent\u00ebt rrit\u00ebs (karbonat amoni, karbonate natriumi), past\u00eb LAJTHIE, aromatizues. \u00c7okollata e qum\u00ebshtit p\u00ebrmban: kakao e ngurte: minimumi 33%. MUND T\u00cb P\u00cbRMBAJE ARRA T\u00cb TJERA DHE VEZ\u00cb. Spa",
+        "compacted": "3 \u041c\u043b\u0435\u0447\u0435\u043d \u0448\u043e\u043a\u043e\u043b\u0430\u0434 \u0441\u0430\u043b\u043f\u0438\u0439\u0441\u043a\u043e \u043c\u043b\u044f\u043a\u043e \u0441 \u043f\u044a\u043b\u043d\u0435\u0436 (45%) \u0441 \u0430\u0440\u043e\u043c\u0430\u0442 \u043d\u0430 \u0432\u0430\u043d\u0438\u043b\u0438\u044f \u0438 \u0441\u043b\u043e\u0439 \u043e\u0442 \u0431\u0438\u0441\u043a\u0432\u0438\u0442\u0438 (14%) \u0441 \u043f\u043e\u0434\u043f\u0440\u0430\u0432\u043a\u0438. \u0421\u044a\u0441\u0442\u0430\u0432\u043a\u0438: \u0437\u0430\u0445\u0430\u0440, \u043e\u0431\u0435\u0437\u043c\u0430\u0441\u043b\u0435\u043d\u043e \u041c\u041b\u042f\u041a\u041e \u043d\u0430 \u043f\u0440\u0430\u0445, \u0441\u0443\u0440\u043e\u0432\u0430\u0442\u043a\u0430 \u043d\u0430 \u043f\u0440\u0430\u0445 (\u043e\u0442 \u041c\u041b\u042f\u041a\u041e), \u0435\u043c\u0443\u043b\u0433\u0430\u0442\u043e\u0440 (\u0421\u041e\u0415\u0412\u0418 \u043b\u0435\u0446\u0438\u0442\u0438\u043d\u0438), \u043f\u043e\u0434\u043f\u0440\u0430\u0432\u043a\u0438 0,3% [\u043a\u0430\u043d\u0435\u043b\u0430 (0,1%), \u043a\u0430\u0440\u0430\u043c\u0444\u0438\u043b, \u043c\u0443\u0441\u043a\u0430\u0442\u043e\u0432 \u0446\u0432\u044f\u0442, \u043a\u043e\u0440\u0438\u0430\u043d\u0434\u044a\u0440, \u0434\u0436\u0438\u043d\u0434\u0436\u0438\u0444\u0438\u043b, \u0438\u043d\u0434\u0438\u0439\u0441\u043a\u043e \u043e\u0440\u0435\u0445\u0447\u0435, \u0431\u0430\u0445\u0430\u0440], \u043a\u0430\u0440\u0430\u043c\u0435\u043b\u0438\u0437\u0438\u0440\u0430\u043d \u0437\u0430\u0445\u0430\u0440\u0435\u043d \u0441\u0438\u0440\u043e\u043f, \u043d\u0430\u0431\u0443\u0445\u0432\u0430\u0442\u0435\u043b\u0438 (\u0430\u043c\u043e\u043d\u0438\u0435\u0432\u0438 \u043a\u0430\u0440\u0431\u043e\u043d\u0430\u0442\u0438, \u043d\u0430\u0442\u0440\u0438\u0435\u0432\u0438 \u043a\u0430\u0440\u0431\u043e\u043d\u0430\u0442\u0438), \u0430\u0440\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u043d\u0442\u0438. MO\u0436E\u0414\u0410 \u0421\u044c\u0434\u044c\u0420\u0436\u0410\u044f\u0439\u0448\u0410\u0438\u0434\u0420\u0443\u0433\u0438\u044f\u0434\u043a\u0418. Biscotto speziato (14%) ricoperto di crema (45%) al gusto vaniglia e di cioccolato al latte delle Alpi. Ingredienti: zucchero, LATTE scremato in polvere, siero di LATTE in polvere, emulsionante (lecitine di SOIA), spezie 0,3% [cannella (0,1%), chiodi di garofano, macis, coriandolo, zenzero, noce moscata, pepe della Giamaica], sciroppo di zucchero caramellato, agenti lievitanti (carbonati di ammonio, carbonati di sodio), pasta di NOCCIOLE, aromi. PU\u00d2 CONTENERE UOVA ED ALTRA FRUTTA A GUSCIO. Rispetta l'ambiente! Incarto PP5-Raccolta Plastica. Verifica le disposizioni del tuo comune. MK M\u043b\u0435\u0447\u043d\u0430\u0447\u043e\u043a\u043e\u043b\u0430\u0434\u0430 \u0441\u043e \u0430\u043b\u043f\u0441\u043a\u043e \u043c\u043b\u0435\u043a\u043e \u0441\u043e \u043f\u043e\u043b\u043d\u0435\u045a\u0435 (45%) \u0441\u043e \u0432\u043a\u0443\u0441 \u043d\u0430 \u0432\u0430\u043d\u0438\u043b\u0430 \u0438 \u0437\u0430\u0447\u0438\u043d\u0435\u0442 \u043a\u0435\u043a\u0441 (14%). \u0421\u043e\u0441\u0442\u043e\u0458\u043a\u0438: \u0448\u0435\u045c\u0435\u0440, \u043e\u0431\u0435\u0437\u043c\u0430\u0441\u0442\u0435\u043d\u043e \u041c\u041b\u0415\u041a\u041e \u0432\u043e \u043f\u0440\u0430\u0432, \u0441\u0443\u0440\u0443\u0442\u043a\u0430 \u0432\u043e \u043f\u0440\u0430\u0432 (\u043e\u0434 \u041c\u041b\u0415\u041a\u041e), \u0435\u043c\u0443\u043b\u0433\u0430\u0442\u043e\u0440 (\u043b\u0435\u0446\u0438\u0442\u0438\u043d\u0438 \u043e\u0434 \u0421\u041e\u0408\u0410), \u043a\u0430\u0440\u0430\u043c\u0435\u043b\u0438\u0437\u0438\u0440\u0430\u043d \u0448\u0435\u045c\u0435\u0440\u0435\u043d \u0441\u0438\u0440\u0443\u043f, \u0430\u0433\u0435\u043d\u0441\u0438 \u0437\u0430 \u043d\u0430\u0440\u0430\u0441\u043d\u0443\u0432\u0430\u045a\u0435 (\u0430\u043c\u043e\u043d\u0438\u0443\u043c \u043a\u0430\u0440\u0431\u043e\u043d\u0430\u0442\u0438, \u043d\u0430\u0442\u0440\u0438\u0443\u043c \u043a\u0430\u0440\u0431\u043e\u043d\u0430\u0442\u0438), vaj-palme",
+        "changed": true,
+        "orig_tokens": 609,
+        "compacted_tokens": 180,
+        "orig_items": 106,
+        "retained_items": 22,
+        "truncated": true
+      },
+      {
+        "split": "train",
+        "index": 12241,
+        "original": "FRAISE (lait entier pasteuris\u00e9 82% - sucre 7,3% - fraise et pur\u00e9e de fraise 6,4% (origine : France) - amidon - jus de citron concentr\u00e9 - ar\u00f4me naturel - ferments lactiques (dont lait)); POMME (lait entier pasteuris\u00e9 82% - sucre 7,2% - pomme et pur\u00e9e de pomme 6,4% (origine: France) - amidon - jus de citron concentr\u00e9 - ar\u00f4me naturel - ferments lactiques (dont lait)); POIRE (lait entier pasteuris\u00e9 82% - sucre 7,2% - poire et pur\u00e9e de poire 6,4% (origine : France) - amidon - jus de citron concentr\u00e9 - ar\u00f4me naturel - ferments lactiques (dont lait)); PECHE (lait entier pasteuris\u00e9 82% - sucre 7,4% - p\u00eache et pur\u00e9e de p\u00eache 6,4% (origine: France) - amidon - jus de citron concentr\u00e9 - ar\u00f4mes naturels - ferments lactiques (dont lait)); CASSIS (lait entier pasteuris\u00e9 82% - sucre 7,0% - pur\u00e9e de cassis 6,4% (origine: France) - amidon - ar\u00f4me naturel - ferments lactiques (dont lait) - jus de citron concentr\u00e9); CERISE (lait entier pasteuris\u00e9 82% - sucre 6,9% - cerise 6,4% (origine : France) - amidon - ar\u00f4me naturel - ferments lactiques (dont lait) - jus de citron concentr\u00e9).",
+        "compacted": "FRAISE (lait entier pasteuris\u00e9 82% - sucre 7,3% - fraise et pur\u00e9e de fraise 6,4% (origine : France) - amidon - jus de citron concentr\u00e9 - ar\u00f4me naturel - ferments lactiques (dont lait)), POMME (lait entier pasteuris\u00e9 82% - sucre 7,2% - pomme et pur\u00e9e de pomme 6,4% (origine: France) - amidon - jus de citron concentr\u00e9 - ar\u00f4me naturel - ferments lactiques (dont lait)), POIRE (lait entier pasteuris\u00e9 82% - sucre 7,2% - poire et pur\u00e9e de poire 6,4% (origine : France) - amidon - jus de citron concentr\u00e9 - ar\u00f4me naturel - ferments lactiques (dont lait)), PECHE (lait entier pasteuris\u00e9 82% - sucre 7,4% - p\u00eache et pur\u00e9e de p\u00eache 6,4% (origine: France) - amidon - jus de citron concentr\u00e9 - ar\u00f4mes naturels - ferments lactiques (dont lait)), CASSIS (lait entier pasteuris\u00e9 82% - sucre 7,0% - pur\u00e9e de cassis 6,4% (origine: France) - amidon - ar\u00f4me naturel - ferments lactiques (dont lait) - jus de citron concentr\u00e9)",
+        "changed": true,
+        "orig_tokens": 189,
+        "compacted_tokens": 160,
+        "orig_items": 6,
+        "retained_items": 5,
+        "truncated": true
+      },
+      {
+        "split": "train",
+        "index": 12426,
+        "original": "sugar, vegetable oils (palm, palm kernels), wheat flour, skimmed milk powder, whey/whey powder (from milk), cocoa butter, cocoa mass, milk fat, fat-reduced cocoa powder/cocoa powder with reduced cocoa butter content 1%, wheat starch/starch, glucose syrup, emulsifier (soy lecithins), hazelnut/hazelnut paste, loosening agents/lifters (es01i\u00e4, es00,, eso3m), salt'so, flavourings, acidity/acidity regulator (e524), milk cream contains 7% skimmed milk powder, milk chocolate contains: cocoa parts /total dry matter cocoa parts min 30%, lubricants contain other nuts/nuts/nuts/fruits, cs cocoa biscuit (16%) with vanilla flavor milk cream (38%) topped with milk chocolate with alpine milk (46%), ingredients: sugar, vegetable oils (palm, palm puree), wheat flour, skimmed milk powder, whey powder (from milk), cocoa butter, cocoa mass, milk fat, cocoa powder with reduced cocoa butter content 1%, wheat bread, glucose syrup, emulsifier (soy lecithins), hazelnut paste, dough lifters (e501i, e500ii, es03ii), salt, flavourings, acidity regulator (es24), milk cream contains 7% skimmed milk powder, milk chocolate contains: kalao parts 30% min, may contain other nuts, vanilya aromal\u0131 s\u00fctl\u00fc dolgulu (%38) s\u00fctl\u00fc \u00e7ikolata ve cocoa bisk\u00fcvi (%16), i\u0307\u00e7indekiler: \u015feker, bitkisel ya\u011flar (palm, palm \u00e7ekirde\u011fil, bu\u011fday unu, ya\u011fs\u0131z s\u00fct tazu, peyniralt\u0131 suyu tozu (s\u00fct i\u00e7erir), cocoa ya\u011f\u0131, cocoa kitlesi, s\u00fct ya\u011f\u0131, ya\u011f\u0131 azalt\u0131lm\u0131\u015f kakao tozu (%1), bu\u011fday ni\u015fastas\u0131, glucose \u015furubu, em\u00fclgat\u00f6r (soya lesitini), findik ezmesi, kabarticlar (potasyum hydrojen carbonate, sodyum hydrojen carbonate, amonyum hydrojen carbonate), tuz, aroma vericiler, asitlik d\u00fczenleyici (sodyum hydroxyte), sutl\u00fc dolgu i\u00e7indeki ya\u011fs\u0131z s\u00fct tozu mitan 7dir, o di\u011fer sert kabuklu meyveliri i\u00e7erebilir, ase pastra la locuscat, a se feri de c\u0103ldur\u0103, / aa ce coxpahaba ha cyxo macto, 3anteho ot tonawha,/feed in dry space, protected before the heat, avatina dry dry place, protected from heat/heat,/keep in a dry place, protected from heat,/scaktan koruyarak, kugu yerde saklay\u0131n\u0131z, proteine/bentbun /protein sare/cins /con/tuz 0,449 015g 29",
+        "compacted": "vegetable oils (palm, palm kernels), whey/whey powder (from milk), fat-reduced cocoa powder/cocoa powder with reduced cocoa butter content 1%, wheat starch/starch, emulsifier (soy lecithins), loosening agents/lifters (es01i\u00e4, es00,, eso3m), acidity/acidity regulator (e524), milk cream contains 7% skimmed milk powder, milk chocolate contains: cocoa parts /total dry matter cocoa parts min 30%, lubricants contain other nuts/nuts/nuts/fruits, cs cocoa biscuit (16%) with vanilla flavor milk cream (38%) topped with milk chocolate with alpine milk (46%), vegetable oils (palm, palm puree), whey powder (from milk), cocoa powder with reduced cocoa butter content 1%, emulsifier (soy lecithins), dough lifters (e501i, e500ii, es03ii), acidity regulator (es24), milk cream contains 7% skimmed milk powder, milk chocolate contains: kalao parts 30% min, may contain other nuts, vanilya aromal\u0131 s\u00fctl\u00fc dolgulu (%38) s\u00fctl\u00fc \u00e7ikolata ve cocoa bisk\u00fcvi (%16), sugar, wheat flour, skimmed milk powder, cocoa butter, cocoa mass, milk fat, glucose syrup, hazelnut/hazelnut paste, salt'so, flavourings, ingredients: sugar, wheat flour, skimmed milk powder, cocoa butter, cocoa mass, milk fat, wheat bread, glucose syrup, hazelnut paste, salt, flavourings, i\u0307\u00e7indekiler: \u015feker",
+        "changed": true,
+        "orig_tokens": 288,
+        "compacted_tokens": 171,
+        "orig_items": 44,
+        "retained_items": 43,
+        "truncated": true
+      },
+      {
+        "split": "train",
+        "index": 13396,
+        "original": "_ABRICOT_ : _Lait_ \u00e9cr\u00e9m\u00e9 pasteuris\u00e9, sucre 6,8%, abricot 6,2%, eau, _cr\u00e8me_ pasteuris\u00e9e, poudre de _lait_ \u00e9cr\u00e9m\u00e9, amidon modifi\u00e9 de ma\u00efs, jus concentr\u00e9 de carotte, min\u00e9raux du _lait_, ar\u00f4me naturel, concentr\u00e9 de carotte, \u00e9paississant : gomme guar, vitamine D, ferments _lactiques_. _BANANE_ : _Lait_ \u00e9cr\u00e9m\u00e9 pasteuris\u00e9, sucre 6,8%, banane 6,2%, eau, _cr\u00e8me_ pasteuris\u00e9e, poudre de _lait_ \u00e9cr\u00e9m\u00e9, amidon modifi\u00e9 de ma\u00efs, min\u00e9raux du lait, ar\u00f4mes naturels, jus concentr\u00e9 de potiron, \u00e9paississant : gomme guar, vitamine D, ferments _lactiques_. _FRAISE_ : _Lait_ \u00e9cr\u00e9m\u00e9 pasteuris\u00e9, sucre 6,8%, fraise 6,2%, eau, _cr\u00e8me_ pasteuris\u00e9e, poudre de _lait_ \u00e9cr\u00e9m\u00e9, amidon modifi\u00e9 de ma\u00efs, ar\u00f4mes naturels, min\u00e9raux du _lait_, concentr\u00e9 de carotte noire, concentr\u00e9 de cassis et de carotte, \u00e9paississant : gomme guar, vitamine D, ferments _lactiques_. _FRAMBOISE_ : _Lait_ \u00e9cr\u00e9m\u00e9 pasteuris\u00e9, sucre 6,8%, framboise 6,2%,eau, _cr\u00e8me_ pasteuris\u00e9e, poudre de _lait_ \u00e9cr\u00e9m\u00e9, amidon modifi\u00e9 de ma\u00efs, min\u00e9raux du _lait_, concentr\u00e9 de carotte noire, ar\u00f4me naturel, concentr\u00e9 de cassis et de carotte, \u00e9paississant : gomme guar, vitamine D, ferments _lactiques_. _P\u00caCHE_ : _Lait_ \u00e9cr\u00e9m\u00e9 pasteuris\u00e9, sucre 6,8%, p\u00eache 6,2%, eau, _cr\u00e8me_ pasteuris\u00e9e, poudre de _lait_ \u00e9cr\u00e9m\u00e9, amidon modifi\u00e9 de ma\u00efs, ar\u00f4mes naturels, jus concentr\u00e9 de carotte, min\u00e9raux du _lait_, \u00e9paississant : gomme guar, vitamine D, ferments _lactiques_. Lait, cr\u00e8me et poudre de lait origine France.",
+        "compacted": "_ABRICOT_ : _Lait_ \u00e9cr\u00e9m\u00e9 pasteuris\u00e9, sucre 6,8%, abricot 6,2%, jus concentr\u00e9 de carotte, min\u00e9raux du _lait_, \u00e9paississant : gomme guar, ferments _lactiques_. _BANANE_ : _Lait_ \u00e9cr\u00e9m\u00e9 pasteuris\u00e9, sucre 6,8%, banane 6,2%, min\u00e9raux du lait, jus concentr\u00e9 de potiron, \u00e9paississant : gomme guar, ferments _lactiques_. _FRAISE_ : _Lait_ \u00e9cr\u00e9m\u00e9 pasteuris\u00e9, sucre 6,8%, fraise 6,2%, min\u00e9raux du _lait_, concentr\u00e9 de carotte noire, concentr\u00e9 de cassis et de carotte, \u00e9paississant : gomme guar, ferments _lactiques_. _FRAMBOISE_ : _Lait_ \u00e9cr\u00e9m\u00e9 pasteuris\u00e9, sucre 6,8%, framboise 6,2%, min\u00e9raux du _lait_, concentr\u00e9 de carotte noire, concentr\u00e9 de cassis et de carotte, \u00e9paississant : gomme guar, ferments _lactiques_. _P\u00caCHE_ : _Lait_ \u00e9cr\u00e9m\u00e9 pasteuris\u00e9, sucre 6,8%, p\u00eache 6,2%, jus concentr\u00e9 de carotte, min\u00e9raux du _lait_, ferments _lactiques_. Lait, cr\u00e8me et poudre de lait origine France, eau, _cr\u00e8me_ pasteuris\u00e9e, poudre de _lait_ \u00e9cr\u00e9m\u00e9, amidon modifi\u00e9 de ma\u00efs, ar\u00f4me naturel, concentr\u00e9 de carotte, vitamine D, eau, _cr\u00e8me_ pasteuris\u00e9e, poudre de _lait_ \u00e9cr\u00e9m\u00e9, amidon modifi\u00e9 de ma\u00efs, ar\u00f4mes naturels, vitamine D, eau, _cr\u00e8me_ pasteuris\u00e9e, poudre de _lait_ \u00e9cr\u00e9m\u00e9, amidon modifi\u00e9 de ma\u00efs, ar\u00f4mes naturels, vitamine D, eau, _cr\u00e8me_ pasteuris\u00e9e, ar\u00f4me naturel, eau",
+        "changed": true,
+        "orig_tokens": 207,
+        "compacted_tokens": 180,
+        "orig_items": 65,
+        "retained_items": 56,
+        "truncated": true
+      }
+    ]
+  },
+  "tfidf_svd": {
+    "word_vocab_size": 15000,
+    "char_vocab_size": 15000,
+    "svd_components": 256,
+    "explained_variance_ratio_sum": {
+      "word_svd": 0.3711,
+      "char_svd": 0.5909,
+      "both_svd": 0.4547
+    },
+    "duration_sec": 28.3
+  },
+  "clustering": {
+    "k_candidates": [
+      {
+        "k": 10,
+        "inertia": 12241.15,
+        "silhouette_5k": 0.0404,
+        "val_macro_f1_seed0": 0.5392
+      },
+      {
+        "k": 20,
+        "inertia": 11329.21,
+        "silhouette_5k": 0.0447,
+        "val_macro_f1_seed0": 0.5299
+      },
+      {
+        "k": 30,
+        "inertia": 10820.71,
+        "silhouette_5k": 0.0413,
+        "val_macro_f1_seed0": 0.5365
+      },
+      {
+        "k": 40,
+        "inertia": 10485.75,
+        "silhouette_5k": 0.0409,
+        "val_macro_f1_seed0": 0.5311
+      }
+    ],
+    "selected_k": 10,
+    "temperature": 0.1,
+    "duration_sec": 110.78,
+    "cross_fitting_note": "Unsupervised KMeans uses zero target labels; fitted strictly on train embeddings and applied to val/test."
+  },
+  "ablation_validation_3seed": [
+    {
+      "code": "M6b-A",
+      "description": "M6a control (Full-list + 1/i pooling)",
+      "components": 1,
+      "dim": 1536,
+      "val_macro_f1_mean": 0.532020131068519,
+      "val_macro_f1_std": 0.0019136862704852372,
+      "val_exact_acc_mean": 0.5193378259595663,
+      "val_adj_acc_mean": 0.8779665983006154,
+      "val_three_tier_mean": 0.7825471237425529,
+      "val_mae_mean": 0.6459126867858189,
+      "val_qwk_mean": 0.8099752249125628,
+      "runtime_sec": 39.79
+    },
+    {
+      "code": "M6b-B",
+      "description": "M6a + salient-first compaction",
+      "components": 1,
+      "dim": 1536,
+      "val_macro_f1_mean": 0.5339309503380916,
+      "val_macro_f1_std": 0.006960412244186321,
+      "val_exact_acc_mean": 0.51963082332259,
+      "val_adj_acc_mean": 0.8811895692938764,
+      "val_three_tier_mean": 0.7866490868248852,
+      "val_mae_mean": 0.6380994237718527,
+      "val_qwk_mean": 0.8173288083351813,
+      "runtime_sec": 41.46
+    },
+    {
+      "code": "M6b-C",
+      "description": "M6a + Word TF-IDF (1,3) SVD-256",
+      "components": 2,
+      "dim": 1792,
+      "val_macro_f1_mean": 0.5522567993135556,
+      "val_macro_f1_std": 0.0030803613180503163,
+      "val_exact_acc_mean": 0.5372594979978512,
+      "val_adj_acc_mean": 0.8912979783181951,
+      "val_three_tier_mean": 0.7977341537259498,
+      "val_mae_mean": 0.6026955757398184,
+      "val_qwk_mean": 0.8344715309228792,
+      "runtime_sec": 32.46
+    },
+    {
+      "code": "M6b-D",
+      "description": "M6a + Char TF-IDF (3,5) SVD-256",
+      "components": 2,
+      "dim": 1792,
+      "val_macro_f1_mean": 0.5551200005476423,
+      "val_macro_f1_std": 0.005551584979738807,
+      "val_exact_acc_mean": 0.5404824689911124,
+      "val_adj_acc_mean": 0.8914933098935444,
+      "val_three_tier_mean": 0.8012501220822346,
+      "val_mae_mean": 0.5982029495067877,
+      "val_qwk_mean": 0.8347630858375572,
+      "runtime_sec": 30.16
+    },
+    {
+      "code": "M6b-E",
+      "description": "M6a + Word+Char TF-IDF SVD-256",
+      "components": 2,
+      "dim": 1792,
+      "val_macro_f1_mean": 0.5669260374457846,
+      "val_macro_f1_std": 0.004693866248139553,
+      "val_exact_acc_mean": 0.5480515675358921,
+      "val_adj_acc_mean": 0.895497607188202,
+      "val_three_tier_mean": 0.8044242601816585,
+      "val_mae_mean": 0.5856528957906045,
+      "val_qwk_mean": 0.8395564479709918,
+      "runtime_sec": 30.74
+    },
+    {
+      "code": "M6b-F",
+      "description": "M6a + Unsupervised Soft Clusters (K=10)",
+      "components": 2,
+      "dim": 1546,
+      "val_macro_f1_mean": 0.5360635033346628,
+      "val_macro_f1_std": 0.004624584922694684,
+      "val_exact_acc_mean": 0.5203144838363122,
+      "val_adj_acc_mean": 0.880115245629456,
+      "val_three_tier_mean": 0.7868932512940717,
+      "val_mae_mean": 0.6390272487547611,
+      "val_qwk_mean": 0.8176805728937063,
+      "runtime_sec": 39.81
+    }
+  ],
+  "selection_rule": {
+    "best_code": "M6b-E",
+    "best_val_macro_f1": 0.5669260374457846,
+    "tolerance": 0.005,
+    "selected_code": "M6b-E"
+  },
+  "five_seed_summary": {
+    "exact_accuracy": {
+      "mean": 0.5399648403164372,
+      "std": 0.005396045817175114
+    },
+    "adjacent_accuracy_pm1": {
+      "mean": 0.8974216232053912,
+      "std": 0.001316044223936455
+    },
+    "three_tier_accuracy": {
+      "mean": 0.7984764137122766,
+      "std": 0.004622956181626578
+    },
+    "macro_f1": {
+      "mean": 0.5493435315900314,
+      "std": 0.00668818102472366
+    },
+    "weighted_f1": {
+      "mean": 0.5385108128503135,
+      "std": 0.006451063908166839
+    },
+    "ordinal_mae": {
+      "mean": 0.5958101377087607,
+      "std": 0.007805094494563447
+    },
+    "off_by_2_or_more_pct": {
+      "mean": 10.257837679460886,
+      "std": 0.1316044223936461
+    },
+    "qwk": {
+      "mean": 0.8326638705503075,
+      "std": 0.0022735862761771807
+    },
+    "multiclass_log_loss": {
+      "mean": 1.1022752650071799,
+      "std": 0.0032701689333828428
+    },
+    "multiclass_brier_score": {
+      "mean": 0.5834283878706652,
+      "std": 0.003010378185191532
+    },
+    "ece": {
+      "mean": 0.04407201580356161,
+      "std": 0.007220018449294072
+    }
+  },
+  "seed_0_test": {
+    "n_samples": 6826,
+    "exact_accuracy": 0.5440961031350717,
+    "adjacent_accuracy_pm1": 0.8964254321711105,
+    "three_tier_accuracy": 0.8017872839144448,
+    "macro_precision": 0.5712205423166575,
+    "macro_recall": 0.5462141312848816,
+    "macro_f1": 0.5535487147859344,
+    "weighted_precision": 0.549432441828672,
+    "weighted_recall": 0.5440961031350717,
+    "weighted_f1": 0.5439700290322607,
+    "three_tier_macro_precision": 0.7617818160188851,
+    "three_tier_macro_recall": 0.7718857794814449,
+    "three_tier_macro_f1": 0.7663862072763116,
+    "never_predicted_grades": [],
+    "per_class": {
+      "a-plus": {
+        "display": "A+",
+        "ordinal": 0,
+        "precision": 0.686414708886619,
+        "recall": 0.6216466234967623,
+        "f1": 0.6524271844660194,
+        "support": 1081,
+        "predicted_count": 979
+      },
+      "a": {
+        "display": "A",
+        "ordinal": 1,
+        "precision": 0.5323741007194245,
+        "recall": 0.6021155410903173,
+        "f1": 0.5651011836578846,
+        "support": 1229,
+        "predicted_count": 1390
+      },
+      "b": {
+        "display": "B",
+        "ordinal": 2,
+        "precision": 0.5366515837104072,
+        "recall": 0.4468726450640543,
+        "f1": 0.4876644736842105,
+        "support": 1327,
+        "predicted_count": 1105
+      },
+      "c": {
+        "display": "C",
+        "ordinal": 3,
+        "precision": 0.49627174813587405,
+        "recall": 0.49545078577336643,
+        "f1": 0.4958609271523179,
+        "support": 1209,
+        "predicted_count": 1207
+      },
+      "d": {
+        "display": "D",
+        "ordinal": 4,
+        "precision": 0.4707357859531773,
+        "recall": 0.5227483751160631,
+        "f1": 0.49538055433348,
+        "support": 1077,
+        "predicted_count": 1196
+      },
+      "e": {
+        "display": "E",
+        "ordinal": 5,
+        "precision": 0.5476190476190477,
+        "recall": 0.6435935198821797,
+        "f1": 0.5917400135409614,
+        "support": 679,
+        "predicted_count": 798
+      },
+      "f": {
+        "display": "F",
+        "ordinal": 6,
+        "precision": 0.7284768211920529,
+        "recall": 0.49107142857142855,
+        "f1": 0.5866666666666667,
+        "support": 224,
+        "predicted_count": 151
+      }
+    },
+    "ordinal_mae": 0.5930266627600351,
+    "off_by_2_or_more_rate": 0.10357456782888955,
+    "off_by_2_or_more_pct": 10.357456782888955,
+    "qwk": 0.8318017998642306,
+    "multiclass_log_loss": 1.0979981402233185,
+    "multiclass_brier_score": 0.5822438547837525,
+    "ece": 0.043299558878364064,
+    "calibration_spec": {
+      "log_loss_prob_clip": 1e-15,
+      "brier_convention": "mean_over_samples_of_sum_over_classes_squared_error",
+      "ece_n_bins": 10,
+      "ece_bins": [
+        {
+          "bin": 0,
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null,
+          "abs_gap": 0.0
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 6,
+          "mean_confidence": 0.19467489421367645,
+          "accuracy": 0.5,
+          "abs_gap": 0.30532510578632355
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.30000000000000004,
+          "count": 136,
+          "mean_confidence": 0.26559797192321105,
+          "accuracy": 0.3088235294117647,
+          "abs_gap": 0.04322555748855367
+        },
+        {
+          "bin": 3,
+          "lower": 0.30000000000000004,
+          "upper": 0.4,
+          "count": 730,
+          "mean_confidence": 0.35959931991688193,
+          "accuracy": 0.3767123287671233,
+          "abs_gap": 0.017113008850241362
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 1460,
+          "mean_confidence": 0.45187649326781704,
+          "accuracy": 0.43082191780821916,
+          "abs_gap": 0.02105457545959788
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "count": 1661,
+          "mean_confidence": 0.5464838698712693,
+          "accuracy": 0.5033112582781457,
+          "abs_gap": 0.04317261159312358
+        },
+        {
+          "bin": 6,
+          "lower": 0.6000000000000001,
+          "upper": 0.7000000000000001,
+          "count": 1165,
+          "mean_confidence": 0.646566703493503,
+          "accuracy": 0.5879828326180258,
+          "abs_gap": 0.05858387087547723
+        },
+        {
+          "bin": 7,
+          "lower": 0.7000000000000001,
+          "upper": 0.8,
+          "count": 920,
+          "mean_confidence": 0.7452291715404261,
+          "accuracy": 0.6695652173913044,
+          "abs_gap": 0.07566395414912175
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 460,
+          "mean_confidence": 0.8464999608371568,
+          "accuracy": 0.7739130434782608,
+          "abs_gap": 0.072586917358896
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 288,
+          "mean_confidence": 0.9386831646164259,
+          "accuracy": 0.9444444444444444,
+          "abs_gap": 0.005761279828018551
+        }
+      ]
+    },
+    "confusion_matrix_7class_counts": [
+      [
+        672,
+        309,
+        71,
+        10,
+        12,
+        7,
+        0
+      ],
+      [
+        207,
+        740,
+        203,
+        45,
+        22,
+        12,
+        0
+      ],
+      [
+        65,
+        270,
+        593,
+        259,
+        115,
+        25,
+        0
+      ],
+      [
+        21,
+        56,
+        176,
+        599,
+        284,
+        71,
+        2
+      ],
+      [
+        10,
+        10,
+        49,
+        255,
+        563,
+        176,
+        14
+      ],
+      [
+        3,
+        2,
+        12,
+        29,
+        171,
+        437,
+        25
+      ],
+      [
+        1,
+        3,
+        1,
+        10,
+        29,
+        70,
+        110
+      ]
+    ],
+    "confusion_matrix_7class_normalized": [
+      [
+        0.6216466234967623,
+        0.2858464384828862,
+        0.06567992599444958,
+        0.009250693802035153,
+        0.011100832562442183,
+        0.0064754856614246065,
+        0.0
+      ],
+      [
+        0.16842961757526445,
+        0.6021155410903173,
+        0.16517493897477625,
+        0.03661513425549227,
+        0.01790073230268511,
+        0.009764035801464606,
+        0.0
+      ],
+      [
+        0.048982667671439335,
+        0.20346646571213264,
+        0.4468726450640543,
+        0.19517709118311982,
+        0.08666164280331574,
+        0.018839487565938208,
+        0.0
+      ],
+      [
+        0.017369727047146403,
+        0.04631927212572374,
+        0.14557485525227462,
+        0.49545078577336643,
+        0.23490488006617039,
+        0.058726220016542596,
+        0.0016542597187758478
+      ],
+      [
+        0.009285051067780872,
+        0.009285051067780872,
+        0.04549675023212628,
+        0.23676880222841226,
+        0.5227483751160631,
+        0.16341689879294335,
+        0.012999071494893221
+      ],
+      [
+        0.004418262150220913,
+        0.0029455081001472753,
+        0.017673048600883652,
+        0.042709867452135494,
+        0.25184094256259204,
+        0.6435935198821797,
+        0.036818851251840944
+      ],
+      [
+        0.004464285714285714,
+        0.013392857142857142,
+        0.004464285714285714,
+        0.044642857142857144,
+        0.12946428571428573,
+        0.3125,
+        0.49107142857142855
+      ]
+    ],
+    "confusion_matrix_3tier_counts": [
+      [
+        3130,
+        463,
+        44
+      ],
+      [
+        322,
+        1701,
+        263
+      ],
+      [
+        22,
+        239,
+        642
+      ]
+    ]
+  },
+  "bootstrap_95_cis_seed_0": {
+    "exact_accuracy": {
+      "mean": 0.5440087899208906,
+      "std": 0.005998381364909513,
+      "ci_95_low": 0.5319367125695869,
+      "ci_95_high": 0.5555230002929974
+    },
+    "adjacent_accuracy_pm1": {
+      "mean": 0.8964787576911808,
+      "std": 0.00371023698350747,
+      "ci_95_low": 0.8893934954585409,
+      "ci_95_high": 0.9037540287137416
+    },
+    "three_tier_accuracy": {
+      "mean": 0.8017004834456489,
+      "std": 0.004851964441285653,
+      "ci_95_low": 0.7925578669791972,
+      "ci_95_high": 0.8116026955757398
+    },
+    "macro_f1": {
+      "mean": 0.5533173579489052,
+      "std": 0.006910097889280904,
+      "ci_95_low": 0.5397940339680343,
+      "ci_95_high": 0.5665283079322775
+    },
+    "ordinal_mae": {
+      "mean": 0.5930298857310283,
+      "std": 0.009362011333268127,
+      "ci_95_low": 0.5744176677409903,
+      "ci_95_high": 0.6111924992675066
+    },
+    "multiclass_log_loss": {
+      "mean": 1.098183207865228,
+      "std": 0.012073195614427884,
+      "ci_95_low": 1.073925524244074,
+      "ci_95_high": 1.1223772860010086
+    },
+    "multiclass_brier_score": {
+      "mean": 0.5824098355617721,
+      "std": 0.005268715750169787,
+      "ci_95_low": 0.5723464054543028,
+      "ci_95_high": 0.5926831143064363
+    },
+    "ece": {
+      "mean": 0.04427235987587537,
+      "std": 0.005442725125438488,
+      "ci_95_low": 0.03411393843038917,
+      "ci_95_high": 0.055204739612182
+    }
+  },
+  "paired_vs_m4": {
+    "n_bootstrap_replicates": 2000,
+    "mcnemar": {
+      "both_correct": 2892,
+      "both_wrong": 2559,
+      "ref_correct_new_wrong": 553,
+      "ref_wrong_new_correct": 822,
+      "continuity_corrected_chi2": 52.23563636363637,
+      "exact_binomial_p_value": 4.162232638195183e-13
+    },
+    "paired_bootstrap_diff_new_minus_ref": {
+      "exact_accuracy": {
+        "mean_diff": 0.03955251977732201,
+        "ci_95_low": 0.029296073835335484,
+        "ci_95_high": 0.05039554644008204
+      },
+      "adjacent_accuracy_pm1": {
+        "mean_diff": 0.018587239964840314,
+        "ci_95_low": 0.011719894520949311,
+        "ci_95_high": 0.02563726926457662
+      },
+      "three_tier_accuracy": {
+        "mean_diff": 0.022169205977146205,
+        "ci_95_low": 0.01377087606211544,
+        "ci_95_high": 0.030325227072956342
+      },
+      "ordinal_mae": {
+        "mean_diff": -0.06706218869030178,
+        "ci_95_low": -0.08453706416642251,
+        "ci_95_high": -0.05039188397304426
+      },
+      "macro_f1": {
+        "mean_diff": 0.04172713489662846,
+        "ci_95_low": 0.028428028606810332,
+        "ci_95_high": 0.05508883687474556
+      }
+    }
+  },
+  "paired_vs_m6a": {
+    "n_bootstrap_replicates": 2000,
+    "mcnemar": {
+      "both_correct": 2914,
+      "both_wrong": 2484,
+      "ref_correct_new_wrong": 628,
+      "ref_wrong_new_correct": 800,
+      "continuity_corrected_chi2": 20.47689075630252,
+      "exact_binomial_p_value": 5.8897201930443045e-06
+    },
+    "paired_bootstrap_diff_new_minus_ref": {
+      "exact_accuracy": {
+        "mean_diff": 0.02539972165250513,
+        "ci_95_low": 0.014060210958101376,
+        "ci_95_high": 0.036185174333431
+      },
+      "adjacent_accuracy_pm1": {
+        "mean_diff": 0.0035265895106944035,
+        "ci_95_low": -0.003369469674772927,
+        "ci_95_high": 0.010401406387342514
+      },
+      "three_tier_accuracy": {
+        "mean_diff": 0.016820905361851744,
+        "ci_95_low": 0.00893641957222385,
+        "ci_95_high": 0.024904775857017288
+      },
+      "ordinal_mae": {
+        "mean_diff": -0.03445370641664225,
+        "ci_95_low": -0.0514283621447407,
+        "ci_95_high": -0.018162174040433656
+      },
+      "macro_f1": {
+        "mean_diff": 0.024838348719174383,
+        "ci_95_low": 0.012396774694442923,
+        "ci_95_high": 0.03765111989840441
+      }
+    }
+  },
+  "subgroup_analysis": {
+    "organic_cue_present": {
+      "n": 468,
+      "exact_accuracy": 0.655982905982906,
+      "adjacent_accuracy_pm1": 0.9316239316239316,
+      "three_tier_accuracy": 0.8760683760683761,
+      "macro_f1": 0.408310091199985,
+      "ordinal_mae": 0.4465811965811966
+    },
+    "organic_cue_absent": {
+      "n": 6358,
+      "exact_accuracy": 0.5358603334381881,
+      "adjacent_accuracy_pm1": 0.8938345391632588,
+      "three_tier_accuracy": 0.7963195973576597,
+      "macro_f1": 0.5467432645033139,
+      "ordinal_mae": 0.6038062283737025
+    },
+    "origin_cue_present": {
+      "n": 701,
+      "exact_accuracy": 0.6718972895863052,
+      "adjacent_accuracy_pm1": 0.9457917261055635,
+      "three_tier_accuracy": 0.8145506419400856,
+      "macro_f1": 0.5945713703668952,
+      "ordinal_mae": 0.4051355206847361
+    },
+    "origin_cue_absent": {
+      "n": 6125,
+      "exact_accuracy": 0.529469387755102,
+      "adjacent_accuracy_pm1": 0.8907755102040816,
+      "three_tier_accuracy": 0.8003265306122449,
+      "macro_f1": 0.5414165363365422,
+      "ordinal_mae": 0.6145306122448979
+    },
+    "prevalence": {
+      "train": {
+        "organic_cue_count": 3361,
+        "organic_cue_pct": 10.55,
+        "origin_cue_count": 3193,
+        "origin_cue_pct": 10.03
+      },
+      "validation": {
+        "organic_cue_count": 565,
+        "organic_cue_pct": 8.28,
+        "origin_cue_count": 683,
+        "origin_cue_pct": 10.01
+      },
+      "test": {
+        "organic_cue_count": 468,
+        "organic_cue_pct": 6.86,
+        "origin_cue_count": 701,
+        "origin_cue_pct": 10.27
+      }
+    }
+  },
+  "permutation_importance": [
+    {
+      "group": "Full-list LaBSE (768)",
+      "val_macro_f1_drop": 0.1143
+    },
+    {
+      "group": "Position-Weighted Pooling 1/i (768)",
+      "val_macro_f1_drop": 0.12223
+    },
+    {
+      "group": "M6b Enhancement (256)",
+      "val_macro_f1_drop": 0.26315
+    }
+  ],
+  "timings_sec": {
+    "total_execution_sec": 422.47
+  },
+  "peak_rss_mb": 2228.05
+}

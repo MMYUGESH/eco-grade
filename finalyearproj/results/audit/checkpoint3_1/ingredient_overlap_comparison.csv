@@ -1,0 +1,3 @@
+strategy,train_records,test_records,shared_distinct_ingredients_train_test,test_records_with_ingredient_in_train,test_ingredient_overlap_pct,test_ingredient_unseen_records,test_ingredient_unseen_pct,conflicting_label_ingredient_groups_train_test,preserves_ingredient_disjointness
+Strategy A — Conservative,31850,6826,0,0,0.0,6826,100.0,0,True
+Strategy B — Refined,31850,6826,795,1300,19.0448,5526,80.9552,486,False

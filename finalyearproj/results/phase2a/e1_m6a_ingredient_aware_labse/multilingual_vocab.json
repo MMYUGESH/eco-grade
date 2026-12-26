@@ -1,0 +1,811 @@
+{
+  "indicators": {
+    "palm_oil": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "huile de palme",
+        "graisse de palme",
+        "palm oil",
+        "palm fat",
+        "palmkernöl",
+        "palmöl",
+        "palmfett",
+        "aceite de palma",
+        "grasa de palma"
+      ]
+    },
+    "beef": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "bœuf",
+        "boeuf",
+        "beef",
+        "rindfleisch",
+        "rind",
+        "carne de vacuno",
+        "vacuno",
+        "ternera"
+      ]
+    },
+    "butter": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "beurre",
+        "butter",
+        "mantequilla"
+      ]
+    },
+    "milk": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "lait",
+        "milk",
+        "milch",
+        "leche"
+      ]
+    },
+    "sugar": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "sucre",
+        "sucres",
+        "sugar",
+        "sugars",
+        "zucker",
+        "azúcar",
+        "azucar"
+      ]
+    },
+    "cocoa": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "cacao",
+        "cocoa",
+        "kakao"
+      ]
+    },
+    "soy": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "soja",
+        "soy",
+        "soya"
+      ]
+    },
+    "sunflower_oil": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "huile de tournesol",
+        "sunflower oil",
+        "sonnenblumenöl",
+        "sonnenblumenol",
+        "aceite de girasol"
+      ]
+    },
+    "olive_oil": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "huile d'olive",
+        "huile d’olive",
+        "olive oil",
+        "olivenöl",
+        "olivenol",
+        "aceite de oliva"
+      ]
+    },
+    "corn": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "maïs",
+        "mais",
+        "corn",
+        "maize",
+        "maíz",
+        "maiz"
+      ]
+    },
+    "wheat": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "blé",
+        "ble",
+        "froment",
+        "wheat",
+        "weizen",
+        "trigo"
+      ]
+    },
+    "rice": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "riz",
+        "rice",
+        "reis",
+        "arroz"
+      ]
+    },
+    "oats": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "avoine",
+        "oats",
+        "oat",
+        "hafer",
+        "avena"
+      ]
+    },
+    "honey": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "miel",
+        "honey",
+        "honig"
+      ]
+    },
+    "sweeteners": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "édulcorant",
+        "edulcorant",
+        "édulcorants",
+        "sweetener",
+        "sweeteners",
+        "süßungsmittel",
+        "suessungsmittel",
+        "edulcorante",
+        "edulcorantes"
+      ]
+    },
+    "preservatives": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "conservateur",
+        "conservateurs",
+        "preservative",
+        "preservatives",
+        "konservierungsstoff",
+        "konservierungsstoffe",
+        "conservante",
+        "conservantes"
+      ]
+    },
+    "emulsifiers": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "émulsifiant",
+        "emulsifiant",
+        "émulsifiants",
+        "emulsifier",
+        "emulsifiers",
+        "emulgator",
+        "emulgatoren",
+        "emulsionante",
+        "emulgente"
+      ]
+    },
+    "colour_additives": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "colorant",
+        "colorants",
+        "colouring",
+        "coloring",
+        "farbstoff",
+        "farbstoffe",
+        "colorante",
+        "colorantes"
+      ]
+    },
+    "nuts": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "noix",
+        "noisette",
+        "noisettes",
+        "amande",
+        "amandes",
+        "pistache",
+        "nuts",
+        "almond",
+        "almonds",
+        "hazelnut",
+        "hazelnuts",
+        "nüsse",
+        "nuss",
+        "mandeln",
+        "haselnüsse",
+        "frutos secos",
+        "almendras",
+        "avellanas"
+      ]
+    },
+    "legumes": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "légumineuses",
+        "legumineuses",
+        "lentilles",
+        "pois chiche",
+        "pois chiches",
+        "haricots",
+        "legumes",
+        "lentils",
+        "chickpeas",
+        "hülsenfrüchte",
+        "linsen",
+        "legumbres",
+        "lentejas",
+        "garbanzos"
+      ]
+    },
+    "fish": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "poisson",
+        "poissons",
+        "thon",
+        "saumon",
+        "cabillaud",
+        "fish",
+        "tuna",
+        "salmon",
+        "fisch",
+        "thunfisch",
+        "lachs",
+        "pescado",
+        "atún",
+        "salmón"
+      ]
+    },
+    "seafood": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "fruits de mer",
+        "crevette",
+        "crevettes",
+        "moule",
+        "moules",
+        "crustacés",
+        "seafood",
+        "shrimp",
+        "prawns",
+        "shellfish",
+        "meeresfrüchte",
+        "garnelen",
+        "mariscos",
+        "gambas"
+      ]
+    },
+    "meat": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "viande",
+        "viandes",
+        "porc",
+        "poulet",
+        "dinde",
+        "meat",
+        "pork",
+        "chicken",
+        "turkey",
+        "fleisch",
+        "schweinefleisch",
+        "hähnchen",
+        "carne",
+        "cerdo",
+        "pollo"
+      ]
+    },
+    "fruit": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "fruit",
+        "fruits",
+        "pomme",
+        "fraise",
+        "citron",
+        "orange",
+        "banane",
+        "obst",
+        "frucht",
+        "fruta",
+        "frutas"
+      ]
+    },
+    "vegetables": {
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es"
+      ],
+      "terms": [
+        "légume",
+        "légumes",
+        "legume",
+        "legumes",
+        "tomate",
+        "carotte",
+        "oignon",
+        "pomme de terre",
+        "vegetable",
+        "vegetables",
+        "gemüse",
+        "verdura",
+        "verduras"
+      ]
+    }
+  },
+  "frequencies": {
+    "palm_oil": {
+      "train": {
+        "count": 1271,
+        "pct": 3.99
+      },
+      "validation": {
+        "count": 144,
+        "pct": 2.11
+      },
+      "test": {
+        "count": 102,
+        "pct": 1.49
+      }
+    },
+    "beef": {
+      "train": {
+        "count": 272,
+        "pct": 0.85
+      },
+      "validation": {
+        "count": 41,
+        "pct": 0.6
+      },
+      "test": {
+        "count": 40,
+        "pct": 0.59
+      }
+    },
+    "butter": {
+      "train": {
+        "count": 4738,
+        "pct": 14.88
+      },
+      "validation": {
+        "count": 525,
+        "pct": 7.69
+      },
+      "test": {
+        "count": 540,
+        "pct": 7.91
+      }
+    },
+    "milk": {
+      "train": {
+        "count": 7761,
+        "pct": 24.37
+      },
+      "validation": {
+        "count": 1248,
+        "pct": 18.28
+      },
+      "test": {
+        "count": 1272,
+        "pct": 18.63
+      }
+    },
+    "sugar": {
+      "train": {
+        "count": 15450,
+        "pct": 48.51
+      },
+      "validation": {
+        "count": 1949,
+        "pct": 28.55
+      },
+      "test": {
+        "count": 1829,
+        "pct": 26.79
+      }
+    },
+    "cocoa": {
+      "train": {
+        "count": 4442,
+        "pct": 13.95
+      },
+      "validation": {
+        "count": 492,
+        "pct": 7.21
+      },
+      "test": {
+        "count": 451,
+        "pct": 6.61
+      }
+    },
+    "soy": {
+      "train": {
+        "count": 3561,
+        "pct": 11.18
+      },
+      "validation": {
+        "count": 362,
+        "pct": 5.3
+      },
+      "test": {
+        "count": 373,
+        "pct": 5.46
+      }
+    },
+    "sunflower_oil": {
+      "train": {
+        "count": 3811,
+        "pct": 11.97
+      },
+      "validation": {
+        "count": 503,
+        "pct": 7.37
+      },
+      "test": {
+        "count": 531,
+        "pct": 7.78
+      }
+    },
+    "olive_oil": {
+      "train": {
+        "count": 1331,
+        "pct": 4.18
+      },
+      "validation": {
+        "count": 357,
+        "pct": 5.23
+      },
+      "test": {
+        "count": 234,
+        "pct": 3.43
+      }
+    },
+    "corn": {
+      "train": {
+        "count": 3048,
+        "pct": 9.57
+      },
+      "validation": {
+        "count": 387,
+        "pct": 5.67
+      },
+      "test": {
+        "count": 391,
+        "pct": 5.73
+      }
+    },
+    "wheat": {
+      "train": {
+        "count": 5389,
+        "pct": 16.92
+      },
+      "validation": {
+        "count": 659,
+        "pct": 9.65
+      },
+      "test": {
+        "count": 645,
+        "pct": 9.45
+      }
+    },
+    "rice": {
+      "train": {
+        "count": 2091,
+        "pct": 6.57
+      },
+      "validation": {
+        "count": 337,
+        "pct": 4.94
+      },
+      "test": {
+        "count": 333,
+        "pct": 4.88
+      }
+    },
+    "oats": {
+      "train": {
+        "count": 767,
+        "pct": 2.41
+      },
+      "validation": {
+        "count": 85,
+        "pct": 1.25
+      },
+      "test": {
+        "count": 86,
+        "pct": 1.26
+      }
+    },
+    "honey": {
+      "train": {
+        "count": 782,
+        "pct": 2.46
+      },
+      "validation": {
+        "count": 204,
+        "pct": 2.99
+      },
+      "test": {
+        "count": 137,
+        "pct": 2.01
+      }
+    },
+    "sweeteners": {
+      "train": {
+        "count": 394,
+        "pct": 1.24
+      },
+      "validation": {
+        "count": 35,
+        "pct": 0.51
+      },
+      "test": {
+        "count": 37,
+        "pct": 0.54
+      }
+    },
+    "preservatives": {
+      "train": {
+        "count": 3462,
+        "pct": 10.87
+      },
+      "validation": {
+        "count": 524,
+        "pct": 7.68
+      },
+      "test": {
+        "count": 545,
+        "pct": 7.98
+      }
+    },
+    "emulsifiers": {
+      "train": {
+        "count": 5497,
+        "pct": 17.26
+      },
+      "validation": {
+        "count": 604,
+        "pct": 8.85
+      },
+      "test": {
+        "count": 585,
+        "pct": 8.57
+      }
+    },
+    "colour_additives": {
+      "train": {
+        "count": 2890,
+        "pct": 9.07
+      },
+      "validation": {
+        "count": 352,
+        "pct": 5.16
+      },
+      "test": {
+        "count": 349,
+        "pct": 5.11
+      }
+    },
+    "nuts": {
+      "train": {
+        "count": 2334,
+        "pct": 7.33
+      },
+      "validation": {
+        "count": 266,
+        "pct": 3.9
+      },
+      "test": {
+        "count": 289,
+        "pct": 4.23
+      }
+    },
+    "legumes": {
+      "train": {
+        "count": 591,
+        "pct": 1.86
+      },
+      "validation": {
+        "count": 221,
+        "pct": 3.24
+      },
+      "test": {
+        "count": 261,
+        "pct": 3.82
+      }
+    },
+    "fish": {
+      "train": {
+        "count": 631,
+        "pct": 1.98
+      },
+      "validation": {
+        "count": 161,
+        "pct": 2.36
+      },
+      "test": {
+        "count": 160,
+        "pct": 2.34
+      }
+    },
+    "seafood": {
+      "train": {
+        "count": 301,
+        "pct": 0.95
+      },
+      "validation": {
+        "count": 31,
+        "pct": 0.45
+      },
+      "test": {
+        "count": 28,
+        "pct": 0.41
+      }
+    },
+    "meat": {
+      "train": {
+        "count": 2588,
+        "pct": 8.13
+      },
+      "validation": {
+        "count": 530,
+        "pct": 7.76
+      },
+      "test": {
+        "count": 524,
+        "pct": 7.68
+      }
+    },
+    "fruit": {
+      "train": {
+        "count": 7219,
+        "pct": 22.67
+      },
+      "validation": {
+        "count": 1011,
+        "pct": 14.81
+      },
+      "test": {
+        "count": 1123,
+        "pct": 16.45
+      }
+    },
+    "vegetables": {
+      "train": {
+        "count": 3581,
+        "pct": 11.24
+      },
+      "validation": {
+        "count": 467,
+        "pct": 6.84
+      },
+      "test": {
+        "count": 474,
+        "pct": 6.94
+      }
+    }
+  }
+}

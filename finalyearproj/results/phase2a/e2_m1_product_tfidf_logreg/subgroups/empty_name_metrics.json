@@ -1,0 +1,36 @@
+{
+  "n_rows": 22,
+  "pct_of_test": 0.3223,
+  "all_zero_tfidf_verified": true,
+  "note": "All-zero TF-IDF vectors predicted solely from learned Logistic Regression intercept.",
+  "exact_accuracy": 0.13636363636363635,
+  "adjacent_accuracy_pm1": 0.4090909090909091,
+  "three_tier_accuracy": 0.45454545454545453,
+  "true_grade_distribution": {
+    "A+": 3,
+    "A": 4,
+    "B": 3,
+    "C": 2,
+    "D": 6,
+    "E": 4,
+    "F": 0
+  },
+  "predicted_grade_distribution": {
+    "A+": 0,
+    "A": 0,
+    "B": 22,
+    "C": 0,
+    "D": 0,
+    "E": 0,
+    "F": 0
+  },
+  "mean_predicted_prob_per_class": {
+    "A+": 0.106407,
+    "A": 0.188464,
+    "B": 0.233883,
+    "C": 0.191693,
+    "D": 0.158263,
+    "E": 0.089646,
+    "F": 0.031644
+  }
+}

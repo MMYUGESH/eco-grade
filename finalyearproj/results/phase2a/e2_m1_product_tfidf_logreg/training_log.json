@@ -1,0 +1,177 @@
+{
+  "model_id": "E2_M1_Product_TFIDF_LogReg",
+  "timestamp_utc": "2026-12-26T05:35:01.633324+00:00",
+  "environment": {
+    "python": "3.9.6",
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "pandas": "2.3.3",
+    "sklearn": "1.6.1"
+  },
+  "split_verification_before": {
+    "train": {
+      "path": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/splits/train.parquet",
+      "sha256": "15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a",
+      "rows": 31850,
+      "row_ids_sha256": "f6b050d3c69633c2f3e0eebcb6fa5963167615ddc3334d9593d0fa281a5f0644",
+      "grade_counts": {
+        "b": 6190,
+        "a": 5736,
+        "c": 5645,
+        "a-plus": 5043,
+        "d": 5024,
+        "e": 3167,
+        "f": 1045
+      }
+    },
+    "validation": {
+      "path": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/splits/validation.parquet",
+      "sha256": "1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda",
+      "rows": 6826,
+      "row_ids_sha256": "3804bff4eca13abfad5fb89cd07ef78254c4c6f2976576d9fffce7799732e1f0",
+      "grade_counts": {
+        "b": 1327,
+        "a": 1229,
+        "c": 1209,
+        "a-plus": 1081,
+        "d": 1077,
+        "e": 679,
+        "f": 224
+      }
+    },
+    "test": {
+      "path": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/splits/test.parquet",
+      "sha256": "a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b",
+      "rows": 6826,
+      "row_ids_sha256": "9bb57a52bb5058f7f8e3d2ef74bfa9a75372d263bd2c7c466c888cd75496be13",
+      "grade_counts": {
+        "b": 1327,
+        "a": 1229,
+        "c": 1209,
+        "a-plus": 1081,
+        "d": 1077,
+        "e": 679,
+        "f": 224
+      }
+    }
+  },
+  "split_verification_after": {
+    "train": "15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a",
+    "validation": "1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda",
+    "test": "a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b"
+  },
+  "input_preprocessing": {
+    "train": {
+      "n_rows": 31850,
+      "missing_na_count": 0,
+      "empty_non_na_count": 228,
+      "total_empty_count": 228,
+      "empty_pct": 0.7159,
+      "non_nfc_after_count": 0,
+      "rows_with_non_ascii_accents": 12475
+    },
+    "validation": {
+      "n_rows": 6826,
+      "missing_na_count": 0,
+      "empty_non_na_count": 32,
+      "total_empty_count": 32,
+      "empty_pct": 0.4688,
+      "non_nfc_after_count": 0,
+      "rows_with_non_ascii_accents": 2604
+    },
+    "test": {
+      "n_rows": 6826,
+      "missing_na_count": 0,
+      "empty_non_na_count": 22,
+      "total_empty_count": 22,
+      "empty_pct": 0.3223,
+      "non_nfc_after_count": 0,
+      "rows_with_non_ascii_accents": 2611
+    }
+  },
+  "tfidf": {
+    "fit_transform_sec": 0.8464,
+    "word_tfidf": {
+      "analyzer": "word",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_df": 1.0,
+      "sublinear_tf": true,
+      "lowercase": true,
+      "strip_accents": null,
+      "dtype": "float64",
+      "max_features": null,
+      "vocab_size": 15373
+    },
+    "char_tfidf": {
+      "analyzer": "char_wb",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 2,
+      "max_df": 1.0,
+      "sublinear_tf": true,
+      "lowercase": true,
+      "strip_accents": null,
+      "dtype": "float64",
+      "max_features": null,
+      "vocab_size": 40064
+    },
+    "combined_features": 55437,
+    "matrices": {
+      "train": {
+        "shape": [
+          31850,
+          55437
+        ],
+        "dtype": "float64",
+        "nnz": 1877664,
+        "nbytes": 22659372,
+        "mb": 21.61
+      },
+      "validation": {
+        "shape": [
+          6826,
+          55437
+        ],
+        "dtype": "float64",
+        "nnz": 392007,
+        "nbytes": 4731392,
+        "mb": 4.512
+      },
+      "test": {
+        "shape": [
+          6826,
+          55437
+        ],
+        "dtype": "float64",
+        "nnz": 397669,
+        "nbytes": 4799336,
+        "mb": 4.577
+      }
+    }
+  },
+  "selected_config": {
+    "model_id": "E2_M1_Product_TFIDF_LogReg",
+    "input_column": "product_name_normalized",
+    "target_column": "environmental_score_grade",
+    "C": 1.0,
+    "solver": "saga",
+    "class_weight": null,
+    "random_state": 0,
+    "final_max_iter": 1000,
+    "final_n_iter": 28,
+    "converged": true,
+    "word_vocab_size": 15373,
+    "char_vocab_size": 40064,
+    "combined_features": 55437
+  },
+  "inference_time_sec": 0.0044,
+  "total_runtime_sec": 15.55,
+  "peak_rss_mb": 393.61
+}

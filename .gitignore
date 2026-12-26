@@ -69,3 +69,12 @@ review2/Sample_Case_study_Report.pdf
 /Literature_Survey.docx
 /Novelty_Justification.docx
 /Review0_Eco_Score_Project.docx
+
+# Phase 2A large caches, candidate splits, and pytest cache
+.pytest_cache/
+finalyearproj/data/cache/
+finalyearproj/data/mtl/
+finalyearproj/data/raw_extracted/
+finalyearproj/data/splits_candidates/
+finalyearproj/results/**/tfidf/svd_word_256.joblib
+finalyearproj/results/**/tfidf/svd_char_256.joblib

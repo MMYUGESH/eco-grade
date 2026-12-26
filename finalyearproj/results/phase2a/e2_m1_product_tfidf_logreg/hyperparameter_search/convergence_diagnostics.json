@@ -1,0 +1,82 @@
+[
+  {
+    "C": 0.01,
+    "initial_run": {
+      "max_iter": 1000,
+      "n_iter_": [
+        20
+      ],
+      "max_n_iter": 20,
+      "converged": true,
+      "convergence_warnings": [],
+      "training_time_sec": 0.6203,
+      "peak_rss_mb": 338.59
+    },
+    "rerun_performed": false,
+    "rerun": null,
+    "final_max_iter": 1000,
+    "final_n_iter": 20,
+    "final_converged": true,
+    "total_training_time_sec": 0.6203
+  },
+  {
+    "C": 0.1,
+    "initial_run": {
+      "max_iter": 1000,
+      "n_iter_": [
+        23
+      ],
+      "max_n_iter": 23,
+      "converged": true,
+      "convergence_warnings": [],
+      "training_time_sec": 0.702,
+      "peak_rss_mb": 341.75
+    },
+    "rerun_performed": false,
+    "rerun": null,
+    "final_max_iter": 1000,
+    "final_n_iter": 23,
+    "final_converged": true,
+    "total_training_time_sec": 0.702
+  },
+  {
+    "C": 1.0,
+    "initial_run": {
+      "max_iter": 1000,
+      "n_iter_": [
+        28
+      ],
+      "max_n_iter": 28,
+      "converged": true,
+      "convergence_warnings": [],
+      "training_time_sec": 0.8625,
+      "peak_rss_mb": 341.75
+    },
+    "rerun_performed": false,
+    "rerun": null,
+    "final_max_iter": 1000,
+    "final_n_iter": 28,
+    "final_converged": true,
+    "total_training_time_sec": 0.8625
+  },
+  {
+    "C": 10.0,
+    "initial_run": {
+      "max_iter": 1000,
+      "n_iter_": [
+        88
+      ],
+      "max_n_iter": 88,
+      "converged": true,
+      "convergence_warnings": [],
+      "training_time_sec": 2.6576,
+      "peak_rss_mb": 341.75
+    },
+    "rerun_performed": false,
+    "rerun": null,
+    "final_max_iter": 1000,
+    "final_n_iter": 88,
+    "final_converged": true,
+    "total_training_time_sec": 2.6576
+  }
+]

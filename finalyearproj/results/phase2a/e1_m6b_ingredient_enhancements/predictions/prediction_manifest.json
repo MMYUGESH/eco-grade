@@ -1,0 +1,14 @@
+{
+  "split_hashes": {
+    "train": "15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a",
+    "validation": "1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda",
+    "test": "a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b"
+  },
+  "files": [
+    "predictions/test/m6b_seed0.parquet",
+    "predictions/test/m6b_seed1.parquet",
+    "predictions/test/m6b_seed2.parquet",
+    "predictions/test/m6b_seed3.parquet",
+    "predictions/test/m6b_seed4.parquet"
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "Strategy A \u2014 Conservative": {
+    "total_rows": 45502,
+    "train_rows": 31850,
+    "validation_rows": 6826,
+    "test_rows": 6826,
+    "overlaps": {
+      "barcode": {
+        "train_validation": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "train_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "validation_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        }
+      },
+      "exact_dup_group": {
+        "train_validation": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "train_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "validation_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        }
+      },
+      "near_dup_095": {
+        "train_validation": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "train_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "validation_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        }
+      },
+      "primary_group": {
+        "train_validation": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "train_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "validation_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        }
+      },
+      "ingredients_key": {
+        "train_validation": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "train_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "validation_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        }
+      },
+      "product_name_normalized_exact": {
+        "train_validation": {
+          "shared_keys": 1076,
+          "affected_a": 3564,
+          "pct_a": 11.19,
+          "affected_b": 2206,
+          "pct_b": 32.3176,
+          "total_affected": 5770
+        },
+        "train_test": {
+          "shared_keys": 1056,
+          "affected_a": 3509,
+          "pct_a": 11.0173,
+          "affected_b": 2152,
+          "pct_b": 31.5265,
+          "total_affected": 5661
+        },
+        "validation_test": {
+          "shared_keys": 560,
+          "affected_a": 1444,
+          "pct_a": 21.1544,
+          "affected_b": 1429,
+          "pct_b": 20.9347,
+          "total_affected": 2873
+        }
+      }
+    },
+    "ingredient_disjoint": true,
+    "primary_group_disjoint": true
+  },
+  "Strategy B \u2014 Refined": {
+    "total_rows": 45502,
+    "train_rows": 31850,
+    "validation_rows": 6826,
+    "test_rows": 6826,
+    "overlaps": {
+      "barcode": {
+        "train_validation": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "train_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "validation_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        }
+      },
+      "exact_dup_group": {
+        "train_validation": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "train_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "validation_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        }
+      },
+      "near_dup_095": {
+        "train_validation": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "train_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        },
+        "validation_test": {
+          "shared_keys": 0,
+          "affected_a": 0,
+          "pct_a": 0.0,
+          "affected_b": 0,
+          "pct_b": 0.0,
+          "total_affected": 0
+        }
+      },
+      "primary_group": {
+        "train_validation": {
+          "shared_keys": 748,
+          "affected_a": 2550,
+          "pct_a": 8.0063,
+          "affected_b": 1344,
+          "pct_b": 19.6894,
+          "total_affected": 3894
+        },
+        "train_test": {
+          "shared_keys": 766,
+          "affected_a": 2620,
+          "pct_a": 8.2261,
+          "affected_b": 1360,
+          "pct_b": 19.9238,
+          "total_affected": 3980
+        },
+        "validation_test": {
+          "shared_keys": 307,
+          "affected_a": 780,
+          "pct_a": 11.4269,
+          "affected_b": 735,
+          "pct_b": 10.7677,
+          "total_affected": 1515
+        }
+      },
+      "ingredients_key": {
+        "train_validation": {
+          "shared_keys": 777,
+          "affected_a": 2525,
+          "pct_a": 7.9278,
+          "affected_b": 1272,
+          "pct_b": 18.6346,
+          "total_affected": 3797
+        },
+        "train_test": {
+          "shared_keys": 795,
+          "affected_a": 2571,
+          "pct_a": 8.0722,
+          "affected_b": 1300,
+          "pct_b": 19.0448,
+          "total_affected": 3871
+        },
+        "validation_test": {
+          "shared_keys": 318,
+          "affected_a": 708,
+          "pct_a": 10.3721,
+          "affected_b": 674,
+          "pct_b": 9.874,
+          "total_affected": 1382
+        }
+      },
+      "product_name_normalized_exact": {
+        "train_validation": {
+          "shared_keys": 1346,
+          "affected_a": 4674,
+          "pct_a": 14.675,
+          "affected_b": 2168,
+          "pct_b": 31.7609,
+          "total_affected": 6842
+        },
+        "train_test": {
+          "shared_keys": 1296,
+          "affected_a": 4577,
+          "pct_a": 14.3705,
+          "affected_b": 2098,
+          "pct_b": 30.7354,
+          "total_affected": 6675
+        },
+        "validation_test": {
+          "shared_keys": 614,
+          "affected_a": 1228,
+          "pct_a": 17.99,
+          "affected_b": 1253,
+          "pct_b": 18.3563,
+          "total_affected": 2481
+        }
+      }
+    },
+    "ingredient_disjoint": false,
+    "primary_group_disjoint": false
+  }
+}

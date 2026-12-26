@@ -1,0 +1,41 @@
+{
+  "numerical_features": [
+    "total_ingredient_count",
+    "unique_ingredient_count",
+    "unique_to_total_ratio",
+    "avg_ingredient_token_count",
+    "max_ingredient_token_count",
+    "avg_ingredient_char_len",
+    "max_ingredient_char_len",
+    "total_list_char_len",
+    "total_list_token_count"
+  ],
+  "multilingual_indicators": [
+    "palm_oil",
+    "beef",
+    "butter",
+    "milk",
+    "sugar",
+    "cocoa",
+    "soy",
+    "sunflower_oil",
+    "olive_oil",
+    "corn",
+    "wheat",
+    "rice",
+    "oats",
+    "honey",
+    "sweeteners",
+    "preservatives",
+    "emulsifiers",
+    "colour_additives",
+    "nuts",
+    "legumes",
+    "fish",
+    "seafood",
+    "meat",
+    "fruit",
+    "vegetables"
+  ],
+  "structured_dim": 34
+}

@@ -1,0 +1,294 @@
+[
+  {
+    "row_id": 2,
+    "raw": "steamed long grain rice 81%, scrambled egg 9% (whole egg, milk, water, vegetable oil, cornflour, lemon juice concentrate, salt, pepper), onion 4%, sesame oil, chives 1%, ginger puree, garlic puree 0.5%, vegetable oil, roast onion paste 0.5%, roast garlic 0.5%, salt, yeast extract, natural flavour, pepper. store in a cool, dry place, away from direct sunlight. after opening, refrigerate unused portion.",
+    "parsed": [
+      "steamed long grain rice 81%",
+      "scrambled egg 9% (whole egg, milk, water, vegetable oil, cornflour, lemon juice concentrate, salt, pepper)",
+      "onion 4%",
+      "sesame oil",
+      "chives 1%",
+      "ginger puree",
+      "garlic puree 0.5%",
+      "vegetable oil",
+      "roast onion paste 0.5%",
+      "roast garlic 0.5%",
+      "salt",
+      "yeast extract",
+      "natural flavour",
+      "pepper. store in a cool",
+      "dry place",
+      "away from direct sunlight. after opening",
+      "refrigerate unused portion"
+    ]
+  },
+  {
+    "row_id": 3,
+    "raw": "Viande de poulet* 50% (France), eau, chapelure* (farine de blé*, levure*, sel), huile de tournesol*, farine de blé*, flocon de pomme de terre* (pomme de terre*, extrait de romarin*), sel, poudre d'oignon*, poivre*. *ingrédient issu de l'Agriculture Biologique Traces possibles de poisson, crustacé, mollusque, lait, oeuf, soja.",
+    "parsed": [
+      "Viande de poulet* 50% (France)",
+      "eau",
+      "chapelure* (farine de blé*, levure*, sel)",
+      "huile de tournesol*",
+      "farine de blé*",
+      "flocon de pomme de terre* (pomme de terre*, extrait de romarin*)",
+      "sel",
+      "poudre d'oignon*",
+      "poivre*. *ingrédient issu de l'Agriculture Biologique Traces possibles de poisson",
+      "crustacé",
+      "mollusque",
+      "lait",
+      "oeuf",
+      "soja"
+    ]
+  },
+  {
+    "row_id": 6,
+    "raw": "Pulpe de coco, sucre de canne roux, arôme vanille, cannelle, Conservateur : E202.",
+    "parsed": [
+      "Pulpe de coco",
+      "sucre de canne roux",
+      "arôme vanille",
+      "cannelle",
+      "Conservateur : E202"
+    ]
+  },
+  {
+    "row_id": 7,
+    "raw": "Avocat 91,9%, poivron rouge 2,2%, jus de citron vert 1,5%, piment Jalapeno, oignon, coriandre, sel, antioxydant : acide ascorbique, cumin, conservateur : sorbate de potassium, poudre d'ail, poivre noir, épaississant : gomme xanthane.",
+    "parsed": [
+      "Avocat 91,9%",
+      "poivron rouge 2,2%",
+      "jus de citron vert 1,5%",
+      "piment Jalapeno",
+      "oignon",
+      "coriandre",
+      "sel",
+      "antioxydant : acide ascorbique",
+      "cumin",
+      "conservateur : sorbate de potassium",
+      "poudre d'ail",
+      "poivre noir",
+      "épaississant : gomme xanthane"
+    ]
+  },
+  {
+    "row_id": 8,
+    "raw": "fortified wheat flour (_wheat_ flour, calcium carbonate, iron, niacin, thiamin), water, palm fat, vegetable oils (palm oil, rapeseed oil), salt, concentrated lemon juice, emulsifier (mono - and diglycerides of fatty acids), preservative (potassium sorbate), acidity regulator (citric acid).",
+    "parsed": [
+      "fortified wheat flour (_wheat_ flour, calcium carbonate, iron, niacin, thiamin)",
+      "water",
+      "palm fat",
+      "vegetable oils (palm oil, rapeseed oil)",
+      "salt",
+      "concentrated lemon juice",
+      "emulsifier (mono - and diglycerides of fatty acids)",
+      "preservative (potassium sorbate)",
+      "acidity regulator (citric acid)"
+    ]
+  },
+  {
+    "row_id": 9,
+    "raw": "abricots, sucre, gélifiant (pectine d'agrume), acidifiant (acide citrique),",
+    "parsed": [
+      "abricots",
+      "sucre",
+      "gélifiant (pectine d'agrume)",
+      "acidifiant (acide citrique)"
+    ]
+  },
+  {
+    "row_id": 11,
+    "raw": "Fromage à pate dure 60% (lait** thermisé de vache, sel, ferments lactiques, coagulant), Fromage Grana Padano AOP 20% (lait cru de vache, sel, présure, conservateur: lysozyme d'œuf), Fromage Parmigiano Reggiano AOP 20% (lait cru de vache, sel, présure). **Origine UE.",
+    "parsed": [
+      "Fromage à pate dure 60% (lait** thermisé de vache, sel, ferments lactiques, coagulant)",
+      "Fromage Grana Padano AOP 20% (lait cru de vache, sel, présure, conservateur: lysozyme d'œuf)",
+      "Fromage Parmigiano Reggiano AOP 20% (lait cru de vache, sel, présure). **Origine UE"
+    ]
+  },
+  {
+    "row_id": 12,
+    "raw": "thon 75,7% , huile de colza 22,2%, poivre vert 0,8%, arôme naturel de citron 0,8% , sel",
+    "parsed": [
+      "thon 75,7%",
+      "huile de colza 22,2%",
+      "poivre vert 0,8%",
+      "arôme naturel de citron 0,8%",
+      "sel"
+    ]
+  },
+  {
+    "row_id": 14,
+    "raw": "Jambon de porc (porc origine UE) - bouillon (eau - os - viande de porc) - sel - dextrose - arômes naturels - antioxydant : érythorbate de sodium - conservateur : nitrite de sodium.",
+    "parsed": [
+      "Jambon de porc (porc origine UE)",
+      "bouillon (eau - os - viande de porc)",
+      "sel",
+      "dextrose",
+      "arômes naturels",
+      "antioxydant : érythorbate de sodium",
+      "conservateur : nitrite de sodium"
+    ]
+  },
+  {
+    "row_id": 17,
+    "raw": "Farine de blé 27%, chocolat au lait 18% (sucre, beurre de cacao, lait entier en poudre, pâte de cacao, émulsifiant : lécithines (soja), arôme naturel de vanille), sucre, huile de colza, œufs de poules élevées en plein air 14.5%, sirop de glucose-fructose, stabilisant : glycérol, poudres à lever : carbonates d'ammonium - carbonates de sodium - citrates de sodium (blé), sel, gluten de blé, lait écrémé en poudre, fibres végétales, arôme naturel. Peut contenir des traces de fruits à coque.",
+    "parsed": [
+      "Farine de blé 27%",
+      "chocolat au lait 18% (sucre, beurre de cacao, lait entier en poudre, pâte de cacao, émulsifiant : lécithines (soja), arôme naturel de vanille)",
+      "sucre",
+      "huile de colza",
+      "œufs de poules élevées en plein air 14.5%",
+      "sirop de glucose-fructose",
+      "stabilisant : glycérol",
+      "poudres à lever : carbonates d'ammonium",
+      "carbonates de sodium",
+      "citrates de sodium (blé)",
+      "sel",
+      "gluten de blé",
+      "lait écrémé en poudre",
+      "fibres végétales",
+      "arôme naturel. Peut contenir des traces de fruits à coque"
+    ]
+  },
+  {
+    "row_id": 19,
+    "raw": "Framboise 43%, sucre de canne, litchi 19%, gélifiant : pectine, jus concentré de citron.",
+    "parsed": [
+      "Framboise 43%",
+      "sucre de canne",
+      "litchi 19%",
+      "gélifiant : pectine",
+      "jus concentré de citron"
+    ]
+  },
+  {
+    "row_id": 21,
+    "raw": "Pruneaux d'Agen entiers, eau.",
+    "parsed": [
+      "Pruneaux d'Agen entiers",
+      "eau"
+    ]
+  },
+  {
+    "row_id": 22,
+    "raw": "Eau, viande de boeuf (18 %), semoule de _blé_ dur, _fromage_, concentré de tomates, _oeufs_ entiers, oignons, carottes, amidon modifié de maïs, huiles végétales (coprah, colza), _lactose_, farine de _blé_, épices et plantes aromatiques, sel, vin rouge, poudre de _lait_ écrémé, gluten de _blé_, protéine de _lait_, sucre, émulsifiants : mono - et diglycérides d'acides gras, correcteur d'acidité : acide citrique.",
+    "parsed": [
+      "Eau",
+      "viande de boeuf (18 %)",
+      "semoule de _blé_ dur",
+      "_fromage_",
+      "concentré de tomates",
+      "_oeufs_ entiers",
+      "oignons",
+      "carottes",
+      "amidon modifié de maïs",
+      "huiles végétales (coprah, colza)",
+      "_lactose_",
+      "farine de _blé_",
+      "épices et plantes aromatiques",
+      "sel",
+      "vin rouge",
+      "poudre de _lait_ écrémé",
+      "gluten de _blé_",
+      "protéine de _lait_",
+      "sucre",
+      "émulsifiants : mono",
+      "et diglycérides d'acides gras",
+      "correcteur d'acidité : acide citrique"
+    ]
+  },
+  {
+    "row_id": 25,
+    "raw": "Crème fraîche pasteurisée à 20% de matière grasse (&gt; 99%) issue de l'agriculture biologique, ferments lactiques",
+    "parsed": [
+      "Crème fraîche pasteurisée à 20% de matière grasse (&gt; 99%) issue de l'agriculture biologique",
+      "ferments lactiques"
+    ]
+  },
+  {
+    "row_id": 26,
+    "raw": "Chocolat blanc 48% [sucre, beurre de cacao, poudre de _lait_ entier, poudre de_lait_ écrémé, _lactosérum_ en poudre, matière grasse de _lait_ anhydre, émulsifiant : lécithines (_soja_), arôme naturel de vanille], farine de _blé_ 36,4%, sucre, _beurre_ pâtissier 6,5%, sirop de glucose-fructose, sel, poudres à lever : carbonates d'ammonium - carbonates de sodium - diphosphates, acidifiant : acide citrique. Peut contenir des traces d'œufs et de fruits à coque.",
+    "parsed": [
+      "Chocolat blanc 48% [sucre, beurre de cacao, poudre de _lait_ entier, poudre de_lait_ écrémé, _lactosérum_ en poudre, matière grasse de _lait_ anhydre, émulsifiant : lécithines (_soja_), arôme naturel de vanille]",
+      "farine de _blé_ 36,4%",
+      "sucre",
+      "_beurre_ pâtissier 6,5%",
+      "sirop de glucose-fructose",
+      "sel",
+      "poudres à lever : carbonates d'ammonium",
+      "carbonates de sodium",
+      "diphosphates",
+      "acidifiant : acide citrique. Peut contenir des traces d'œufs et de fruits à coque"
+    ]
+  },
+  {
+    "row_id": 27,
+    "raw": "fine milk chocolate 40% (sugar, milk powder, cocoa butter, cocoa mass, emulsifier (lecithins ( soya )), vanillin), sugar, skimmed milk powder, palm oil, concentrated butter , emulsifier (lecithins ( soya )), vanillin,",
+    "parsed": [
+      "fine milk chocolate 40% (sugar, milk powder, cocoa butter, cocoa mass, emulsifier (lecithins ( soya )), vanillin)",
+      "sugar",
+      "skimmed milk powder",
+      "palm oil",
+      "concentrated butter",
+      "emulsifier (lecithins ( soya ))",
+      "vanillin"
+    ]
+  },
+  {
+    "row_id": 28,
+    "raw": "Pommes de terre 63.9%, huile de tournesol*, sel.",
+    "parsed": [
+      "Pommes de terre 63.9%",
+      "huile de tournesol*",
+      "sel"
+    ]
+  },
+  {
+    "row_id": 29,
+    "raw": "Purée de tomates* 53,2%, pulpe de tomates* 18,5%, viande bovine cuite* (France) 14% (soit 20% équivalent viande crue), oignons* 5%, carottes* 4%, huile de tournesol*, sucre de canne*, sel marin, amidon de BLÉ*, épices* et plantes aromatiques*, acidifiant : acide citrique. *ingrédient issu de l'agriculture biologique. Traces éventuelles de lait, céleri et moutarde.",
+    "parsed": [
+      "Purée de tomates* 53,2%",
+      "pulpe de tomates* 18,5%",
+      "viande bovine cuite* (France) 14% (soit 20% équivalent viande crue)",
+      "oignons* 5%",
+      "carottes* 4%",
+      "huile de tournesol*",
+      "sucre de canne*",
+      "sel marin",
+      "amidon de BLÉ*",
+      "épices* et plantes aromatiques*",
+      "acidifiant : acide citrique. *ingrédient issu de l'agriculture biologique. Traces éventuelles de lait",
+      "céleri et moutarde"
+    ]
+  },
+  {
+    "row_id": 30,
+    "raw": "Jambon de porc 90% - sel - acidifiants : lactate de sodium, acétate de sodium - sirop de glucose - arômes - antioxydant : érythorbate de sodium - conservateur : nitrite de sodium. Fumage au bois de hêtre.",
+    "parsed": [
+      "Jambon de porc 90%",
+      "sel",
+      "acidifiants : lactate de sodium",
+      "acétate de sodium",
+      "sirop de glucose",
+      "arômes",
+      "antioxydant : érythorbate de sodium",
+      "conservateur : nitrite de sodium. Fumage au bois de hêtre"
+    ]
+  },
+  {
+    "row_id": 31,
+    "raw": "Farine de blé* 63 % ; sucre de canne* ; beurre* 15 % ; oeufs entiers en poudre* ; lait écrémé en poudre* ; poudres à lever : E503, E500 ; sel marin ; arôme naturel de vanille*. Traces de graines de sésame et fruits à coque. * Ingrédients issus de l'agriculture biologique.",
+    "parsed": [
+      "Farine de blé* 63 %",
+      "sucre de canne*",
+      "beurre* 15 %",
+      "oeufs entiers en poudre*",
+      "lait écrémé en poudre*",
+      "poudres à lever : E503",
+      "E500",
+      "sel marin",
+      "arôme naturel de vanille*. Traces de graines de sésame et fruits à coque. * Ingrédients issus de l'agriculture biologique"
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+experiment_id: E1_M5_MultilingualMPNet_SoftmaxOnly
+model_id: M5_Multilingual_MPNet_Softmax
+split_strategy: A_conservative
+split_hashes:
+  train: 15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a
+  validation: 1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda
+  test: a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b
+input_feature: ingredients_normalized
+encoder:
+  model_id: sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+  pinned_revision: 4328cf26390c98c5e3c738b4460a05b95f4911f5
+  tokenizer_class: XLMRobertaTokenizerFast
+  embedding_dim: 768
+  max_seq_length: 128
+  max_seq_length_note: Verified native sentence_bert_config.json & tokenizer_config.json
+    limit (128 vs LaBSE 256)
+  normalize_embeddings: true
+  frozen: true
+architecture:
+  layers:
+  - 768
+  - 512
+  - 256
+  - 7
+  activation: ReLU
+  head: 7-class Softmax only (CrossEntropyLoss)
+  coral_or_ordinal_loss: false
+training:
+  optimizer: Adam
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 256
+  max_epochs: 100
+  patience: 10
+  selected_dropout: 0.4
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  device: cpu

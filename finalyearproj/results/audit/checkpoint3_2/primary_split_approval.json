@@ -1,0 +1,71 @@
+{
+  "primary_strategy": "A_conservative",
+  "approval_status": "user_approved",
+  "approval_context": "explicit user approval provided on 2026-12-17",
+  "provenance_69_ties_approval_status": "pending_separate_human_review",
+  "train_rows": 31850,
+  "validation_rows": 6826,
+  "test_rows": 6826,
+  "total_rows": 45502,
+  "strategy_b_status": "secondary_comparison_only",
+  "split_regenerated": false,
+  "authoritative_split_modified": false,
+  "split_verification": {
+    "train": {
+      "rows": 31850,
+      "sha256": "15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a",
+      "strategy_a_exact_copy": true,
+      "grade_counts": {
+        "a-plus": 5043,
+        "a": 5736,
+        "b": 6190,
+        "c": 5645,
+        "d": 5024,
+        "e": 3167,
+        "f": 1045
+      }
+    },
+    "validation": {
+      "rows": 6826,
+      "sha256": "1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda",
+      "strategy_a_exact_copy": true,
+      "grade_counts": {
+        "a-plus": 1081,
+        "a": 1229,
+        "b": 1327,
+        "c": 1209,
+        "d": 1077,
+        "e": 679,
+        "f": 224
+      }
+    },
+    "test": {
+      "rows": 6826,
+      "sha256": "a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b",
+      "strategy_a_exact_copy": true,
+      "grade_counts": {
+        "a-plus": 1081,
+        "a": 1229,
+        "b": 1327,
+        "c": 1209,
+        "d": 1077,
+        "e": 679,
+        "f": 224
+      }
+    }
+  },
+  "documented_split_limitations": {
+    "strategy_a_exact_ingredient_overlap_in_test": "0 / 6826 (0.00%)",
+    "strategy_b_exact_ingredient_overlap_in_test": "1300 / 6826 (19.04%)",
+    "strategy_a_ingredient_unseen_test_records": 6826,
+    "strategy_b_ingredient_unseen_test_records": 5526,
+    "strategy_a_exact_product_name_overlap_in_test": "2152 / 6826 (31.53%)",
+    "strategy_b_exact_product_name_overlap_in_test": "2098 / 6826 (30.74%)",
+    "notes": [
+      "Strategy A provides exact ingredient-string-disjoint testing across all 6,826 test rows.",
+      "Strategy A does not provide completely unseen product names (~31.53% test overlap); evaluate E2/E3 on both full test and test_name_unseen.",
+      "Shared product names across distinct barcodes/packaging are not automatically target leakage, but limit unseen-name generalization claims.",
+      "Strategy B is not ingredient-disjoint and is retained strictly as a secondary comparison."
+    ]
+  }
+}

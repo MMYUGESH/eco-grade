@@ -1,0 +1,3 @@
+strategy,train_records,test_records,train_usable_names,test_usable_names,test_empty_names,test_records_with_name_in_train,test_name_overlap_pct_of_test_records,test_name_overlap_pct_of_usable_test,test_name_unseen_records,test_name_unseen_pct_of_test_records,distinct_train_names,distinct_test_names,shared_distinct_names
+Strategy A — Conservative,31850,6826,31622,6804,22,2152,31.5265,31.6285,4652,68.1512,25988,5375,1056
+Strategy B — Refined,31850,6826,31632,6796,30,2098,30.7354,30.8711,4698,68.8251,25422,5888,1296
