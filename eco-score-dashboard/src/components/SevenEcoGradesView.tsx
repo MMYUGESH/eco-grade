@@ -1285,41 +1285,128 @@ export function SevenEcoGradesView() {
           <Card className="border-cyan-500/30">
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                  Ingredients + Product Name (E3 Combined Modality)
-                </h3>
-                <Badge variant="emerald" dot>E3 Model 1 Complete · Models 2–5 Pending</Badge>
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                    Ingredients + Product Name (E3 Combined Modality · C1 Protocol for M2–M5)
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    E3 Model 1 tested A, B, C1, and C2 to lock the fusion design — Models M2–M5 proceed with C1 only.
+                  </p>
+                </div>
+                <Badge variant="emerald" dot>E3 Model 1 Complete · M2–M5 Locked to C1</Badge>
               </div>
             </CardHeader>
-            <CardContent className="space-y-4 text-xs text-slate-600 dark:text-slate-300">
-              <p>
-                <strong>E3 Model 1 (Combined TF-IDF + Multinomial Logistic Regression)</strong> is completed and audited across Arms A, B, C1, and C2 on the approved Strategy A split. E3 Models 2–5 are pending and not yet trained:
-              </p>
+            <CardContent className="space-y-5 text-xs text-slate-600 dark:text-slate-300">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
                 {[
                   {
                     name: '1. TF-IDF + LogReg',
-                    status: 'Done',
+                    status: 'Done (A/B/C1/C2)',
                     spec: explorerData?.e3_m1_showcase?.test_metrics?.C1
-                      ? `Primary C1 Exact Acc: ${((Number(explorerData.e3_m1_showcase.test_metrics.C1.exact_accuracy)) * 100).toFixed(2)}% (n=6,826)`
+                      ? `Primary C1 Exact Acc: ${((Number(explorerData.e3_m1_showcase.test_metrics.C1.exact_accuracy)) * 100).toFixed(2)}% (n=${Number(explorerData.e3_m1_showcase.test_metrics.C1.n_samples).toLocaleString()})`
                       : explorerLoading
                         ? 'Loading saved E3 M1 metrics…'
                         : 'Unavailable (start FastAPI backend)',
                   },
-                  { name: '2. TF-IDF + XGBoost', status: 'Pending', spec: '30k capped Word + Char TF-IDF, hist multiclass (not yet run)' },
-                  { name: '3. LaBSE + CORAL', status: 'Pending', spec: 'Frozen 768-d LaBSE → Dual CORAL + Softmax MLP (not yet run)' },
-                  { name: '4. LaBSE + TF-IDF SVD (Unified)', status: 'Pending', spec: '1,792-d unified representation (not yet run)' },
-                  { name: '5. Multilingual MPNet', status: 'Pending', spec: 'Frozen 768-d paraphrase-multilingual-mpnet-base-v2 (not yet run)' },
+                  { name: '2. TF-IDF + XGBoost', status: 'Pending · C1 Only', spec: 'C1 separate name + ingredient Word/Char TF-IDF blocks → Multiclass XGBoost (5 seeds)' },
+                  { name: '3. LaBSE + CORAL', status: 'Pending · C1 Only', spec: 'C1 separate name + ingredient LaBSE representations → Dual CORAL + Softmax MLP (5 seeds)' },
+                  { name: '4. LaBSE + TF-IDF SVD (Unified)', status: 'Pending · C1 Only', spec: 'C1 separate modality blocks (LaBSE + 1/i ingredient pooling + TF-IDF SVD) → Unified MLP (5 seeds)' },
+                  { name: '5. Multilingual MPNet', status: 'Pending · C1 Only', spec: 'C1 separate name + ingredient Multilingual MPNet representations → Softmax MLP (5 seeds)' },
                 ].map((item) => (
                   <div key={item.name} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-1">
                     <div className="flex items-center justify-between gap-1">
                       <p className="font-bold text-slate-900 dark:text-white">{item.name}</p>
-                      <Badge variant={item.status === 'Done' ? 'emerald' : 'outline'}>{item.status}</Badge>
+                      <Badge variant={item.status.startsWith('Done') ? 'emerald' : 'info'}>{item.status}</Badge>
                     </div>
                     <p>{item.spec}</p>
                   </div>
                 ))}
               </div>
+
+              {/* How We Ran E3 M1 and Chose C1 for M2-M5 */}
+              <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.05] p-4 space-y-4">
+                <div className="space-y-1">
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                    What Experiment We Ran in E3 Model 1 &amp; Why E3 M2–M5 Use C1 Only
+                  </h4>
+                  <p>
+                    Before scaling all neural and tree models to combined inputs, E3 Model 1 evaluated four controlled configurations on the exact same Strategy A split to determine whether combining modalities helps and which fusion structure should be standardized:
+                  </p>
+                </div>
+
+                {explorerData?.e3_m1_showcase ? (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                          <th className="py-2 pr-3">Configuration</th>
+                          <th className="py-2 px-2">Design</th>
+                          <th className="py-2 px-2 text-right">Val Macro-F1</th>
+                          <th className="py-2 px-2 text-right">Test Exact Acc</th>
+                          <th className="py-2 px-2 text-right">Canonical Unseen</th>
+                          <th className="py-2 px-2 text-right">Test QWK</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(
+                          [
+                            ['A', 'Ingredients only (E1 baseline)'],
+                            ['B', 'Product name only (E2 baseline)'],
+                            ['C1', 'Separate modality blocks [name | ingredients] (Chosen)'],
+                            ['C2', 'Single joined text string with [SEP] ablation'],
+                          ] as const
+                        ).map(([arm, desc]) => {
+                          const v = explorerData.e3_m1_showcase?.validation_metrics?.[arm] as Record<string, number> | undefined
+                          const t = explorerData.e3_m1_showcase?.test_metrics?.[arm] as Record<string, number> | undefined
+                          const u = explorerData.e3_m1_showcase?.subgroup_metrics?.key_complement?.[arm]?.name_unseen_4650 as Record<string, number> | undefined
+                          return (
+                            <tr key={arm} className="border-t border-slate-200/70 dark:border-slate-800/70">
+                              <td className="py-2 pr-3 font-bold text-slate-900 dark:text-white">
+                                {arm} {arm === 'C1' && <Badge variant="emerald" className="ml-1">M2–M5 Standard</Badge>}
+                              </td>
+                              <td className="py-2 px-2">{desc}</td>
+                              <td className="py-2 px-2 text-right font-mono">{v?.macro_f1 != null ? v.macro_f1.toFixed(4) : 'Unavailable'}</td>
+                              <td className="py-2 px-2 text-right font-mono font-semibold text-emerald-700 dark:text-emerald-300">
+                                {t?.exact_accuracy != null ? `${(t.exact_accuracy * 100).toFixed(2)}%` : 'Unavailable'}
+                              </td>
+                              <td className="py-2 px-2 text-right font-mono">
+                                {u?.exact_accuracy != null ? `${(u.exact_accuracy * 100).toFixed(2)}%` : 'Unavailable'}
+                              </td>
+                              <td className="py-2 px-2 text-right font-mono">{t?.qwk != null ? t.qwk.toFixed(4) : 'Unavailable'}</td>
+                            </tr>
+                          )
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p className="text-[11px] text-amber-800 dark:text-amber-300">
+                    {explorerLoading ? 'Loading saved E3 M1 A/B/C1/C2 results…' : 'Saved E3 M1 comparison metrics unavailable while backend API is offline.'}
+                  </p>
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div className="rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-3 space-y-1">
+                    <p className="font-bold text-slate-900 dark:text-white">1. Combined Beats Single Modalities</p>
+                    <p>
+                      C1 improves significantly over both single-modality baselines A (ingredients only) and B (product name only) on full test and canonical unseen products (Holm-adjusted paired McNemar p &lt; 0.05).
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-3 space-y-1">
+                    <p className="font-bold text-slate-900 dark:text-white">2. Clean Separation Over C2</p>
+                    <p>
+                      C1 and C2 perform statistically indistinguishably on McNemar testing, but C1 keeps product-name features cleanly separated from ingredient features and avoids C2’s artificial <code>[SEP]</code> cross-boundary n-grams.
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-3 space-y-1">
+                    <p className="font-bold text-slate-900 dark:text-white">3. Locked Standard for M2–M5</p>
+                    <p>
+                      Since E3 M1 already proved the combined C1 advantage and established C1’s interpretability benefits, <strong>Models M2–M5 will run exclusively with C1</strong> rather than repeating A, B, and C2 ablations.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
               <div>
                 <button
                   type="button"

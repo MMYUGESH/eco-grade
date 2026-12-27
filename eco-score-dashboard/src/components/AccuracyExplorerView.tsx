@@ -1325,6 +1325,14 @@ export function AccuracyExplorerView({ payload, loading, error }: Props) {
                   </p>
                 </div>
               </div>
+              <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3 space-y-1">
+                <p className="font-bold text-slate-900 dark:text-white">
+                  5. Standardizing E3 Models M2–M5 on C1 Only
+                </p>
+                <p className="text-slate-700 dark:text-slate-200">
+                  E3 Model 1 executed all four arms (A, B, C1, C2) specifically to settle two questions once: whether combining modalities outperforms individual modalities (A &amp; B), and which fusion structure to carry forward (C1 separate blocks vs. C2 joined string). Because C1 significantly beats A and B while keeping product-name and ingredient features strictly separated for attribution without statistical loss vs. C2, <strong>E3 Models M2 through M5 will run using C1 only</strong> instead of repeating A, B, and C2 ablations for each model family.
+                </p>
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -1405,7 +1413,7 @@ export function AccuracyExplorerView({ payload, loading, error }: Props) {
                   <strong>Question:</strong> Does combining product name and ingredients beat each modality alone on the exact same linear model family?
                 </p>
                 <p className="text-slate-600 dark:text-slate-300">
-                  <strong>Finding:</strong> Yes—E3 Model 1 C1 achieves statistically significant gains (Holm p &lt; 0.05) over both E1 M1 (ingredients only) and E2 M1 (product name only) on full test and unseen products, while preserving interpretable modality blocks. E3 Models 2–5 are pending.
+                  <strong>Finding:</strong> Yes—E3 Model 1 C1 achieves statistically significant gains (Holm p &lt; 0.05) over both E1 M1 (ingredients only) and E2 M1 (product name only) on full test and unseen products, while preserving interpretable modality blocks. Based on this A/B/C1/C2 benchmark, <strong>E3 Models M2–M5 standardize directly on C1 only</strong>.
                 </p>
               </div>
               {e3C1Model && (
