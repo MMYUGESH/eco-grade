@@ -1,0 +1,58 @@
+{
+  "A": {
+    "experiment": "A",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "class_weight": "balanced",
+    "status": "completed",
+    "n_iter": 185,
+    "converged": true,
+    "val_exact_accuracy": 0.5068854380310577,
+    "val_macro_f1": 0.5157725354464566,
+    "val_ordinal_mae": 0.6976267213595078,
+    "val_qwk": 0.7974363586985449,
+    "duration_sec": 30.93
+  },
+  "B": {
+    "experiment": "B",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "class_weight": "balanced",
+    "status": "completed",
+    "n_iter": 145,
+    "converged": true,
+    "val_exact_accuracy": 0.5,
+    "val_macro_f1": 0.5051688167333361,
+    "val_ordinal_mae": 0.7200410196308233,
+    "val_qwk": 0.7853540904953842,
+    "duration_sec": 6.11
+  },
+  "C1": {
+    "experiment": "C1",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "class_weight": "balanced",
+    "status": "completed",
+    "n_iter": 140,
+    "converged": true,
+    "val_exact_accuracy": 0.5464400820392616,
+    "val_macro_f1": 0.5580219480194483,
+    "val_ordinal_mae": 0.605332552007032,
+    "val_qwk": 0.8343824490287824,
+    "duration_sec": 28.93
+  },
+  "C2": {
+    "experiment": "C2",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "class_weight": "balanced",
+    "status": "completed",
+    "n_iter": 145,
+    "converged": true,
+    "val_exact_accuracy": 0.5443891004980955,
+    "val_macro_f1": 0.552748118917246,
+    "val_ordinal_mae": 0.6221799003808965,
+    "val_qwk": 0.824349790856547,
+    "duration_sec": 32.05
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "cache_dir": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/cache/embeddings/LaBSE/product_name_normalized",
+  "generated_fresh": false,
+  "total_prepare_sec": 1.103,
+  "manifests": {
+    "train": {
+      "split_name": "train",
+      "encoder_model_id": "sentence-transformers/LaBSE",
+      "pinned_revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b",
+      "text_field": "product_name_normalized",
+      "embedding_dim": 768,
+      "max_seq_length": 256,
+      "normalize_embeddings": true,
+      "dtype": "float32",
+      "row_count": 31850,
+      "row_ids_sha256": "f6b050d3c69633c2f3e0eebcb6fa5963167615ddc3334d9593d0fa281a5f0644",
+      "texts_sha256": "d59d23d69f486a6367969adcdd041a00a88cd04ca21d7d11763ca33718e755df",
+      "embedding_file_sha256": "44aa2adeb5782286c79764267b8c962cacf5363e93227cc8af0145c9373d9d93",
+      "generation_sec": 35.684,
+      "created_utc": "2026-12-26T07:12:39.659736+00:00"
+    },
+    "validation": {
+      "split_name": "validation",
+      "encoder_model_id": "sentence-transformers/LaBSE",
+      "pinned_revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b",
+      "text_field": "product_name_normalized",
+      "embedding_dim": 768,
+      "max_seq_length": 256,
+      "normalize_embeddings": true,
+      "dtype": "float32",
+      "row_count": 6826,
+      "row_ids_sha256": "3804bff4eca13abfad5fb89cd07ef78254c4c6f2976576d9fffce7799732e1f0",
+      "texts_sha256": "5a7146238b9b6cd1fc81480c8cbce3551d95668e657f174b3cead2c26cd9f411",
+      "embedding_file_sha256": "f24bcd9fad9c01a4e0e12cc254d9e1d1f18d2d68795c3fc5001e48842de2a444",
+      "generation_sec": 7.588,
+      "created_utc": "2026-12-26T07:12:47.262645+00:00"
+    },
+    "test": {
+      "split_name": "test",
+      "encoder_model_id": "sentence-transformers/LaBSE",
+      "pinned_revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b",
+      "text_field": "product_name_normalized",
+      "embedding_dim": 768,
+      "max_seq_length": 256,
+      "normalize_embeddings": true,
+      "dtype": "float32",
+      "row_count": 6826,
+      "row_ids_sha256": "9bb57a52bb5058f7f8e3d2ef74bfa9a75372d263bd2c7c466c888cd75496be13",
+      "texts_sha256": "c79139ed0c7f3298abd9f94d200cf0886dcdd73df8af66bc108113e9e1078341",
+      "embedding_file_sha256": "82bf40d8b3b03517bf45311192056eec48946c5edb9be1cb559da4d9a56edf54",
+      "generation_sec": 7.64,
+      "created_utc": "2026-12-26T07:12:54.916312+00:00"
+    }
+  },
+  "empty_string_embedding_diagnostic": {
+    "empty_test_rows": 22,
+    "raw_norm_l2": 1.0,
+    "normalized_l2_norm": 1.0,
+    "all_finite": true,
+    "differs_from_zero_vector": true,
+    "identical_across_all_empty_rows": true,
+    "max_abs_diff_across_empty_rows": 0.0
+  }
+}

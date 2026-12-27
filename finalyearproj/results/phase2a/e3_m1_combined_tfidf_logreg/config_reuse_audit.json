@@ -1,0 +1,178 @@
+[
+  {
+    "experiment": "A",
+    "C": 0.01,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); computed_and_verified_in_run",
+    "matches_prior_task1114_log": true,
+    "final_n_iter": 23,
+    "val_exact_accuracy": 0.403018,
+    "val_macro_f1": 0.332654
+  },
+  {
+    "experiment": "A",
+    "C": 0.1,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); executed_missing_saved_artifact",
+    "matches_prior_task1114_log": true,
+    "final_n_iter": 24,
+    "val_exact_accuracy": 0.473484,
+    "val_macro_f1": 0.453823
+  },
+  {
+    "experiment": "A",
+    "C": 1.0,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); executed_missing_saved_artifact",
+    "matches_prior_task1114_log": true,
+    "final_n_iter": 79,
+    "val_exact_accuracy": 0.51172,
+    "val_macro_f1": 0.523421
+  },
+  {
+    "experiment": "A",
+    "C": 10.0,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); executed_missing_saved_artifact",
+    "matches_prior_task1114_log": true,
+    "final_n_iter": 219,
+    "val_exact_accuracy": 0.506739,
+    "val_macro_f1": 0.518108
+  },
+  {
+    "experiment": "B",
+    "C": 0.01,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); computed_and_verified_in_run",
+    "matches_prior_task1114_log": true,
+    "final_n_iter": 22,
+    "val_exact_accuracy": 0.378406,
+    "val_macro_f1": 0.293314
+  },
+  {
+    "experiment": "B",
+    "C": 0.1,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); executed_missing_saved_artifact",
+    "matches_prior_task1114_log": true,
+    "final_n_iter": 23,
+    "val_exact_accuracy": 0.463668,
+    "val_macro_f1": 0.442015
+  },
+  {
+    "experiment": "B",
+    "C": 1.0,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); executed_missing_saved_artifact",
+    "matches_prior_task1114_log": true,
+    "final_n_iter": 27,
+    "val_exact_accuracy": 0.497217,
+    "val_macro_f1": 0.50132
+  },
+  {
+    "experiment": "B",
+    "C": 10.0,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); executed_missing_saved_artifact",
+    "matches_prior_task1114_log": true,
+    "final_n_iter": 84,
+    "val_exact_accuracy": 0.487401,
+    "val_macro_f1": 0.496583
+  },
+  {
+    "experiment": "C1",
+    "C": 0.01,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); computed_and_verified_in_run",
+    "matches_prior_task1114_log": true,
+    "final_n_iter": 22,
+    "val_exact_accuracy": 0.440961,
+    "val_macro_f1": 0.36859
+  },
+  {
+    "experiment": "C1",
+    "C": 0.1,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); executed_missing_saved_artifact",
+    "matches_prior_task1114_log": true,
+    "final_n_iter": 25,
+    "val_exact_accuracy": 0.523586,
+    "val_macro_f1": 0.5213
+  },
+  {
+    "experiment": "C1",
+    "C": 1.0,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); executed_missing_saved_artifact",
+    "matches_prior_task1114_log": true,
+    "final_n_iter": 147,
+    "val_exact_accuracy": 0.547319,
+    "val_macro_f1": 0.559146
+  },
+  {
+    "experiment": "C1",
+    "C": 10.0,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); executed_missing_saved_artifact",
+    "matches_prior_task1114_log": true,
+    "final_n_iter": 324,
+    "val_exact_accuracy": 0.537797,
+    "val_macro_f1": 0.553523
+  },
+  {
+    "experiment": "C2",
+    "C": 0.01,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); computed_and_verified_in_run",
+    "matches_prior_task1114_log": true,
+    "final_n_iter": 22,
+    "val_exact_accuracy": 0.408292,
+    "val_macro_f1": 0.327209
+  },
+  {
+    "experiment": "C2",
+    "C": 0.1,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); executed_missing_saved_artifact",
+    "matches_prior_task1114_log": null,
+    "final_n_iter": 24,
+    "val_exact_accuracy": 0.497949,
+    "val_macro_f1": 0.485094
+  },
+  {
+    "experiment": "C2",
+    "C": 1.0,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); executed_missing_saved_artifact",
+    "matches_prior_task1114_log": null,
+    "final_n_iter": 87,
+    "val_exact_accuracy": 0.551128,
+    "val_macro_f1": 0.561088
+  },
+  {
+    "experiment": "C2",
+    "C": 10.0,
+    "class_weight": "None",
+    "prior_task1114_saved_artifacts_existed": false,
+    "action_taken": "Rerun cleanly (artifacts/per_config missing from interrupted task-1114); executed_missing_saved_artifact",
+    "matches_prior_task1114_log": null,
+    "final_n_iter": 234,
+    "val_exact_accuracy": 0.545708,
+    "val_macro_f1": 0.557417
+  }
+]

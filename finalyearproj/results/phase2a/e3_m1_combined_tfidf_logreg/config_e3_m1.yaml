@@ -1,0 +1,25 @@
+model_id: E3_M1_Combined_TFIDF_LogReg_C1
+random_state: 42
+bootstrap_seed: 42
+bootstrap_resamples: 1000
+solver: saga
+c_grid:
+- 0.01
+- 0.1
+- 1.0
+- 10.0
+class_weights:
+- None
+original_grid_deviation: 'Approved Option 1: class_weight=None only; 16 balanced configurations
+  audited separately and excluded from selection.'
+initial_max_iter: 1000
+rerun_max_iter: 3000
+total_runtime_sec: 328.0
+peak_rss_mb: 1850.11
+versions:
+  python: 3.9.6
+  numpy: 1.26.4
+  pandas: 2.3.3
+  scipy: 1.13.1
+  sklearn: 1.6.1
+created_utc: '2026-12-27T06:59:09.179927+00:00'

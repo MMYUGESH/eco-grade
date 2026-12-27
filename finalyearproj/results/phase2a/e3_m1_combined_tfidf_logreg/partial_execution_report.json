@@ -1,0 +1,57 @@
+{
+  "status": "stopped_at_hard_deadline",
+  "start_time_ist": "2026-12-27T10:48:26+05:30",
+  "stop_time_ist": "2026-12-27T11:58:26+05:30",
+  "elapsed_minutes": 70.0,
+  "completed_probe_configs": ["A (C=0.01, None)", "B (C=0.01, None)", "C1 (C=0.01, None)", "C2 (C=0.01, None)"],
+  "grid_configs_completed": 23,
+  "grid_configs_total": 32,
+  "experiments": {
+    "A": {
+      "status": "completed_8_of_8_validation_only",
+      "converged_configs": 6,
+      "unconverged_configs_at_3000_iter": ["C=1.0, balanced", "C=10.0, balanced"],
+      "best_converged_validation": {"C": 1.0, "class_weight": "None", "n_iter": 79, "val_acc": 0.5117, "val_macro_f1": 0.5234},
+      "test_evaluated": false
+    },
+    "B": {
+      "status": "completed_8_of_8_validation_only",
+      "converged_configs": 6,
+      "unconverged_configs_at_3000_iter": ["C=1.0, balanced", "C=10.0, balanced"],
+      "best_converged_validation": {"C": 1.0, "class_weight": "None", "n_iter": 27, "val_acc": 0.4972, "val_macro_f1": 0.5013},
+      "test_evaluated": false
+    },
+    "C1": {
+      "status": "partial_7_of_8_validation_only",
+      "converged_configs": 5,
+      "unconverged_configs_at_3000_iter": ["C=0.1, balanced", "C=1.0, balanced"],
+      "unfinished_configs": ["C=10.0, balanced (in progress when stopped at deadline)"],
+      "best_observed_converged_validation_so_far": {"C": 1.0, "class_weight": "None", "n_iter": 147, "val_acc": 0.5473, "val_macro_f1": 0.5591},
+      "test_evaluated": false
+    },
+    "C2": {
+      "status": "unfinished_probe_only",
+      "completed_configs": ["C=0.01, None (probe only: 5.66s, 22 iters)"],
+      "unfinished_configs": [
+        "C=0.01, balanced",
+        "C=0.1, None",
+        "C=0.1, balanced",
+        "C=1.0, None",
+        "C=1.0, balanced",
+        "C=10.0, None",
+        "C=10.0, balanced"
+      ],
+      "test_evaluated": false
+    }
+  },
+  "preserved_artifacts": [
+    "finalyearproj/results/phase2a/e3_m1_combined_tfidf_logreg/dataset_integrity_report.json",
+    "finalyearproj/results/phase2a/e3_m1_combined_tfidf_logreg/feature_dimensions.json",
+    "finalyearproj/results/phase2a/e3_m1_combined_tfidf_logreg/name_seen_unseen_audit.json",
+    "finalyearproj/results/phase2a/e3_m1_combined_tfidf_logreg/name_seen_test_row_ids.json",
+    "finalyearproj/results/phase2a/e3_m1_combined_tfidf_logreg/name_seen_test_row_ids.csv",
+    "finalyearproj/results/phase2a/e3_m1_combined_tfidf_logreg/name_unseen_test_row_ids.json",
+    "finalyearproj/results/phase2a/e3_m1_combined_tfidf_logreg/name_unseen_test_row_ids.csv",
+    "finalyearproj/results/phase2a/e3_m1_combined_tfidf_logreg/runtime_report.json"
+  ]
+}

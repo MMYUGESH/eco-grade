@@ -1,0 +1,220 @@
+{
+  "fit_transform_sec": 11.9402,
+  "common_tfidf_config": {
+    "min_df": 2,
+    "max_df": 1.0,
+    "sublinear_tf": true,
+    "strip_accents": null,
+    "lowercase": true,
+    "dtype": "float64",
+    "max_features": null
+  },
+  "experiments": {
+    "A": {
+      "description": "Ingredients-only (word 1-2 + char_wb 3-5)",
+      "word_vocab_size": 50762,
+      "char_vocab_size": 86200,
+      "total_features": 136962,
+      "matrices": {
+        "train": {
+          "shape": [
+            31850,
+            136962
+          ],
+          "nnz": 11467779,
+          "density_pct": 0.262887,
+          "memory_mb": 131.36
+        },
+        "validation": {
+          "shape": [
+            6826,
+            136962
+          ],
+          "nnz": 1534213,
+          "density_pct": 0.164104,
+          "memory_mb": 17.584
+        },
+        "test": {
+          "shape": [
+            6826,
+            136962
+          ],
+          "nnz": 1535386,
+          "density_pct": 0.16423,
+          "memory_mb": 17.597
+        }
+      }
+    },
+    "B": {
+      "description": "Product-name-only (word 1-2 + char_wb 3-5)",
+      "word_vocab_size": 15373,
+      "char_vocab_size": 40064,
+      "total_features": 55437,
+      "matrices": {
+        "train": {
+          "shape": [
+            31850,
+            55437
+          ],
+          "nnz": 1877664,
+          "density_pct": 0.106343,
+          "memory_mb": 21.61
+        },
+        "validation": {
+          "shape": [
+            6826,
+            55437
+          ],
+          "nnz": 392007,
+          "density_pct": 0.103592,
+          "memory_mb": 4.512
+        },
+        "test": {
+          "shape": [
+            6826,
+            55437
+          ],
+          "nnz": 397669,
+          "density_pct": 0.105089,
+          "memory_mb": 4.577
+        }
+      }
+    },
+    "C1": {
+      "description": "Primary E3 separate blocks [name_word | name_char | ingredient_word | ingredient_char]",
+      "block_dimensions": {
+        "name_word": 15373,
+        "name_char": 40064,
+        "ingredient_word": 50762,
+        "ingredient_char": 86200
+      },
+      "block_offsets": {
+        "name_word": [
+          0,
+          15373
+        ],
+        "name_char": [
+          15373,
+          55437
+        ],
+        "ingredient_word": [
+          55437,
+          106199
+        ],
+        "ingredient_char": [
+          106199,
+          192399
+        ]
+      },
+      "word_vocab_size": 66135,
+      "char_vocab_size": 126264,
+      "total_features": 192399,
+      "matrices": {
+        "train": {
+          "shape": [
+            31850,
+            192399
+          ],
+          "nnz": 13345443,
+          "density_pct": 0.217781,
+          "memory_mb": 152.848
+        },
+        "validation": {
+          "shape": [
+            6826,
+            192399
+          ],
+          "nnz": 1926220,
+          "density_pct": 0.146668,
+          "memory_mb": 22.07
+        },
+        "test": {
+          "shape": [
+            6826,
+            192399
+          ],
+          "nnz": 1933055,
+          "density_pct": 0.147189,
+          "memory_mb": 22.148
+        }
+      }
+    },
+    "C2": {
+      "description": "Combined single-string ablation: product_name: ... [SEP] ingredients: ...",
+      "word_vocab_size": 68653,
+      "char_vocab_size": 105472,
+      "total_features": 174125,
+      "matrices": {
+        "train": {
+          "shape": [
+            31850,
+            174125
+          ],
+          "nnz": 15432105,
+          "density_pct": 0.278262,
+          "memory_mb": 176.728
+        },
+        "validation": {
+          "shape": [
+            6826,
+            174125
+          ],
+          "nnz": 2372279,
+          "density_pct": 0.19959,
+          "memory_mb": 27.175
+        },
+        "test": {
+          "shape": [
+            6826,
+            174125
+          ],
+          "nnz": 2384548,
+          "density_pct": 0.200622,
+          "memory_mb": 27.315
+        }
+      },
+      "boundary_note": "C2 character n-grams include patterns crossing '[SEP]' and 'product_name:'/'ingredients:' prefixes."
+    }
+  },
+  "text_empty_audit": {
+    "train": {
+      "n_rows": 31850,
+      "product_name_missing_na": 0,
+      "product_name_empty_total": 228,
+      "product_name_empty_pct": 0.7159,
+      "ingredients_missing_na": 0,
+      "ingredients_empty_total": 0,
+      "ingredients_empty_pct": 0.0,
+      "both_empty_total": 0,
+      "non_nfc_after_count": 0
+    },
+    "validation": {
+      "n_rows": 6826,
+      "product_name_missing_na": 0,
+      "product_name_empty_total": 32,
+      "product_name_empty_pct": 0.4688,
+      "ingredients_missing_na": 0,
+      "ingredients_empty_total": 0,
+      "ingredients_empty_pct": 0.0,
+      "both_empty_total": 0,
+      "non_nfc_after_count": 0
+    },
+    "test": {
+      "n_rows": 6826,
+      "product_name_missing_na": 0,
+      "product_name_empty_total": 22,
+      "product_name_empty_pct": 0.3223,
+      "ingredients_missing_na": 0,
+      "ingredients_empty_total": 0,
+      "ingredients_empty_pct": 0.0,
+      "both_empty_total": 0,
+      "non_nfc_after_count": 0
+    }
+  },
+  "c1_empty_block_verification": {
+    "empty_name_rows_test": 22,
+    "empty_name_blocks_nnz": 0,
+    "empty_ing_rows_test": 0,
+    "empty_ing_blocks_nnz": 0
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "purpose": "Resolve 4,650 vs 4,652 test_name_unseen discrepancy and establish exact Section 8 complements.",
+  "published_counts": {
+    "primary_split_approval_json": {
+      "overlap_reported": "2152 / 6826 (31.53%)",
+      "implied_nonempty_unseen_count": 4652,
+      "explanation": "primary_split_approval.json matched lowercased `product_name_normalized` (2,152 overlaps), leaving 4,652 non-empty unseen rows (+22 empty)."
+    },
+    "name_unseen_test_json_and_parquet": {
+      "retained_rows": 4650,
+      "overlap_before_filtering": 2154,
+      "empty_excluded": 22,
+      "key_column": "product_name_key",
+      "explanation": "test_name_unseen.parquet matched `product_name_key` (lowercase + punctuation stripped), yielding 2,154 overlaps (+22 empty) -> 4,650 retained rows."
+    }
+  },
+  "authoritative_recomputation": {
+    "total_test_rows": 6826,
+    "empty_product_name_rows": 22,
+    "exact_case_sensitive_nonempty": {
+      "definition": "Exact string match on `product_name_normalized` (non-empty) between train and test; empty treated as unseen/unmatched.",
+      "name_seen_count": 1638,
+      "name_unseen_count": 5188,
+      "name_unseen_nonempty_count": 5166,
+      "sum_check": 6826
+    },
+    "lowercase_normalized_nonempty": {
+      "definition": "Lowercased `product_name_normalized` (non-empty); explains the 4,652 count.",
+      "name_seen_count": 2152,
+      "name_unseen_nonempty_count": 4652,
+      "name_unseen_including_empty_count": 4674
+    },
+    "product_name_key_canonical_unseen_parquet": {
+      "definition": "Approved `product_name_key` matching in `test_name_unseen.parquet`; explains the 4,650 count.",
+      "name_seen_count": 2154,
+      "name_unseen_count": 4650,
+      "matches_saved_test_name_unseen_parquet_exact": true
+    }
+  },
+  "exact_two_row_discrepancy_cause": {
+    "count_diff": 2,
+    "rows": [
+      {
+        "row_id": 34263,
+        "product_name_normalized": "Double concentr\u00e9 de tomates.",
+        "product_name_key": "double concentr\u00e9 de tomates"
+      },
+      {
+        "row_id": 43221,
+        "product_name_normalized": "Double concentr\u00e9 de tomates.",
+        "product_name_key": "double concentr\u00e9 de tomates"
+      }
+    ],
+    "explanation": "The exact difference between 4,650 (`product_name_key`) and 4,652 (`product_name_normalized.str.lower()`) is caused by 2 test rows (`row_id` 34263 and 43221) whose normalized product name has a trailing period (`'Double concentr\u00e9 de tomates.'`), whereas training has `'Double concentr\u00e9 de tomates'` without a period. Stripping punctuation in `product_name_key` matches them (2,154 seen -> 4,650 unseen), whereas exact lowercased string comparison does not (2,152 seen -> 4,652 non-empty unseen)."
+  },
+  "primary_e3_complement_choice": "Section 8 defines exact `product_name_normalized` matching (`exact_seen=1,638` vs `exact_unseen=5,188`, summing to `6,826`), while TF-IDF uses `lowercase=True`. We report BOTH the exact `product_name_normalized` complement (`1,638 / 5,188`) AND the `product_name_key` / `test_name_unseen.parquet` complement (`2,154 non-empty seen / 4,650 unseen / 22 empty`; `2,176` vs `4,650`) so every comparison aligns seamlessly."
+}

@@ -990,6 +990,10 @@ export const api = {
   phase2aE2M1: () => get<Phase2aE2M1Result>('/phase2a/e2-m1'),
   phase2aE2M2: () => get<Phase2aE2M2Result>('/phase2a/e2-m2'),
   phase2aE2M3: () => get<Phase2aE2M3Result>('/phase2a/e2-m3'),
+  phase2aE2M4: () => get<Phase2aE2M4Result>('/phase2a/e2-m4'),
+  phase2aE2M5: () => get<Phase2aE2M5Result>('/phase2a/e2-m5'),
+  phase2aE3M1: () => get<Phase2aE3M1Result>('/phase2a/e3-m1'),
+  phase2aE1E3AccuracyExplorer: () => get<AccuracyExplorerPayload>('/phase2a/e1-e3-accuracy-explorer'),
 }
 
 export type BootstrapCI = {
@@ -1768,4 +1772,390 @@ export type Phase2aE2M3Result = {
   per_class_metrics: Phase2aM3PerClassRow[]
   timings_sec: { embedding_sec: number; total_fit_sec: number; total_execution_sec: number }
   peak_rss_mb: number
+}
+
+export type Phase2aE2M4PairedSlice = {
+  n_rows: number
+  delta_e2m4_minus_comp: Record<string, number>
+  mcnemar: {
+    both_correct: number
+    both_incorrect: number
+    e2_m4_correct_comp_wrong: number
+    comp_correct_e2_m4_wrong: number
+    exact_binomial_p_value: number
+  }
+}
+
+export type Phase2aE2M4MetricSubset = {
+  n_samples: number
+  exact_accuracy: number
+  adjacent_accuracy_pm1: number
+  three_tier_accuracy: number
+  macro_precision: number
+  macro_recall: number
+  macro_f1: number
+  weighted_precision: number
+  weighted_recall: number
+  weighted_f1: number
+  three_tier_macro_f1: number
+  ordinal_mae: number
+  off_by_2_or_more_pct: number
+  qwk: number
+  multiclass_log_loss: number
+  multiclass_brier_score: number
+  ece: number
+  per_class: Record<string, { display: string; ordinal: number; precision: number; recall: number; f1: number; support: number; predicted_count: number }>
+  confusion_matrix_7class_counts: number[][]
+  bootstrap_95_ci?: Record<string, { mean: number; std: number; ci_95_low: number; ci_95_high: number }>
+}
+
+export type Phase2aE2M4Result = {
+  model_name: string
+  experiment_id: string
+  split_strategy: string
+  config: {
+    encoder_model_id: string
+    pinned_revision: string
+    labse_dim: number
+    tfidf_svd_dim: number
+    unified_input_dim: number
+    hidden_dims: number[]
+    selected_dropout: number
+    seeds: number[]
+    device: string
+    total_runtime_sec: number
+    peak_rss_mb: number
+  }
+  tfidf_svd_metadata: {
+    word_tfidf: { vocab_size: number; max_features: number; ngram_range: number[] }
+    char_tfidf: { vocab_size: number; max_features: number; ngram_range: number[] }
+    combined_tfidf_dim: number
+    svd_n_components: number
+    svd_explained_variance_ratio_sum: number
+    svd_cumulative_variance_at: Record<string, number>
+  }
+  ablations_validation_5seed: {
+    summary: Array<{
+      id: string
+      label: string
+      in_dim: number
+      val_exact_acc_mean: number
+      val_exact_acc_std: number
+      val_macro_f1_mean: number
+      val_macro_f1_std: number
+      val_qwk_mean: number
+      val_qwk_std: number
+      val_mae_mean: number
+      val_log_loss_mean: number
+    }>
+    selection_note: string
+  }
+  per_seed_runs: Array<{
+    seed: number
+    best_epoch: number
+    best_val_macro_f1: number
+    val_exact_accuracy: number
+    test_exact_accuracy: number
+    test_adjacent_accuracy_pm1: number
+    test_three_tier_accuracy: number
+    test_macro_f1: number
+    test_ordinal_mae: number
+    test_qwk: number
+    fit_sec: number
+  }>
+  per_seed_summary_stats: Record<string, { mean: number; std: number }>
+  ensemble_validation_metrics: Phase2aE2M4MetricSubset
+  full_test_metrics: Phase2aE2M4MetricSubset
+  test_name_unseen_metrics: Phase2aE2M4MetricSubset
+  test_name_seen_metrics: Phase2aE2M4MetricSubset
+  empty_product_name_analysis: {
+    counts: { train: number; validation: number; test: number }
+    vector_diagnostics: { empty_tfidf_nnz: number; empty_svd_max_abs: number; max_abs_diff_1024: number; all_finite_1024: boolean; identical_across_all_empty_rows: boolean }
+    predicted_grade_for_empty: string
+    test_metrics: { n_samples: number; exact_accuracy: number; adjacent_accuracy_pm1: number; three_tier_accuracy: number }
+  }
+  organic_cue_analysis: {
+    prevalence: Record<'train' | 'validation' | 'test', { count: number; pct: number }>
+    test_present: { n_samples: number; exact_accuracy: number; adjacent_accuracy_pm1: number; three_tier_accuracy: number; qwk: number }
+    test_absent: { n_samples: number; exact_accuracy: number; adjacent_accuracy_pm1: number; three_tier_accuracy: number; qwk: number }
+  }
+  paired_comparisons: Record<'full_test' | 'test_name_unseen', Record<'vs_e1_m1' | 'vs_e1_m4' | 'vs_e2_m1' | 'vs_e2_m2' | 'vs_e2_m3', Phase2aE2M4PairedSlice>>
+  qualitative_examples: {
+    correct_unseen: Array<{ row_id: number; product_name_normalized: string; true_grade: string; predicted_grade: string; max_prob: number; organic_cue: boolean }>
+    incorrect_unseen: Array<{ row_id: number; product_name_normalized: string; true_grade: string; predicted_grade: string; max_prob: number; organic_cue: boolean }>
+  }
+}
+
+export type ExplorerMetricBlock = {
+  exact_accuracy: number | null
+  adjacent_accuracy_pm1: number | null
+  three_tier_accuracy: number | null
+  macro_f1: number | null
+  weighted_f1: number | null
+  ordinal_mae: number | null
+  qwk: number | null
+  multiclass_log_loss: number | null
+  multiclass_brier_score: number | null
+  ece: number | null
+  is_five_seed_mean?: boolean
+  exact_accuracy_std?: number
+  macro_f1_std?: number
+  qwk_std?: number
+  ordinal_mae_std?: number
+}
+
+export type ExplorerWeightedVerification = {
+  verified: boolean
+  reason?: string
+  total_n?: number
+  partition_sum_n?: number
+  total_correct?: number
+  partition_sum_correct?: number
+  saved_overall_accuracy?: number
+  reconstructed_weighted_accuracy?: number
+  abs_diff?: number
+}
+
+export type ExplorerSeenUnseenView = {
+  available: boolean
+  definition_label: string
+  unavailable_reason?: string
+  seen_count?: number | null
+  seen_correct?: number | null
+  seen_accuracy?: number | null
+  unseen_count?: number | null
+  unseen_correct?: number | null
+  unseen_accuracy?: number | null
+  empty_count?: number | null
+  empty_correct?: number | null
+  empty_accuracy?: number | null
+  seen_minus_unseen_pp?: number | null
+  weighted_verification?: ExplorerWeightedVerification
+}
+
+export type ExplorerModelRecord = {
+  id: string
+  experiment: 'E1' | 'E2' | 'E3'
+  arm?: string
+  model_name: string
+  short_name: string
+  modality: string
+  evaluation_unit: string
+  available: boolean
+  source_file: string
+  unavailable_reason?: string
+  validation_metrics?: {
+    available: boolean
+    n_samples: number | null
+    metrics: ExplorerMetricBlock | null
+  }
+  full_test?: {
+    n_samples: number | null
+    correct_count: number | null
+    incorrect_count: number | null
+    count_note?: string
+    metrics: ExplorerMetricBlock | null
+  }
+  seen_unseen?: {
+    authoritative_definition: string
+    product_name_key_three_way?: ExplorerSeenUnseenView
+    product_name_key_complement?: ExplorerSeenUnseenView
+    exact_normalized_complement?: ExplorerSeenUnseenView
+  }
+}
+
+export type E3PairedComparisonEntry = {
+  n_rows: number
+  comparison_type?: 'same_family_controlled' | 'exploratory_cross_family' | string
+  c1_point: Record<string, number>
+  comparator_point: Record<string, number>
+  delta_c1_minus_comp: Record<string, number>
+  mcnemar: {
+    both_correct: number
+    both_incorrect: number
+    c1_correct_comp_wrong: number
+    comp_correct_c1_wrong: number
+    discordant_total: number
+    chi2_cc: number
+    raw_p_value: number
+    holm_adjusted_p_value?: number
+  }
+  paired_bootstrap_diff_c1_minus_comp?: Record<string, { mean_diff: number; ci_95_low: number; ci_95_high: number }>
+}
+
+export type Phase2aE3M1Result = {
+  model_name: string
+  experiment_id: string
+  split_strategy: string
+  dataset_integrity: Record<string, unknown>
+  name_seen_unseen_audit: {
+    purpose: string
+    published_counts: Record<string, Record<string, unknown>>
+    authoritative_recomputation: Record<string, Record<string, unknown>>
+    exact_two_row_discrepancy_cause: {
+      count_diff: number
+      rows: Array<{ row_id: number; product_name_normalized: string; product_name_key: string }>
+      explanation: string
+    }
+    primary_e3_complement_choice: string
+  }
+  feature_dimensions: {
+    fit_transform_sec: number
+    common_tfidf_config: Record<string, unknown>
+    experiments: Record<string, {
+      description: string
+      word_vocab_size: number
+      char_vocab_size: number
+      total_features: number
+      block_dimensions?: Record<string, number>
+      block_offsets?: Record<string, [number, number]>
+      boundary_note?: string
+      matrices: Record<'train' | 'validation' | 'test', { shape: [number, number]; nnz: number; density_pct: number; memory_mb: number }>
+    }>
+    text_empty_audit?: Record<string, Record<string, number>>
+  }
+  selected_configurations: Record<'A' | 'B' | 'C1' | 'C2', Record<string, unknown>>
+  validation_metrics: Record<'A' | 'B' | 'C1' | 'C2', Record<string, unknown>>
+  test_metrics: Record<'A' | 'B' | 'C1' | 'C2', Record<string, unknown>>
+  subgroup_metrics: {
+    exact_normalized_complement: Record<'A' | 'B' | 'C1' | 'C2', Record<'name_seen' | 'name_unseen', Record<string, unknown>>>
+    key_complement: Record<'A' | 'B' | 'C1' | 'C2', Record<'name_seen_plus_empty' | 'name_unseen_4650', Record<string, unknown>>>
+    missing_modality: {
+      empty_name: Record<'A' | 'B' | 'C1' | 'C2', Record<string, unknown>>
+      empty_ingredients: { n_samples: number; complement_n: number; descriptive_underpowered_lt50: boolean; note: string }
+    }
+  }
+  paired_comparisons: {
+    full_test: { n_comparisons_in_holm_family: number; comparisons: Record<string, E3PairedComparisonEntry> }
+    test_name_unseen: { n_comparisons_in_holm_family: number; comparisons: Record<string, E3PairedComparisonEntry> }
+    internal_c1_ablation: Record<string, E3PairedComparisonEntry>
+    unavailable_comparisons: unknown[]
+  }
+  balanced_configurations_audit: Array<Record<string, unknown>>
+  lbfgs_balanced_sensitivity: Record<string, unknown>
+  organic_cue_audit: Record<string, unknown>
+  feature_coefficient_analysis: Record<string, unknown>
+  confidence_intervals: Record<string, unknown>
+  hyperparameter_grid_results: Array<Record<string, unknown>>
+  runtime_report: Record<string, unknown>
+}
+
+export type AccuracyExplorerPayload = {
+  dataset_overview: {
+    split_strategy: string | null
+    split_counts: { train: number | null; validation: number | null; test: number | null }
+    grade_order: string[]
+    seen_unseen_audit: Phase2aE3M1Result['name_seen_unseen_audit']
+  }
+  models: ExplorerModelRecord[]
+  e3_m1_showcase: Phase2aE3M1Result | null
+  integrity_checks: {
+    e3_c1_predictions_verification: {
+      available: boolean
+      file?: string
+      total_rows?: number
+      correct_rows?: number
+      computed_exact_accuracy?: number
+      saved_metric_exact_accuracy?: number
+      matches_saved_metric?: boolean
+    }
+    weighted_partition_summary: Array<{
+      id: string
+      short_name: string
+      experiment: string
+      checks: Record<string, ExplorerWeightedVerification>
+    }>
+  }
+}
+
+export type Phase2aE2M5PairedSlice = {
+  n_rows: number
+  delta_e2m5_minus_comp: Record<string, number>
+  mcnemar: {
+    both_correct: number
+    both_incorrect: number
+    e2_m5_correct_comp_wrong: number
+    comp_correct_e2_m5_wrong: number
+    exact_binomial_p_value: number
+  }
+}
+
+export type Phase2aE2M5FamilyRow = {
+  model_id: string
+  architecture: string
+  full_exact_accuracy: number
+  full_adjacent_accuracy_pm1: number
+  full_three_tier_accuracy: number
+  full_macro_f1: number
+  full_ordinal_mae: number
+  full_qwk: number
+  full_log_loss: number
+  full_ece: number
+  unseen_exact_accuracy: number
+  unseen_adjacent_accuracy_pm1: number
+  unseen_macro_f1: number
+  unseen_ordinal_mae: number
+  unseen_qwk: number
+  seen_exact_accuracy: number
+}
+
+export type Phase2aE2M5Result = {
+  model_name: string
+  experiment_id: string
+  split_strategy: string
+  config: {
+    encoder_model_id: string
+    pinned_revision: string
+    tokenizer_class: string
+    embedding_dim: number
+    max_seq_length: number
+    selected_dropout: number
+    seeds: number[]
+    device: string
+    total_runtime_sec: number
+    peak_rss_mb: number
+  }
+  embedding_stats: {
+    raw_sample_l2_norm_mean: number
+    raw_sample_l2_norm_std: number
+    test_normalized_l2_norm_mean: number
+  }
+  per_seed_runs: Array<{
+    seed: number
+    best_epoch: number
+    best_val_loss: number
+    val_exact_accuracy: number
+    test_exact_accuracy: number
+    test_adjacent_accuracy_pm1: number
+    test_three_tier_accuracy: number
+    test_macro_f1: number
+    test_ordinal_mae: number
+    test_qwk: number
+    fit_sec: number
+  }>
+  per_seed_summary_stats: Record<string, { mean: number; std: number }>
+  ensemble_validation_metrics: Phase2aE2M4MetricSubset
+  full_test_metrics: Phase2aE2M4MetricSubset
+  test_name_unseen_metrics: Phase2aE2M4MetricSubset
+  test_name_seen_metrics: Phase2aE2M4MetricSubset
+  empty_product_name_analysis: {
+    counts: { train: number; validation: number; test: number }
+    vector_diagnostics: { raw_l2_norm: number; normalized_l2_norm: number; identical_across_all_empty_rows: boolean; max_abs_diff_across_empty_rows: number }
+    predicted_grade_for_empty: string
+    test_metrics: { n_samples: number; exact_accuracy: number; adjacent_accuracy_pm1: number; three_tier_accuracy: number }
+  }
+  organic_cue_analysis: {
+    prevalence: Record<'train' | 'validation' | 'test', { count: number; pct: number }>
+    test_present: { n_samples: number; exact_accuracy: number; adjacent_accuracy_pm1: number; three_tier_accuracy: number; qwk: number }
+    test_absent: { n_samples: number; exact_accuracy: number; adjacent_accuracy_pm1: number; three_tier_accuracy: number; qwk: number }
+  }
+  paired_comparisons: Record<'full_test' | 'test_name_unseen', Record<'vs_e1_m5' | 'vs_e1_m4' | 'vs_e2_m1' | 'vs_e2_m2' | 'vs_e2_m3' | 'vs_e2_m4', Phase2aE2M5PairedSlice>>
+  e2_family_comparison: {
+    rows: Phase2aE2M5FamilyRow[]
+    winners_by_metric: Record<string, string>
+  }
+  qualitative_examples: {
+    correct_unseen: Array<{ row_id: number; product_name_normalized: string; true_grade: string; predicted_grade: string; max_prob: number; organic_cue: boolean }>
+    incorrect_unseen: Array<{ row_id: number; product_name_normalized: string; true_grade: string; predicted_grade: string; max_prob: number; organic_cue: boolean }>
+  }
 }

@@ -9,19 +9,23 @@ import {
   ResponsiveContainer,
   Legend,
 } from 'recharts'
-import { CheckCircle2, AlertTriangle, ShieldCheck, Layers, FlaskConical, Cpu, GitBranch, Sparkles, Globe, Trophy, Zap, ArrowRight } from 'lucide-react'
-import { api, type Phase2aM1Result, type Phase2aM2Result, type Phase2aM3Result, type Phase2aM3bResult, type Phase2aM4Result, type Phase2aM5Result, type Phase2aM6aResult, type Phase2aM6bResult, type Phase2aE2M1Result, type Phase2aE2M2Result, type Phase2aE2M3Result } from '../lib/api'
+import { CheckCircle2, AlertTriangle, ShieldCheck, Layers, FlaskConical, Cpu, GitBranch, Sparkles, Globe, Trophy, Zap, ArrowRight, Scale } from 'lucide-react'
+import { api, type AccuracyExplorerPayload, type Phase2aM1Result, type Phase2aM2Result, type Phase2aM3Result, type Phase2aM3bResult, type Phase2aM4Result, type Phase2aM5Result, type Phase2aM6aResult, type Phase2aM6bResult, type Phase2aE2M1Result, type Phase2aE2M2Result, type Phase2aE2M3Result, type Phase2aE2M4Result, type Phase2aE2M5Result } from '../lib/api'
 import { Card, CardHeader, CardContent, Badge, Tabs, type TabItem } from './ui/primitives'
+import { AccuracyExplorerView } from './AccuracyExplorerView'
 import { E1IngredientsPredictPanel } from './E1IngredientsPredictPanel'
 import { E2ProductM1Panel, FALLBACK_E2_M1 } from './E2ProductM1Panel'
 import { E2ProductM2Panel, FALLBACK_E2_M2 } from './E2ProductM2Panel'
 import { E2ProductM3Panel, FALLBACK_E2_M3 } from './E2ProductM3Panel'
+import { E2ProductM4Panel, FALLBACK_E2_M4 } from './E2ProductM4Panel'
+import { E2ProductM5Panel, FALLBACK_E2_M5 } from './E2ProductM5Panel'
 import { FinalModalityComparisonPanel } from './FinalModalityComparisonPanel'
 
 const MODALITY_TABS: TabItem[] = [
+  { id: 'accuracy-explorer', label: 'Accuracy & E1–E3 Explorer', icon: <Scale className="h-4 w-4" />, badge: 'New' },
   { id: 'ingredients-modality', label: 'Ingredients Only', icon: <FlaskConical className="h-4 w-4" />, badge: '5 Done' },
-  { id: 'product-modality', label: 'Product Name Only', icon: <GitBranch className="h-4 w-4" />, badge: '3 Done' },
-  { id: 'both-modality', label: 'Ingredients + Product (Both)', icon: <Layers className="h-4 w-4" />, badge: 'Planned' },
+  { id: 'product-modality', label: 'Product Name Only', icon: <GitBranch className="h-4 w-4" />, badge: '5 Done' },
+  { id: 'both-modality', label: 'Ingredients + Product (Both)', icon: <Layers className="h-4 w-4" />, badge: '1/5 Done' },
   { id: 'final-comparison', label: 'Final Comparison', icon: <Trophy className="h-4 w-4" />, badge: 'Winner' },
 ]
 
@@ -1046,7 +1050,10 @@ const FALLBACK_M6B: Phase2aM6bResult = {
 }
 
 export function SevenEcoGradesView() {
-  const [modalityTab, setModalityTab] = useState('ingredients-modality')
+  const [modalityTab, setModalityTab] = useState('accuracy-explorer')
+  const [explorerData, setExplorerData] = useState<AccuracyExplorerPayload | null>(null)
+  const [explorerLoading, setExplorerLoading] = useState(true)
+  const [explorerError, setExplorerError] = useState('')
   const [subTab, setSubTab] = useState('winner-summary')
   const [e2SubTab, setE2SubTab] = useState('e2-m1')
   const [data, setData] = useState<Phase2aM1Result>(FALLBACK_M1)
@@ -1060,6 +1067,8 @@ export function SevenEcoGradesView() {
   const [e2m1Data, setE2m1Data] = useState<Phase2aE2M1Result>(FALLBACK_E2_M1)
   const [e2m2Data, setE2m2Data] = useState<Phase2aE2M2Result>(FALLBACK_E2_M2)
   const [e2m3Data, setE2m3Data] = useState<Phase2aE2M3Result>(FALLBACK_E2_M3)
+  const [e2m4Data, setE2m4Data] = useState<Phase2aE2M4Result>(FALLBACK_E2_M4)
+  const [e2m5Data, setE2m5Data] = useState<Phase2aE2M5Result>(FALLBACK_E2_M5)
   const [cmNormalized, setCmNormalized] = useState(false)
 
   useEffect(() => {
@@ -1111,6 +1120,29 @@ export function SevenEcoGradesView() {
       .catch(() => {
         // Keep verified fallback
       })
+    api
+      .phase2aE2M4()
+      .then((res) => setE2m4Data(res))
+      .catch(() => {
+        // Keep verified fallback
+      })
+    api
+      .phase2aE2M5()
+      .then((res) => setE2m5Data(res))
+      .catch(() => {
+        // Keep verified fallback
+      })
+    api
+      .phase2aE1E3AccuracyExplorer()
+      .then((res) => {
+        setExplorerData(res)
+        setExplorerError('')
+      })
+      .catch((err) => {
+        setExplorerData(null)
+        setExplorerError(err instanceof Error ? err.message : 'Failed to load /phase2a/e1-e3-accuracy-explorer')
+      })
+      .finally(() => setExplorerLoading(false))
   }, [])
 
   const tm = data.test_metrics
@@ -1213,6 +1245,14 @@ export function SevenEcoGradesView() {
       {/* Top-Level Modality Tabs */}
       <Tabs tabs={MODALITY_TABS} value={modalityTab} onChange={setModalityTab} />
 
+      {modalityTab === 'accuracy-explorer' && (
+        <AccuracyExplorerView
+          payload={explorerData}
+          loading={explorerLoading}
+          error={explorerError}
+        />
+      )}
+
       {modalityTab === 'product-modality' && (
         <div className="space-y-6">
           <Tabs
@@ -1220,8 +1260,8 @@ export function SevenEcoGradesView() {
               { id: 'e2-m1', label: 'TF-IDF + LogReg', icon: <FlaskConical className="h-4 w-4" />, badge: 'Done' },
               { id: 'e2-m2', label: 'TF-IDF + XGBoost', icon: <GitBranch className="h-4 w-4" />, badge: 'Done' },
               { id: 'e2-m3', label: 'LaBSE + CORAL', icon: <Cpu className="h-4 w-4" />, badge: 'Done' },
-              { id: 'e2-m4', label: 'LaBSE + TF-IDF SVD (Unified)', icon: <Zap className="h-4 w-4" />, badge: 'Pending' },
-              { id: 'e2-m5', label: 'Multilingual MPNet', icon: <Globe className="h-4 w-4" />, badge: 'Pending' },
+              { id: 'e2-m4', label: 'LaBSE + TF-IDF SVD (Unified)', icon: <Zap className="h-4 w-4" />, badge: 'Done' },
+              { id: 'e2-m5', label: 'Multilingual MPNet', icon: <Globe className="h-4 w-4" />, badge: 'Done' },
             ]}
             value={e2SubTab}
             onChange={setE2SubTab}
@@ -1232,52 +1272,67 @@ export function SevenEcoGradesView() {
             <E2ProductM2Panel e2m2={e2m2Data} />
           ) : e2SubTab === 'e2-m3' ? (
             <E2ProductM3Panel e2m3={e2m3Data} />
+          ) : e2SubTab === 'e2-m4' ? (
+            <E2ProductM4Panel e2m4={e2m4Data} />
           ) : (
-            <Card>
-              <CardContent className="p-6 text-sm text-slate-600 dark:text-slate-300 space-y-2">
-                <Badge variant="amber">Awaiting Approval</Badge>
-                <p className="font-bold text-slate-900 dark:text-white">
-                  E2 Model Not Yet Trained
-                </p>
-                <p className="text-xs">
-                  E2 Models 1–3 (TF-IDF + LogReg, TF-IDF + XGBoost, and LaBSE + Dual CORAL/Softmax) are completed. Approve execution of the next E2 model to populate this tab with verified test and <code>test_name_unseen</code> results.
-                </p>
-              </CardContent>
-            </Card>
+            <E2ProductM5Panel e2m5={e2m5Data} />
           )}
         </div>
       )}
 
       {modalityTab === 'both-modality' && (
-        <Card className="border-cyan-500/30">
-          <CardHeader>
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                Ingredients + Product Name (E3 Combined Modality)
-              </h3>
-              <Badge variant="amber">Scheduled After E2 Completion</Badge>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-4 text-xs text-slate-600 dark:text-slate-300">
-            <p>
-              All <strong>5 selected model families</strong> will be trained jointly on <code>product_name_normalized + ingredients_normalized</code> across the approved Strategy A split (<code>31,850</code> train / <code>6,826</code> val / <code>6,826</code> test) once E2 completes:
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
-              {[
-                { name: '1. TF-IDF + LogReg', spec: 'Word (1,2) + Char (3,5) TF-IDF sparse linear baseline' },
-                { name: '2. TF-IDF + XGBoost', spec: '30k capped Word + Char TF-IDF, hist multiclass (5 seeds)' },
-                { name: '3. LaBSE + CORAL', spec: 'Frozen 768-d LaBSE → Dual CORAL + Softmax MLP (5 seeds)' },
-                { name: '4. LaBSE + TF-IDF SVD (Unified)', spec: '1,792-d: Full LaBSE + 1/i ingredient pooling + TF-IDF SVD-256' },
-                { name: '5. Multilingual MPNet', spec: 'Frozen 768-d paraphrase-multilingual-mpnet-base-v2 → Softmax MLP' },
-              ].map((item) => (
-                <div key={item.name} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-1">
-                  <p className="font-bold text-slate-900 dark:text-white">{item.name}</p>
-                  <p>{item.spec}</p>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+        <div className="space-y-6">
+          <Card className="border-cyan-500/30">
+            <CardHeader>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  Ingredients + Product Name (E3 Combined Modality)
+                </h3>
+                <Badge variant="emerald" dot>E3 Model 1 Complete · Models 2–5 Pending</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4 text-xs text-slate-600 dark:text-slate-300">
+              <p>
+                <strong>E3 Model 1 (Combined TF-IDF + Multinomial Logistic Regression)</strong> is completed and audited across Arms A, B, C1, and C2 on the approved Strategy A split. E3 Models 2–5 are pending and not yet trained:
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
+                {[
+                  {
+                    name: '1. TF-IDF + LogReg',
+                    status: 'Done',
+                    spec: explorerData?.e3_m1_showcase?.test_metrics?.C1
+                      ? `Primary C1 Exact Acc: ${((Number(explorerData.e3_m1_showcase.test_metrics.C1.exact_accuracy)) * 100).toFixed(2)}% (n=6,826)`
+                      : explorerLoading
+                        ? 'Loading saved E3 M1 metrics…'
+                        : 'Unavailable (start FastAPI backend)',
+                  },
+                  { name: '2. TF-IDF + XGBoost', status: 'Pending', spec: '30k capped Word + Char TF-IDF, hist multiclass (not yet run)' },
+                  { name: '3. LaBSE + CORAL', status: 'Pending', spec: 'Frozen 768-d LaBSE → Dual CORAL + Softmax MLP (not yet run)' },
+                  { name: '4. LaBSE + TF-IDF SVD (Unified)', status: 'Pending', spec: '1,792-d unified representation (not yet run)' },
+                  { name: '5. Multilingual MPNet', status: 'Pending', spec: 'Frozen 768-d paraphrase-multilingual-mpnet-base-v2 (not yet run)' },
+                ].map((item) => (
+                  <div key={item.name} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-1">
+                    <div className="flex items-center justify-between gap-1">
+                      <p className="font-bold text-slate-900 dark:text-white">{item.name}</p>
+                      <Badge variant={item.status === 'Done' ? 'emerald' : 'outline'}>{item.status}</Badge>
+                    </div>
+                    <p>{item.spec}</p>
+                  </div>
+                ))}
+              </div>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setModalityTab('accuracy-explorer')}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 text-xs font-semibold transition cursor-pointer"
+                >
+                  Open Full E3 M1 &amp; E1–E3 Accuracy Explorer
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       )}
 
       {modalityTab === 'final-comparison' && (
@@ -1299,6 +1354,8 @@ export function SevenEcoGradesView() {
           e2m1={e2m1Data}
           e2m2={e2m2Data}
           e2m3={e2m3Data}
+          e2m4={e2m4Data}
+          e2m5={e2m5Data}
         />
       )}
 

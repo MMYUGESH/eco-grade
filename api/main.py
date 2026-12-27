@@ -2339,3 +2339,44 @@ def phase2a_e2_m3() -> dict:
         )
     with open(p) as f:
         return json.load(f)
+
+
+@app.get("/phase2a/e2-m4")
+def phase2a_e2_m4() -> dict:
+    p = ROOT / "finalyearproj" / "results" / "phase2a" / "e2_m4_product_labse_tfidf_svd" / "e2_m4_summary.json"
+    if not p.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="E2 M4 results not found under finalyearproj/results/phase2a/e2_m4_product_labse_tfidf_svd",
+        )
+    with open(p) as f:
+        return json.load(f)
+
+
+@app.get("/phase2a/e2-m5")
+def phase2a_e2_m5() -> dict:
+    p = ROOT / "finalyearproj" / "results" / "phase2a" / "e2_m5_product_multilingual_mpnet" / "e2_m5_summary.json"
+    if not p.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="E2 M5 results not found under finalyearproj/results/phase2a/e2_m5_product_multilingual_mpnet",
+        )
+    with open(p) as f:
+        return json.load(f)
+
+
+@app.get("/phase2a/e3-m1")
+def phase2a_e3_m1() -> dict:
+    from api.accuracy_explorer import load_e3_m1_payload
+
+    try:
+        return load_e3_m1_payload(ROOT)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.get("/phase2a/e1-e3-accuracy-explorer")
+def phase2a_e1_e3_accuracy_explorer() -> dict:
+    from api.accuracy_explorer import load_e1_e3_accuracy_explorer
+
+    return load_e1_e3_accuracy_explorer(ROOT)

@@ -1,0 +1,81 @@
+experiment_id: E2 / Model 5
+model_id: E2_M5_Product_Multilingual_MPNet_Softmax
+input_column: product_name_normalized
+target_column: environmental_score_grade
+encoder_model_id: sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+pinned_revision: 4328cf26390c98c5e3c738b4460a05b95f4911f5
+tokenizer_class: XLMRobertaTokenizerFast
+embedding_dim: 768
+max_seq_length: 128
+normalize_embeddings: true
+hidden_dims:
+- 512
+- 256
+selected_dropout: 0.4
+optimizer: Adam
+lr: 0.001
+weight_decay: 0.0001
+batch_size: 256
+max_epochs: 100
+patience: 10
+early_stopping_criterion: val_ce_loss
+dropout_selection_criterion: val_macro_f1 (seed 0)
+loss_function: CrossEntropyLoss (Softmax-only, no CORAL, no TF-IDF/SVD)
+temperature_calibration: false
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+device: cpu
+split_hashes:
+  train:
+    path: /Users/yugesh/Documents/AI/case study/finalyearproj/data/splits/train.parquet
+    sha256: 15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a
+    rows: 31850
+    row_ids_sha256: f6b050d3c69633c2f3e0eebcb6fa5963167615ddc3334d9593d0fa281a5f0644
+    grade_counts:
+      b: 6190
+      a: 5736
+      c: 5645
+      a-plus: 5043
+      d: 5024
+      e: 3167
+      f: 1045
+  validation:
+    path: /Users/yugesh/Documents/AI/case study/finalyearproj/data/splits/validation.parquet
+    sha256: 1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda
+    rows: 6826
+    row_ids_sha256: 3804bff4eca13abfad5fb89cd07ef78254c4c6f2976576d9fffce7799732e1f0
+    grade_counts:
+      b: 1327
+      a: 1229
+      c: 1209
+      a-plus: 1081
+      d: 1077
+      e: 679
+      f: 224
+  test:
+    path: /Users/yugesh/Documents/AI/case study/finalyearproj/data/splits/test.parquet
+    sha256: a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b
+    rows: 6826
+    row_ids_sha256: 9bb57a52bb5058f7f8e3d2ef74bfa9a75372d263bd2c7c466c888cd75496be13
+    grade_counts:
+      b: 1327
+      a: 1229
+      c: 1209
+      a-plus: 1081
+      d: 1077
+      e: 679
+      f: 224
+versions:
+  python: 3.9.6
+  torch: 2.8.0
+  sklearn: 1.6.1
+  scipy: 1.13.1
+  sentence_transformers: 5.1.2
+  transformers: 4.57.6
+total_runtime_sec: 157.99
+peak_rss_mb: 1653.66
+created_utc: '2026-12-26T09:12:23.717485+00:00'

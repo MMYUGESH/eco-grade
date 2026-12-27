@@ -1,0 +1,162 @@
+[
+  {
+    "experiment": "A",
+    "C": 0.01,
+    "class_weight": "balanced",
+    "status": "converged",
+    "n_iter": 24,
+    "val_exact_accuracy": 0.3986,
+    "val_macro_f1": 0.3837,
+    "excluded_from_selection_reason": "Balanced grid incomplete across C2 (excluded under approved Option 1)."
+  },
+  {
+    "experiment": "A",
+    "C": 0.1,
+    "class_weight": "balanced",
+    "status": "converged",
+    "n_iter": 47,
+    "val_exact_accuracy": 0.4616,
+    "val_macro_f1": 0.4602,
+    "excluded_from_selection_reason": "Balanced grid incomplete across C2 (excluded under approved Option 1)."
+  },
+  {
+    "experiment": "A",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "status": "failed to converge after max_iter=3000",
+    "n_iter": 3000,
+    "val_exact_accuracy": 0.4952,
+    "val_macro_f1": 0.4891,
+    "excluded_from_selection_reason": "Failed convergence + balanced grid incomplete."
+  },
+  {
+    "experiment": "A",
+    "C": 10.0,
+    "class_weight": "balanced",
+    "status": "failed to converge after max_iter=3000",
+    "n_iter": 3000,
+    "val_exact_accuracy": 0.5035,
+    "val_macro_f1": 0.5108,
+    "excluded_from_selection_reason": "Failed convergence + balanced grid incomplete."
+  },
+  {
+    "experiment": "B",
+    "C": 0.01,
+    "class_weight": "balanced",
+    "status": "converged",
+    "n_iter": 22,
+    "val_exact_accuracy": 0.4174,
+    "val_macro_f1": 0.4106,
+    "excluded_from_selection_reason": "Balanced grid incomplete across C2 (excluded under approved Option 1)."
+  },
+  {
+    "experiment": "B",
+    "C": 0.1,
+    "class_weight": "balanced",
+    "status": "converged",
+    "n_iter": 50,
+    "val_exact_accuracy": 0.4673,
+    "val_macro_f1": 0.47,
+    "excluded_from_selection_reason": "Balanced grid incomplete across C2 (excluded under approved Option 1)."
+  },
+  {
+    "experiment": "B",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "status": "failed to converge after max_iter=3000",
+    "n_iter": 3000,
+    "val_exact_accuracy": 0.4944,
+    "val_macro_f1": 0.4992,
+    "excluded_from_selection_reason": "Failed convergence + balanced grid incomplete."
+  },
+  {
+    "experiment": "B",
+    "C": 10.0,
+    "class_weight": "balanced",
+    "status": "failed to converge after max_iter=3000",
+    "n_iter": 3000,
+    "val_exact_accuracy": 0.4795,
+    "val_macro_f1": 0.4829,
+    "excluded_from_selection_reason": "Failed convergence + balanced grid incomplete."
+  },
+  {
+    "experiment": "C1",
+    "C": 0.01,
+    "class_weight": "balanced",
+    "status": "converged",
+    "n_iter": 25,
+    "val_exact_accuracy": 0.4474,
+    "val_macro_f1": 0.4377,
+    "excluded_from_selection_reason": "Balanced grid incomplete across C2 (excluded under approved Option 1)."
+  },
+  {
+    "experiment": "C1",
+    "C": 0.1,
+    "class_weight": "balanced",
+    "status": "failed to converge after max_iter=3000",
+    "n_iter": 3000,
+    "val_exact_accuracy": 0.5193,
+    "val_macro_f1": 0.523,
+    "excluded_from_selection_reason": "Failed convergence + balanced grid incomplete."
+  },
+  {
+    "experiment": "C1",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "status": "failed to converge after max_iter=3000",
+    "n_iter": 3000,
+    "val_exact_accuracy": 0.5453,
+    "val_macro_f1": 0.5565,
+    "excluded_from_selection_reason": "Failed convergence + balanced grid incomplete."
+  },
+  {
+    "experiment": "C1",
+    "C": 10.0,
+    "class_weight": "balanced",
+    "status": "not run (stopped by the runtime guard)",
+    "n_iter": null,
+    "val_exact_accuracy": null,
+    "val_macro_f1": null,
+    "excluded_from_selection_reason": "Stopped mid-run at 70-minute hard deadline."
+  },
+  {
+    "experiment": "C2",
+    "C": 0.01,
+    "class_weight": "balanced",
+    "status": "not run (stopped by the runtime guard)",
+    "n_iter": null,
+    "val_exact_accuracy": null,
+    "val_macro_f1": null,
+    "excluded_from_selection_reason": "Not reached before 70-minute hard deadline."
+  },
+  {
+    "experiment": "C2",
+    "C": 0.1,
+    "class_weight": "balanced",
+    "status": "not run (stopped by the runtime guard)",
+    "n_iter": null,
+    "val_exact_accuracy": null,
+    "val_macro_f1": null,
+    "excluded_from_selection_reason": "Not reached before 70-minute hard deadline."
+  },
+  {
+    "experiment": "C2",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "status": "not run (stopped by the runtime guard)",
+    "n_iter": null,
+    "val_exact_accuracy": null,
+    "val_macro_f1": null,
+    "excluded_from_selection_reason": "Not reached before 70-minute hard deadline."
+  },
+  {
+    "experiment": "C2",
+    "C": 10.0,
+    "class_weight": "balanced",
+    "status": "not run (stopped by the runtime guard)",
+    "n_iter": null,
+    "val_exact_accuracy": null,
+    "val_macro_f1": null,
+    "excluded_from_selection_reason": "Not reached before 70-minute hard deadline."
+  }
+]

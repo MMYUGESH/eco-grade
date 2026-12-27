@@ -1,0 +1,1836 @@
+{
+  "block_weight_norms": {
+    "name_word": {
+      "dim": 15373,
+      "frobenius_norm": 63.8793,
+      "mean_abs_coef": 0.127125
+    },
+    "name_char": {
+      "dim": 40064,
+      "frobenius_norm": 53.4821,
+      "mean_abs_coef": 0.068192
+    },
+    "ingredient_word": {
+      "dim": 50762,
+      "frobenius_norm": 70.2386,
+      "mean_abs_coef": 0.072066
+    },
+    "ingredient_char": {
+      "dim": 86200,
+      "frobenius_norm": 57.0774,
+      "mean_abs_coef": 0.043605
+    }
+  },
+  "name_word_top_by_grade": {
+    "A+": {
+      "top_positive": [
+        {
+          "term": "fromage blanc",
+          "coef": 2.0729
+        },
+        {
+          "term": "riz chocolat",
+          "coef": 1.4564
+        },
+        {
+          "term": "tartines",
+          "coef": 1.4051
+        },
+        {
+          "term": "de bl\u00e9",
+          "coef": 1.3573
+        },
+        {
+          "term": "galettes de",
+          "coef": 1.3204
+        },
+        {
+          "term": "au jus",
+          "coef": 1.2723
+        },
+        {
+          "term": "soja chocolat",
+          "coef": 1.2685
+        },
+        {
+          "term": "petit beurre",
+          "coef": 1.2273
+        },
+        {
+          "term": "soja",
+          "coef": 1.2184
+        },
+        {
+          "term": "sirop de",
+          "coef": 1.2137
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "boire",
+          "coef": -1.7461
+        },
+        {
+          "term": "jus",
+          "coef": -1.6496
+        },
+        {
+          "term": "yaourt boire",
+          "coef": -1.5458
+        },
+        {
+          "term": "nectar",
+          "coef": -1.341
+        },
+        {
+          "term": "graines de",
+          "coef": -1.131
+        },
+        {
+          "term": "pesto",
+          "coef": -1.1198
+        },
+        {
+          "term": "lait",
+          "coef": -1.0913
+        },
+        {
+          "term": "flakes",
+          "coef": -1.0643
+        },
+        {
+          "term": "thon",
+          "coef": -0.9663
+        },
+        {
+          "term": "bl\u00e9 complet",
+          "coef": -0.9561
+        }
+      ]
+    },
+    "A": {
+      "top_positive": [
+        {
+          "term": "taboul\u00e9",
+          "coef": 1.4437
+        },
+        {
+          "term": "blinis",
+          "coef": 1.4038
+        },
+        {
+          "term": "mie",
+          "coef": 1.3267
+        },
+        {
+          "term": "soja",
+          "coef": 1.3068
+        },
+        {
+          "term": "houmous",
+          "coef": 1.2521
+        },
+        {
+          "term": "sauce soja",
+          "coef": 1.21
+        },
+        {
+          "term": "salade de",
+          "coef": 1.1986
+        },
+        {
+          "term": "de pomme",
+          "coef": 1.1648
+        },
+        {
+          "term": "amande bio",
+          "coef": 1.153
+        },
+        {
+          "term": "pancakes",
+          "coef": 1.1515
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "jus",
+          "coef": -1.2134
+        },
+        {
+          "term": "poulet",
+          "coef": -1.0975
+        },
+        {
+          "term": "pesto",
+          "coef": -1.0693
+        },
+        {
+          "term": "yaourt boire",
+          "coef": -0.9411
+        },
+        {
+          "term": "aux olives",
+          "coef": -0.9336
+        },
+        {
+          "term": "thon",
+          "coef": -0.9195
+        },
+        {
+          "term": "huile",
+          "coef": -0.8948
+        },
+        {
+          "term": "citron vert",
+          "coef": -0.8806
+        },
+        {
+          "term": "de ch\u00e8vre",
+          "coef": -0.8531
+        },
+        {
+          "term": "juice",
+          "coef": -0.8373
+        }
+      ]
+    },
+    "B": {
+      "top_positive": [
+        {
+          "term": "flocons",
+          "coef": 1.3914
+        },
+        {
+          "term": "tarama",
+          "coef": 1.2257
+        },
+        {
+          "term": "jus orange",
+          "coef": 1.1973
+        },
+        {
+          "term": "confiture",
+          "coef": 1.1902
+        },
+        {
+          "term": "petits beurre",
+          "coef": 1.1238
+        },
+        {
+          "term": "olive bio",
+          "coef": 1.0988
+        },
+        {
+          "term": "de pomme",
+          "coef": 1.0988
+        },
+        {
+          "term": "de chocolat",
+          "coef": 1.0952
+        },
+        {
+          "term": "fourr\u00e9s cacao",
+          "coef": 1.0817
+        },
+        {
+          "term": "raclette",
+          "coef": 1.067
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "au chocolat",
+          "coef": -1.1594
+        },
+        {
+          "term": "camembert au",
+          "coef": -1.0876
+        },
+        {
+          "term": "abricots",
+          "coef": -1.0121
+        },
+        {
+          "term": "go\u00fbt vanille",
+          "coef": -0.9701
+        },
+        {
+          "term": "la moutarde",
+          "coef": -0.9438
+        },
+        {
+          "term": "confiture framboise",
+          "coef": -0.9301
+        },
+        {
+          "term": "aux graines",
+          "coef": -0.9003
+        },
+        {
+          "term": "maquereaux",
+          "coef": -0.8442
+        },
+        {
+          "term": "boire",
+          "coef": -0.8125
+        },
+        {
+          "term": "chicken",
+          "coef": -0.802
+        }
+      ]
+    },
+    "C": {
+      "top_positive": [
+        {
+          "term": "rouille",
+          "coef": 1.7698
+        },
+        {
+          "term": "pesto",
+          "coef": 1.4026
+        },
+        {
+          "term": "chipolatas",
+          "coef": 1.2784
+        },
+        {
+          "term": "marbr\u00e9",
+          "coef": 1.2671
+        },
+        {
+          "term": "de porc",
+          "coef": 1.2526
+        },
+        {
+          "term": "jus",
+          "coef": 1.2321
+        },
+        {
+          "term": "croissants",
+          "coef": 1.2285
+        },
+        {
+          "term": "de coco",
+          "coef": 1.2227
+        },
+        {
+          "term": "sardines",
+          "coef": 1.1715
+        },
+        {
+          "term": "coconut milk",
+          "coef": 1.1651
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "petit beurre",
+          "coef": -1.2998
+        },
+        {
+          "term": "tartines",
+          "coef": -1.0795
+        },
+        {
+          "term": "orange bio",
+          "coef": -1.0034
+        },
+        {
+          "term": "riz au",
+          "coef": -0.9656
+        },
+        {
+          "term": "lait entier",
+          "coef": -0.9115
+        },
+        {
+          "term": "p\u00e2te pizza",
+          "coef": -0.8611
+        },
+        {
+          "term": "sec",
+          "coef": -0.8491
+        },
+        {
+          "term": "gaufres pur",
+          "coef": -0.826
+        },
+        {
+          "term": "galettes de",
+          "coef": -0.8251
+        },
+        {
+          "term": "go\u00fbt",
+          "coef": -0.8051
+        }
+      ]
+    },
+    "D": {
+      "top_positive": [
+        {
+          "term": "dressing",
+          "coef": 1.5208
+        },
+        {
+          "term": "sardines",
+          "coef": 1.4893
+        },
+        {
+          "term": "nectar pomme",
+          "coef": 1.4727
+        },
+        {
+          "term": "vinaigrette",
+          "coef": 1.45
+        },
+        {
+          "term": "de thon",
+          "coef": 1.2544
+        },
+        {
+          "term": "chocolat pur",
+          "coef": 1.2289
+        },
+        {
+          "term": "speculoos",
+          "coef": 1.2124
+        },
+        {
+          "term": "peanuts",
+          "coef": 1.1848
+        },
+        {
+          "term": "jus",
+          "coef": 1.1746
+        },
+        {
+          "term": "marbr\u00e9es",
+          "coef": 1.1714
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "fromage blanc",
+          "coef": -1.6014
+        },
+        {
+          "term": "sardines au",
+          "coef": -1.3171
+        },
+        {
+          "term": "pur beurre",
+          "coef": -1.2058
+        },
+        {
+          "term": "de coco",
+          "coef": -1.1062
+        },
+        {
+          "term": "de pruneaux",
+          "coef": -1.0489
+        },
+        {
+          "term": "de mangue",
+          "coef": -0.9985
+        },
+        {
+          "term": "cr\u00eapes",
+          "coef": -0.9592
+        },
+        {
+          "term": "confiture",
+          "coef": -0.9552
+        },
+        {
+          "term": "soja",
+          "coef": -0.9546
+        },
+        {
+          "term": "au beurre",
+          "coef": -0.8856
+        }
+      ]
+    },
+    "E": {
+      "top_positive": [
+        {
+          "term": "poulet",
+          "coef": 1.5204
+        },
+        {
+          "term": "thon",
+          "coef": 1.418
+        },
+        {
+          "term": "boire",
+          "coef": 1.3935
+        },
+        {
+          "term": "yop",
+          "coef": 1.3425
+        },
+        {
+          "term": "tropicana",
+          "coef": 1.1721
+        },
+        {
+          "term": "nectar",
+          "coef": 1.1589
+        },
+        {
+          "term": "thon la",
+          "coef": 1.1529
+        },
+        {
+          "term": "salami",
+          "coef": 1.1392
+        },
+        {
+          "term": "jus",
+          "coef": 1.1356
+        },
+        {
+          "term": "msc",
+          "coef": 1.1214
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "petit beurre",
+          "coef": -1.4395
+        },
+        {
+          "term": "de pomme",
+          "coef": -0.9107
+        },
+        {
+          "term": "bio",
+          "coef": -0.8573
+        },
+        {
+          "term": "100",
+          "coef": -0.7927
+        },
+        {
+          "term": "ravioli",
+          "coef": -0.783
+        },
+        {
+          "term": "allumettes de",
+          "coef": -0.7597
+        },
+        {
+          "term": "en chocolat",
+          "coef": -0.7458
+        },
+        {
+          "term": "soja",
+          "coef": -0.743
+        },
+        {
+          "term": "extra tendre",
+          "coef": -0.7424
+        },
+        {
+          "term": "noir amandes",
+          "coef": -0.7199
+        }
+      ]
+    },
+    "F": {
+      "top_positive": [
+        {
+          "term": "crevettes",
+          "coef": 1.7562
+        },
+        {
+          "term": "speck",
+          "coef": 1.6643
+        },
+        {
+          "term": "morue",
+          "coef": 1.3381
+        },
+        {
+          "term": "jambon sec",
+          "coef": 1.2669
+        },
+        {
+          "term": "canard entier",
+          "coef": 1.2499
+        },
+        {
+          "term": "moussaka",
+          "coef": 1.1549
+        },
+        {
+          "term": "nori",
+          "coef": 1.1524
+        },
+        {
+          "term": "de noisette",
+          "coef": 1.1269
+        },
+        {
+          "term": "s\u00e9ch\u00e9es",
+          "coef": 1.1242
+        },
+        {
+          "term": "chevre",
+          "coef": 1.0996
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "bio",
+          "coef": -1.3163
+        },
+        {
+          "term": "chips",
+          "coef": -0.9966
+        },
+        {
+          "term": "noisettes",
+          "coef": -0.8187
+        },
+        {
+          "term": "de porc",
+          "coef": -0.7086
+        },
+        {
+          "term": "sauce tomate",
+          "coef": -0.6031
+        },
+        {
+          "term": "pizza",
+          "coef": -0.5914
+        },
+        {
+          "term": "moutarde",
+          "coef": -0.5881
+        },
+        {
+          "term": "tomate",
+          "coef": -0.574
+        },
+        {
+          "term": "porc",
+          "coef": -0.5519
+        },
+        {
+          "term": "sel",
+          "coef": -0.55
+        }
+      ]
+    }
+  },
+  "name_char_top_by_grade": {
+    "A+": {
+      "top_positive": [
+        {
+          "term": " so",
+          "coef": 1.5044
+        },
+        {
+          "term": "bio",
+          "coef": 1.3961
+        },
+        {
+          "term": " bio",
+          "coef": 1.2582
+        },
+        {
+          "term": " bi",
+          "coef": 1.1039
+        },
+        {
+          "term": "bio ",
+          "coef": 1.0958
+        },
+        {
+          "term": "io ",
+          "coef": 1.0718
+        },
+        {
+          "term": " bio ",
+          "coef": 0.9553
+        },
+        {
+          "term": " soja",
+          "coef": 0.9247
+        },
+        {
+          "term": " soj",
+          "coef": 0.9183
+        },
+        {
+          "term": " tof",
+          "coef": 0.8904
+        }
+      ],
+      "top_negative": [
+        {
+          "term": " bo",
+          "coef": -0.8921
+        },
+        {
+          "term": " boir",
+          "coef": -0.8448
+        },
+        {
+          "term": "boir",
+          "coef": -0.8448
+        },
+        {
+          "term": "boire",
+          "coef": -0.8446
+        },
+        {
+          "term": " ju",
+          "coef": -0.7796
+        },
+        {
+          "term": "jus ",
+          "coef": -0.7191
+        },
+        {
+          "term": " jus ",
+          "coef": -0.7188
+        },
+        {
+          "term": " 2 ",
+          "coef": -0.6976
+        },
+        {
+          "term": "illet",
+          "coef": -0.6463
+        },
+        {
+          "term": " \u00e0 ",
+          "coef": -0.6401
+        }
+      ]
+    },
+    "A": {
+      "top_positive": [
+        {
+          "term": " ga",
+          "coef": 0.9442
+        },
+        {
+          "term": " po",
+          "coef": 0.8725
+        },
+        {
+          "term": "orn",
+          "coef": 0.7416
+        },
+        {
+          "term": " comp",
+          "coef": 0.7306
+        },
+        {
+          "term": "comp",
+          "coef": 0.7295
+        },
+        {
+          "term": "omp",
+          "coef": 0.7256
+        },
+        {
+          "term": "hou",
+          "coef": 0.7116
+        },
+        {
+          "term": "mpo",
+          "coef": 0.6937
+        },
+        {
+          "term": "oja ",
+          "coef": 0.6866
+        },
+        {
+          "term": "zz ",
+          "coef": 0.6742
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "er ",
+          "coef": -0.9763
+        },
+        {
+          "term": "on ",
+          "coef": -0.8395
+        },
+        {
+          "term": " ju",
+          "coef": -0.6796
+        },
+        {
+          "term": " 4 ",
+          "coef": -0.6739
+        },
+        {
+          "term": "nut",
+          "coef": -0.6646
+        },
+        {
+          "term": " di",
+          "coef": -0.6228
+        },
+        {
+          "term": "ar ",
+          "coef": -0.6222
+        },
+        {
+          "term": "uff",
+          "coef": -0.6142
+        },
+        {
+          "term": "anda",
+          "coef": -0.6018
+        },
+        {
+          "term": "ble",
+          "coef": -0.5983
+        }
+      ]
+    },
+    "B": {
+      "top_positive": [
+        {
+          "term": "ele",
+          "coef": 0.8493
+        },
+        {
+          "term": "mar",
+          "coef": 0.7413
+        },
+        {
+          "term": "es ",
+          "coef": 0.7061
+        },
+        {
+          "term": "me ",
+          "coef": 0.6758
+        },
+        {
+          "term": " bo",
+          "coef": 0.65
+        },
+        {
+          "term": "ingue",
+          "coef": 0.6418
+        },
+        {
+          "term": " tara",
+          "coef": 0.639
+        },
+        {
+          "term": "tara",
+          "coef": 0.639
+        },
+        {
+          "term": "tar",
+          "coef": 0.6355
+        },
+        {
+          "term": "d'o",
+          "coef": 0.634
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "inc",
+          "coef": -0.6918
+        },
+        {
+          "term": " \u00e0 ",
+          "coef": -0.6877
+        },
+        {
+          "term": " (2",
+          "coef": -0.6442
+        },
+        {
+          "term": "\u00e9es ",
+          "coef": -0.6152
+        },
+        {
+          "term": "\u00e9es",
+          "coef": -0.5863
+        },
+        {
+          "term": "rill\u00e9",
+          "coef": -0.5752
+        },
+        {
+          "term": "ore",
+          "coef": -0.5596
+        },
+        {
+          "term": " ag",
+          "coef": -0.545
+        },
+        {
+          "term": "nte ",
+          "coef": -0.5361
+        },
+        {
+          "term": " mo",
+          "coef": -0.5287
+        }
+      ]
+    },
+    "C": {
+      "top_positive": [
+        {
+          "term": " ju",
+          "coef": 0.8156
+        },
+        {
+          "term": " roui",
+          "coef": 0.7211
+        },
+        {
+          "term": " k ",
+          "coef": 0.7209
+        },
+        {
+          "term": "roui",
+          "coef": 0.7175
+        },
+        {
+          "term": "rouil",
+          "coef": 0.7175
+        },
+        {
+          "term": " 8 ",
+          "coef": 0.6927
+        },
+        {
+          "term": " fa",
+          "coef": 0.6877
+        },
+        {
+          "term": " bu",
+          "coef": 0.6812
+        },
+        {
+          "term": " mo",
+          "coef": 0.6677
+        },
+        {
+          "term": " 4 ",
+          "coef": 0.651
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "pot",
+          "coef": -0.6277
+        },
+        {
+          "term": "ka ",
+          "coef": -0.6167
+        },
+        {
+          "term": "te ",
+          "coef": -0.5988
+        },
+        {
+          "term": "ice",
+          "coef": -0.5724
+        },
+        {
+          "term": "cre",
+          "coef": -0.5697
+        },
+        {
+          "term": " ca",
+          "coef": -0.5686
+        },
+        {
+          "term": "tin ",
+          "coef": -0.5658
+        },
+        {
+          "term": "pes ",
+          "coef": -0.5657
+        },
+        {
+          "term": " me",
+          "coef": -0.5611
+        },
+        {
+          "term": " sec",
+          "coef": -0.5573
+        }
+      ]
+    },
+    "D": {
+      "top_positive": [
+        {
+          "term": " ma",
+          "coef": 1.2233
+        },
+        {
+          "term": "din",
+          "coef": 0.8581
+        },
+        {
+          "term": "nai",
+          "coef": 0.8575
+        },
+        {
+          "term": "sar",
+          "coef": 0.8436
+        },
+        {
+          "term": "sto",
+          "coef": 0.8169
+        },
+        {
+          "term": "sardi",
+          "coef": 0.8155
+        },
+        {
+          "term": "sard",
+          "coef": 0.8084
+        },
+        {
+          "term": "rdin",
+          "coef": 0.7936
+        },
+        {
+          "term": " sard",
+          "coef": 0.7898
+        },
+        {
+          "term": "to ",
+          "coef": 0.7732
+        }
+      ],
+      "top_negative": [
+        {
+          "term": " so",
+          "coef": -0.9173
+        },
+        {
+          "term": " po",
+          "coef": -0.874
+        },
+        {
+          "term": "bio",
+          "coef": -0.7201
+        },
+        {
+          "term": "ian",
+          "coef": -0.6995
+        },
+        {
+          "term": " bio",
+          "coef": -0.6741
+        },
+        {
+          "term": " fl",
+          "coef": -0.6473
+        },
+        {
+          "term": "lin",
+          "coef": -0.6317
+        },
+        {
+          "term": "ale",
+          "coef": -0.6124
+        },
+        {
+          "term": "gue",
+          "coef": -0.5888
+        },
+        {
+          "term": "nte",
+          "coef": -0.5826
+        }
+      ]
+    },
+    "E": {
+      "top_positive": [
+        {
+          "term": " \u00e0 ",
+          "coef": 0.8748
+        },
+        {
+          "term": "mi ",
+          "coef": 0.7976
+        },
+        {
+          "term": " ca",
+          "coef": 0.7939
+        },
+        {
+          "term": "se ",
+          "coef": 0.7811
+        },
+        {
+          "term": "poule",
+          "coef": 0.778
+        },
+        {
+          "term": " 2 ",
+          "coef": 0.7722
+        },
+        {
+          "term": " poul",
+          "coef": 0.7435
+        },
+        {
+          "term": "er ",
+          "coef": 0.7415
+        },
+        {
+          "term": "poul",
+          "coef": 0.7258
+        },
+        {
+          "term": " pou",
+          "coef": 0.7083
+        }
+      ],
+      "top_negative": [
+        {
+          "term": " bi",
+          "coef": -0.8952
+        },
+        {
+          "term": "bio",
+          "coef": -0.8001
+        },
+        {
+          "term": " bio",
+          "coef": -0.7835
+        },
+        {
+          "term": " ga",
+          "coef": -0.7463
+        },
+        {
+          "term": "bio ",
+          "coef": -0.7231
+        },
+        {
+          "term": " bio ",
+          "coef": -0.7219
+        },
+        {
+          "term": "ele",
+          "coef": -0.7208
+        },
+        {
+          "term": "ert",
+          "coef": -0.6759
+        },
+        {
+          "term": " so",
+          "coef": -0.6325
+        },
+        {
+          "term": "l\u00e9 ",
+          "coef": -0.5662
+        }
+      ]
+    },
+    "F": {
+      "top_positive": [
+        {
+          "term": "vette",
+          "coef": 0.7593
+        },
+        {
+          "term": "vett",
+          "coef": 0.7573
+        },
+        {
+          "term": "vet",
+          "coef": 0.7503
+        },
+        {
+          "term": "crev",
+          "coef": 0.7354
+        },
+        {
+          "term": "creve",
+          "coef": 0.7354
+        },
+        {
+          "term": "evett",
+          "coef": 0.7354
+        },
+        {
+          "term": " crev",
+          "coef": 0.7354
+        },
+        {
+          "term": "reve",
+          "coef": 0.7323
+        },
+        {
+          "term": "revet",
+          "coef": 0.7323
+        },
+        {
+          "term": "evet",
+          "coef": 0.7323
+        }
+      ],
+      "top_negative": [
+        {
+          "term": " bi",
+          "coef": -0.7146
+        },
+        {
+          "term": "io ",
+          "coef": -0.6329
+        },
+        {
+          "term": " bio",
+          "coef": -0.6284
+        },
+        {
+          "term": "bio",
+          "coef": -0.5809
+        },
+        {
+          "term": "bio ",
+          "coef": -0.5682
+        },
+        {
+          "term": " bio ",
+          "coef": -0.5677
+        },
+        {
+          "term": "es ",
+          "coef": -0.5478
+        },
+        {
+          "term": "tar",
+          "coef": -0.5084
+        },
+        {
+          "term": "ne ",
+          "coef": -0.4984
+        },
+        {
+          "term": "hip",
+          "coef": -0.4908
+        }
+      ]
+    }
+  },
+  "ingredient_word_top_by_grade": {
+    "A+": {
+      "top_positive": [
+        {
+          "term": "sucre de",
+          "coef": 1.9572
+        },
+        {
+          "term": "france",
+          "coef": 1.8029
+        },
+        {
+          "term": "bio",
+          "coef": 1.7981
+        },
+        {
+          "term": "th\u00e9",
+          "coef": 1.4355
+        },
+        {
+          "term": "sel marin",
+          "coef": 1.3919
+        },
+        {
+          "term": "marin",
+          "coef": 1.3251
+        },
+        {
+          "term": "france sucre",
+          "coef": 1.2727
+        },
+        {
+          "term": "canne",
+          "coef": 1.2264
+        },
+        {
+          "term": "de canne",
+          "coef": 1.1913
+        },
+        {
+          "term": "terre france",
+          "coef": 1.1851
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "sel ferments",
+          "coef": -1.7395
+        },
+        {
+          "term": "palme",
+          "coef": -1.6638
+        },
+        {
+          "term": "de pomme",
+          "coef": -1.6444
+        },
+        {
+          "term": "sel",
+          "coef": -1.4601
+        },
+        {
+          "term": "france sel",
+          "coef": -1.2766
+        },
+        {
+          "term": "porc",
+          "coef": -1.2037
+        },
+        {
+          "term": "de porc",
+          "coef": -1.1424
+        },
+        {
+          "term": "de palme",
+          "coef": -1.1034
+        },
+        {
+          "term": "viande",
+          "coef": -1.1008
+        },
+        {
+          "term": "cacao",
+          "coef": -1.0981
+        }
+      ]
+    },
+    "A": {
+      "top_positive": [
+        {
+          "term": "pommes",
+          "coef": 1.6472
+        },
+        {
+          "term": "bio g\u00e9lifiant",
+          "coef": 1.2823
+        },
+        {
+          "term": "90 sucre",
+          "coef": 1.1072
+        },
+        {
+          "term": "citron bio",
+          "coef": 1.0234
+        },
+        {
+          "term": "riz sel",
+          "coef": 1.0175
+        },
+        {
+          "term": "\u00e9cr\u00e9m\u00e9 concentr\u00e9",
+          "coef": 0.991
+        },
+        {
+          "term": "pomme issu",
+          "coef": 0.9628
+        },
+        {
+          "term": "oignons sel",
+          "coef": 0.959
+        },
+        {
+          "term": "flocons",
+          "coef": 0.894
+        },
+        {
+          "term": "canne",
+          "coef": 0.8748
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "palme",
+          "coef": -2.14
+        },
+        {
+          "term": "cacao",
+          "coef": -1.4292
+        },
+        {
+          "term": "acidit\u00e9 acide",
+          "coef": -1.3177
+        },
+        {
+          "term": "de palme",
+          "coef": -1.2719
+        },
+        {
+          "term": "fruits acidifiant",
+          "coef": -1.1859
+        },
+        {
+          "term": "viande",
+          "coef": -1.0869
+        },
+        {
+          "term": "de cacao",
+          "coef": -1.0858
+        },
+        {
+          "term": "palm",
+          "coef": -1.0269
+        },
+        {
+          "term": "sucre acidifiant",
+          "coef": -1.0025
+        },
+        {
+          "term": "tournesol sucre",
+          "coef": -0.9624
+        }
+      ]
+    },
+    "B": {
+      "top_positive": [
+        {
+          "term": "france sel",
+          "coef": 2.2555
+        },
+        {
+          "term": "sel antioxydant",
+          "coef": 1.4649
+        },
+        {
+          "term": "farine de",
+          "coef": 1.3606
+        },
+        {
+          "term": "50 sucre",
+          "coef": 1.287
+        },
+        {
+          "term": "de graines",
+          "coef": 1.1376
+        },
+        {
+          "term": "sucre",
+          "coef": 1.1158
+        },
+        {
+          "term": "sucre pectine",
+          "coef": 1.0104
+        },
+        {
+          "term": "de pomme",
+          "coef": 0.9844
+        },
+        {
+          "term": "biologique sel",
+          "coef": 0.9785
+        },
+        {
+          "term": "farine",
+          "coef": 0.968
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "_lait_ de",
+          "coef": -1.1163
+        },
+        {
+          "term": "palme sirop",
+          "coef": -0.9366
+        },
+        {
+          "term": "jus ananas",
+          "coef": -0.935
+        },
+        {
+          "term": "cerises",
+          "coef": -0.8563
+        },
+        {
+          "term": "glucose sel",
+          "coef": -0.856
+        },
+        {
+          "term": "_cr\u00e8me_ sel",
+          "coef": -0.8396
+        },
+        {
+          "term": "pasteuris\u00e9e origine",
+          "coef": -0.7792
+        },
+        {
+          "term": "cacao",
+          "coef": -0.769
+        },
+        {
+          "term": "\u00e9cr\u00e9m\u00e9 ar\u00f4me",
+          "coef": -0.7687
+        },
+        {
+          "term": "canne eau",
+          "coef": -0.7533
+        }
+      ]
+    },
+    "C": {
+      "top_positive": [
+        {
+          "term": "pomme base",
+          "coef": 1.339
+        },
+        {
+          "term": "sel pr\u00e9sure",
+          "coef": 1.2861
+        },
+        {
+          "term": "sucre farine",
+          "coef": 1.2732
+        },
+        {
+          "term": "cerises",
+          "coef": 1.2263
+        },
+        {
+          "term": "sel ferments",
+          "coef": 1.2
+        },
+        {
+          "term": "france sel",
+          "coef": 1.1626
+        },
+        {
+          "term": "grain",
+          "coef": 1.0908
+        },
+        {
+          "term": "france eau",
+          "coef": 1.0741
+        },
+        {
+          "term": "cacao en",
+          "coef": 1.0617
+        },
+        {
+          "term": "origine france",
+          "coef": 1.0583
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "ue sel",
+          "coef": -1.1212
+        },
+        {
+          "term": "sel sucre",
+          "coef": -1.0781
+        },
+        {
+          "term": "sucre p\u00e2te",
+          "coef": -1.0685
+        },
+        {
+          "term": "ue",
+          "coef": -1.01
+        },
+        {
+          "term": "poudre beurre",
+          "coef": -0.9939
+        },
+        {
+          "term": "tomates",
+          "coef": -0.9665
+        },
+        {
+          "term": "th\u00e9",
+          "coef": -0.9259
+        },
+        {
+          "term": "concentr\u00e9 \u00e9mulsifiant",
+          "coef": -0.9233
+        },
+        {
+          "term": "sel \u00e9paississant",
+          "coef": -0.8904
+        },
+        {
+          "term": "sel \u00e9pices",
+          "coef": -0.8726
+        }
+      ]
+    },
+    "D": {
+      "top_positive": [
+        {
+          "term": "sel prot\u00e9ines",
+          "coef": 1.4379
+        },
+        {
+          "term": "coco sucre",
+          "coef": 1.3659
+        },
+        {
+          "term": "beurre _lait_",
+          "coef": 1.2561
+        },
+        {
+          "term": "eau huile",
+          "coef": 1.238
+        },
+        {
+          "term": "viande de",
+          "coef": 1.1058
+        },
+        {
+          "term": "palme sirop",
+          "coef": 1.065
+        },
+        {
+          "term": "19",
+          "coef": 1.0609
+        },
+        {
+          "term": "sardines",
+          "coef": 1.0545
+        },
+        {
+          "term": "b6",
+          "coef": 1.0529
+        },
+        {
+          "term": "_bl\u00e9_ sucre",
+          "coef": 1.0474
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "sucre de",
+          "coef": -1.2147
+        },
+        {
+          "term": "de pruneaux",
+          "coef": -1.1353
+        },
+        {
+          "term": "farine de",
+          "coef": -0.9291
+        },
+        {
+          "term": "pommes",
+          "coef": -0.8826
+        },
+        {
+          "term": "levure",
+          "coef": -0.8819
+        },
+        {
+          "term": "100 huile",
+          "coef": -0.8629
+        },
+        {
+          "term": "pulpe de",
+          "coef": -0.8396
+        },
+        {
+          "term": "ar\u00f4me \u00e9mulsifiant",
+          "coef": -0.832
+        },
+        {
+          "term": "cacao en",
+          "coef": -0.8011
+        },
+        {
+          "term": "farine",
+          "coef": -0.7898
+        }
+      ]
+    },
+    "E": {
+      "top_positive": [
+        {
+          "term": "palme",
+          "coef": 2.0971
+        },
+        {
+          "term": "sucre beurre",
+          "coef": 1.5984
+        },
+        {
+          "term": "de palme",
+          "coef": 1.2668
+        },
+        {
+          "term": "viande bovine",
+          "coef": 1.2455
+        },
+        {
+          "term": "e476",
+          "coef": 1.241
+        },
+        {
+          "term": "origine ue",
+          "coef": 1.1946
+        },
+        {
+          "term": "de cacao",
+          "coef": 1.1898
+        },
+        {
+          "term": "porc sel",
+          "coef": 1.1867
+        },
+        {
+          "term": "ue",
+          "coef": 1.1225
+        },
+        {
+          "term": "cacao",
+          "coef": 1.1154
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "sucre de",
+          "coef": -1.7537
+        },
+        {
+          "term": "de canne",
+          "coef": -1.529
+        },
+        {
+          "term": "canne",
+          "coef": -1.4373
+        },
+        {
+          "term": "france",
+          "coef": -1.3833
+        },
+        {
+          "term": "sucre",
+          "coef": -1.3791
+        },
+        {
+          "term": "canne beurre",
+          "coef": -1.0943
+        },
+        {
+          "term": "bio",
+          "coef": -1.0929
+        },
+        {
+          "term": "france eau",
+          "coef": -1.0148
+        },
+        {
+          "term": "orange base",
+          "coef": -0.9576
+        },
+        {
+          "term": "origine france",
+          "coef": -0.937
+        }
+      ]
+    },
+    "F": {
+      "top_positive": [
+        {
+          "term": "ue sel",
+          "coef": 1.7837
+        },
+        {
+          "term": "caf\u00e9",
+          "coef": 1.7712
+        },
+        {
+          "term": "ue",
+          "coef": 1.6435
+        },
+        {
+          "term": "origine ue",
+          "coef": 1.3574
+        },
+        {
+          "term": "viande",
+          "coef": 1.1452
+        },
+        {
+          "term": "b\u0153uf",
+          "coef": 1.1264
+        },
+        {
+          "term": "de ch\u00e8vre",
+          "coef": 1.1044
+        },
+        {
+          "term": "palme farine",
+          "coef": 1.098
+        },
+        {
+          "term": "ch\u00e8vre",
+          "coef": 1.0706
+        },
+        {
+          "term": "arabica",
+          "coef": 1.0235
+        }
+      ],
+      "top_negative": [
+        {
+          "term": "france sel",
+          "coef": -1.3129
+        },
+        {
+          "term": "france",
+          "coef": -1.2056
+        },
+        {
+          "term": "origine france",
+          "coef": -1.0425
+        },
+        {
+          "term": "jus",
+          "coef": -0.7606
+        },
+        {
+          "term": "bio",
+          "coef": -0.6981
+        },
+        {
+          "term": "canne",
+          "coef": -0.6825
+        },
+        {
+          "term": "sucre de",
+          "coef": -0.6283
+        },
+        {
+          "term": "pur\u00e9e de",
+          "coef": -0.6244
+        },
+        {
+          "term": "entier",
+          "coef": -0.6215
+        },
+        {
+          "term": "de canne",
+          "coef": -0.6155
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "cache_dir": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/cache/embeddings/MultilingualMPNet/product_name_normalized",
+  "generated_fresh": true,
+  "total_prepare_sec": 56.641,
+  "manifests": {
+    "train": {
+      "split_name": "train",
+      "encoder_model_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+      "pinned_revision": "4328cf26390c98c5e3c738b4460a05b95f4911f5",
+      "tokenizer_class": "XLMRobertaTokenizerFast",
+      "text_field": "product_name_normalized",
+      "embedding_dim": 768,
+      "max_seq_length": 128,
+      "normalize_embeddings": true,
+      "dtype": "float32",
+      "row_count": 31850,
+      "row_ids_sha256": "f6b050d3c69633c2f3e0eebcb6fa5963167615ddc3334d9593d0fa281a5f0644",
+      "texts_sha256": "d59d23d69f486a6367969adcdd041a00a88cd04ca21d7d11763ca33718e755df",
+      "split_parquet_sha256": "15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a",
+      "embedding_file_sha256": "eb5fa7bfeb3186cb75521a33d28ee0c1bac9e90601803d373071a2d3ea90982d",
+      "generation_sec": 39.377,
+      "loaded_from_cache": false,
+      "created_utc": "2026-12-26T09:10:25.837334+00:00"
+    },
+    "validation": {
+      "split_name": "validation",
+      "encoder_model_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+      "pinned_revision": "4328cf26390c98c5e3c738b4460a05b95f4911f5",
+      "tokenizer_class": "XLMRobertaTokenizerFast",
+      "text_field": "product_name_normalized",
+      "embedding_dim": 768,
+      "max_seq_length": 128,
+      "normalize_embeddings": true,
+      "dtype": "float32",
+      "row_count": 6826,
+      "row_ids_sha256": "3804bff4eca13abfad5fb89cd07ef78254c4c6f2976576d9fffce7799732e1f0",
+      "texts_sha256": "5a7146238b9b6cd1fc81480c8cbce3551d95668e657f174b3cead2c26cd9f411",
+      "split_parquet_sha256": "1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda",
+      "embedding_file_sha256": "9f185d0d9bc7bc04595f97cce72c5ece85271f8d27dc931c8c267e712396145e",
+      "generation_sec": 8.305,
+      "loaded_from_cache": false,
+      "created_utc": "2026-12-26T09:10:34.155230+00:00"
+    },
+    "test": {
+      "split_name": "test",
+      "encoder_model_id": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+      "pinned_revision": "4328cf26390c98c5e3c738b4460a05b95f4911f5",
+      "tokenizer_class": "XLMRobertaTokenizerFast",
+      "text_field": "product_name_normalized",
+      "embedding_dim": 768,
+      "max_seq_length": 128,
+      "normalize_embeddings": true,
+      "dtype": "float32",
+      "row_count": 6826,
+      "row_ids_sha256": "9bb57a52bb5058f7f8e3d2ef74bfa9a75372d263bd2c7c466c888cd75496be13",
+      "texts_sha256": "c79139ed0c7f3298abd9f94d200cf0886dcdd73df8af66bc108113e9e1078341",
+      "split_parquet_sha256": "a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b",
+      "embedding_file_sha256": "aa0155eac01eb8d634822be3210c3f40baf22a3d0b2b54ec69554353e90270c1",
+      "generation_sec": 7.912,
+      "loaded_from_cache": false,
+      "created_utc": "2026-12-26T09:10:42.080702+00:00"
+    }
+  },
+  "stats": {
+    "train_shape": [
+      31850,
+      768
+    ],
+    "validation_shape": [
+      6826,
+      768
+    ],
+    "test_shape": [
+      6826,
+      768
+    ],
+    "raw_sample_l2_norm_mean": 2.4611,
+    "raw_sample_l2_norm_std": 0.4213,
+    "raw_sample_l2_norm_min": 1.3548,
+    "raw_sample_l2_norm_max": 3.2847,
+    "test_normalized_l2_norm_mean": 1.0,
+    "test_normalized_l2_norm_min": 1.0,
+    "test_normalized_l2_norm_max": 1.0,
+    "test_feature_mean": 0.001126,
+    "test_feature_std": 0.036067
+  },
+  "empty_diag": {
+    "empty_test_rows": 22,
+    "raw_l2_norm": 3.015647,
+    "normalized_l2_norm": 1.0,
+    "all_finite": true,
+    "differs_from_zero_vector": true,
+    "identical_across_all_empty_rows": true,
+    "max_abs_diff_across_empty_rows": 0.0
+  }
+}

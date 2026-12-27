@@ -1,0 +1,14 @@
+{
+  "experiment": "C1",
+  "C": 1.0,
+  "solver": "lbfgs",
+  "class_weight": "balanced",
+  "status": "completed",
+  "n_iter": 140,
+  "converged": true,
+  "val_exact_accuracy": 0.5464400820392616,
+  "val_macro_f1": 0.5580219480194483,
+  "val_ordinal_mae": 0.605332552007032,
+  "val_qwk": 0.8343824490287824,
+  "duration_sec": 28.93
+}

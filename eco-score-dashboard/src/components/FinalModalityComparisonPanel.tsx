@@ -9,7 +9,7 @@ import {
   Legend,
 } from 'recharts'
 import { Trophy, GitCompare, ShieldCheck, Layers } from 'lucide-react'
-import type { Phase2aE2M1Result, Phase2aE2M2Result, Phase2aE2M3Result } from '../lib/api'
+import type { Phase2aE2M1Result, Phase2aE2M2Result, Phase2aE2M3Result, Phase2aE2M4Result, Phase2aE2M5Result } from '../lib/api'
 import { Badge, Card, CardContent, CardHeader } from './ui/primitives'
 
 type Props = {
@@ -30,6 +30,8 @@ type Props = {
   e2m1: Phase2aE2M1Result
   e2m2: Phase2aE2M2Result
   e2m3: Phase2aE2M3Result
+  e2m4: Phase2aE2M4Result
+  e2m5: Phase2aE2M5Result
 }
 
 export function FinalModalityComparisonPanel({
@@ -50,6 +52,8 @@ export function FinalModalityComparisonPanel({
   e2m1,
   e2m2,
   e2m3,
+  e2m4,
+  e2m5,
 }: Props) {
   const ft = e2m1.full_test_metrics
   const un = e2m1.test_name_unseen_metrics
@@ -60,6 +64,12 @@ export function FinalModalityComparisonPanel({
   const ft3 = e2m3.full_test_metrics
   const un3 = e2m3.test_name_unseen_metrics
   const sn3 = e2m3.test_name_seen_metrics
+  const ft4 = e2m4.full_test_metrics
+  const un4 = e2m4.test_name_unseen_metrics
+  const sn4 = e2m4.test_name_seen_metrics
+  const ft5 = e2m5.full_test_metrics
+  const un5 = e2m5.test_name_unseen_metrics
+  const sn5 = e2m5.test_name_seen_metrics
 
   const chartData = [
     {
@@ -98,18 +108,25 @@ export function FinalModalityComparisonPanel({
       'QWK×100': Number((ft3.qwk * 100).toFixed(2)),
     },
     {
-      name: 'Product LogReg\n(Unseen)',
-      'Exact Acc': Number((un.exact_accuracy * 100).toFixed(2)),
-      '3-Tier': Number((un.three_tier_accuracy * 100).toFixed(2)),
-      'Adj ±1': Number((un.adjacent_accuracy_pm1 * 100).toFixed(2)),
-      'QWK×100': Number((un.qwk * 100).toFixed(2)),
+      name: 'Product LaBSE+SVD\n(Full Test)',
+      'Exact Acc': Number((ft4.exact_accuracy * 100).toFixed(2)),
+      '3-Tier': Number((ft4.three_tier_accuracy * 100).toFixed(2)),
+      'Adj ±1': Number((ft4.adjacent_accuracy_pm1 * 100).toFixed(2)),
+      'QWK×100': Number((ft4.qwk * 100).toFixed(2)),
     },
     {
-      name: 'Product LaBSE+CORAL\n(Unseen)',
-      'Exact Acc': Number((un3.exact_accuracy * 100).toFixed(2)),
-      '3-Tier': Number((un3.three_tier_accuracy * 100).toFixed(2)),
-      'Adj ±1': Number((un3.adjacent_accuracy_pm1 * 100).toFixed(2)),
-      'QWK×100': Number((un3.qwk * 100).toFixed(2)),
+      name: 'Product MPNet\n(Full Test)',
+      'Exact Acc': Number((ft5.exact_accuracy * 100).toFixed(2)),
+      '3-Tier': Number((ft5.three_tier_accuracy * 100).toFixed(2)),
+      'Adj ±1': Number((ft5.adjacent_accuracy_pm1 * 100).toFixed(2)),
+      'QWK×100': Number((ft5.qwk * 100).toFixed(2)),
+    },
+    {
+      name: 'Product LaBSE+SVD\n(Unseen)',
+      'Exact Acc': Number((un4.exact_accuracy * 100).toFixed(2)),
+      '3-Tier': Number((un4.three_tier_accuracy * 100).toFixed(2)),
+      'Adj ±1': Number((un4.adjacent_accuracy_pm1 * 100).toFixed(2)),
+      'QWK×100': Number((un4.qwk * 100).toFixed(2)),
     },
   ]
 
@@ -121,13 +138,13 @@ export function FinalModalityComparisonPanel({
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="emerald" dot>Cross-Modality Leader</Badge>
-              <Badge variant="info">Ingredients (E1 Complete) · Product (E2 M1–M3 Complete) · Both (Pending)</Badge>
+              <Badge variant="info">Ingredients (E1 Complete) · Product (E2 M1–M5 Complete) · Both (Pending)</Badge>
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
               Final Cross-Modality Comparison &amp; Generalization Interpretation
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-3xl">
-              Across completed experiments on Strategy A (<code>6,826</code> test rows), <strong>Ingredients-Only LaBSE + TF-IDF SVD (Unified)</strong> leads overall at <strong>{(e1BestAcc * 100).toFixed(2)}%</strong> Exact Accuracy and <strong>{e1BestQwk.toFixed(4)}</strong> QWK. Within TF-IDF + Logistic Regression alone, <strong>Ingredients-Only</strong> outperforms <strong>Product-Only</strong> by <strong>+1.66 pp</strong> on Full Test and <strong>+2.22 pp</strong> on genuinely unseen names (<code>test_name_unseen</code>, p=8.06e-03).
+              Across completed experiments on Strategy A (<code>6,826</code> test rows), <strong>Ingredients-Only LaBSE + TF-IDF SVD (Unified)</strong> leads overall at <strong>{(e1BestAcc * 100).toFixed(2)}%</strong> Exact Accuracy and <strong>{e1BestQwk.toFixed(4)}</strong> QWK. Within Product-Name-Only (all 5 E2 models complete), <strong>E2 M4 (LaBSE + TF-IDF SVD Unified)</strong> leads Full Test at <strong>{(ft4.exact_accuracy * 100).toFixed(2)}%</strong> (vs M1 {(ft.exact_accuracy * 100).toFixed(2)}%, M2 {(ft2.exact_accuracy * 100).toFixed(2)}%, M3 {(ft3.exact_accuracy * 100).toFixed(2)}%, M5 {(ft5.exact_accuracy * 100).toFixed(2)}%), while E1 Ingredients continues to lead genuinely unseen products.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 shrink-0 text-center">
@@ -137,10 +154,10 @@ export function FinalModalityComparisonPanel({
               <p className="text-[11px] text-slate-500">LaBSE+SVD Unified</p>
             </div>
             <div className="rounded-xl bg-white/80 dark:bg-slate-900/80 border border-cyan-500/30 px-4 py-2.5">
-              <p className="text-[10px] uppercase tracking-wider text-slate-500">E2 Product Best (M1)</p>
-              <p className="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">{(ft.exact_accuracy * 100).toFixed(2)}%</p>
+              <p className="text-[10px] uppercase tracking-wider text-slate-500">E2 Product Best (M4)</p>
+              <p className="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">{(ft4.exact_accuracy * 100).toFixed(2)}%</p>
               <p className="text-[11px] text-slate-500">
-                M2 {(ft2.exact_accuracy * 100).toFixed(2)}% · M3 {(ft3.exact_accuracy * 100).toFixed(2)}%
+                M1 {(ft.exact_accuracy * 100).toFixed(2)}% · M5 {(ft5.exact_accuracy * 100).toFixed(2)}%
               </p>
             </div>
           </div>
@@ -294,9 +311,75 @@ export function FinalModalityComparisonPanel({
                 <td className="py-2 px-2 text-right">{sn3.qwk.toFixed(4)}</td>
                 <td className="py-2 pl-2 text-right">{sn3.ece.toFixed(4)}</td>
               </tr>
+              <tr className="bg-violet-500/10">
+                <td className="py-2 pr-2 font-sans font-bold text-slate-900 dark:text-white">E2 Product M4 · LaBSE + TF-IDF SVD (Unified 5-Seed)</td>
+                <td className="py-2 px-2 font-sans">Full Test (6,826)</td>
+                <td className="py-2 px-2 text-right font-bold text-violet-600 dark:text-violet-400">{(ft4.exact_accuracy * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{(ft4.adjacent_accuracy_pm1 * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{(ft4.three_tier_accuracy * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{ft4.macro_f1.toFixed(4)}</td>
+                <td className="py-2 px-2 text-right">{ft4.ordinal_mae.toFixed(4)}</td>
+                <td className="py-2 px-2 text-right">{ft4.qwk.toFixed(4)}</td>
+                <td className="py-2 pl-2 text-right">{ft4.ece.toFixed(4)}</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-2 font-sans font-semibold">E2 Product M4 · LaBSE + TF-IDF SVD (Unified 5-Seed)</td>
+                <td className="py-2 px-2 font-sans">test_name_unseen (4,650)</td>
+                <td className="py-2 px-2 text-right">{(un4.exact_accuracy * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{(un4.adjacent_accuracy_pm1 * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{(un4.three_tier_accuracy * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{un4.macro_f1.toFixed(4)}</td>
+                <td className="py-2 px-2 text-right">{un4.ordinal_mae.toFixed(4)}</td>
+                <td className="py-2 px-2 text-right">{un4.qwk.toFixed(4)}</td>
+                <td className="py-2 pl-2 text-right">{un4.ece.toFixed(4)}</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-2 font-sans font-semibold">E2 Product M4 · LaBSE + TF-IDF SVD (Unified 5-Seed)</td>
+                <td className="py-2 px-2 font-sans">test_name_seen (2,154)</td>
+                <td className="py-2 px-2 text-right">{(sn4.exact_accuracy * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{(sn4.adjacent_accuracy_pm1 * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{(sn4.three_tier_accuracy * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{sn4.macro_f1.toFixed(4)}</td>
+                <td className="py-2 px-2 text-right">{sn4.ordinal_mae.toFixed(4)}</td>
+                <td className="py-2 px-2 text-right">{sn4.qwk.toFixed(4)}</td>
+                <td className="py-2 pl-2 text-right">{sn4.ece.toFixed(4)}</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-2 font-sans font-semibold">E2 Product M5 · Multilingual MPNet (5-Seed)</td>
+                <td className="py-2 px-2 font-sans">Full Test (6,826)</td>
+                <td className="py-2 px-2 text-right">{(ft5.exact_accuracy * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{(ft5.adjacent_accuracy_pm1 * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{(ft5.three_tier_accuracy * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{ft5.macro_f1.toFixed(4)}</td>
+                <td className="py-2 px-2 text-right">{ft5.ordinal_mae.toFixed(4)}</td>
+                <td className="py-2 px-2 text-right">{ft5.qwk.toFixed(4)}</td>
+                <td className="py-2 pl-2 text-right">{ft5.ece.toFixed(4)}</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-2 font-sans font-semibold">E2 Product M5 · Multilingual MPNet (5-Seed)</td>
+                <td className="py-2 px-2 font-sans">test_name_unseen (4,650)</td>
+                <td className="py-2 px-2 text-right">{(un5.exact_accuracy * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{(un5.adjacent_accuracy_pm1 * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{(un5.three_tier_accuracy * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{un5.macro_f1.toFixed(4)}</td>
+                <td className="py-2 px-2 text-right">{un5.ordinal_mae.toFixed(4)}</td>
+                <td className="py-2 px-2 text-right">{un5.qwk.toFixed(4)}</td>
+                <td className="py-2 pl-2 text-right">{un5.ece.toFixed(4)}</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-2 font-sans font-semibold">E2 Product M5 · Multilingual MPNet (5-Seed)</td>
+                <td className="py-2 px-2 font-sans">test_name_seen (2,154)</td>
+                <td className="py-2 px-2 text-right">{(sn5.exact_accuracy * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{(sn5.adjacent_accuracy_pm1 * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{(sn5.three_tier_accuracy * 100).toFixed(2)}%</td>
+                <td className="py-2 px-2 text-right">{sn5.macro_f1.toFixed(4)}</td>
+                <td className="py-2 px-2 text-right">{sn5.ordinal_mae.toFixed(4)}</td>
+                <td className="py-2 px-2 text-right">{sn5.qwk.toFixed(4)}</td>
+                <td className="py-2 pl-2 text-right">{sn5.ece.toFixed(4)}</td>
+              </tr>
               <tr className="text-slate-400">
-                <td className="py-2 pr-2 font-sans">E2 Product Models 4–5 &amp; E3 Both (5 Models)</td>
-                <td className="py-2 px-2 font-sans" colSpan={8}>Pending training &amp; approval (scheduled sequentially after E2 M3)</td>
+                <td className="py-2 pr-2 font-sans">E3 Both (Ingredients + Product Name · 5 Models)</td>
+                <td className="py-2 px-2 font-sans" colSpan={8}>Awaiting approval (all 5 E2 product-only models are now complete)</td>
               </tr>
             </tbody>
           </table>
@@ -342,7 +425,7 @@ export function FinalModalityComparisonPanel({
                 1. Ingredients Generalize Better on Truly Unseen Products
               </p>
               <p>
-                Under Strategy A, <strong>0%</strong> of test ingredient lists appear in training, yet Ingredients TF-IDF + LogReg reaches <strong>50.43%</strong> on <code>test_name_unseen</code> vs. <strong>48.22%</strong> for Product TF-IDF + LogReg (<strong>-2.22 pp</strong>, McNemar <code>p=8.06e-03</code>).
+                Under Strategy A, <strong>0%</strong> of test ingredient lists appear in training, yet Ingredients TF-IDF + LogReg reaches <strong>50.43%</strong> on <code>test_name_unseen</code> vs. <strong>{(un.exact_accuracy * 100).toFixed(2)}%</strong> for E2 M1 (<code>p=8.06e-03</code>) and <strong>{(un4.exact_accuracy * 100).toFixed(2)}%</strong> for E2 M4 Unified (<code>p=5.56e-03</code>).
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-1">
@@ -351,13 +434,13 @@ export function FinalModalityComparisonPanel({
                 2. Name Overlap Inflates Full-Test Product Accuracy
               </p>
               <p>
-                The <code>2,154</code> test rows with an exact training name hit <strong>53.99%</strong> accuracy, pulling full-test accuracy up to <strong>49.93%</strong> despite <code>48.22%</code> unseen performance. Reporting <code>test_name_unseen</code> prevents overclaiming generalization.
+                Across the <code>2,154</code> test rows with an exact training name, E2 M4 hits <strong>{(sn4.exact_accuracy * 100).toFixed(2)}%</strong> (E2 M1: <strong>{(sn.exact_accuracy * 100).toFixed(2)}%</strong>), pulling full-test accuracy up to <strong>{(ft4.exact_accuracy * 100).toFixed(2)}%</strong> despite <strong>{(un4.exact_accuracy * 100).toFixed(2)}%</strong> unseen accuracy.
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-1">
-              <p className="font-bold text-slate-900 dark:text-white">3. E2 M1–M3 Findings &amp; Next Steps (M4–M5 → E3)</p>
+              <p className="font-bold text-slate-900 dark:text-white">3. E2 M1–M5 Complete Summary → Ready for E3</p>
               <p>
-                Within E2 (Product Name Only), TF-IDF + LogReg leads exact accuracy (<strong>{(ft.exact_accuracy * 100).toFixed(2)}%</strong>), ahead of TF-IDF + XGBoost (<strong>{(ft2.exact_accuracy * 100).toFixed(2)}%</strong>) and LaBSE + Dual CORAL/Softmax (<strong>{(ft3.exact_accuracy * 100).toFixed(2)}%</strong>, highest E2 Adj ±1 at <strong>{(ft3.adjacent_accuracy_pm1 * 100).toFixed(2)}%</strong>). Next: E2 Model 4 (LaBSE + TF-IDF SVD Unified) and Model 5 (Multilingual MPNet), followed by E3 combined fusion.
+                Across all 5 E2 models, hybrid <strong>E2 M4 (LaBSE + SVD)</strong> leads Full Test Exact Acc (<strong>{(ft4.exact_accuracy * 100).toFixed(2)}%</strong>) and Macro-F1 (<strong>{ft4.macro_f1.toFixed(4)}</strong>), sparse <strong>E2 M1 (TF-IDF LogReg)</strong> leads unseen-name Exact Acc (<strong>{(un.exact_accuracy * 100).toFixed(2)}%</strong>) &amp; ECE (<strong>{ft.ece.toFixed(4)}</strong>), while standalone dense encoders <strong>E2 M3 (45.55%)</strong> and <strong>E2 M5 MPNet ({(ft5.exact_accuracy * 100).toFixed(2)}%)</strong> lag lexical n-grams on sharp product-keyword cues. Ready for E3 combined fusion.
               </p>
             </div>
           </CardContent>
