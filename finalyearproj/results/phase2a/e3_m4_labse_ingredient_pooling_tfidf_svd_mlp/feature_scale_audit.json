@@ -1,0 +1,60 @@
+{
+  "concat_order": "[joined_text_LaBSE (768) | ingredient_pooling_LaBSE (768) | TF-IDF_SVD (256)]",
+  "final_dimension": 1792,
+  "train_raw_block_stats": {
+    "block_a_joined_labse": {
+      "mean": -0.016053,
+      "std": 0.032317,
+      "min": -0.134333,
+      "max": 0.094747,
+      "l2_norm_mean": 1.0,
+      "l2_norm_std": 0.0,
+      "l2_norm_min": 1.0,
+      "l2_norm_max": 1.0
+    },
+    "block_b_ing_pos_weighted_labse": {
+      "mean": -0.012295,
+      "std": 0.023899,
+      "min": -0.171532,
+      "max": 0.113646,
+      "l2_norm_mean": 0.738147,
+      "l2_norm_std": 0.099398,
+      "l2_norm_min": 0.508341,
+      "l2_norm_max": 1.0
+    },
+    "block_c_tfidf_svd_raw": {
+      "mean": 0.00093,
+      "std": 0.071493,
+      "min": -0.931939,
+      "max": 1.074862,
+      "l2_norm_mean": 1.101982,
+      "l2_norm_std": 0.307164,
+      "l2_norm_min": 0.020203,
+      "l2_norm_max": 1.845416
+    }
+  },
+  "svd_vs_labse_std_ratio": 2.5435,
+  "svd_vs_labse_l2_norm_ratio": 1.268,
+  "svd_standardized": true,
+  "svd_scaling_explanation": "Raw SVD scale differed substantially from LaBSE blocks (std_ratio=2.544, norm_ratio=1.268, threshold=2.0); applied train-only StandardScaler to Block C.",
+  "train_final_block_c_stats": {
+    "mean": 0.0,
+    "std": 1.0,
+    "min": -8.293618,
+    "max": 12.818108,
+    "l2_norm_mean": 15.454711,
+    "l2_norm_std": 4.141487,
+    "l2_norm_min": 1.874517,
+    "l2_norm_max": 30.941015
+  },
+  "train_final_concat_stats": {
+    "mean": -0.012149,
+    "std": 0.378916,
+    "min": -8.293618,
+    "max": 12.818108,
+    "l2_norm_mean": 15.510558,
+    "l2_norm_std": 4.120354,
+    "l2_norm_min": 2.226192,
+    "l2_norm_max": 30.973318
+  }
+}

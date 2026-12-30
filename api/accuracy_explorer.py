@@ -351,7 +351,7 @@ def load_e1_e3_accuracy_explorer(root: Path) -> Dict[str, Any]:
     e1_specs = [
         (
             "e1_xgb",
-            "E1 XGBoost — TF-IDF + Multiclass XGBoost",
+            "E1 Model 2 — TF-IDF + Multiclass XGBoost",
             "TF-IDF + XGBoost",
             "5-seed mean (seeds 0–4)",
             "finalyearproj/results/phase2a/e1_xgboost_baseline/metrics/xgb_test_metrics.json",
@@ -361,7 +361,7 @@ def load_e1_e3_accuracy_explorer(root: Path) -> Dict[str, Any]:
         ),
         (
             "e1_m2_coral",
-            "E1 Model 2 — LaBSE + Dual CORAL & Softmax",
+            "E1 Model 3 — LaBSE + Dual CORAL & Softmax",
             "LaBSE + CORAL",
             "5-seed mean (blend head, seeds 0–4)",
             "finalyearproj/results/phase2a/e1_m2_labse_coral/metrics/m2_test_metrics.json",
@@ -370,14 +370,14 @@ def load_e1_e3_accuracy_explorer(root: Path) -> Dict[str, Any]:
             None,
         ),
         (
-            "e1_m4_labse",
-            "E1 Model 4 — LaBSE + Softmax MLP",
-            "LaBSE + Softmax MLP",
-            "5-seed mean (seeds 0–4)",
-            "finalyearproj/results/phase2a/e1_m4_labse_softmax/metrics/m4_test_metrics.json",
-            (e1_m4_val or {}).get("five_seed_summary"),
-            (e1_m4_test or {}).get("five_seed_summary"),
-            e1_m4_unseen_4650,
+            "e1_m6b",
+            "E1 Model 4 — LaBSE + 1/i Pooling + TF-IDF SVD (Unified)",
+            "LaBSE + TF-IDF SVD",
+            "5-seed mean (per-seed M6b-E winner)",
+            "finalyearproj/results/phase2a/e1_m6b_ingredient_enhancements/m6b_summary.json",
+            None,
+            (e1_m6b_sum or {}).get("five_seed_summary"),
+            None,
         ),
         (
             "e1_m5_mpnet",
@@ -390,14 +390,14 @@ def load_e1_e3_accuracy_explorer(root: Path) -> Dict[str, Any]:
             e1_m5_unseen_4650,
         ),
         (
-            "e1_m6b",
-            "E1 Model 6b — LaBSE + 1/i Pooling + TF-IDF SVD (Unified)",
-            "LaBSE + TF-IDF SVD",
-            "5-seed mean (per-seed M6b-E winner)",
-            "finalyearproj/results/phase2a/e1_m6b_ingredient_enhancements/m6b_summary.json",
-            None,
-            (e1_m6b_sum or {}).get("five_seed_summary"),
-            None,
+            "e1_m4_labse",
+            "E1 Auxiliary — LaBSE + Softmax MLP (Baseline)",
+            "LaBSE + Softmax MLP",
+            "5-seed mean (seeds 0–4)",
+            "finalyearproj/results/phase2a/e1_m4_labse_softmax/metrics/m4_test_metrics.json",
+            (e1_m4_val or {}).get("five_seed_summary"),
+            (e1_m4_test or {}).get("five_seed_summary"),
+            e1_m4_unseen_4650,
         ),
     ]
 
@@ -455,7 +455,7 @@ def load_e1_e3_accuracy_explorer(root: Path) -> Dict[str, Any]:
         models.append({
             "id": "e1_m6b_ensemble",
             "experiment": "E1",
-            "model_name": "E1 Model 6b (5-Seed Ensemble) — Strongest Saved E1 Model",
+            "model_name": "E1 Model 4 (5-Seed Ensemble) — LaBSE + 1/i Pooling + TF-IDF SVD (Strongest E1)",
             "short_name": "LaBSE + TF-IDF SVD (5-Seed Ens)",
             "modality": "Ingredients Only (ingredients_normalized)",
             "evaluation_unit": "5-seed probability ensemble",
@@ -616,6 +616,356 @@ def load_e1_e3_accuracy_explorer(root: Path) -> Dict[str, Any]:
             },
         })
 
+    # ---- E3 Model 2 (C1 Combined TF-IDF + Multiclass XGBoost) ----
+    e3_m2_dir = phase2a / "e3_m2_combined_tfidf_xgboost"
+    e3_m2_sum = _load_json(e3_m2_dir / "e3_m2_summary.json")
+    if e3_m2_sum:
+        m2_val = e3_m2_sum.get("validation_primary_metrics") or {}
+        m2_ft = e3_m2_sum.get("full_test_metrics") or {}
+        m2_sub = e3_m2_sum.get("subgroup_analysis") or {}
+        m2_comp = m2_sub.get("canonical_key_complement") or {}
+        m2_3way = m2_sub.get("canonical_key_three_way") or {}
+        m2_exact = m2_sub.get("secondary_exact_normalized_complement") or {}
+
+        m2_n = m2_ft.get("n_samples")
+        m2_acc = m2_ft.get("exact_accuracy")
+        c_seen_e = m2_comp.get("name_seen_plus_empty") or {}
+        c_unseen = m2_comp.get("name_unseen_4650") or {}
+        w3_seen = m2_3way.get("name_seen_nonempty_2154") or {}
+        w3_empty = m2_3way.get("empty_name_22") or {}
+        ex_s = m2_exact.get("name_seen_1638") or {}
+        ex_u = m2_exact.get("name_unseen_5188") or {}
+
+        models.append({
+            "id": "e3_m2",
+            "experiment": "E3",
+            "arm": "C1",
+            "model_name": e3_m2_sum.get("model_name", "E3 Model 2 — Combined TF-IDF + Multiclass XGBoost (C1)"),
+            "short_name": "M2: TF-IDF + XGBoost (C1)",
+            "modality": "Combined (product_name + ingredients, 4 separate C1 blocks, 60k capped)",
+            "evaluation_unit": e3_m2_sum.get("evaluation_label", "5-seed probability ensemble"),
+            "available": True,
+            "source_file": "finalyearproj/results/phase2a/e3_m2_combined_tfidf_xgboost/e3_m2_summary.json",
+            "validation_metrics": {
+                "available": bool(m2_val),
+                "n_samples": m2_val.get("n_samples"),
+                "metrics": _extract_metrics(m2_val),
+            },
+            "full_test": {
+                "n_samples": m2_n,
+                "correct_count": _integer_correct(m2_acc, m2_n),
+                "incorrect_count": (m2_n - _integer_correct(m2_acc, m2_n)) if (m2_n and _integer_correct(m2_acc, m2_n) is not None) else None,
+                "metrics": _extract_metrics(m2_ft),
+            },
+            "seen_unseen": {
+                "authoritative_definition": "canonical_product_name_key_primary",
+                "product_name_key_three_way": {
+                    "available": bool(w3_seen and c_unseen and w3_empty),
+                    "definition_label": "Canonical product_name_key (Non-empty Seen 2,154 / Unseen 4,650 / Empty 22)",
+                    "seen_count": w3_seen.get("n_samples"),
+                    "seen_correct": _integer_correct(w3_seen.get("exact_accuracy"), w3_seen.get("n_samples")),
+                    "seen_accuracy": w3_seen.get("exact_accuracy"),
+                    "unseen_count": c_unseen.get("n_samples"),
+                    "unseen_correct": _integer_correct(c_unseen.get("exact_accuracy"), c_unseen.get("n_samples")),
+                    "unseen_accuracy": c_unseen.get("exact_accuracy"),
+                    "empty_count": w3_empty.get("n_samples"),
+                    "empty_correct": _integer_correct(w3_empty.get("exact_accuracy"), w3_empty.get("n_samples")),
+                    "empty_accuracy": w3_empty.get("exact_accuracy"),
+                    "seen_minus_unseen_pp": round((w3_seen.get("exact_accuracy", 0) - c_unseen.get("exact_accuracy", 0)) * 100, 4) if (w3_seen and c_unseen) else None,
+                    "weighted_verification": _verify_weighted_partition(
+                        m2_n, m2_acc,
+                        [(w3_seen.get("n_samples"), w3_seen.get("exact_accuracy")), (c_unseen.get("n_samples"), c_unseen.get("exact_accuracy")), (w3_empty.get("n_samples"), w3_empty.get("exact_accuracy"))],
+                    ) if (w3_seen and c_unseen and w3_empty) else {"verified": False},
+                },
+                "product_name_key_complement": {
+                    "available": bool(c_seen_e and c_unseen),
+                    "definition_label": "Canonical product_name_key complement (2,176 Seen+Empty / 4,650 Unseen)",
+                    "seen_count": c_seen_e.get("n_samples"),
+                    "seen_correct": _integer_correct(c_seen_e.get("exact_accuracy"), c_seen_e.get("n_samples")),
+                    "seen_accuracy": c_seen_e.get("exact_accuracy"),
+                    "unseen_count": c_unseen.get("n_samples"),
+                    "unseen_correct": _integer_correct(c_unseen.get("exact_accuracy"), c_unseen.get("n_samples")),
+                    "unseen_accuracy": c_unseen.get("exact_accuracy"),
+                    "seen_minus_unseen_pp": round((c_seen_e.get("exact_accuracy", 0) - c_unseen.get("exact_accuracy", 0)) * 100, 4) if (c_seen_e and c_unseen) else None,
+                    "weighted_verification": _verify_weighted_partition(
+                        m2_n, m2_acc,
+                        [(c_seen_e.get("n_samples"), c_seen_e.get("exact_accuracy")), (c_unseen.get("n_samples"), c_unseen.get("exact_accuracy"))],
+                    ) if (c_seen_e and c_unseen) else {"verified": False},
+                },
+                "exact_normalized_complement": {
+                    "available": bool(ex_s and ex_u),
+                    "definition_label": "Exact case-sensitive product_name_normalized (1,638 Seen / 5,188 Unseen)",
+                    "seen_count": ex_s.get("n_samples"),
+                    "seen_correct": _integer_correct(ex_s.get("exact_accuracy"), ex_s.get("n_samples")),
+                    "seen_accuracy": ex_s.get("exact_accuracy"),
+                    "unseen_count": ex_u.get("n_samples"),
+                    "unseen_correct": _integer_correct(ex_u.get("exact_accuracy"), ex_u.get("n_samples")),
+                    "unseen_accuracy": ex_u.get("exact_accuracy"),
+                    "seen_minus_unseen_pp": round((ex_s.get("exact_accuracy", 0) - ex_u.get("exact_accuracy", 0)) * 100, 4) if (ex_s and ex_u) else None,
+                    "weighted_verification": _verify_weighted_partition(
+                        m2_n, m2_acc,
+                        [(ex_s.get("n_samples"), ex_s.get("exact_accuracy")), (ex_u.get("n_samples"), ex_u.get("exact_accuracy"))],
+                    ) if (ex_s and ex_u) else {"verified": False},
+                },
+            },
+        })
+    else:
+        models.append({
+            "id": "e3_m2",
+            "experiment": "E3",
+            "arm": "C1",
+            "model_name": "E3 Model 2 — Combined TF-IDF + Multiclass XGBoost (C1)",
+            "short_name": "M2: TF-IDF + XGBoost (C1)",
+            "modality": "Combined (product_name + ingredients, C1)",
+            "evaluation_unit": "Unavailable",
+            "available": False,
+            "source_file": "finalyearproj/results/phase2a/e3_m2_combined_tfidf_xgboost/e3_m2_summary.json",
+            "unavailable_reason": "Saved E3 M2 summary artifact not found.",
+        })
+
+    # ---- E3 Model 3 (C1 Concatenated LaBSE Dual CORAL + Softmax MLP) ----
+    e3_m3_dir = phase2a / "e3_m3_combined_labse_dual_mlp"
+    e3_m3_sum = _load_json(e3_m3_dir / "e3_m3_summary.json")
+    if e3_m3_sum:
+        m3_val = (e3_m3_sum.get("ensemble_validation_metrics") or {}).get("blend") or {}
+        m3_ft = (e3_m3_sum.get("ensemble_full_test_metrics") or {}).get("blend") or {}
+        m3_sub = e3_m3_sum.get("subgroup_analysis") or {}
+        m3_comp = m3_sub.get("canonical_key_complement") or {}
+        m3_3way = m3_sub.get("canonical_key_three_way") or {}
+
+        m3_n = m3_ft.get("n_samples")
+        m3_acc = m3_ft.get("exact_accuracy")
+        m3_seen_e = m3_comp.get("name_seen_plus_empty") or {}
+        m3_unseen = m3_comp.get("name_unseen_4650") or {}
+        m3_w3_seen = m3_3way.get("name_seen_nonempty_2154") or {}
+        m3_w3_empty = m3_3way.get("empty_name_22") or {}
+
+        models.append({
+            "id": "e3_m3",
+            "experiment": "E3",
+            "arm": "C1",
+            "model_name": e3_m3_sum.get("model_name", "E3 Model 3 — Combined LaBSE + Dual CORAL & Softmax MLP (C1)"),
+            "short_name": "M3: LaBSE + CORAL/Softmax (C1)",
+            "modality": "Combined (C1 concatenated 1,536-d [name_768 | ing_768] LaBSE)",
+            "evaluation_unit": "5-seed calibrated blend ensemble",
+            "available": True,
+            "source_file": "finalyearproj/results/phase2a/e3_m3_combined_labse_dual_mlp/e3_m3_summary.json",
+            "validation_metrics": {
+                "available": bool(m3_val),
+                "n_samples": m3_val.get("n_samples"),
+                "metrics": _extract_metrics(m3_val),
+            },
+            "full_test": {
+                "n_samples": m3_n,
+                "correct_count": m3_ft.get("correct_count") or _integer_correct(m3_acc, m3_n),
+                "incorrect_count": (
+                    m3_n - (m3_ft.get("correct_count") or _integer_correct(m3_acc, m3_n))
+                ) if (m3_n and (m3_ft.get("correct_count") is not None or _integer_correct(m3_acc, m3_n) is not None)) else None,
+                "metrics": _extract_metrics(m3_ft),
+            },
+            "seen_unseen": {
+                "authoritative_definition": "canonical_product_name_key_primary",
+                "product_name_key_three_way": {
+                    "available": bool(m3_w3_seen and m3_unseen and m3_w3_empty),
+                    "definition_label": "Canonical product_name_key (Non-empty Seen 2,154 / Unseen 4,650 / Empty 22)",
+                    "seen_count": m3_w3_seen.get("n_samples"),
+                    "seen_correct": m3_w3_seen.get("correct_count") or _integer_correct(m3_w3_seen.get("exact_accuracy"), m3_w3_seen.get("n_samples")),
+                    "seen_accuracy": m3_w3_seen.get("exact_accuracy"),
+                    "unseen_count": m3_unseen.get("n_samples"),
+                    "unseen_correct": m3_unseen.get("correct_count") or _integer_correct(m3_unseen.get("exact_accuracy"), m3_unseen.get("n_samples")),
+                    "unseen_accuracy": m3_unseen.get("exact_accuracy"),
+                    "empty_count": m3_w3_empty.get("n_samples"),
+                    "empty_correct": m3_w3_empty.get("correct_count") or _integer_correct(m3_w3_empty.get("exact_accuracy"), m3_w3_empty.get("n_samples")),
+                    "empty_accuracy": m3_w3_empty.get("exact_accuracy"),
+                    "seen_minus_unseen_pp": round((m3_w3_seen.get("exact_accuracy", 0) - m3_unseen.get("exact_accuracy", 0)) * 100, 4) if (m3_w3_seen and m3_unseen) else None,
+                    "weighted_verification": _verify_weighted_partition(
+                        m3_n, m3_acc,
+                        [(m3_w3_seen.get("n_samples"), m3_w3_seen.get("exact_accuracy")), (m3_unseen.get("n_samples"), m3_unseen.get("exact_accuracy")), (m3_w3_empty.get("n_samples"), m3_w3_empty.get("exact_accuracy"))],
+                    ) if (m3_w3_seen and m3_unseen and m3_w3_empty) else {"verified": False},
+                },
+                "product_name_key_complement": {
+                    "available": bool(m3_seen_e and m3_unseen),
+                    "definition_label": "Canonical product_name_key complement (2,176 Seen+Empty / 4,650 Unseen)",
+                    "seen_count": m3_seen_e.get("n_samples"),
+                    "seen_correct": m3_seen_e.get("correct_count") or _integer_correct(m3_seen_e.get("exact_accuracy"), m3_seen_e.get("n_samples")),
+                    "seen_accuracy": m3_seen_e.get("exact_accuracy"),
+                    "unseen_count": m3_unseen.get("n_samples"),
+                    "unseen_correct": m3_unseen.get("correct_count") or _integer_correct(m3_unseen.get("exact_accuracy"), m3_unseen.get("n_samples")),
+                    "unseen_accuracy": m3_unseen.get("exact_accuracy"),
+                    "seen_minus_unseen_pp": round((m3_seen_e.get("exact_accuracy", 0) - m3_unseen.get("exact_accuracy", 0)) * 100, 4) if (m3_seen_e and m3_unseen) else None,
+                    "weighted_verification": _verify_weighted_partition(
+                        m3_n, m3_acc,
+                        [(m3_seen_e.get("n_samples"), m3_seen_e.get("exact_accuracy")), (m3_unseen.get("n_samples"), m3_unseen.get("exact_accuracy"))],
+                    ) if (m3_seen_e and m3_unseen) else {"verified": False},
+                },
+                "exact_normalized_complement": {
+                    "available": False,
+                    "definition_label": "Exact case-sensitive product_name_normalized (Not evaluated for E3 M3; uses canonical key primary)",
+                },
+            },
+        })
+    else:
+        models.append({
+            "id": "e3_m3",
+            "experiment": "E3",
+            "arm": "C1",
+            "model_name": "E3 Model 3 — Combined LaBSE + Dual CORAL & Softmax MLP (C1)",
+            "short_name": "M3: LaBSE + CORAL/Softmax (C1)",
+            "modality": "Combined (product_name + ingredients, C1)",
+            "evaluation_unit": "Unavailable",
+            "available": False,
+            "source_file": "finalyearproj/results/phase2a/e3_m3_combined_labse_dual_mlp/e3_m3_summary.json",
+            "unavailable_reason": "Saved E3 M3 summary artifact not found.",
+        })
+
+    # ---- E3 Model 4 (Combined Joined LaBSE + M6-F 1/i Ingredient Pooling + 4-Block TF-IDF/SVD MLP) ----
+    e3_m4_dir = phase2a / "e3_m4_labse_ingredient_pooling_tfidf_svd_mlp"
+    e3_m4_sum = _load_json(e3_m4_dir / "e3_m4_summary.json")
+    if e3_m4_sum:
+        m4_val = e3_m4_sum.get("ensemble_validation_metrics") or {}
+        m4_ft = e3_m4_sum.get("ensemble_test_metrics") or {}
+        m4_su = e3_m4_sum.get("seen_unseen_metrics") or {}
+        m4_seen_e = m4_su.get("canonical_seen_plus_empty") or {}
+        m4_unseen = m4_su.get("canonical_unseen") or {}
+
+        m4_n = m4_ft.get("n_samples")
+        m4_acc = m4_ft.get("exact_accuracy")
+        m4_k = e3_m4_sum.get("k_completed_of_5", 5)
+
+        models.append({
+            "id": "e3_m4",
+            "experiment": "E3",
+            "arm": "C1",
+            "model_name": "E3 Model 4 — Combined LaBSE + Ingredient 1/i Pooling + TF-IDF/SVD MLP (C1)",
+            "short_name": "M4: LaBSE + 1/i Pool + SVD (C1)",
+            "modality": "Combined (1,792-d: [Joined LaBSE 768 | M6-F 1/i Pool 768 | 4-Block TF-IDF SVD 256])",
+            "evaluation_unit": f"{m4_k}-seed probability ensemble",
+            "available": True,
+            "source_file": "finalyearproj/results/phase2a/e3_m4_labse_ingredient_pooling_tfidf_svd_mlp/e3_m4_summary.json",
+            "validation_metrics": {
+                "available": bool(m4_val),
+                "n_samples": m4_val.get("n_samples"),
+                "metrics": _extract_metrics(m4_val),
+            },
+            "full_test": {
+                "n_samples": m4_n,
+                "correct_count": _integer_correct(m4_acc, m4_n),
+                "incorrect_count": (
+                    m4_n - _integer_correct(m4_acc, m4_n)
+                ) if (m4_n and _integer_correct(m4_acc, m4_n) is not None) else None,
+                "metrics": _extract_metrics(m4_ft),
+            },
+            "seen_unseen": {
+                "authoritative_definition": "canonical_product_name_key_primary",
+                "product_name_key_complement": {
+                    "available": bool(m4_seen_e and m4_unseen),
+                    "definition_label": "Canonical product_name_key complement (2,176 Seen+Empty / 4,650 Unseen)",
+                    "seen_count": m4_seen_e.get("n_samples"),
+                    "seen_correct": _integer_correct(m4_seen_e.get("exact_accuracy"), m4_seen_e.get("n_samples")),
+                    "seen_accuracy": m4_seen_e.get("exact_accuracy"),
+                    "unseen_count": m4_unseen.get("n_samples"),
+                    "unseen_correct": _integer_correct(m4_unseen.get("exact_accuracy"), m4_unseen.get("n_samples")),
+                    "unseen_accuracy": m4_unseen.get("exact_accuracy"),
+                    "seen_minus_unseen_pp": round((m4_seen_e.get("exact_accuracy", 0) - m4_unseen.get("exact_accuracy", 0)) * 100, 4) if (m4_seen_e and m4_unseen) else None,
+                    "weighted_verification": _verify_weighted_partition(
+                        m4_n, m4_acc,
+                        [(m4_seen_e.get("n_samples"), m4_seen_e.get("exact_accuracy")), (m4_unseen.get("n_samples"), m4_unseen.get("exact_accuracy"))],
+                    ) if (m4_seen_e and m4_unseen) else {"verified": False},
+                },
+                "exact_normalized_complement": {
+                    "available": False,
+                    "definition_label": "Exact case-sensitive product_name_normalized (Not evaluated for E3 M4; uses canonical key primary)",
+                },
+            },
+        })
+    else:
+        models.append({
+            "id": "e3_m4",
+            "experiment": "E3",
+            "arm": "C1",
+            "model_name": "E3 Model 4 — Combined LaBSE + Ingredient 1/i Pooling + TF-IDF/SVD MLP (C1)",
+            "short_name": "M4: LaBSE + 1/i Pool + SVD (C1)",
+            "modality": "Combined (product_name + ingredients, C1)",
+            "evaluation_unit": "Unavailable",
+            "available": False,
+            "source_file": "finalyearproj/results/phase2a/e3_m4_labse_ingredient_pooling_tfidf_svd_mlp/e3_m4_summary.json",
+            "unavailable_reason": "Saved E3 M4 summary artifact not found.",
+        })
+
+    # ---- E3 Model 5 (Combined Multilingual MPNet + Softmax MLP) ----
+    e3_m5_dir = phase2a / "e3_m5_combined_mpnet_softmax_mlp"
+    e3_m5_sum = _load_json(e3_m5_dir / "e3_m5_summary.json")
+    if e3_m5_sum:
+        m5_val = e3_m5_sum.get("ensemble_validation_metrics") or {}
+        m5_ft = e3_m5_sum.get("ensemble_test_metrics") or {}
+        m5_su = e3_m5_sum.get("seen_unseen_metrics") or {}
+        m5_seen_e = m5_su.get("canonical_seen_plus_empty") or {}
+        m5_unseen = m5_su.get("canonical_unseen") or {}
+
+        m5_n = m5_ft.get("n_samples")
+        m5_acc = m5_ft.get("exact_accuracy")
+        m5_k = e3_m5_sum.get("k_completed_of_5", 5)
+
+        models.append({
+            "id": "e3_m5_mpnet",
+            "experiment": "E3",
+            "arm": "C1",
+            "model_name": "E3 Model 5 — Combined Multilingual MPNet + Softmax MLP (C1)",
+            "short_name": "M5: Multilingual MPNet (C1)",
+            "modality": "Combined (768-d frozen Multilingual MPNet, max_seq=128)",
+            "evaluation_unit": f"{m5_k}-seed probability ensemble",
+            "available": True,
+            "source_file": "finalyearproj/results/phase2a/e3_m5_combined_mpnet_softmax_mlp/e3_m5_summary.json",
+            "validation_metrics": {
+                "available": bool(m5_val),
+                "n_samples": m5_val.get("n_samples"),
+                "metrics": _extract_metrics(m5_val),
+            },
+            "full_test": {
+                "n_samples": m5_n,
+                "correct_count": _integer_correct(m5_acc, m5_n),
+                "incorrect_count": (
+                    m5_n - _integer_correct(m5_acc, m5_n)
+                ) if (m5_n and _integer_correct(m5_acc, m5_n) is not None) else None,
+                "metrics": _extract_metrics(m5_ft),
+            },
+            "seen_unseen": {
+                "authoritative_definition": "canonical_product_name_key_primary",
+                "product_name_key_complement": {
+                    "available": bool(m5_seen_e and m5_unseen),
+                    "definition_label": "Canonical product_name_key complement (2,176 Seen+Empty / 4,650 Unseen)",
+                    "seen_count": m5_seen_e.get("n_samples"),
+                    "seen_correct": _integer_correct(m5_seen_e.get("exact_accuracy"), m5_seen_e.get("n_samples")),
+                    "seen_accuracy": m5_seen_e.get("exact_accuracy"),
+                    "unseen_count": m5_unseen.get("n_samples"),
+                    "unseen_correct": _integer_correct(m5_unseen.get("exact_accuracy"), m5_unseen.get("n_samples")),
+                    "unseen_accuracy": m5_unseen.get("exact_accuracy"),
+                    "seen_minus_unseen_pp": round((m5_seen_e.get("exact_accuracy", 0) - m5_unseen.get("exact_accuracy", 0)) * 100, 4) if (m5_seen_e and m5_unseen) else None,
+                    "weighted_verification": _verify_weighted_partition(
+                        m5_n, m5_acc,
+                        [(m5_seen_e.get("n_samples"), m5_seen_e.get("exact_accuracy")), (m5_unseen.get("n_samples"), m5_unseen.get("exact_accuracy"))],
+                    ) if (m5_seen_e and m5_unseen) else {"verified": False},
+                },
+                "exact_normalized_complement": {
+                    "available": False,
+                    "definition_label": "Exact case-sensitive product_name_normalized (Not evaluated for E3 M5; uses canonical key primary)",
+                },
+            },
+        })
+    else:
+        models.append({
+            "id": "e3_m5_mpnet",
+            "experiment": "E3",
+            "arm": "C1",
+            "model_name": "E3 Model 5 — Combined Multilingual MPNet + Softmax MLP (C1)",
+            "short_name": "M5: Multilingual MPNet (C1)",
+            "modality": "Combined (product_name + ingredients, C1)",
+            "evaluation_unit": "Unavailable",
+            "available": False,
+            "source_file": "finalyearproj/results/phase2a/e3_m5_combined_mpnet_softmax_mlp/e3_m5_summary.json",
+            "unavailable_reason": "Saved E3 M5 summary artifact not found.",
+        })
+
     # Verify E3 M1 saved test_predictions.csv directly against saved C1 full_test_metrics
     pred_csv = e3_dir / "test_predictions.csv"
     e3_pred_check: Dict[str, Any] = {"available": False}
@@ -640,6 +990,98 @@ def load_e1_e3_accuracy_explorer(root: Path) -> Dict[str, Any]:
             ),
         }
 
+    m2_pred_csv = e3_m2_dir / "predictions" / "e3_m2_test_predictions.csv"
+    e3_m2_pred_check: Dict[str, Any] = {"available": False}
+    if m2_pred_csv.exists() and e3_m2_sum:
+        m2_tot = 0
+        m2_corr = 0
+        with open(m2_pred_csv, newline="") as f:
+            for row in csv.DictReader(f):
+                m2_tot += 1
+                if row.get("true_grade") == row.get("predicted_grade"):
+                    m2_corr += 1
+        m2_saved_acc = (e3_m2_sum.get("full_test_metrics") or {}).get("exact_accuracy")
+        e3_m2_pred_check = {
+            "available": True,
+            "file": "finalyearproj/results/phase2a/e3_m2_combined_tfidf_xgboost/predictions/e3_m2_test_predictions.csv",
+            "total_rows": m2_tot,
+            "correct_rows": m2_corr,
+            "computed_exact_accuracy": m2_corr / m2_tot if m2_tot else None,
+            "saved_metric_exact_accuracy": m2_saved_acc,
+            "matches_saved_metric": (
+                m2_saved_acc is not None and abs((m2_corr / m2_tot) - float(m2_saved_acc)) < 1e-12
+            ),
+        }
+
+    m3_pred_csv = e3_m3_dir / "predictions" / "e3_m3_ensemble_blend_test_predictions.csv"
+    e3_m3_pred_check: Dict[str, Any] = {"available": False}
+    if m3_pred_csv.exists() and e3_m3_sum:
+        m3_tot = 0
+        m3_corr = 0
+        with open(m3_pred_csv, newline="") as f:
+            for row in csv.DictReader(f):
+                m3_tot += 1
+                if row.get("true_grade") == row.get("predicted_grade"):
+                    m3_corr += 1
+        m3_saved_acc = ((e3_m3_sum.get("ensemble_full_test_metrics") or {}).get("blend") or {}).get("exact_accuracy")
+        e3_m3_pred_check = {
+            "available": True,
+            "file": "finalyearproj/results/phase2a/e3_m3_combined_labse_dual_mlp/predictions/e3_m3_ensemble_blend_test_predictions.csv",
+            "total_rows": m3_tot,
+            "correct_rows": m3_corr,
+            "computed_exact_accuracy": m3_corr / m3_tot if m3_tot else None,
+            "saved_metric_exact_accuracy": m3_saved_acc,
+            "matches_saved_metric": (
+                m3_saved_acc is not None and abs((m3_corr / m3_tot) - float(m3_saved_acc)) < 1e-12
+            ),
+        }
+
+    m4_pred_csv = e3_m4_dir / "predictions" / "e3_m4_ensemble_test_predictions.csv"
+    e3_m4_pred_check: Dict[str, Any] = {"available": False}
+    if m4_pred_csv.exists() and e3_m4_sum:
+        m4_tot = 0
+        m4_corr = 0
+        with open(m4_pred_csv, newline="") as f:
+            for row in csv.DictReader(f):
+                m4_tot += 1
+                if row.get("true_grade") == row.get("predicted_grade"):
+                    m4_corr += 1
+        m4_saved_acc = (e3_m4_sum.get("ensemble_test_metrics") or {}).get("exact_accuracy")
+        e3_m4_pred_check = {
+            "available": True,
+            "file": "finalyearproj/results/phase2a/e3_m4_labse_ingredient_pooling_tfidf_svd_mlp/predictions/e3_m4_ensemble_test_predictions.csv",
+            "total_rows": m4_tot,
+            "correct_rows": m4_corr,
+            "computed_exact_accuracy": m4_corr / m4_tot if m4_tot else None,
+            "saved_metric_exact_accuracy": m4_saved_acc,
+            "matches_saved_metric": (
+                m4_saved_acc is not None and abs((m4_corr / m4_tot) - float(m4_saved_acc)) < 1e-12
+            ),
+        }
+
+    m5_pred_csv = e3_m5_dir / "predictions" / "e3_m5_mpnet_ensemble_test_predictions.csv"
+    e3_m5_pred_check: Dict[str, Any] = {"available": False}
+    if m5_pred_csv.exists() and e3_m5_sum:
+        m5_tot = 0
+        m5_corr = 0
+        with open(m5_pred_csv, newline="") as f:
+            for row in csv.DictReader(f):
+                m5_tot += 1
+                if row.get("true_grade") == row.get("predicted_grade"):
+                    m5_corr += 1
+        m5_saved_acc = (e3_m5_sum.get("ensemble_test_metrics") or {}).get("exact_accuracy")
+        e3_m5_pred_check = {
+            "available": True,
+            "file": "finalyearproj/results/phase2a/e3_m5_combined_mpnet_softmax_mlp/predictions/e3_m5_mpnet_ensemble_test_predictions.csv",
+            "total_rows": m5_tot,
+            "correct_rows": m5_corr,
+            "computed_exact_accuracy": m5_corr / m5_tot if m5_tot else None,
+            "saved_metric_exact_accuracy": m5_saved_acc,
+            "matches_saved_metric": (
+                m5_saved_acc is not None and abs((m5_corr / m5_tot) - float(m5_saved_acc)) < 1e-12
+            ),
+        }
+
     try:
         e3_showcase: Optional[Dict[str, Any]] = load_e3_m1_payload(root)
     except FileNotFoundError:
@@ -658,8 +1100,16 @@ def load_e1_e3_accuracy_explorer(root: Path) -> Dict[str, Any]:
         },
         "models": models,
         "e3_m1_showcase": e3_showcase,
+        "e3_m2_showcase": e3_m2_sum,
+        "e3_m3_showcase": e3_m3_sum,
+        "e3_m4_showcase": e3_m4_sum,
+        "e3_m5_showcase": e3_m5_sum,
         "integrity_checks": {
             "e3_c1_predictions_verification": e3_pred_check,
+            "e3_m2_predictions_verification": e3_m2_pred_check,
+            "e3_m3_predictions_verification": e3_m3_pred_check,
+            "e3_m4_predictions_verification": e3_m4_pred_check,
+            "e3_m5_predictions_verification": e3_m5_pred_check,
             "weighted_partition_summary": [
                 {
                     "id": m["id"],

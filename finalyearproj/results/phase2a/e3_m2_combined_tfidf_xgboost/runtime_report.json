@@ -1,0 +1,33 @@
+{
+  "execution_status": "completed",
+  "training_stop_reason": "completed_all_5_seeds",
+  "completed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "k_completed_of_5": 5,
+  "total_elapsed_sec": 1666.668,
+  "stage_timings_sec": {
+    "data_load_and_verify": 0.199,
+    "tfidf_fit_transform": 5.7231,
+    "float32_cast": 0.289,
+    "dmatrix_build": 0.02,
+    "pilot_20_rounds": 49.83,
+    "seed_training_sum": 1599.885,
+    "evaluation_and_saving": 10.722
+  },
+  "peak_rss_mb": 6801.72,
+  "nthread": 12,
+  "feasibility": {
+    "pilot_rounds": 20,
+    "pilot_duration_sec": 49.83,
+    "per_round_sec": 2.4915,
+    "projected_seed0_full_sec_with_15pct_margin": 573.04,
+    "train_budget_sec": 3000,
+    "pilot_evaluated_test_set": false,
+    "feasible_for_seed0": true
+  }
+}

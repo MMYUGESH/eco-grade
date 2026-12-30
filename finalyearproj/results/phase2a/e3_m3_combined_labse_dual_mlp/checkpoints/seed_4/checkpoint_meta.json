@@ -1,0 +1,17 @@
+{
+  "seed": 4,
+  "dropout": 0.4,
+  "best_epoch": 22,
+  "stopped_epoch": 32,
+  "best_train_loss": 2.339303,
+  "best_val_loss": 2.765513,
+  "training_duration_sec": 12.128,
+  "in_dim": 1536,
+  "hidden": [
+    512,
+    256
+  ],
+  "num_classes": 7,
+  "selected_w_coral": 0.0,
+  "selected_temperature": 1.266711
+}

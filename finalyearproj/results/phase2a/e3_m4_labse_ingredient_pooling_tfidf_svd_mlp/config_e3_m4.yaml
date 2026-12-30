@@ -1,0 +1,55 @@
+model_id: E3_M4_LaBSE_IngredientPooling_TFIDF_SVD_MLP
+experiment_id: E3 / Model 4
+split_strategy: A_conservative
+input_columns:
+- product_name_normalized
+- ingredients_normalized
+block_a:
+  encoder_model_id: sentence-transformers/LaBSE
+  pinned_revision: 836121a0533e5664b21c7aacc5d22951f2b8b25b
+  preprocessing_version: e3_m4_joined_v1
+  max_seq_length: 256
+  dim: 768
+  normalize_embeddings: true
+block_b:
+  source: M6-F verified position-weighted ingredient LaBSE pooling (w_i = 1 / i)
+  dim: 768
+block_c:
+  tfidf_config_source: E3_M1_C1_uncapped_primary
+  svd_n_components: 256
+  svd_random_state: 42
+  svd_standardized: true
+architecture:
+  in_dim: 1792
+  hidden:
+  - 512
+  - 256
+  num_classes: 7
+  activation: ReLU
+  dropout: 0.4
+  loss: CrossEntropyLoss
+training:
+  optimizer: Adam
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 256
+  max_epochs: 100
+  early_stopping_metric: validation_macro_f1
+  patience: 10
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+environment:
+  python: 3.9.6
+  platform: macOS-26.1-arm64-arm-64bit
+  torch: 2.8.0
+  numpy: 1.26.4
+  pandas: 2.3.3
+  scipy: 1.13.1
+  scikit_learn: 1.6.1
+  transformers: 4.57.6
+  sentence_transformers: 5.1.2
+created_utc: '2026-12-30T07:04:12.174124+00:00'

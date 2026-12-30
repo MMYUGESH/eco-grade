@@ -1,0 +1,45 @@
+model_id: E3_M5_TFIDF_SVD_Only_MLP
+experiment_id: E3 / Model 5
+split_strategy: A_conservative
+input_columns:
+- product_name_normalized
+- ingredients_normalized
+features:
+  block_c_only: true
+  labse_used: false
+  concat_order: '[name_word | name_char | ingredient_word | ingredient_char]'
+  svd_n_components: 256
+  svd_random_state: 42
+  train_only_standard_scaler: true
+architecture:
+  in_dim: 256
+  hidden:
+  - 512
+  - 256
+  num_classes: 7
+  activation: ReLU
+  dropout: 0.4
+  loss: CrossEntropyLoss
+training:
+  optimizer: Adam
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 256
+  max_epochs: 100
+  early_stopping_metric: validation_macro_f1
+  patience: 10
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+environment:
+  python: 3.9.6
+  platform: macOS-26.1-arm64-arm-64bit
+  torch: 2.8.0
+  numpy: 1.26.4
+  pandas: 2.3.3
+  scipy: 1.13.1
+  scikit_learn: 1.6.1
+created_utc: '2026-12-30T10:30:55.232449+00:00'

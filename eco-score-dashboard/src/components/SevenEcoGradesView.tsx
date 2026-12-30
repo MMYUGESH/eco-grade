@@ -25,7 +25,7 @@ const MODALITY_TABS: TabItem[] = [
   { id: 'accuracy-explorer', label: 'Accuracy & E1–E3 Explorer', icon: <Scale className="h-4 w-4" />, badge: 'New' },
   { id: 'ingredients-modality', label: 'Ingredients Only', icon: <FlaskConical className="h-4 w-4" />, badge: '5 Done' },
   { id: 'product-modality', label: 'Product Name Only', icon: <GitBranch className="h-4 w-4" />, badge: '5 Done' },
-  { id: 'both-modality', label: 'Ingredients + Product (Both)', icon: <Layers className="h-4 w-4" />, badge: '1/5 Done' },
+  { id: 'both-modality', label: 'Ingredients + Product (Both)', icon: <Layers className="h-4 w-4" />, badge: '3/5 Done' },
   { id: 'final-comparison', label: 'Final Comparison', icon: <Trophy className="h-4 w-4" />, badge: 'Winner' },
 ]
 
@@ -174,7 +174,7 @@ const FALLBACK_M1: Phase2aM1Result = {
 
 // Verified fallback directly from finalyearproj/results/phase2a/e1_m2_labse_coral/
 const FALLBACK_M2: Phase2aM2Result = {
-  model_name: 'M2 — Ingredients-Only Frozen LaBSE + MLP (Dual CORAL + Softmax)',
+  model_name: 'M3 — Ingredients-Only Frozen LaBSE + MLP (Dual CORAL + Softmax)',
   experiment_id: 'E1 / Model 2',
   split_strategy: 'Strategy A (A_conservative)',
   architecture: '768-d Frozen LaBSE (ingredients_normalized, max_seq_length=256) → MLP (768 → 512 → 256, ReLU, Dropout 0.2) → Dual CORAL (w=0.1) + 7-class Softmax (w=0.9), T=1.2377',
@@ -364,8 +364,8 @@ const FALLBACK_M2: Phase2aM2Result = {
 
 // Verified fallback directly from finalyearproj/results/phase2a/e1_xgboost_baseline/
 const FALLBACK_M3: Phase2aM3Result = {
-  model_name: 'M3 — XGBoostBaseline (Ingredients-Only TF-IDF + Multiclass XGBoost)',
-  experiment_id: 'E1 / Model 3 (XGBoostBaseline)',
+  model_name: 'M2 — XGBoostBaseline (Ingredients-Only TF-IDF + Multiclass XGBoost)',
+  experiment_id: 'E1 / Model 2 (XGBoostBaseline)',
   split_strategy: 'Strategy A (A_conservative)',
   architecture: '15,000 word (1,2) + 15,000 char_wb (3,5) TF-IDF (30,000 sparse) → XGBClassifier (multi:softprob, max_depth=6, lr=0.08, subsample=0.85, colsample_bytree=0.75, reg_lambda=1.0, min_child_weight=3, hist, n_estimators=200 from Seed-0 early stop)',
   xgboost_version: '2.1.4',
@@ -1285,7 +1285,580 @@ export function SevenEcoGradesView() {
           <Card className="border-cyan-500/30">
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
+                {/* E3 Model 2 (C1 XGBoost) Saved Results Card */}
+              {explorerData?.e3_m2_showcase ? (() => {
+                const m2 = explorerData.e3_m2_showcase
+                const ft = m2.full_test_metrics
+                const ssum = m2.seed_summary_stats.metrics
+                const seenSub = m2.subgroup_analysis.canonical_key_complement.name_seen_plus_empty as Record<string, number>
+                const unseenSub = m2.subgroup_analysis.canonical_key_complement.name_unseen_4650 as Record<string, number>
+                const gainBlocks = m2.feature_importance.blocks
+                const pairedFull = m2.paired_comparisons.full_test.comparisons
+                return (
+                  <div className="rounded-2xl border border-cyan-500/30 bg-cyan-500/[0.04] p-4 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                          E3 Model 2: Combined C1 TF-IDF + Multiclass XGBoost ({m2.evaluation_label})
+                        </h4>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          {m2.feature_dimensions.vocab_sizes.total_features.toLocaleString()} C1 features (15k×4 blocks) · float32 CSR DMatrix · max 200 rounds (E1 config; note all 5 seeds hit 200-round limit) · Runtime {(m2.runtime_report.total_elapsed_sec / 60).toFixed(1)} min
+                        </p>
+                      </div>
+                      <Badge variant="emerald">{m2.k_completed_of_5}/5 Seeds Complete</Badge>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
+                      {[
+                        { label: 'Ensemble Exact Acc', val: `${(ft.exact_accuracy * 100).toFixed(2)}%`, sub: `CI [${(ft.bootstrap_95_ci.exact_accuracy.ci_95_low * 100).toFixed(2)}%, ${(ft.bootstrap_95_ci.exact_accuracy.ci_95_high * 100).toFixed(2)}%]` },
+                        { label: '5-Seed Mean ± Std', val: `${(ssum.exact_accuracy.mean * 100).toFixed(2)}%`, sub: `± ${(ssum.exact_accuracy.std * 100).toFixed(2)}%` },
+                        { label: 'Adjacent ±1 / 3-Tier', val: `${(ft.adjacent_accuracy_pm1 * 100).toFixed(2)}%`, sub: `3-Tier ${(ft.three_tier_accuracy * 100).toFixed(2)}%` },
+                        { label: 'Macro-F1 / QWK', val: ft.macro_f1.toFixed(4), sub: `QWK ${ft.qwk.toFixed(4)} · MAE ${ft.ordinal_mae.toFixed(4)}` },
+                        { label: `Canonical Unseen (${Number(unseenSub.n_samples).toLocaleString()})`, val: `${(Number(unseenSub.exact_accuracy) * 100).toFixed(2)}%`, sub: `Seen+Empty (${Number(seenSub.n_samples).toLocaleString()}) ${(Number(seenSub.exact_accuracy) * 100).toFixed(2)}%` },
+                        { label: 'Log Loss / ECE', val: ft.multiclass_log_loss.toFixed(4), sub: `ECE ${ft.ece.toFixed(4)}` },
+                      ].map((kpi) => (
+                        <div key={kpi.label} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-2.5 space-y-0.5">
+                          <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">{kpi.label}</div>
+                          <div className="text-sm font-extrabold font-mono text-slate-900 dark:text-white">{kpi.val}</div>
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400">{kpi.sub}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-3 space-y-2">
+                        <p className="font-bold text-slate-900 dark:text-white">C1 Block Gain Share (Model-Dependent)</p>
+                        <div className="grid grid-cols-2 gap-2 text-[11px]">
+                          {(['ingredient_char', 'name_char', 'ingredient_word', 'name_word'] as const).map((blk) => (
+                            <div key={blk} className="flex items-center justify-between rounded-lg bg-slate-100/80 dark:bg-slate-800/80 px-2.5 py-1.5">
+                              <span className="font-mono">{blk}</span>
+                              <span className="font-bold text-emerald-700 dark:text-emerald-300">{gainBlocks[blk].pct_of_total_gain.toFixed(2)}%</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-3 space-y-2">
+                        <p className="font-bold text-slate-900 dark:text-white">Full-Test Holm-Adjusted Paired McNemar Comparisons</p>
+                        <div className="space-y-1 text-[11px]">
+                          {Object.entries(pairedFull).map(([ckey, cval]) => {
+                            const mcn = cval.mcnemar as { holm_adjusted_p_value?: number }
+                            const holmP = Number(mcn?.holm_adjusted_p_value ?? 1)
+                            const delta = Number(cval.delta_exact_accuracy_pp ?? 0)
+                            return (
+                              <div key={ckey} className="flex items-center justify-between gap-2">
+                                <span className="font-semibold text-slate-800 dark:text-slate-200">{ckey}</span>
+                                <span className="font-mono">
+                                  {delta > 0 ? '+' : ''}{delta.toFixed(2)} pp (Holm p={holmP < 0.0001 ? holmP.toExponential(2) : holmP.toFixed(4)})
+                                </span>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })() : null}
+
+              {/* E3 Model 3 (C1 Concatenated LaBSE Dual CORAL/Softmax MLP) Saved Results Card */}
+              {explorerData?.e3_m3_showcase ? (() => {
+                const m3 = explorerData.e3_m3_showcase
+                const blend = m3.ensemble_full_test_metrics.blend
+                const coral = m3.ensemble_full_test_metrics.coral
+                const softmax = m3.ensemble_full_test_metrics.softmax
+                const valBlend = m3.ensemble_validation_metrics.blend
+                const ssum = m3.seed_summary_5seed_or_k_of_5.blend
+                const seenSub = m3.subgroup_analysis.canonical_key_complement.name_seen_plus_empty as Record<string, number>
+                const unseenSub = m3.subgroup_analysis.canonical_key_complement.name_unseen_4650 as Record<string, number>
+                const ensFull = m3.paired_comparisons_ensemble.full_test.comparisons
+                const ensUnseen = m3.paired_comparisons_ensemble.canonical_unseen_4650.comparisons
+                const s0Full = m3.paired_comparisons_seed0.full_test.comparisons
+                const s0Unseen = m3.paired_comparisons_seed0.canonical_unseen_4650.comparisons
+                const ciAcc = blend.bootstrap_95_ci?.exact_accuracy
+                return (
+                  <div className="w-full rounded-2xl border border-violet-500/30 bg-violet-500/[0.04] p-4 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                          E3 Model 3: Combined C1 LaBSE + Dual CORAL &amp; Softmax MLP (5-Seed Calibrated Blend Ensemble)
+                        </h4>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          C1 concatenated 1,536-d frozen LaBSE [name_768 | ing_768] · max_seq_length=256 (reused E1/E2 caches) · Dropout {m3.frozen_selection.frozen_dropout} · ValBlend {`${(valBlend.exact_accuracy * 100).toFixed(2)}%`} · Runtime {m3.runtime_report.total_elapsed_sec.toFixed(1)}s
+                        </p>
+                      </div>
+                      <Badge variant="emerald">{m3.k_completed_of_5}/5 Seeds Complete</Badge>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                      {[
+                        {
+                          label: 'Blend Ens Exact Acc',
+                          val: `${(blend.exact_accuracy * 100).toFixed(2)}%`,
+                          sub: ciAcc ? `CI [${(ciAcc.ci_95_low * 100).toFixed(2)}%, ${(ciAcc.ci_95_high * 100).toFixed(2)}%]` : `${blend.correct_count ?? ''}/${blend.n_samples}`,
+                        },
+                        {
+                          label: 'Softmax vs CORAL Ens',
+                          val: `${(softmax.exact_accuracy * 100).toFixed(2)}%`,
+                          sub: `CORAL ${(coral.exact_accuracy * 100).toFixed(2)}%`,
+                        },
+                        {
+                          label: '5-Seed Mean ± Std',
+                          val: `${(ssum.exact_accuracy.mean * 100).toFixed(2)}%`,
+                          sub: `± ${(ssum.exact_accuracy.std * 100).toFixed(2)}%`,
+                        },
+                        {
+                          label: 'Adjacent ±1 / 3-Tier',
+                          val: `${(blend.adjacent_accuracy_pm1 * 100).toFixed(2)}%`,
+                          sub: `3-Tier ${(blend.three_tier_accuracy * 100).toFixed(2)}%`,
+                        },
+                        {
+                          label: 'Macro-F1 / QWK',
+                          val: blend.macro_f1.toFixed(4),
+                          sub: `QWK ${blend.qwk.toFixed(4)} · MAE ${blend.ordinal_mae.toFixed(4)}`,
+                        },
+                        {
+                          label: `Canonical Unseen (${Number(unseenSub.n_samples).toLocaleString()})`,
+                          val: `${(Number(unseenSub.exact_accuracy) * 100).toFixed(2)}%`,
+                          sub: `Seen+Empty (${Number(seenSub.n_samples).toLocaleString()}) ${(Number(seenSub.exact_accuracy) * 100).toFixed(2)}%`,
+                        },
+                      ].map((kpi) => (
+                        <div key={kpi.label} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-2.5 space-y-0.5">
+                          <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">{kpi.label}</div>
+                          <div className="text-sm font-extrabold font-mono text-slate-900 dark:text-white">{kpi.val}</div>
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400">{kpi.sub}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      {/* Left: Head comparison & Frozen Per-Seed Selection */}
+                      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-3 space-y-3">
+                        <div>
+                          <p className="font-bold text-slate-900 dark:text-white">CORAL vs. Softmax vs. Blend Heads (Test Ensemble)</p>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400">{m3.head_dominance_note}</p>
+                        </div>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-[11px] text-left border-collapse">
+                            <thead>
+                              <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                                <th className="py-1 pr-2">Head</th>
+                                <th className="py-1 px-2 text-right">Exact Acc</th>
+                                <th className="py-1 px-2 text-right">Macro-F1</th>
+                                <th className="py-1 px-2 text-right">QWK</th>
+                                <th className="py-1 px-2 text-right">LogLoss</th>
+                                <th className="py-1 pl-2 text-right">ECE</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {([
+                                ['CORAL Ordinal', coral],
+                                ['Softmax (7-Class)', softmax],
+                                ['Calibrated Blend', blend],
+                              ] as const).map(([label, hm]) => (
+                                <tr key={label} className="border-b border-slate-200/60 dark:border-slate-800/60">
+                                  <td className="py-1 pr-2 font-semibold text-slate-800 dark:text-slate-200">{label}</td>
+                                  <td className="py-1 px-2 text-right font-mono">{(hm.exact_accuracy * 100).toFixed(2)}%</td>
+                                  <td className="py-1 px-2 text-right font-mono">{hm.macro_f1.toFixed(4)}</td>
+                                  <td className="py-1 px-2 text-right font-mono">{hm.qwk.toFixed(4)}</td>
+                                  <td className="py-1 px-2 text-right font-mono">{hm.multiclass_log_loss.toFixed(4)}</td>
+                                  <td className="py-1 pl-2 text-right font-mono">{hm.ece.toFixed(4)}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                        <div className="overflow-x-auto pt-1">
+                          <p className="font-semibold text-[11px] text-slate-700 dark:text-slate-300 mb-1">Per-Seed Validation Selection (Dropout {m3.frozen_selection.frozen_dropout})</p>
+                          <table className="w-full text-[11px] text-left border-collapse">
+                            <thead>
+                              <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                                <th className="py-1 pr-2">Seed</th>
+                                <th className="py-1 px-2 text-right">w_coral</th>
+                                <th className="py-1 px-2 text-right">Temp T</th>
+                                <th className="py-1 px-2 text-right">Val Blend Acc</th>
+                                <th className="py-1 pl-2 text-right">Val Macro-F1</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {m3.frozen_selection.per_seed_selection.map((s) => (
+                                <tr key={s.seed} className="border-b border-slate-200/60 dark:border-slate-800/60 font-mono">
+                                  <td className="py-1 pr-2 font-semibold text-slate-800 dark:text-slate-200">seed {s.seed}</td>
+                                  <td className="py-1 px-2 text-right">{s.selected_w_coral.toFixed(1)}</td>
+                                  <td className="py-1 px-2 text-right">{s.selected_temperature.toFixed(4)}</td>
+                                  <td className="py-1 px-2 text-right">{(s.val_blend_exact_accuracy * 100).toFixed(2)}%</td>
+                                  <td className="py-1 pl-2 text-right">{s.val_blend_macro_f1.toFixed(4)}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      {/* Right: Paired Holm-Adjusted Comparisons (Ensemble & Seed-0 Matched) */}
+                      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-3 space-y-3">
+                        <div>
+                          <p className="font-bold text-slate-900 dark:text-white">Holm-Adjusted Paired McNemar Comparisons</p>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                            Positive Δ = E3 M3 Blend outperforms comparator on exact accuracy.
+                          </p>
+                        </div>
+                        <div className="overflow-x-auto">
+                          <p className="font-semibold text-[11px] text-slate-700 dark:text-slate-300 mb-1">1. Ensemble Blend vs. E1/E2/E3 Baselines</p>
+                          <table className="w-full text-[11px] text-left border-collapse">
+                            <thead>
+                              <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                                <th className="py-1 pr-2">Comparator</th>
+                                <th className="py-1 px-2 text-right">Full Test Δ</th>
+                                <th className="py-1 px-2 text-right">Full Holm p</th>
+                                <th className="py-1 px-2 text-right">Unseen Δ</th>
+                                <th className="py-1 pl-2 text-right">Unseen Holm p</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {Object.entries(ensFull).map(([ckey, cval]) => {
+                                const uval = ensUnseen[ckey] as Record<string, unknown> | undefined
+                                const mFull = (cval.mcnemar as { holm_adjusted_p_value?: number } | undefined)
+                                const mUn = (uval?.mcnemar as { holm_adjusted_p_value?: number } | undefined)
+                                const dFull = Number(cval.delta_exact_accuracy_pp ?? 0)
+                                const dUn = Number(uval?.delta_exact_accuracy_pp ?? 0)
+                                const pFull = Number(mFull?.holm_adjusted_p_value ?? 1)
+                                const pUn = Number(mUn?.holm_adjusted_p_value ?? 1)
+                                return (
+                                  <tr key={ckey} className="border-b border-slate-200/60 dark:border-slate-800/60">
+                                    <td className="py-1 pr-2 font-semibold text-slate-800 dark:text-slate-200">{ckey}</td>
+                                    <td className={`py-1 px-2 text-right font-mono ${dFull >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                                      {dFull > 0 ? '+' : ''}{dFull.toFixed(2)} pp
+                                    </td>
+                                    <td className="py-1 px-2 text-right font-mono">{pFull < 0.0001 ? pFull.toExponential(2) : pFull.toFixed(4)}</td>
+                                    <td className={`py-1 px-2 text-right font-mono ${dUn >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                                      {dUn > 0 ? '+' : ''}{dUn.toFixed(2)} pp
+                                    </td>
+                                    <td className="py-1 pl-2 text-right font-mono">{pUn < 0.0001 ? pUn.toExponential(2) : pUn.toFixed(4)}</td>
+                                  </tr>
+                                )
+                              })}
+                            </tbody>
+                          </table>
+                        </div>
+                        <div className="overflow-x-auto pt-1">
+                          <p className="font-semibold text-[11px] text-slate-700 dark:text-slate-300 mb-1">2. Seed-0 Matched Comparison (Fair Single-Seed Control)</p>
+                          <table className="w-full text-[11px] text-left border-collapse">
+                            <thead>
+                              <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                                <th className="py-1 pr-2">Comparator</th>
+                                <th className="py-1 px-2 text-right">Full Test Δ</th>
+                                <th className="py-1 px-2 text-right">Full Holm p</th>
+                                <th className="py-1 px-2 text-right">Unseen Δ</th>
+                                <th className="py-1 pl-2 text-right">Unseen Holm p</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {Object.entries(s0Full).map(([ckey, cval]) => {
+                                const uval = s0Unseen[ckey] as Record<string, unknown> | undefined
+                                const mFull = (cval.mcnemar as { holm_adjusted_p_value?: number } | undefined)
+                                const mUn = (uval?.mcnemar as { holm_adjusted_p_value?: number } | undefined)
+                                const dFull = Number(cval.delta_exact_accuracy_pp ?? 0)
+                                const dUn = Number(uval?.delta_exact_accuracy_pp ?? 0)
+                                const pFull = Number(mFull?.holm_adjusted_p_value ?? 1)
+                                const pUn = Number(mUn?.holm_adjusted_p_value ?? 1)
+                                return (
+                                  <tr key={ckey} className="border-b border-slate-200/60 dark:border-slate-800/60">
+                                    <td className="py-1 pr-2 font-semibold text-slate-800 dark:text-slate-200">{ckey}</td>
+                                    <td className={`py-1 px-2 text-right font-mono ${dFull >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                                      {dFull > 0 ? '+' : ''}{dFull.toFixed(2)} pp
+                                    </td>
+                                    <td className="py-1 px-2 text-right font-mono">{pFull < 0.0001 ? pFull.toExponential(2) : pFull.toFixed(4)}</td>
+                                    <td className={`py-1 px-2 text-right font-mono ${dUn >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                                      {dUn > 0 ? '+' : ''}{dUn.toFixed(2)} pp
+                                    </td>
+                                    <td className="py-1 pl-2 text-right font-mono">{pUn < 0.0001 ? pUn.toExponential(2) : pUn.toFixed(4)}</td>
+                                  </tr>
+                                )
+                              })}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })() : null}
+
+              {/* E3 Model 4 (Combined Joined LaBSE + M6-F 1/i Ingredient Pooling + 4-Block TF-IDF/SVD MLP) Saved Results Card */}
+              {explorerData?.e3_m4_showcase ? (() => {
+                const m4 = explorerData.e3_m4_showcase
+                const ens = m4.ensemble_test_metrics
+                const valEns = m4.ensemble_validation_metrics
+                const cis = m4.ensemble_bootstrap_cis
+                const ciAcc = cis?.exact_accuracy
+                const unseenSub = m4.seen_unseen_metrics.canonical_unseen
+                const seenSub = m4.seen_unseen_metrics.canonical_seen_plus_empty
+                const orgPres = m4.organic_cue_metrics.present
+                const orgAbs = m4.organic_cue_metrics.absent
+                const svd = m4.block_c_tfidf_svd
+                const trunc = m4.truncation_audit
+                const err = m4.error_analysis
+                const abl = m4.optional_validation_ablations
+                const unseenById = Object.fromEntries(
+                  (m4.comparisons.ensemble_canonical_unseen || []).map((r) => [r.comparator_id, r]),
+                )
+                return (
+                  <div className="w-full rounded-2xl border border-emerald-500/40 bg-emerald-500/[0.05] p-4 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                          E3 Model 4: Combined LaBSE + Ingredient 1/i Pooling + 4-Block TF-IDF/SVD MLP ({m4.k_completed_of_5}-Seed Probability Ensemble)
+                        </h4>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          {m4.feature_scale_audit.final_dimension.toLocaleString()}-d [Joined LaBSE 768 | M6-F 1/i Pool 768 | Uncapped 4-Block TF-IDF ({svd.total_tfidf_dimension.toLocaleString()} → {svd.svd_n_components} SVD, {(svd.cumulative_explained_variance * 100).toFixed(2)}% EVR)] · Val Ens {(valEns.exact_accuracy * 100).toFixed(2)}% · Truncated {trunc.total_truncated_count}/{trunc.total_rows.toLocaleString()} ({trunc.total_truncated_pct.toFixed(2)}%) · Main Runtime {m4.runtime_report.total_main_elapsed_sec.toFixed(1)}s
+                        </p>
+                      </div>
+                      <Badge variant="emerald">{m4.k_completed_of_5}/5 Seeds Complete · Best E1–E3</Badge>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                      {[
+                        {
+                          label: '5-Seed Ens Exact Acc',
+                          val: `${(ens.exact_accuracy * 100).toFixed(2)}%`,
+                          sub: ciAcc ? `95% CI [${(ciAcc.ci_95_low * 100).toFixed(2)}%, ${(ciAcc.ci_95_high * 100).toFixed(2)}%]` : `n=${ens.n_samples}`,
+                        },
+                        {
+                          label: 'Adjacent ±1 / 3-Tier',
+                          val: `${(ens.adjacent_accuracy_pm1 * 100).toFixed(2)}%`,
+                          sub: `3-Tier ${(ens.three_tier_accuracy * 100).toFixed(2)}%`,
+                        },
+                        {
+                          label: 'Macro-F1 / Weighted-F1',
+                          val: ens.macro_f1.toFixed(4),
+                          sub: `Weighted ${ens.weighted_f1.toFixed(4)}`,
+                        },
+                        {
+                          label: 'Ordinal QWK / MAE',
+                          val: ens.qwk.toFixed(4),
+                          sub: `MAE ${ens.ordinal_mae.toFixed(4)} · ≥2 off ${ens.off_by_2_or_more_pct.toFixed(2)}%`,
+                        },
+                        {
+                          label: 'Log Loss / ECE',
+                          val: ens.multiclass_log_loss.toFixed(4),
+                          sub: `Brier ${ens.multiclass_brier_score.toFixed(4)} · ECE ${ens.ece.toFixed(4)}`,
+                        },
+                        {
+                          label: `Canonical Unseen (${unseenSub.n_samples.toLocaleString()})`,
+                          val: `${(unseenSub.exact_accuracy * 100).toFixed(2)}%`,
+                          sub: `Seen+Empty (${seenSub.n_samples.toLocaleString()}) ${(seenSub.exact_accuracy * 100).toFixed(2)}%`,
+                        },
+                      ].map((kpi) => (
+                        <div key={kpi.label} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-2.5 space-y-0.5">
+                          <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">{kpi.label}</div>
+                          <div className="text-sm font-extrabold font-mono text-slate-900 dark:text-white">{kpi.val}</div>
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400">{kpi.sub}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-[11px]">
+                      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 p-3 space-y-2">
+                        <p className="font-bold text-slate-900 dark:text-white">Paired Comparisons vs. E1–E3 &amp; M6-F (McNemar + Holm)</p>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-[11px] text-left border-collapse">
+                            <thead>
+                              <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                                <th className="py-1 pr-2">Comparator</th>
+                                <th className="py-1 px-2 text-right">Full Δ</th>
+                                <th className="py-1 px-2 text-right">Full Holm p</th>
+                                <th className="py-1 px-2 text-right">Unseen Δ</th>
+                                <th className="py-1 pl-2 text-right">Unseen Holm p</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {(m4.comparisons.ensemble_full_test || []).map((r) => {
+                                const u = unseenById[r.comparator_id]
+                                return (
+                                  <tr key={r.comparator_id} className="border-b border-slate-200/60 dark:border-slate-800/60">
+                                    <td className="py-1 pr-2 font-semibold text-slate-800 dark:text-slate-200">{r.comparator_id}</td>
+                                    <td className={`py-1 px-2 text-right font-mono ${r.delta_exact_accuracy_pp >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                                      {r.delta_exact_accuracy_pp > 0 ? '+' : ''}{r.delta_exact_accuracy_pp.toFixed(2)} pp
+                                    </td>
+                                    <td className="py-1 px-2 text-right font-mono">{r.mcnemar_holm_p < 0.0001 ? r.mcnemar_holm_p.toExponential(2) : r.mcnemar_holm_p.toFixed(4)}</td>
+                                    <td className={`py-1 px-2 text-right font-mono ${(u?.delta_exact_accuracy_pp ?? 0) >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                                      {u ? `${u.delta_exact_accuracy_pp > 0 ? '+' : ''}${u.delta_exact_accuracy_pp.toFixed(2)} pp` : '—'}
+                                    </td>
+                                    <td className="py-1 pl-2 text-right font-mono">{u ? (u.mcnemar_holm_p < 0.0001 ? u.mcnemar_holm_p.toExponential(2) : u.mcnemar_holm_p.toFixed(4)) : '—'}</td>
+                                  </tr>
+                                )
+                              })}
+                            </tbody>
+                          </table>
+                        </div>
+                        <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                          Positive Δ = E3 M4 outperforms comparator. E1 M4, E2 M4, and M6-F are exploratory comparators (different input representations); E3 M1/M2/M3 share identical input columns.
+                        </p>
+                      </div>
+
+                      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 p-3 space-y-2.5">
+                        <p className="font-bold text-slate-900 dark:text-white">Ablations (Val Seed-0), Subgroups &amp; Error Profile</p>
+                        {abl?.executed ? (
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-[11px] text-left border-collapse">
+                              <thead>
+                                <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                                  <th className="py-1 pr-2">Val-Only Variant (Seed 0)</th>
+                                  <th className="py-1 px-2 text-right">Dim</th>
+                                  <th className="py-1 px-2 text-right">Val Acc</th>
+                                  <th className="py-1 pl-2 text-right">Val Macro-F1</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr className="border-b border-slate-200/60 dark:border-slate-800/60 font-semibold">
+                                  <td className="py-1 pr-2 text-slate-800 dark:text-slate-200">Full E3 M4 (A + B + C)</td>
+                                  <td className="py-1 px-2 text-right font-mono">{m4.feature_scale_audit.final_dimension}</td>
+                                  <td className="py-1 px-2 text-right font-mono">{((abl.full_model_seed0_val_exact_accuracy ?? 0) * 100).toFixed(2)}%</td>
+                                  <td className="py-1 pl-2 text-right font-mono">{(abl.full_model_seed0_val_macro_f1 ?? 0).toFixed(4)}</td>
+                                </tr>
+                                {abl.variants.map((v) => (
+                                  <tr key={v.name} className="border-b border-slate-200/60 dark:border-slate-800/60">
+                                    <td className="py-1 pr-2 text-slate-700 dark:text-slate-300">{v.name}</td>
+                                    <td className="py-1 px-2 text-right font-mono">{v.in_dim}</td>
+                                    <td className="py-1 px-2 text-right font-mono">{(v.val_exact_accuracy * 100).toFixed(2)}%</td>
+                                    <td className="py-1 pl-2 text-right font-mono">{v.val_macro_f1.toFixed(4)}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        ) : null}
+                        <div className="space-y-1 text-[10.5px] text-slate-600 dark:text-slate-300 pt-1">
+                          <p>
+                            <span className="font-semibold text-slate-800 dark:text-slate-100">Errors ({err.n_incorrect.toLocaleString()} / {err.n_total.toLocaleString()}):</span>{' '}
+                            {err.errors_within_1_grade_count.toLocaleString()} ({err.errors_within_1_grade_pct_of_errors.toFixed(1)}% of errors) are within ±1 grade; {err.errors_ge_2_grades_count.toLocaleString()} ({err.errors_ge_2_grades_pct_of_all.toFixed(2)}%) off by ≥2; {err.errors_ge_3_grades_count.toLocaleString()} ({err.errors_ge_3_grades_pct_of_all.toFixed(2)}%) off by ≥3.
+                          </p>
+                          <p>
+                            <span className="font-semibold text-slate-800 dark:text-slate-100">Organic-Cue Subgroup:</span>{' '}
+                            Cue-present ({orgPres.n_samples}) Exact Acc {(orgPres.exact_accuracy * 100).toFixed(2)}% (QWK {orgPres.qwk.toFixed(4)}) vs Cue-absent ({orgAbs.n_samples.toLocaleString()}) {(orgAbs.exact_accuracy * 100).toFixed(2)}% (QWK {orgAbs.qwk.toFixed(4)}).
+                          </p>
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                            SVD standardization: {m4.feature_scale_audit.svd_standardized ? 'train-only StandardScaler applied to Block C' : 'not required'} (std ratio {m4.feature_scale_audit.svd_vs_labse_std_ratio.toFixed(2)}×). Predicts Open Food Facts labels from text; not an independent LCA.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })() : null}
+
+              {/* E3 Model 5 (Combined Multilingual MPNet + Softmax MLP) Saved Results Card */}
+              {explorerData?.e3_m5_showcase ? (() => {
+                const m5 = explorerData.e3_m5_showcase
+                const ens = m5.ensemble_test_metrics
+                const ind = m5.individual_seed_test_summary
+                const cis = m5.ensemble_bootstrap_cis
+                const ciAcc = cis?.exact_accuracy
+                const unseenSub = m5.seen_unseen_metrics.canonical_unseen
+                const seenSub = m5.seen_unseen_metrics.canonical_seen_plus_empty
+                const trunc = m5.truncation_audit
+                const err = m5.error_analysis
+                const unseenById = Object.fromEntries(
+                  (m5.paired_comparisons_unseen || []).map((r) => [r.comparator_id, r]),
+                )
+                return (
+                  <div className="w-full rounded-2xl border border-cyan-500/30 bg-cyan-500/[0.04] p-4 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                          E3 Model 5: Combined Multilingual MPNet + Softmax MLP ({m5.k_completed_of_5}-Seed Probability Ensemble)
+                        </h4>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          Frozen 768-d Multilingual MPNet (max_seq_length={trunc.max_seq_length}) · Dropout {m5.selected_dropout} · 5-Seed Indiv Mean {(ind.exact_accuracy.mean * 100).toFixed(2)}% ± {(ind.exact_accuracy.std * 100).toFixed(2)}% · Truncated {trunc.overall.examples_exceeding_128.toLocaleString()}/{trunc.overall.total_examples.toLocaleString()} ({trunc.overall.pct_examples_truncated.toFixed(2)}%; {trunc.overall.pct_ingredient_tokens_discarded.toFixed(2)}% ing tokens cut) · Runtime {m5.runtime_report.total_training_analysis_sec.toFixed(1)}s
+                        </p>
+                      </div>
+                      <Badge variant="emerald">{m5.k_completed_of_5}/5 Seeds Complete · Best E3 ECE</Badge>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                      {[
+                        {
+                          label: '5-Seed Ens Exact Acc',
+                          val: `${(ens.exact_accuracy * 100).toFixed(2)}%`,
+                          sub: ciAcc ? `95% CI [${(ciAcc.ci_95_low * 100).toFixed(2)}%, ${(ciAcc.ci_95_high * 100).toFixed(2)}%]` : `n=${ens.n_samples}`,
+                        },
+                        {
+                          label: 'Adjacent ±1 / 3-Tier',
+                          val: `${(ens.adjacent_accuracy_pm1 * 100).toFixed(2)}%`,
+                          sub: `3-Tier ${(ens.three_tier_accuracy * 100).toFixed(2)}%`,
+                        },
+                        {
+                          label: 'Macro-F1 / Weighted-F1',
+                          val: ens.macro_f1.toFixed(4),
+                          sub: `Weighted ${ens.weighted_f1.toFixed(4)}`,
+                        },
+                        {
+                          label: 'Ordinal QWK / MAE',
+                          val: ens.qwk.toFixed(4),
+                          sub: `MAE ${ens.ordinal_mae.toFixed(4)} · ≥2 off ${ens.off_by_2_or_more_pct.toFixed(2)}%`,
+                        },
+                        {
+                          label: 'Calibration ECE / LogLoss',
+                          val: ens.ece.toFixed(4),
+                          sub: `LogLoss ${ens.multiclass_log_loss.toFixed(4)} · Brier ${ens.multiclass_brier_score.toFixed(4)}`,
+                        },
+                        {
+                          label: `Canonical Unseen (${unseenSub.n_samples.toLocaleString()})`,
+                          val: `${(unseenSub.exact_accuracy * 100).toFixed(2)}%`,
+                          sub: `Seen+Empty (${seenSub.n_samples.toLocaleString()}) ${(seenSub.exact_accuracy * 100).toFixed(2)}%`,
+                        },
+                      ].map((kpi) => (
+                        <div key={kpi.label} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-2.5 space-y-0.5">
+                          <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">{kpi.label}</div>
+                          <div className="text-sm font-extrabold font-mono text-slate-900 dark:text-white">{kpi.val}</div>
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400">{kpi.sub}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 p-3 space-y-2">
+                      <p className="font-bold text-[11px] text-slate-900 dark:text-white">Paired Comparisons vs. E1/E2 M5 (Primary) &amp; E3 M1–M4 (Exploratory) — McNemar + Separate Holm</p>
+                      <table className="w-full text-[11px] text-left border-collapse">
+                        <thead>
+                          <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                            <th className="py-1 pr-2">Comparator</th>
+                            <th className="py-1 px-2">Group</th>
+                            <th className="py-1 px-2 text-right">Full Δ</th>
+                            <th className="py-1 px-2 text-right">Full Holm p</th>
+                            <th className="py-1 px-2 text-right">Unseen Δ</th>
+                            <th className="py-1 pl-2 text-right">Unseen Holm p</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {(m5.paired_comparisons_full_test || []).map((r) => {
+                            const u = unseenById[r.comparator_id]
+                            return (
+                              <tr key={r.comparator_id} className="border-b border-slate-200/60 dark:border-slate-800/60">
+                                <td className="py-1 pr-2 font-semibold text-slate-800 dark:text-slate-200">{r.comparator_name}</td>
+                                <td className="py-1 px-2 text-slate-500 dark:text-slate-400">{r.comparison_group}</td>
+                                <td className={`py-1 px-2 text-right font-mono ${r.delta_exact_accuracy_pp >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                                  {r.delta_exact_accuracy_pp > 0 ? '+' : ''}{r.delta_exact_accuracy_pp.toFixed(2)} pp
+                                </td>
+                                <td className="py-1 px-2 text-right font-mono">{r.mcnemar_holm_p < 0.0001 ? r.mcnemar_holm_p.toExponential(2) : r.mcnemar_holm_p.toFixed(4)}</td>
+                                <td className={`py-1 px-2 text-right font-mono ${(u?.delta_exact_accuracy_pp ?? 0) >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                                  {u ? `${u.delta_exact_accuracy_pp > 0 ? '+' : ''}${u.delta_exact_accuracy_pp.toFixed(2)} pp` : '—'}
+                                </td>
+                                <td className="py-1 pl-2 text-right font-mono">{u ? (u.mcnemar_holm_p < 0.0001 ? u.mcnemar_holm_p.toExponential(2) : u.mcnemar_holm_p.toFixed(4)) : '—'}</td>
+                              </tr>
+                            )
+                          })}
+                        </tbody>
+                      </table>
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                        Errors ({err.n_incorrect.toLocaleString()}/{err.n_total.toLocaleString()}): {err.errors_within_1_grade.toLocaleString()} ({err.errors_within_1_pct_of_errors.toFixed(1)}%) within ±1 grade. 128-token truncation cuts tail ingredient tokens on {trunc.splits.test.pct_examples_truncated.toFixed(2)}% of test rows; text-based prediction is not an independent LCA.
+                      </p>
+                    </div>
+                  </div>
+                )
+              })() : null}
+
+              <div>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                     Ingredients + Product Name (E3 Combined Modality · C1 Protocol for M2–M5)
                   </h3>
@@ -1293,7 +1866,7 @@ export function SevenEcoGradesView() {
                     E3 Model 1 tested A, B, C1, and C2 to lock the fusion design — Models M2–M5 proceed with C1 only.
                   </p>
                 </div>
-                <Badge variant="emerald" dot>E3 Model 1 Complete · M2–M5 Locked to C1</Badge>
+                <Badge variant="emerald" dot>E3 Models 1–5 Complete (All C1)</Badge>
               </div>
             </CardHeader>
             <CardContent className="space-y-5 text-xs text-slate-600 dark:text-slate-300">
@@ -1308,10 +1881,42 @@ export function SevenEcoGradesView() {
                         ? 'Loading saved E3 M1 metrics…'
                         : 'Unavailable (start FastAPI backend)',
                   },
-                  { name: '2. TF-IDF + XGBoost', status: 'Pending · C1 Only', spec: 'C1 separate name + ingredient Word/Char TF-IDF blocks → Multiclass XGBoost (5 seeds)' },
-                  { name: '3. LaBSE + CORAL', status: 'Pending · C1 Only', spec: 'C1 separate name + ingredient LaBSE representations → Dual CORAL + Softmax MLP (5 seeds)' },
-                  { name: '4. LaBSE + TF-IDF SVD (Unified)', status: 'Pending · C1 Only', spec: 'C1 separate modality blocks (LaBSE + 1/i ingredient pooling + TF-IDF SVD) → Unified MLP (5 seeds)' },
-                  { name: '5. Multilingual MPNet', status: 'Pending · C1 Only', spec: 'C1 separate name + ingredient Multilingual MPNet representations → Softmax MLP (5 seeds)' },
+                  {
+                    name: '2. TF-IDF + XGBoost',
+                    status: 'Done · C1 Only',
+                    spec: explorerData?.e3_m2_showcase?.full_test_metrics
+                      ? `C1 ${explorerData.e3_m2_showcase.k_completed_of_5}-Seed Ens Exact Acc: ${(explorerData.e3_m2_showcase.full_test_metrics.exact_accuracy * 100).toFixed(2)}% (QWK ${explorerData.e3_m2_showcase.full_test_metrics.qwk.toFixed(4)})`
+                      : explorerLoading
+                        ? 'Loading saved E3 M2 metrics…'
+                        : 'Unavailable (start FastAPI backend)',
+                  },
+                  {
+                    name: '3. LaBSE + CORAL',
+                    status: 'Done · C1 Only',
+                    spec: explorerData?.e3_m3_showcase?.ensemble_full_test_metrics?.blend
+                      ? `C1 ${explorerData.e3_m3_showcase.k_completed_of_5}-Seed Blend Ens Exact Acc: ${(explorerData.e3_m3_showcase.ensemble_full_test_metrics.blend.exact_accuracy * 100).toFixed(2)}% (Softmax ${(explorerData.e3_m3_showcase.ensemble_full_test_metrics.softmax.exact_accuracy * 100).toFixed(2)}%, QWK ${explorerData.e3_m3_showcase.ensemble_full_test_metrics.blend.qwk.toFixed(4)})`
+                      : explorerLoading
+                        ? 'Loading saved E3 M3 metrics…'
+                        : 'Unavailable (start FastAPI backend)',
+                  },
+                  {
+                    name: '4. LaBSE + TF-IDF SVD (Unified)',
+                    status: 'Done · C1 Only',
+                    spec: explorerData?.e3_m4_showcase?.ensemble_test_metrics
+                      ? `C1 ${explorerData.e3_m4_showcase.k_completed_of_5}-Seed Ens Exact Acc: ${(explorerData.e3_m4_showcase.ensemble_test_metrics.exact_accuracy * 100).toFixed(2)}% (Macro-F1 ${explorerData.e3_m4_showcase.ensemble_test_metrics.macro_f1.toFixed(4)}, QWK ${explorerData.e3_m4_showcase.ensemble_test_metrics.qwk.toFixed(4)})`
+                      : explorerLoading
+                        ? 'Loading saved E3 M4 metrics…'
+                        : 'Unavailable (start FastAPI backend)',
+                  },
+                  {
+                    name: '5. Multilingual MPNet',
+                    status: 'Done · C1 Only',
+                    spec: explorerData?.e3_m5_showcase?.ensemble_test_metrics
+                      ? `C1 ${explorerData.e3_m5_showcase.k_completed_of_5}-Seed Ens Exact Acc: ${(explorerData.e3_m5_showcase.ensemble_test_metrics.exact_accuracy * 100).toFixed(2)}% (Macro-F1 ${explorerData.e3_m5_showcase.ensemble_test_metrics.macro_f1.toFixed(4)}, ECE ${explorerData.e3_m5_showcase.ensemble_test_metrics.ece.toFixed(4)})`
+                      : explorerLoading
+                        ? 'Loading saved E3 M5 metrics…'
+                        : 'Unavailable (start FastAPI backend)',
+                  },
                 ].map((item) => (
                   <div key={item.name} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-1">
                     <div className="flex items-center justify-between gap-1">
@@ -1406,6 +2011,82 @@ export function SevenEcoGradesView() {
                   </div>
                 </div>
               </div>
+
+              {/* E3 Model 2 (C1 XGBoost) Saved Results Card */}
+              {explorerData?.e3_m2_showcase ? (() => {
+                const m2 = explorerData.e3_m2_showcase
+                const ft = m2.full_test_metrics
+                const ssum = m2.seed_summary_stats.metrics
+                const seenSub = m2.subgroup_analysis.canonical_key_complement.name_seen_plus_empty as Record<string, number>
+                const unseenSub = m2.subgroup_analysis.canonical_key_complement.name_unseen_4650 as Record<string, number>
+                const gainBlocks = m2.feature_importance.blocks
+                const pairedFull = m2.paired_comparisons.full_test.comparisons
+                return (
+                  <div className="rounded-2xl border border-cyan-500/30 bg-cyan-500/[0.04] p-4 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                          E3 Model 2: Combined C1 TF-IDF + Multiclass XGBoost ({m2.evaluation_label})
+                        </h4>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          {m2.feature_dimensions.vocab_sizes.total_features.toLocaleString()} C1 features (15k×4 blocks) · float32 CSR DMatrix · max 200 rounds (E1 config; note all 5 seeds hit 200-round limit) · Runtime {(m2.runtime_report.total_elapsed_sec / 60).toFixed(1)} min
+                        </p>
+                      </div>
+                      <Badge variant="emerald">{m2.k_completed_of_5}/5 Seeds Complete</Badge>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
+                      {[
+                        { label: 'Ensemble Exact Acc', val: `${(ft.exact_accuracy * 100).toFixed(2)}%`, sub: `CI [${(ft.bootstrap_95_ci.exact_accuracy.ci_95_low * 100).toFixed(2)}%, ${(ft.bootstrap_95_ci.exact_accuracy.ci_95_high * 100).toFixed(2)}%]` },
+                        { label: '5-Seed Mean ± Std', val: `${(ssum.exact_accuracy.mean * 100).toFixed(2)}%`, sub: `± ${(ssum.exact_accuracy.std * 100).toFixed(2)}%` },
+                        { label: 'Adjacent ±1 / 3-Tier', val: `${(ft.adjacent_accuracy_pm1 * 100).toFixed(2)}%`, sub: `3-Tier ${(ft.three_tier_accuracy * 100).toFixed(2)}%` },
+                        { label: 'Macro-F1 / QWK', val: ft.macro_f1.toFixed(4), sub: `QWK ${ft.qwk.toFixed(4)} · MAE ${ft.ordinal_mae.toFixed(4)}` },
+                        { label: `Canonical Unseen (${Number(unseenSub.n_samples).toLocaleString()})`, val: `${(Number(unseenSub.exact_accuracy) * 100).toFixed(2)}%`, sub: `Seen+Empty (${Number(seenSub.n_samples).toLocaleString()}) ${(Number(seenSub.exact_accuracy) * 100).toFixed(2)}%` },
+                        { label: 'Log Loss / ECE', val: ft.multiclass_log_loss.toFixed(4), sub: `ECE ${ft.ece.toFixed(4)}` },
+                      ].map((kpi) => (
+                        <div key={kpi.label} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-2.5 space-y-0.5">
+                          <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">{kpi.label}</div>
+                          <div className="text-sm font-extrabold font-mono text-slate-900 dark:text-white">{kpi.val}</div>
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400">{kpi.sub}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-3 space-y-2">
+                        <p className="font-bold text-slate-900 dark:text-white">C1 Block Gain Share (Model-Dependent)</p>
+                        <div className="grid grid-cols-2 gap-2 text-[11px]">
+                          {(['ingredient_char', 'name_char', 'ingredient_word', 'name_word'] as const).map((blk) => (
+                            <div key={blk} className="flex items-center justify-between rounded-lg bg-slate-100/80 dark:bg-slate-800/80 px-2.5 py-1.5">
+                              <span className="font-mono">{blk}</span>
+                              <span className="font-bold text-emerald-700 dark:text-emerald-300">{gainBlocks[blk].pct_of_total_gain.toFixed(2)}%</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-3 space-y-2">
+                        <p className="font-bold text-slate-900 dark:text-white">Full-Test Holm-Adjusted Paired McNemar Comparisons</p>
+                        <div className="space-y-1 text-[11px]">
+                          {Object.entries(pairedFull).map(([ckey, cval]) => {
+                            const mcn = cval.mcnemar as { holm_adjusted_p_value?: number }
+                            const holmP = Number(mcn?.holm_adjusted_p_value ?? 1)
+                            const delta = Number(cval.delta_exact_accuracy_pp ?? 0)
+                            return (
+                              <div key={ckey} className="flex items-center justify-between gap-2">
+                                <span className="font-semibold text-slate-800 dark:text-slate-200">{ckey}</span>
+                                <span className="font-mono">
+                                  {delta > 0 ? '+' : ''}{delta.toFixed(2)} pp (Holm p={holmP < 0.0001 ? holmP.toExponential(2) : holmP.toFixed(4)})
+                                </span>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })() : null}
 
               <div>
                 <button
@@ -2070,7 +2751,83 @@ export function SevenEcoGradesView() {
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">Explainability &amp; Subgroup Cue Analysis (Seed 0 Test)</h3>
               </CardHeader>
               <CardContent className="space-y-4 text-xs">
-                <div>
+                {/* E3 Model 2 (C1 XGBoost) Saved Results Card */}
+              {explorerData?.e3_m2_showcase ? (() => {
+                const m2 = explorerData.e3_m2_showcase
+                const ft = m2.full_test_metrics
+                const ssum = m2.seed_summary_stats.metrics
+                const seenSub = m2.subgroup_analysis.canonical_key_complement.name_seen_plus_empty as Record<string, number>
+                const unseenSub = m2.subgroup_analysis.canonical_key_complement.name_unseen_4650 as Record<string, number>
+                const gainBlocks = m2.feature_importance.blocks
+                const pairedFull = m2.paired_comparisons.full_test.comparisons
+                return (
+                  <div className="rounded-2xl border border-cyan-500/30 bg-cyan-500/[0.04] p-4 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                          E3 Model 2: Combined C1 TF-IDF + Multiclass XGBoost ({m2.evaluation_label})
+                        </h4>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          {m2.feature_dimensions.vocab_sizes.total_features.toLocaleString()} C1 features (15k×4 blocks) · float32 CSR DMatrix · max 200 rounds (E1 config; note all 5 seeds hit 200-round limit) · Runtime {(m2.runtime_report.total_elapsed_sec / 60).toFixed(1)} min
+                        </p>
+                      </div>
+                      <Badge variant="emerald">{m2.k_completed_of_5}/5 Seeds Complete</Badge>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
+                      {[
+                        { label: 'Ensemble Exact Acc', val: `${(ft.exact_accuracy * 100).toFixed(2)}%`, sub: `CI [${(ft.bootstrap_95_ci.exact_accuracy.ci_95_low * 100).toFixed(2)}%, ${(ft.bootstrap_95_ci.exact_accuracy.ci_95_high * 100).toFixed(2)}%]` },
+                        { label: '5-Seed Mean ± Std', val: `${(ssum.exact_accuracy.mean * 100).toFixed(2)}%`, sub: `± ${(ssum.exact_accuracy.std * 100).toFixed(2)}%` },
+                        { label: 'Adjacent ±1 / 3-Tier', val: `${(ft.adjacent_accuracy_pm1 * 100).toFixed(2)}%`, sub: `3-Tier ${(ft.three_tier_accuracy * 100).toFixed(2)}%` },
+                        { label: 'Macro-F1 / QWK', val: ft.macro_f1.toFixed(4), sub: `QWK ${ft.qwk.toFixed(4)} · MAE ${ft.ordinal_mae.toFixed(4)}` },
+                        { label: `Canonical Unseen (${Number(unseenSub.n_samples).toLocaleString()})`, val: `${(Number(unseenSub.exact_accuracy) * 100).toFixed(2)}%`, sub: `Seen+Empty (${Number(seenSub.n_samples).toLocaleString()}) ${(Number(seenSub.exact_accuracy) * 100).toFixed(2)}%` },
+                        { label: 'Log Loss / ECE', val: ft.multiclass_log_loss.toFixed(4), sub: `ECE ${ft.ece.toFixed(4)}` },
+                      ].map((kpi) => (
+                        <div key={kpi.label} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-2.5 space-y-0.5">
+                          <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">{kpi.label}</div>
+                          <div className="text-sm font-extrabold font-mono text-slate-900 dark:text-white">{kpi.val}</div>
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400">{kpi.sub}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-3 space-y-2">
+                        <p className="font-bold text-slate-900 dark:text-white">C1 Block Gain Share (Model-Dependent)</p>
+                        <div className="grid grid-cols-2 gap-2 text-[11px]">
+                          {(['ingredient_char', 'name_char', 'ingredient_word', 'name_word'] as const).map((blk) => (
+                            <div key={blk} className="flex items-center justify-between rounded-lg bg-slate-100/80 dark:bg-slate-800/80 px-2.5 py-1.5">
+                              <span className="font-mono">{blk}</span>
+                              <span className="font-bold text-emerald-700 dark:text-emerald-300">{gainBlocks[blk].pct_of_total_gain.toFixed(2)}%</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-3 space-y-2">
+                        <p className="font-bold text-slate-900 dark:text-white">Full-Test Holm-Adjusted Paired McNemar Comparisons</p>
+                        <div className="space-y-1 text-[11px]">
+                          {Object.entries(pairedFull).map(([ckey, cval]) => {
+                            const mcn = cval.mcnemar as { holm_adjusted_p_value?: number }
+                            const holmP = Number(mcn?.holm_adjusted_p_value ?? 1)
+                            const delta = Number(cval.delta_exact_accuracy_pp ?? 0)
+                            return (
+                              <div key={ckey} className="flex items-center justify-between gap-2">
+                                <span className="font-semibold text-slate-800 dark:text-slate-200">{ckey}</span>
+                                <span className="font-mono">
+                                  {delta > 0 ? '+' : ''}{delta.toFixed(2)} pp (Holm p={holmP < 0.0001 ? holmP.toExponential(2) : holmP.toFixed(4)})
+                                </span>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })() : null}
+
+              <div>
                   <p className="font-bold text-slate-900 dark:text-white mb-1.5">Validation Permutation Importance (Macro-F1 Drop)</p>
                   <div className="space-y-1 font-mono">
                     {m6bData.permutation_importance.map((p) => (

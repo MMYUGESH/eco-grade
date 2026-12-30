@@ -1,0 +1,189 @@
+{
+  "full_test": {
+    "n_comparisons_in_holm_family": 4,
+    "comparisons": {
+      "vs_E1_M2_LaBSE_CORAL_5SeedAvg": {
+        "n_rows": 6826,
+        "new_exact_accuracy": 0.5202168180486375,
+        "comp_exact_accuracy": 0.5004394960445356,
+        "delta_exact_accuracy_pp": 1.9777,
+        "delta_macro_f1": 0.016573,
+        "delta_qwk": 0.019868,
+        "delta_ordinal_mae": -0.039555,
+        "mcnemar": {
+          "both_correct": 2686,
+          "both_incorrect": 2545,
+          "new_correct_comp_wrong": 865,
+          "comp_correct_new_wrong": 730,
+          "discordant_total": 1595,
+          "chi2_cc": 11.2577,
+          "raw_p_value": 0.0007877903280005147,
+          "holm_adjusted_p_value": 0.0016978772573318633
+        },
+        "pairing_classification": "exploratory_reconstructed_5seed_avg_baseline",
+        "comparator_seeds": 5,
+        "description": "E1 M2 (5-seed blend averaged from saved per-seed parquets; no pre-saved ensemble artifact)"
+      },
+      "vs_E2_M3_LaBSE_CORAL_Ens": {
+        "n_rows": 6826,
+        "new_exact_accuracy": 0.5202168180486375,
+        "comp_exact_accuracy": 0.45546440082039263,
+        "delta_exact_accuracy_pp": 6.4752,
+        "delta_macro_f1": 0.071033,
+        "delta_qwk": 0.073669,
+        "delta_ordinal_mae": -0.151919,
+        "mcnemar": {
+          "both_correct": 2419,
+          "both_incorrect": 2585,
+          "new_correct_comp_wrong": 1132,
+          "comp_correct_new_wrong": 690,
+          "discordant_total": 1822,
+          "chi2_cc": 106.7404,
+          "raw_p_value": 2.976358034642364e-25,
+          "holm_adjusted_p_value": 1.1905432138569457e-24
+        },
+        "pairing_classification": "ensemble_vs_ensemble_controlled",
+        "comparator_seeds": 5,
+        "description": "E2 M3 Product-Only LaBSE Dual CORAL/Softmax (saved 5-seed ensemble)"
+      },
+      "vs_E3_M1_C1_LogReg": {
+        "n_rows": 6826,
+        "new_exact_accuracy": 0.5202168180486375,
+        "comp_exact_accuracy": 0.5423381189569294,
+        "delta_exact_accuracy_pp": -2.2121,
+        "delta_macro_f1": -0.023544,
+        "delta_qwk": 0.012398,
+        "delta_ordinal_mae": -0.009669,
+        "mcnemar": {
+          "both_correct": 2679,
+          "both_incorrect": 2252,
+          "new_correct_comp_wrong": 872,
+          "comp_correct_new_wrong": 1023,
+          "discordant_total": 1895,
+          "chi2_cc": 11.8734,
+          "raw_p_value": 0.0005659590857772877,
+          "holm_adjusted_p_value": 0.0016978772573318633
+        },
+        "pairing_classification": "exploratory_5seed_ens_vs_single_linear",
+        "comparator_seeds": 1,
+        "description": "E3 M1 C1 Combined TF-IDF Logistic Regression (single deterministic model)"
+      },
+      "vs_E3_M2_XGBoost_Ens": {
+        "n_rows": 6826,
+        "new_exact_accuracy": 0.5202168180486375,
+        "comp_exact_accuracy": 0.531790213888075,
+        "delta_exact_accuracy_pp": -1.1573,
+        "delta_macro_f1": -0.009535,
+        "delta_qwk": 0.041138,
+        "delta_ordinal_mae": -0.053765,
+        "mcnemar": {
+          "both_correct": 2693,
+          "both_incorrect": 2338,
+          "new_correct_comp_wrong": 858,
+          "comp_correct_new_wrong": 937,
+          "discordant_total": 1795,
+          "chi2_cc": 3.3894,
+          "raw_p_value": 0.06558629060328063,
+          "holm_adjusted_p_value": 0.06558629060328063
+        },
+        "pairing_classification": "ensemble_vs_ensemble_cross_family",
+        "comparator_seeds": 5,
+        "description": "E3 M2 Combined TF-IDF XGBoost C1 (saved 5-seed ensemble)"
+      }
+    }
+  },
+  "canonical_unseen_4650": {
+    "n_comparisons_in_holm_family": 4,
+    "comparisons": {
+      "vs_E1_M2_LaBSE_CORAL_5SeedAvg": {
+        "n_rows": 4650,
+        "new_exact_accuracy": 0.49526881720430105,
+        "comp_exact_accuracy": 0.4806451612903226,
+        "delta_exact_accuracy_pp": 1.4624,
+        "delta_macro_f1": 0.008289,
+        "delta_qwk": 0.018875,
+        "delta_ordinal_mae": -0.032473,
+        "mcnemar": {
+          "both_correct": 1711,
+          "both_incorrect": 1823,
+          "new_correct_comp_wrong": 592,
+          "comp_correct_new_wrong": 524,
+          "discordant_total": 1116,
+          "chi2_cc": 4.0224,
+          "raw_p_value": 0.044851379117505384,
+          "holm_adjusted_p_value": 0.044851379117505384
+        },
+        "pairing_classification": "exploratory_reconstructed_5seed_avg_baseline",
+        "comparator_seeds": 5,
+        "description": "E1 M2 (5-seed blend averaged from saved per-seed parquets; no pre-saved ensemble artifact)"
+      },
+      "vs_E2_M3_LaBSE_CORAL_Ens": {
+        "n_rows": 4650,
+        "new_exact_accuracy": 0.49526881720430105,
+        "comp_exact_accuracy": 0.4296774193548387,
+        "delta_exact_accuracy_pp": 6.5591,
+        "delta_macro_f1": 0.074252,
+        "delta_qwk": 0.096557,
+        "delta_ordinal_mae": -0.175914,
+        "mcnemar": {
+          "both_correct": 1499,
+          "both_incorrect": 1848,
+          "new_correct_comp_wrong": 804,
+          "comp_correct_new_wrong": 499,
+          "discordant_total": 1303,
+          "chi2_cc": 70.9256,
+          "raw_p_value": 2.6702699434606437e-17,
+          "holm_adjusted_p_value": 1.0681079773842575e-16
+        },
+        "pairing_classification": "ensemble_vs_ensemble_controlled",
+        "comparator_seeds": 5,
+        "description": "E2 M3 Product-Only LaBSE Dual CORAL/Softmax (saved 5-seed ensemble)"
+      },
+      "vs_E3_M1_C1_LogReg": {
+        "n_rows": 4650,
+        "new_exact_accuracy": 0.49526881720430105,
+        "comp_exact_accuracy": 0.5258064516129032,
+        "delta_exact_accuracy_pp": -3.0538,
+        "delta_macro_f1": -0.022789,
+        "delta_qwk": 0.008898,
+        "delta_ordinal_mae": 0.002151,
+        "mcnemar": {
+          "both_correct": 1695,
+          "both_incorrect": 1597,
+          "new_correct_comp_wrong": 608,
+          "comp_correct_new_wrong": 750,
+          "discordant_total": 1358,
+          "chi2_cc": 14.6399,
+          "raw_p_value": 0.0001284410185110545,
+          "holm_adjusted_p_value": 0.0003853230555331635
+        },
+        "pairing_classification": "exploratory_5seed_ens_vs_single_linear",
+        "comparator_seeds": 1,
+        "description": "E3 M1 C1 Combined TF-IDF Logistic Regression (single deterministic model)"
+      },
+      "vs_E3_M2_XGBoost_Ens": {
+        "n_rows": 4650,
+        "new_exact_accuracy": 0.49526881720430105,
+        "comp_exact_accuracy": 0.5137634408602151,
+        "delta_exact_accuracy_pp": -1.8495,
+        "delta_macro_f1": -0.011977,
+        "delta_qwk": 0.036118,
+        "delta_ordinal_mae": -0.039785,
+        "mcnemar": {
+          "both_correct": 1700,
+          "both_incorrect": 1658,
+          "new_correct_comp_wrong": 603,
+          "comp_correct_new_wrong": 689,
+          "discordant_total": 1292,
+          "chi2_cc": 5.5921,
+          "raw_p_value": 0.018007461082964245,
+          "holm_adjusted_p_value": 0.03601492216592849
+        },
+        "pairing_classification": "ensemble_vs_ensemble_cross_family",
+        "comparator_seeds": 5,
+        "description": "E3 M2 Combined TF-IDF XGBoost C1 (saved 5-seed ensemble)"
+      }
+    }
+  },
+  "unavailable_comparisons": []
+}

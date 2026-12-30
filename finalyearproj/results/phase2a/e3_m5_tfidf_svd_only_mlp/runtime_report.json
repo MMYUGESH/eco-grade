@@ -1,0 +1,19 @@
+{
+  "execution_status": "completed",
+  "k_completed_of_5": 5,
+  "completed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "device": "cpu",
+  "total_elapsed_sec": 72.427,
+  "feature_prep_sec": 24.949,
+  "seed_training_sum_sec": 45.197,
+  "post_freeze_eval_sec": 1.853,
+  "peak_rss_mb": 2667.48,
+  "budget_cap_sec": 3600,
+  "reserve_sec": 600
+}

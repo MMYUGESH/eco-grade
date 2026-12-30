@@ -1,0 +1,109 @@
+{
+  "n_total": 6826,
+  "n_correct": 3863,
+  "n_incorrect": 2963,
+  "incorrect_pct": 43.4076,
+  "errors_within_1_grade_count": 2266,
+  "errors_within_1_grade_pct_of_all": 33.1966,
+  "errors_within_1_grade_pct_of_errors": 76.4765,
+  "errors_ge_2_grades_count": 697,
+  "errors_ge_2_grades_pct_of_all": 10.211,
+  "errors_ge_3_grades_count": 152,
+  "errors_ge_3_grades_pct_of_all": 2.2268,
+  "representative_examples": {
+    "adjacent_1_grade_errors": [
+      {
+        "row_id": 28393,
+        "product_name": "Bio Soja cuisine",
+        "ingredients_preview": "Jus de soja* 82% (origine France) - huile de tournesol* - sucre de canne* - \u00e9mulsifiant : l\u00e9cithine de soja* - \u00e9paississants : gomme xanthan...",
+        "true_grade": "A",
+        "predicted_grade": "A+",
+        "abs_grade_error": 1,
+        "predicted_prob": 0.9991
+      },
+      {
+        "row_id": 44055,
+        "product_name": "Farine de bl\u00e9 T45",
+        "ingredients_preview": "Farine de BL\u00c9 T45",
+        "true_grade": "A",
+        "predicted_grade": "A+",
+        "abs_grade_error": 1,
+        "predicted_prob": 0.9939
+      },
+      {
+        "row_id": 19229,
+        "product_name": "Farine de bl\u00e9 t45",
+        "ingredients_preview": "Farine de bl\u00e9",
+        "true_grade": "A",
+        "predicted_grade": "A+",
+        "abs_grade_error": 1,
+        "predicted_prob": 0.9905
+      },
+      {
+        "row_id": 19064,
+        "product_name": "Farine de bl\u00e9 noir",
+        "ingredients_preview": "Farine de Bl\u00e9 Noir",
+        "true_grade": "A",
+        "predicted_grade": "A+",
+        "abs_grade_error": 1,
+        "predicted_prob": 0.9888
+      },
+      {
+        "row_id": 13317,
+        "product_name": "Farine de ble noir bio Moulin de l'Ecluse",
+        "ingredients_preview": "Farine de bl\u00e9 noir",
+        "true_grade": "A",
+        "predicted_grade": "A+",
+        "abs_grade_error": 1,
+        "predicted_prob": 0.9882
+      }
+    ],
+    "large_ge3_grade_errors": [
+      {
+        "row_id": 6555,
+        "product_name": "Fruits du Verger",
+        "ingredients_preview": "Pommes bio, poires bio, abricots bio, mirabelles bio issus de l'agriculture biologique.",
+        "true_grade": "C",
+        "predicted_grade": "A+",
+        "abs_grade_error": 3,
+        "predicted_prob": 0.9843
+      },
+      {
+        "row_id": 17733,
+        "product_name": "Nems ap\u00e9ritifs aux crevettes",
+        "ingredients_preview": "Galette de _bl\u00e9_, crevette, oignon, sucre, sel, piment, glutamate monosodique (E621), huiles v\u00e9g\u00e9tales.",
+        "true_grade": "C",
+        "predicted_grade": "F",
+        "abs_grade_error": 3,
+        "predicted_prob": 0.9098
+      },
+      {
+        "row_id": 41547,
+        "product_name": "Nems ap\u00e9ritifs aux crevettes piquantes",
+        "ingredients_preview": "Galette de _bl\u00e9_, _crevette_, oignon, sucre, sel, piment, glutamate monosodique (E621), huiles v\u00e9g\u00e9tales",
+        "true_grade": "C",
+        "predicted_grade": "F",
+        "abs_grade_error": 3,
+        "predicted_prob": 0.9057
+      },
+      {
+        "row_id": 19063,
+        "product_name": "GOM'S Menthe Eucalyptus",
+        "ingredients_preview": "Sirop de glucose, Sucre, G\u00e9lifiant (Gomme d'acacia 10%), G\u00e9latine, Ar\u00f4mes, Colorants (E104, E131)",
+        "true_grade": "E",
+        "predicted_grade": "B",
+        "abs_grade_error": 3,
+        "predicted_prob": 0.7792
+      },
+      {
+        "row_id": 44109,
+        "product_name": "Tropical Gold Pineapple slices in 100% pineapple juice",
+        "ingredients_preview": "Ananas, jus d\u2019ananas",
+        "true_grade": "A+",
+        "predicted_grade": "E",
+        "abs_grade_error": 5,
+        "predicted_prob": 0.7247
+      }
+    ]
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "comparator_verification": {
+    "e3_m4_completed_seeds": 5,
+    "e3_m4_ensemble_exact_accuracy": 0.5764723117491942,
+    "e1_m4_completed_seeds": 5,
+    "e1_m4_5seed_probability_ensemble_exact_accuracy": 0.517579841781424,
+    "e1_m4_5seed_individual_mean_exact_accuracy": 0.507003,
+    "e1_m4_aggregation_note": "Verified from results/phase2a/e1_m4_labse_softmax/predictions/test/m4_seed{0..4}.parquet: 51.76% is the 5-seed probability-averaged ensemble exact accuracy; the 5-seed individual-seed mean is 50.70% (Seed 0 = 50.47%).",
+    "e3_m1_c1_deterministic": true,
+    "e3_m1_c1_artifact": "/Users/yugesh/Documents/AI/case study/finalyearproj/results/phase2a/e3_m1_combined_tfidf_logreg/artifacts/c1_test_predictions.parquet"
+  },
+  "holm_family_full_test_ensemble": {
+    "n_hypotheses": 3,
+    "hypotheses": [
+      "Primary: M5 (5-seed ensemble) vs M4 (5-seed ensemble)",
+      "Deterministic single model vs M5 ensemble (5-seed)",
+      "Contextual (ingredients-only): M5 (5-seed ensemble) vs E1 M4 (5-seed probability ensemble; 5-seed individual mean = 50.70%)"
+    ],
+    "results": [
+      {
+        "comparator_id": "E3_M4",
+        "comparator_name": "E3 M4 \u2014 Full 3-Block MLP (5-Seed Probability Ensemble)",
+        "comparison_label": "Primary: M5 (5-seed ensemble) vs M4 (5-seed ensemble)",
+        "is_primary": true,
+        "n_samples": 6826,
+        "e3_m5_exact_accuracy": 0.5659244066803398,
+        "comparator_exact_accuracy": 0.5764723117491942,
+        "delta_exact_accuracy_pp": -1.0548,
+        "paired_bootstrap_acc_diff_ci_pp": {
+          "point_pp": -1.0548,
+          "ci_95_low_pp": -1.7433,
+          "ci_95_high_pp": -0.3662
+        },
+        "delta_adjacent_pp": -0.7032,
+        "delta_three_tier_pp": -0.835,
+        "delta_macro_f1": -0.012707,
+        "delta_mae": 0.025784,
+        "delta_qwk": -0.012978,
+        "delta_log_loss": -0.000263,
+        "delta_brier": 0.001031,
+        "delta_ece": -0.018453,
+        "n_m5_right_comp_wrong": 276,
+        "n_m5_wrong_comp_right": 348,
+        "mcnemar_raw_p": 0.004441506695891232,
+        "comparator_metrics": {
+          "exact_accuracy": 0.5764723117491942,
+          "adjacent_accuracy_pm1": 0.9049223556987988,
+          "three_tier_accuracy": 0.8165836507471432,
+          "macro_f1": 0.5848722092312932,
+          "ordinal_mae": 0.5424846176384412,
+          "qwk": 0.8515795197419365,
+          "multiclass_log_loss": 1.0455411521422737,
+          "multiclass_brier_score": 0.5534163266015456,
+          "ece": 0.05745745918354132
+        },
+        "mcnemar_holm_p": 0.004441506695891232,
+        "significant_holm_005": true
+      },
+      {
+        "comparator_id": "E3_M1_C1",
+        "comparator_name": "E3 M1 C1 \u2014 Full Sparse 4-Block TF-IDF LogReg (Deterministic Single Model)",
+        "comparison_label": "Deterministic single model vs M5 ensemble (5-seed)",
+        "is_primary": false,
+        "n_samples": 6826,
+        "e3_m5_exact_accuracy": 0.5659244066803398,
+        "comparator_exact_accuracy": 0.5423381189569294,
+        "delta_exact_accuracy_pp": 2.3586,
+        "paired_bootstrap_acc_diff_ci_pp": {
+          "point_pp": 2.3586,
+          "ci_95_low_pp": 1.2299,
+          "ci_95_high_pp": 3.4427
+        },
+        "delta_adjacent_pp": 1.6994,
+        "delta_three_tier_pp": 1.6847,
+        "delta_macro_f1": 0.019682,
+        "delta_mae": -0.042631,
+        "delta_qwk": 0.017094,
+        "delta_log_loss": -0.073869,
+        "delta_brier": -0.030042,
+        "delta_ece": 0.003758,
+        "n_m5_right_comp_wrong": 818,
+        "n_m5_wrong_comp_right": 657,
+        "mcnemar_raw_p": 3.0471822334090173e-05,
+        "comparator_metrics": {
+          "exact_accuracy": 0.5423381189569294,
+          "adjacent_accuracy_pm1": 0.8808965719308526,
+          "three_tier_accuracy": 0.7913858775271022,
+          "macro_f1": 0.5524835969887079,
+          "ordinal_mae": 0.6108995019044828,
+          "qwk": 0.8215073760006419,
+          "multiclass_log_loss": 1.1191476411290708,
+          "multiclass_brier_score": 0.5844889612720431,
+          "ece": 0.03524668894502547
+        },
+        "mcnemar_holm_p": 6.0943644668180345e-05,
+        "significant_holm_005": true
+      },
+      {
+        "comparator_id": "E1_M4",
+        "comparator_name": "E1 M4 \u2014 Ingredients-Only LaBSE Softmax MLP (5-Seed Probability Ensemble)",
+        "comparison_label": "Contextual (ingredients-only): M5 (5-seed ensemble) vs E1 M4 (5-seed probability ensemble; 5-seed individual mean = 50.70%)",
+        "is_primary": false,
+        "n_samples": 6826,
+        "e3_m5_exact_accuracy": 0.5659244066803398,
+        "comparator_exact_accuracy": 0.517579841781424,
+        "delta_exact_accuracy_pp": 4.8345,
+        "paired_bootstrap_acc_diff_ci_pp": {
+          "point_pp": 4.8345,
+          "ci_95_low_pp": 3.5449,
+          "ci_95_high_pp": 6.124
+        },
+        "delta_adjacent_pp": 0.4834,
+        "delta_three_tier_pp": 2.051,
+        "delta_macro_f1": 0.050742,
+        "delta_mae": -0.059478,
+        "delta_qwk": 0.020523,
+        "delta_log_loss": -0.106421,
+        "delta_brier": -0.046653,
+        "delta_ece": 0.022622,
+        "n_m5_right_comp_wrong": 1109,
+        "n_m5_wrong_comp_right": 779,
+        "mcnemar_raw_p": 3.18031019758465e-14,
+        "comparator_metrics": {
+          "exact_accuracy": 0.517579841781424,
+          "adjacent_accuracy_pm1": 0.8930559624963376,
+          "three_tier_accuracy": 0.7877234104893056,
+          "macro_f1": 0.5214240387196577,
+          "ordinal_mae": 0.6277468502783475,
+          "qwk": 0.8180786809826932,
+          "multiclass_log_loss": 1.1516995520076436,
+          "multiclass_brier_score": 0.6011004500101492,
+          "ece": 0.01638224962207433
+        },
+        "mcnemar_holm_p": 9.540930592753951e-14,
+        "significant_holm_005": true
+      }
+    ]
+  },
+  "holm_family_canonical_unseen_ensemble": {
+    "n_hypotheses": 3,
+    "hypotheses": [
+      "Primary: M5 (5-seed ensemble) vs M4 (5-seed ensemble)",
+      "Deterministic single model vs M5 ensemble (5-seed)",
+      "Contextual (ingredients-only): M5 (5-seed ensemble) vs E1 M4 (5-seed probability ensemble)"
+    ],
+    "results": [
+      {
+        "comparator_id": "E3_M4",
+        "comparator_name": "E3 M4 \u2014 Full 3-Block MLP (5-Seed Probability Ensemble)",
+        "comparison_label": "Primary: M5 (5-seed ensemble) vs M4 (5-seed ensemble)",
+        "is_primary": true,
+        "n_samples": 4650,
+        "e3_m5_exact_accuracy": 0.5529032258064516,
+        "comparator_exact_accuracy": 0.5619354838709677,
+        "delta_exact_accuracy_pp": -0.9032,
+        "paired_bootstrap_acc_diff_ci_pp": {
+          "point_pp": -0.9032,
+          "ci_95_low_pp": -1.7849,
+          "ci_95_high_pp": -0.021
+        },
+        "delta_adjacent_pp": -0.6237,
+        "delta_three_tier_pp": -0.6667,
+        "delta_macro_f1": -0.013428,
+        "delta_mae": 0.025591,
+        "delta_qwk": -0.015754,
+        "delta_log_loss": 0.005655,
+        "delta_brier": 0.003596,
+        "delta_ece": -0.0154,
+        "n_m5_right_comp_wrong": 196,
+        "n_m5_wrong_comp_right": 238,
+        "mcnemar_raw_p": 0.04893570483834431,
+        "comparator_metrics": {
+          "exact_accuracy": 0.5619354838709677,
+          "adjacent_accuracy_pm1": 0.8956989247311828,
+          "three_tier_accuracy": 0.8025806451612904,
+          "macro_f1": 0.5663435099251484,
+          "ordinal_mae": 0.5709677419354838,
+          "qwk": 0.8373613311257067,
+          "multiclass_log_loss": 1.078639557021033,
+          "multiclass_brier_score": 0.56381392525051,
+          "ece": 0.055563875836409066
+        },
+        "mcnemar_holm_p": 0.04893570483834431,
+        "significant_holm_005": true
+      },
+      {
+        "comparator_id": "E3_M1_C1",
+        "comparator_name": "E3 M1 C1 \u2014 Full Sparse 4-Block TF-IDF LogReg (Deterministic Single Model)",
+        "comparison_label": "Deterministic single model vs M5 ensemble (5-seed)",
+        "is_primary": false,
+        "n_samples": 4650,
+        "e3_m5_exact_accuracy": 0.5529032258064516,
+        "comparator_exact_accuracy": 0.5258064516129032,
+        "delta_exact_accuracy_pp": 2.7097,
+        "paired_bootstrap_acc_diff_ci_pp": {
+          "point_pp": 2.7097,
+          "ci_95_low_pp": 1.3548,
+          "ci_95_high_pp": 4.0441
+        },
+        "delta_adjacent_pp": 1.8065,
+        "delta_three_tier_pp": 1.8925,
+        "delta_macro_f1": 0.023636,
+        "delta_mae": -0.046022,
+        "delta_qwk": 0.016743,
+        "delta_log_loss": -0.071823,
+        "delta_brier": -0.03221,
+        "delta_ece": -0.000405,
+        "n_m5_right_comp_wrong": 599,
+        "n_m5_wrong_comp_right": 473,
+        "mcnemar_raw_p": 0.00013245748459508877,
+        "comparator_metrics": {
+          "exact_accuracy": 0.5258064516129032,
+          "adjacent_accuracy_pm1": 0.8713978494623655,
+          "three_tier_accuracy": 0.776989247311828,
+          "macro_f1": 0.5292797745356078,
+          "ordinal_mae": 0.6425806451612903,
+          "qwk": 0.8048640809455951,
+          "multiclass_log_loss": 1.1561167227713023,
+          "multiclass_brier_score": 0.5996193291706495,
+          "ece": 0.040569157684580914
+        },
+        "mcnemar_holm_p": 0.00026491496919017754,
+        "significant_holm_005": true
+      },
+      {
+        "comparator_id": "E1_M4",
+        "comparator_name": "E1 M4 \u2014 Ingredients-Only LaBSE Softmax MLP (5-Seed Probability Ensemble)",
+        "comparison_label": "Contextual (ingredients-only): M5 (5-seed ensemble) vs E1 M4 (5-seed probability ensemble)",
+        "is_primary": false,
+        "n_samples": 4650,
+        "e3_m5_exact_accuracy": 0.5529032258064516,
+        "comparator_exact_accuracy": 0.5045161290322581,
+        "delta_exact_accuracy_pp": 4.8387,
+        "paired_bootstrap_acc_diff_ci_pp": {
+          "point_pp": 4.8387,
+          "ci_95_low_pp": 3.3763,
+          "ci_95_high_pp": 6.3441
+        },
+        "delta_adjacent_pp": 0.4516,
+        "delta_three_tier_pp": 2.043,
+        "delta_macro_f1": 0.038841,
+        "delta_mae": -0.057849,
+        "delta_qwk": 0.017763,
+        "delta_log_loss": -0.097383,
+        "delta_brier": -0.043761,
+        "delta_ece": 0.01826,
+        "n_m5_right_comp_wrong": 751,
+        "n_m5_wrong_comp_right": 526,
+        "mcnemar_raw_p": 3.295875984601948e-10,
+        "comparator_metrics": {
+          "exact_accuracy": 0.5045161290322581,
+          "adjacent_accuracy_pm1": 0.8849462365591397,
+          "three_tier_accuracy": 0.775483870967742,
+          "macro_f1": 0.5140750786738482,
+          "ordinal_mae": 0.6544086021505376,
+          "qwk": 0.8038448938641447,
+          "multiclass_log_loss": 1.1816774617900703,
+          "multiclass_brier_score": 0.6111700811069394,
+          "ece": 0.021904179966734882
+        },
+        "mcnemar_holm_p": 9.887627953805845e-10,
+        "significant_holm_005": true
+      }
+    ]
+  },
+  "holm_family_seed0_full_test": {
+    "n_hypotheses": 3,
+    "hypotheses": [
+      "Matched single-seed: M5 seed 0 vs M4 seed 0",
+      "Deterministic single model vs M5 seed 0",
+      "Contextual matched single-seed: M5 seed 0 vs E1 M4 seed 0"
+    ],
+    "results": [
+      {
+        "comparator_id": "E3_M4_seed0",
+        "comparator_name": "E3 M4 Seed 0",
+        "comparison_label": "Matched single-seed: M5 seed 0 vs M4 seed 0",
+        "is_primary": true,
+        "n_samples": 6826,
+        "e3_m5_exact_accuracy": 0.5524465279812482,
+        "comparator_exact_accuracy": 0.5594784646938178,
+        "delta_exact_accuracy_pp": -0.7032,
+        "paired_bootstrap_acc_diff_ci_pp": {
+          "point_pp": -0.7032,
+          "ci_95_low_pp": -1.5972,
+          "ci_95_high_pp": 0.2637
+        },
+        "delta_adjacent_pp": -0.6446,
+        "delta_three_tier_pp": -0.8643,
+        "delta_macro_f1": -0.010466,
+        "delta_mae": 0.017873,
+        "delta_qwk": -0.007878,
+        "delta_log_loss": 0.00517,
+        "delta_brier": 0.002561,
+        "delta_ece": -0.009898,
+        "n_m5_right_comp_wrong": 542,
+        "n_m5_wrong_comp_right": 590,
+        "mcnemar_raw_p": 0.16240521325962842,
+        "comparator_metrics": {
+          "exact_accuracy": 0.5594784646938178,
+          "adjacent_accuracy_pm1": 0.8997949018458834,
+          "three_tier_accuracy": 0.8083797245824788,
+          "macro_f1": 0.5674727499186873,
+          "ordinal_mae": 0.5679753882215061,
+          "qwk": 0.842185561864544,
+          "multiclass_log_loss": 1.1081865600745788,
+          "multiclass_brier_score": 0.5716184186379815,
+          "ece": 0.08338457533168181
+        },
+        "mcnemar_holm_p": 0.1715985349779017,
+        "significant_holm_005": false
+      },
+      {
+        "comparator_id": "E3_M1_C1",
+        "comparator_name": "E3 M1 C1 (Deterministic Single Model)",
+        "comparison_label": "Deterministic single model vs M5 seed 0",
+        "is_primary": false,
+        "n_samples": 6826,
+        "e3_m5_exact_accuracy": 0.5524465279812482,
+        "comparator_exact_accuracy": 0.5423381189569294,
+        "delta_exact_accuracy_pp": 1.0108,
+        "paired_bootstrap_acc_diff_ci_pp": {
+          "point_pp": 1.0108,
+          "ci_95_low_pp": -0.1172,
+          "ci_95_high_pp": 2.1103
+        },
+        "delta_adjacent_pp": 1.2452,
+        "delta_three_tier_pp": 0.835,
+        "delta_macro_f1": 0.004523,
+        "delta_mae": -0.025051,
+        "delta_qwk": 0.0128,
+        "delta_log_loss": -0.005791,
+        "delta_brier": -0.010309,
+        "delta_ece": 0.03824,
+        "n_m5_right_comp_wrong": 818,
+        "n_m5_wrong_comp_right": 749,
+        "mcnemar_raw_p": 0.08579926748895085,
+        "comparator_metrics": {
+          "exact_accuracy": 0.5423381189569294,
+          "adjacent_accuracy_pm1": 0.8808965719308526,
+          "three_tier_accuracy": 0.7913858775271022,
+          "macro_f1": 0.5524835969887079,
+          "ordinal_mae": 0.6108995019044828,
+          "qwk": 0.8215073760006419,
+          "multiclass_log_loss": 1.1191476411290708,
+          "multiclass_brier_score": 0.5844889612720431,
+          "ece": 0.03524668894502547
+        },
+        "mcnemar_holm_p": 0.1715985349779017,
+        "significant_holm_005": false
+      },
+      {
+        "comparator_id": "E1_M4_seed0",
+        "comparator_name": "E1 M4 Seed 0 (Ingredients-Only)",
+        "comparison_label": "Contextual matched single-seed: M5 seed 0 vs E1 M4 seed 0",
+        "is_primary": false,
+        "n_samples": 6826,
+        "e3_m5_exact_accuracy": 0.5524465279812482,
+        "comparator_exact_accuracy": 0.5046879578083797,
+        "delta_exact_accuracy_pp": 4.7759,
+        "paired_bootstrap_acc_diff_ci_pp": {
+          "point_pp": 4.7759,
+          "ci_95_low_pp": 3.5156,
+          "ci_95_high_pp": 6.1387
+        },
+        "delta_adjacent_pp": 1.5382,
+        "delta_three_tier_pp": 2.007,
+        "delta_macro_f1": 0.044895,
+        "delta_mae": -0.073835,
+        "delta_qwk": 0.028439,
+        "delta_log_loss": -0.071446,
+        "delta_brier": -0.040378,
+        "delta_ece": 0.03772,
+        "n_m5_right_comp_wrong": 1182,
+        "n_m5_wrong_comp_right": 856,
+        "mcnemar_raw_p": 5.423126306419579e-13,
+        "comparator_metrics": {
+          "exact_accuracy": 0.5046879578083797,
+          "adjacent_accuracy_pm1": 0.8779665983006153,
+          "three_tier_accuracy": 0.779665983006153,
+          "macro_f1": 0.5121117234834617,
+          "ordinal_mae": 0.6596835628479344,
+          "qwk": 0.805868896987531,
+          "multiclass_log_loss": 1.1848028388711915,
+          "multiclass_brier_score": 0.614557671686055,
+          "ece": 0.03576697765344492
+        },
+        "mcnemar_holm_p": 1.6269378919258736e-12,
+        "significant_holm_005": true
+      }
+    ]
+  }
+}

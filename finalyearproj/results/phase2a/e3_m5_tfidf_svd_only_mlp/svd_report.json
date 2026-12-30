@@ -1,0 +1,80 @@
+{
+  "tfidf_config_source": "Exact E3 M4 Block C / E3 M1 C1 uncapped settings",
+  "concat_order": "[name_word | name_char | ingredient_word | ingredient_char]",
+  "block_dimensions": {
+    "name_word": 15373,
+    "name_char": 40064,
+    "ingredient_word": 50762,
+    "ingredient_char": 86200
+  },
+  "total_tfidf_dimension": 192399,
+  "train_sparse_nnz": 13345443,
+  "train_sparse_memory_mb": 152.848,
+  "svd_n_components": 256,
+  "svd_random_state": 42,
+  "svd_fitted_on_train_only": true,
+  "explained_variance_ratio_top10": [
+    0.006295,
+    0.00988,
+    0.008354,
+    0.007089,
+    0.006312,
+    0.005404,
+    0.004764,
+    0.004672,
+    0.004085,
+    0.003799
+  ],
+  "explained_variance_ratio_min": 0.000468,
+  "explained_variance_ratio_max": 0.00988,
+  "cumulative_explained_variance": 0.315309,
+  "scaler_applied": true,
+  "scaler_config": {
+    "type": "StandardScaler",
+    "with_mean": true,
+    "with_std": true,
+    "fitted_on_train_only": true
+  },
+  "train_raw_svd_stats": {
+    "mean": 0.00093,
+    "std": 0.071493,
+    "min": -0.931939,
+    "max": 1.074862,
+    "l2_norm_mean": 1.101982,
+    "l2_norm_std": 0.307164
+  },
+  "train_scaled_svd_stats": {
+    "mean": 0.0,
+    "std": 1.0,
+    "min": -8.293618,
+    "max": 12.818108,
+    "l2_norm_mean": 15.454711,
+    "l2_norm_std": 4.141487
+  },
+  "tfidf_vectorization_sec": 5.316,
+  "svd_fit_transform_train_sec": 18.897,
+  "svd_transform_validation_sec": 0.155,
+  "svd_transform_test_sec": 0.149,
+  "cache_metadata": {
+    "saved": true,
+    "cache_dir": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/cache/e3_m5_tfidf_svd",
+    "reused_e3_m4_artifacts": false,
+    "regeneration_reason": "E3 M4 did not persist raw SVD `.npy` matrices or `StandardScaler` artifacts to disk; regenerated identically in dedicated E3 M5 cache directory without modifying E3 M4.",
+    "row_ids_sha256": {
+      "train": "48a9ce6c3159131874c8fdfb133703fa486a70087d0f05a9c9f6e365fb2d1685",
+      "validation": "db5b11826c299e2a19fa21a8dc975e658f3594900910bb3e8ccd4580cefb46f2",
+      "test": "dec8f7c6a2378ec0dfb57fe8dcb1a5f05744756462f698abb9d121dedadd2de1"
+    },
+    "file_sha256": {
+      "train_svd_raw.npy": "e2076d258427eb30eae0f009eff54f5e126099db152a2d272eb173553d6d2f25",
+      "train_svd_scaled.npy": "9bde287b33ace724f2a6f5555caba428bfd87a67d52e79ec3e7eb2f13c9c74a5",
+      "validation_svd_raw.npy": "16a8dde60eccd20cdb0b740e0dc93a89bbc9004177b18c5ddc8593d0bf2065c2",
+      "validation_svd_scaled.npy": "fe216c554848deee07a0e32b095adf26a4178fb4e348a641dd8e2f9d1e3bc611",
+      "test_svd_raw.npy": "56d060c1e14147e5b04acfa6f5d5479946bcdd3a50d23889111fd221c633d4bc",
+      "test_svd_scaled.npy": "9a7c81ec381db75681814ebfa47ab2efef062ce89308491b06798490073cf8fe",
+      "svd_256.joblib": "35c2892dd48e62506dff482760b37dc35030232bed1130c8ae2f962a8679d042",
+      "scaler.joblib": "b8aef289437a4a3e4b64c504b663a2fccae6f77ccead949b6178a9e404f8b48c"
+    },
+    "created_utc": "2026-12-30T10:30:07.853634+00:00"
+  }
+}

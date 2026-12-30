@@ -1,0 +1,114 @@
+{
+  "name_cache_dir": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/cache/embeddings/LaBSE/product_name_normalized",
+  "ingredient_cache_dir": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/cache/embeddings/LaBSE/ingredients_normalized",
+  "reused_without_regeneration": true,
+  "concat_order": "[name_embedding (768) | ingredient_embedding (768)]",
+  "splits": {
+    "train": {
+      "rows": 31850,
+      "combined_shape": [
+        31850,
+        1536
+      ],
+      "name_cache": {
+        "max_seq_length": 256,
+        "embedding_dim": 768,
+        "norm_min": 1.0,
+        "norm_max": 1.0,
+        "empty_count": 228,
+        "empty_vectors_max_abs_diff": 9.685754776000977e-08,
+        "checks": {
+          "encoder_match": true,
+          "revision_match": true,
+          "field_match": true,
+          "dim_match": true,
+          "seq_len_256": true,
+          "normalized_match": true,
+          "row_count_match": true,
+          "row_ids_hash_match": true,
+          "texts_hash_match": true,
+          "file_sha_match": true
+        }
+      },
+      "ingredient_cache": {
+        "max_seq_length": 256,
+        "embedding_dim": 768,
+        "norm_min": 1.0,
+        "norm_max": 1.0,
+        "empty_count": 0,
+        "empty_vectors_max_abs_diff": 0.0
+      }
+    },
+    "validation": {
+      "rows": 6826,
+      "combined_shape": [
+        6826,
+        1536
+      ],
+      "name_cache": {
+        "max_seq_length": 256,
+        "embedding_dim": 768,
+        "norm_min": 1.0,
+        "norm_max": 1.0,
+        "empty_count": 32,
+        "empty_vectors_max_abs_diff": 0.0,
+        "checks": {
+          "encoder_match": true,
+          "revision_match": true,
+          "field_match": true,
+          "dim_match": true,
+          "seq_len_256": true,
+          "normalized_match": true,
+          "row_count_match": true,
+          "row_ids_hash_match": true,
+          "texts_hash_match": true,
+          "file_sha_match": true
+        }
+      },
+      "ingredient_cache": {
+        "max_seq_length": 256,
+        "embedding_dim": 768,
+        "norm_min": 1.0,
+        "norm_max": 1.0,
+        "empty_count": 0,
+        "empty_vectors_max_abs_diff": 0.0
+      }
+    },
+    "test": {
+      "rows": 6826,
+      "combined_shape": [
+        6826,
+        1536
+      ],
+      "name_cache": {
+        "max_seq_length": 256,
+        "embedding_dim": 768,
+        "norm_min": 1.0,
+        "norm_max": 1.0,
+        "empty_count": 22,
+        "empty_vectors_max_abs_diff": 0.0,
+        "checks": {
+          "encoder_match": true,
+          "revision_match": true,
+          "field_match": true,
+          "dim_match": true,
+          "seq_len_256": true,
+          "normalized_match": true,
+          "row_count_match": true,
+          "row_ids_hash_match": true,
+          "texts_hash_match": true,
+          "file_sha_match": true
+        }
+      },
+      "ingredient_cache": {
+        "max_seq_length": 256,
+        "embedding_dim": 768,
+        "norm_min": 1.0,
+        "norm_max": 1.0,
+        "empty_count": 0,
+        "empty_vectors_max_abs_diff": 0.0
+      }
+    }
+  },
+  "load_and_verify_sec": 0.363
+}

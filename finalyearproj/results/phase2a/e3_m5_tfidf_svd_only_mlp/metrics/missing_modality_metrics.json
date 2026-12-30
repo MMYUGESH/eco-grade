@@ -1,0 +1,21 @@
+{
+  "empty_product_name": {
+    "label": "Empty product_name_normalized",
+    "n_samples": 22,
+    "descriptive_only": true,
+    "note": "n=22 < 50: descriptive only; no statistical significance claims.",
+    "metrics": {
+      "exact_accuracy": 0.5454545454545454,
+      "adjacent_accuracy_pm1": 0.9090909090909091,
+      "macro_f1": 0.5022881880024738,
+      "qwk": 0.8383484954513646
+    }
+  },
+  "empty_ingredients": {
+    "label": "Empty ingredients_normalized",
+    "n_samples": 0,
+    "descriptive_only": true,
+    "note": "Zero test rows in this subgroup.",
+    "metrics": null
+  }
+}

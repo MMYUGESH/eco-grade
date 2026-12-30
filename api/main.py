@@ -2375,6 +2375,54 @@ def phase2a_e3_m1() -> dict:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
+@app.get("/phase2a/e3-m2")
+def phase2a_e3_m2() -> dict:
+    p = ROOT / "finalyearproj" / "results" / "phase2a" / "e3_m2_combined_tfidf_xgboost" / "e3_m2_summary.json"
+    if not p.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="E3 M2 results not found under finalyearproj/results/phase2a/e3_m2_combined_tfidf_xgboost",
+        )
+    with open(p) as f:
+        return json.load(f)
+
+
+@app.get("/phase2a/e3-m3")
+def phase2a_e3_m3() -> dict:
+    p = ROOT / "finalyearproj" / "results" / "phase2a" / "e3_m3_combined_labse_dual_mlp" / "e3_m3_summary.json"
+    if not p.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="E3 M3 results not found under finalyearproj/results/phase2a/e3_m3_combined_labse_dual_mlp",
+        )
+    with open(p) as f:
+        return json.load(f)
+
+
+@app.get("/phase2a/e3-m4")
+def phase2a_e3_m4() -> dict:
+    p = ROOT / "finalyearproj" / "results" / "phase2a" / "e3_m4_labse_ingredient_pooling_tfidf_svd_mlp" / "e3_m4_summary.json"
+    if not p.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="E3 M4 results not found under finalyearproj/results/phase2a/e3_m4_labse_ingredient_pooling_tfidf_svd_mlp",
+        )
+    with open(p) as f:
+        return json.load(f)
+
+
+@app.get("/phase2a/e3-m5")
+def phase2a_e3_m5() -> dict:
+    p = ROOT / "finalyearproj" / "results" / "phase2a" / "e3_m5_combined_mpnet_softmax_mlp" / "e3_m5_summary.json"
+    if not p.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="E3 M5 results not found under finalyearproj/results/phase2a/e3_m5_combined_mpnet_softmax_mlp",
+        )
+    with open(p) as f:
+        return json.load(f)
+
+
 @app.get("/phase2a/e1-e3-accuracy-explorer")
 def phase2a_e1_e3_accuracy_explorer() -> dict:
     from api.accuracy_explorer import load_e1_e3_accuracy_explorer

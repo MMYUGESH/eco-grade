@@ -1,0 +1,48 @@
+model_id: E3_M5_Combined_Multilingual_MPNet_Softmax_MLP
+experiment_id: E3 / Model 5 (Combined Multilingual MPNet)
+split_strategy: A_conservative
+input_columns:
+- product_name_normalized
+- ingredients_normalized
+encoder:
+  model_id: sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+  pinned_revision: 4328cf26390c98c5e3c738b4460a05b95f4911f5
+  tokenizer_class: XLMRobertaTokenizerFast
+  max_seq_length: 128
+  embedding_dim: 768
+  normalize_embeddings: true
+  preprocessing_version: e3_m5_combined_mpnet_v1
+architecture:
+  in_dim: 768
+  hidden:
+  - 512
+  - 256
+  num_classes: 7
+  activation: ReLU
+  selected_dropout: 0.4
+  loss: CrossEntropyLoss
+training:
+  optimizer: Adam
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 256
+  max_epochs: 100
+  early_stopping: val_ce_loss
+  patience: 10
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+environment:
+  python: 3.9.6
+  platform: macOS-26.1-arm64-arm-64bit
+  torch: 2.8.0
+  numpy: 1.26.4
+  pandas: 2.3.3
+  scipy: 1.13.1
+  scikit_learn: 1.6.1
+  transformers: 4.57.6
+  sentence_transformers: 5.1.2
+created_utc: '2026-12-30T14:40:25.144986+00:00'

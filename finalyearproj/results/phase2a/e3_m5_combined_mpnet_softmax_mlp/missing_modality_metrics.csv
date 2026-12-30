@@ -1,0 +1,5 @@
+subgroup,label,n_samples,descriptive_only,note,exact_accuracy,adjacent_accuracy_pm1,macro_f1,ordinal_mae,qwk
+empty_product_name,Empty product_name_normalized,22,True,Descriptive only — small sample size (n < 50).,0.5,0.9090909090909091,0.46681096681096684,0.6818181818181818,0.8062622309197651
+nonempty_product_name,Non-empty product_name_normalized,6804,False,,0.538506760728983,0.8830099941211053,0.5429007740367017,0.6186067019400353,0.8121218199025992
+empty_ingredients,Empty ingredients_normalized,0,True,Descriptive only — small sample size (n < 50).,,,,,
+nonempty_ingredients,Non-empty ingredients_normalized,6826,False,,0.538382654556109,0.8830940521535307,0.5427597965307939,0.6188104307061236,0.8121256297435274

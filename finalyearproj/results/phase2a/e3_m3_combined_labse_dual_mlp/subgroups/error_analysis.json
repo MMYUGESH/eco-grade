@@ -1,0 +1,189 @@
+{
+  "n_unseen_errors": 2347,
+  "n_unseen_off_by_3_plus": 101,
+  "top_high_confidence_unseen_errors": [
+    {
+      "row_id": 44055,
+      "product_name_normalized": "Farine de bl\u00e9 T45",
+      "ingredients_preview": "Farine de BL\u00c9 T45",
+      "true_grade": "A",
+      "predicted_grade": "A+",
+      "abs_grade_error": 1,
+      "max_prob": 0.9777
+    },
+    {
+      "row_id": 28393,
+      "product_name_normalized": "Bio Soja cuisine",
+      "ingredients_preview": "Jus de soja* 82% (origine France) - huile de tournesol* - sucre de canne* - \u00e9mulsifiant : l\u00e9cithine de soja* - \u00e9paississants : gomme xanthan",
+      "true_grade": "A",
+      "predicted_grade": "A+",
+      "abs_grade_error": 1,
+      "max_prob": 0.9498
+    },
+    {
+      "row_id": 13317,
+      "product_name_normalized": "Farine de ble noir bio Moulin de l'Ecluse",
+      "ingredients_preview": "Farine de bl\u00e9 noir",
+      "true_grade": "A",
+      "predicted_grade": "A+",
+      "abs_grade_error": 1,
+      "max_prob": 0.913
+    },
+    {
+      "row_id": 19364,
+      "product_name_normalized": "Bio l\u00e9g\u00e8re",
+      "ingredients_preview": "Cr\u00e8me l\u00e9g\u00e8re issue de l'agriculture biologique (97%)(_lait_)(origine France), amidon de ma\u00efs issu de l'agriculture biologique, ferments lact",
+      "true_grade": "A",
+      "predicted_grade": "A+",
+      "abs_grade_error": 1,
+      "max_prob": 0.8672
+    },
+    {
+      "row_id": 36280,
+      "product_name_normalized": "Flocons d'avoine petits",
+      "ingredients_preview": "Avoine biologique",
+      "true_grade": "A",
+      "predicted_grade": "A+",
+      "abs_grade_error": 1,
+      "max_prob": 0.8647
+    },
+    {
+      "row_id": 22412,
+      "product_name_normalized": "Lipton Infusion Rooibos Vanille 12 Capsules Compatibles Dolce Gusto\u00ae",
+      "ingredients_preview": "Rooibos (92%), ar\u00f4me (4%), chicor\u00e9e, gousse de vanille (0.5%). Peut contenir : lait",
+      "true_grade": "A",
+      "predicted_grade": "A+",
+      "abs_grade_error": 1,
+      "max_prob": 0.853
+    },
+    {
+      "row_id": 1931,
+      "product_name_normalized": "Pain de mie farine compl\u00e8te bio",
+      "ingredients_preview": "Farine de bl\u00e9* (45%), eau, farine compl\u00e8te de bl\u00e9* (19%), huile de colza*, son de bl\u00e9*, gluten de bl\u00e9*, levure, ar\u00f4me naturel* (contient alc",
+      "true_grade": "A",
+      "predicted_grade": "A+",
+      "abs_grade_error": 1,
+      "max_prob": 0.8507
+    },
+    {
+      "row_id": 37399,
+      "product_name_normalized": "Carotte r\u00e2p\u00e9e",
+      "ingredients_preview": "Carotte orange.",
+      "true_grade": "A",
+      "predicted_grade": "A+",
+      "abs_grade_error": 1,
+      "max_prob": 0.8398
+    },
+    {
+      "row_id": 30696,
+      "product_name_normalized": "Lipton Tisane Digestion 10 Capsules",
+      "ingredients_preview": "Menthe verte (24%), Verveine, Rooibos (17%), Camomille, R\u00e9glisse, Menthe poivr\u00e9e (18%), ar\u00f4me (6%), M\u00e9lisse (4,5%), \u00e9corce de Citron.",
+      "true_grade": "A",
+      "predicted_grade": "A+",
+      "abs_grade_error": 1,
+      "max_prob": 0.8279
+    },
+    {
+      "row_id": 39816,
+      "product_name_normalized": "Tartines Bio craquantes aux pois chiches sans gluten",
+      "ingredients_preview": "farine de pois chiche* 50%, farine de riz demi-compl\u00e8te*, sel marin",
+      "true_grade": "A",
+      "predicted_grade": "A+",
+      "abs_grade_error": 1,
+      "max_prob": 0.8261
+    }
+  ],
+  "sample_large_ordinal_errors_unseen": [
+    {
+      "row_id": 26652,
+      "product_name_normalized": "Canneberge",
+      "ingredients_preview": "Jus de canneberge biologique",
+      "true_grade": "F",
+      "predicted_grade": "A+",
+      "abs_grade_error": 6,
+      "max_prob": 0.399
+    },
+    {
+      "row_id": 2029,
+      "product_name_normalized": "Champignons entiers au naturel",
+      "ingredients_preview": "Champignons, eau, sel",
+      "true_grade": "A+",
+      "predicted_grade": "E",
+      "abs_grade_error": 5,
+      "max_prob": 0.347
+    },
+    {
+      "row_id": 11729,
+      "product_name_normalized": "Eminc\u00e9s au naturel Champignons de Paris",
+      "ingredients_preview": "Champignons, eau, sel",
+      "true_grade": "A+",
+      "predicted_grade": "D",
+      "abs_grade_error": 4,
+      "max_prob": 0.439
+    },
+    {
+      "row_id": 7954,
+      "product_name_normalized": "Moulin basilic",
+      "ingredients_preview": "Basilic lyophilis\u00e9",
+      "true_grade": "D",
+      "predicted_grade": "A+",
+      "abs_grade_error": 4,
+      "max_prob": 0.5824
+    },
+    {
+      "row_id": 37903,
+      "product_name_normalized": "Champi \u00e9minc\u00e9 sans sulfite 1/4x3",
+      "ingredients_preview": "Champignons, eau, sel.",
+      "true_grade": "E",
+      "predicted_grade": "A",
+      "abs_grade_error": 4,
+      "max_prob": 0.3194
+    },
+    {
+      "row_id": 28089,
+      "product_name_normalized": "Champignons Premier Choix en Tranches",
+      "ingredients_preview": "Champignons, eau, sel, acidifiant : acide citrique, antioxydant : acide ascorbique.",
+      "true_grade": "E",
+      "predicted_grade": "A",
+      "abs_grade_error": 4,
+      "max_prob": 0.3024
+    },
+    {
+      "row_id": 9253,
+      "product_name_normalized": "Bananes 5 doigts Cavendish Cat. 1",
+      "ingredients_preview": "bananes cavendish",
+      "true_grade": "A+",
+      "predicted_grade": "D",
+      "abs_grade_error": 4,
+      "max_prob": 0.405
+    },
+    {
+      "row_id": 30184,
+      "product_name_normalized": "Cr\u00e8me UHT liquide enti\u00e8re 35%MG - Brique 1L",
+      "ingredients_preview": "CR\u00c8ME DE LAIT, stabilisant : carragh\u00e9nanes.",
+      "true_grade": "F",
+      "predicted_grade": "B",
+      "abs_grade_error": 4,
+      "max_prob": 0.428
+    },
+    {
+      "row_id": 11118,
+      "product_name_normalized": "Bretzels chocolat au lait",
+      "ingredients_preview": "Bretzels : Farine de _bl\u00e9_, sel, huile de tournesol, farine de _bl\u00e9_ malt\u00e9, levure, correcteur d'acidit\u00e9 : hydroxyde de sodium. Chocolat au ",
+      "true_grade": "A+",
+      "predicted_grade": "D",
+      "abs_grade_error": 4,
+      "max_prob": 0.3761
+    },
+    {
+      "row_id": 11523,
+      "product_name_normalized": "pot \u0153ufs de cailles cuits x12 s/at",
+      "ingredients_preview": "OEUFS cuits de cailles, sel, antioxydant : acide ascorbique, acidifiant : acide citrique.",
+      "true_grade": "A+",
+      "predicted_grade": "D",
+      "abs_grade_error": 4,
+      "max_prob": 0.3291
+    }
+  ],
+  "limitation_note": "Product-name and ingredient lexical patterns often mirror broad supermarket product categories or naming conventions rather than verified life-cycle assessment impact."
+}

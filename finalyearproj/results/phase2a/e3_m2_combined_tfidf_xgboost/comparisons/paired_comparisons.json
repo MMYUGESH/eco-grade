@@ -1,0 +1,139 @@
+{
+  "full_test": {
+    "n_comparisons_in_holm_family": 3,
+    "comparisons": {
+      "vs_E1_XGBoost_5SeedEnsemble": {
+        "n_rows": 6826,
+        "new_exact_accuracy": 0.531790213888075,
+        "comp_exact_accuracy": 0.5060064459419865,
+        "delta_exact_accuracy_pp": 2.5784,
+        "delta_macro_f1": 0.024878,
+        "delta_qwk": 0.026714,
+        "delta_ordinal_mae": -0.054937,
+        "mcnemar": {
+          "both_correct": 3134,
+          "both_incorrect": 2876,
+          "new_correct_comp_wrong": 496,
+          "comp_correct_new_wrong": 320,
+          "discordant_total": 816,
+          "chi2_cc": 37.5306,
+          "raw_p_value": 7.774295711373766e-10,
+          "holm_adjusted_p_value": 1.5548591422747531e-09
+        },
+        "comparison_class": "differing_config_e1_froze_200_rounds_ingredients_only",
+        "description": "E1 XGBoost (5-seed ensemble averaged from saved seed_0..4 parquets)"
+      },
+      "vs_E2_M2_XGBoost": {
+        "n_rows": 6826,
+        "new_exact_accuracy": 0.531790213888075,
+        "comp_exact_accuracy": 0.4658658072077351,
+        "delta_exact_accuracy_pp": 6.5924,
+        "delta_macro_f1": 0.072569,
+        "delta_qwk": 0.071164,
+        "delta_ordinal_mae": -0.140785,
+        "mcnemar": {
+          "both_correct": 2558,
+          "both_incorrect": 2574,
+          "new_correct_comp_wrong": 1072,
+          "comp_correct_new_wrong": 622,
+          "discordant_total": 1694,
+          "chi2_cc": 119.0089,
+          "raw_p_value": 5.090639268762163e-28,
+          "holm_adjusted_p_value": 1.5271917806286488e-27
+        },
+        "comparison_class": "differing_config_e2_used_250_rounds_name_only",
+        "description": "E2 M2 Product-Only XGBoost (5-seed ensemble, max 250 rounds)"
+      },
+      "vs_E3_M1_C1_LogReg": {
+        "n_rows": 6826,
+        "new_exact_accuracy": 0.531790213888075,
+        "comp_exact_accuracy": 0.5423381189569294,
+        "delta_exact_accuracy_pp": -1.0548,
+        "delta_macro_f1": -0.014009,
+        "delta_qwk": -0.02874,
+        "delta_ordinal_mae": 0.044096,
+        "mcnemar": {
+          "both_correct": 2921,
+          "both_incorrect": 2415,
+          "new_correct_comp_wrong": 709,
+          "comp_correct_new_wrong": 781,
+          "discordant_total": 1490,
+          "chi2_cc": 3.3832,
+          "raw_p_value": 0.06582715394122009,
+          "holm_adjusted_p_value": 0.06582715394122009
+        },
+        "comparison_class": "exploratory_cross_family_linear_vs_tree",
+        "description": "E3 M1 C1 TF-IDF Logistic Regression (exploratory cross-family)"
+      }
+    }
+  },
+  "canonical_unseen_4650": {
+    "n_comparisons_in_holm_family": 3,
+    "comparisons": {
+      "vs_E1_XGBoost_5SeedEnsemble": {
+        "n_rows": 4650,
+        "new_exact_accuracy": 0.5137634408602151,
+        "comp_exact_accuracy": 0.4974193548387097,
+        "delta_exact_accuracy_pp": 1.6344,
+        "delta_macro_f1": 0.013274,
+        "delta_qwk": 0.018615,
+        "delta_ordinal_mae": -0.035699,
+        "mcnemar": {
+          "both_correct": 2078,
+          "both_incorrect": 2026,
+          "new_correct_comp_wrong": 311,
+          "comp_correct_new_wrong": 235,
+          "discordant_total": 546,
+          "chi2_cc": 10.3022,
+          "raw_p_value": 0.00130766779315512,
+          "holm_adjusted_p_value": 0.00261533558631024
+        },
+        "comparison_class": "differing_config_e1_froze_200_rounds_ingredients_only",
+        "description": "E1 XGBoost (5-seed ensemble averaged from saved seed_0..4 parquets)"
+      },
+      "vs_E2_M2_XGBoost": {
+        "n_rows": 4650,
+        "new_exact_accuracy": 0.5137634408602151,
+        "comp_exact_accuracy": 0.4447311827956989,
+        "delta_exact_accuracy_pp": 6.9032,
+        "delta_macro_f1": 0.082078,
+        "delta_qwk": 0.093135,
+        "delta_ordinal_mae": -0.164301,
+        "mcnemar": {
+          "both_correct": 1631,
+          "both_incorrect": 1824,
+          "new_correct_comp_wrong": 758,
+          "comp_correct_new_wrong": 437,
+          "discordant_total": 1195,
+          "chi2_cc": 85.6904,
+          "raw_p_value": 1.2422004907935966e-20,
+          "holm_adjusted_p_value": 3.7266014723807897e-20
+        },
+        "comparison_class": "differing_config_e2_used_250_rounds_name_only",
+        "description": "E2 M2 Product-Only XGBoost (5-seed ensemble, max 250 rounds)"
+      },
+      "vs_E3_M1_C1_LogReg": {
+        "n_rows": 4650,
+        "new_exact_accuracy": 0.5137634408602151,
+        "comp_exact_accuracy": 0.5258064516129032,
+        "delta_exact_accuracy_pp": -1.2043,
+        "delta_macro_f1": -0.010812,
+        "delta_qwk": -0.027219,
+        "delta_ordinal_mae": 0.041935,
+        "mcnemar": {
+          "both_correct": 1880,
+          "both_incorrect": 1696,
+          "new_correct_comp_wrong": 509,
+          "comp_correct_new_wrong": 565,
+          "discordant_total": 1074,
+          "chi2_cc": 2.8166,
+          "raw_p_value": 0.09324920109959592,
+          "holm_adjusted_p_value": 0.09324920109959592
+        },
+        "comparison_class": "exploratory_cross_family_linear_vs_tree",
+        "description": "E3 M1 C1 TF-IDF Logistic Regression (exploratory cross-family)"
+      }
+    }
+  },
+  "unavailable_comparisons": []
+}

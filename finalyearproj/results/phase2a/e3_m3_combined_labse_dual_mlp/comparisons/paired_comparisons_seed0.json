@@ -1,0 +1,189 @@
+{
+  "full_test": {
+    "n_comparisons_in_holm_family": 4,
+    "comparisons": {
+      "vs_E1_M2_Seed0": {
+        "n_rows": 6826,
+        "new_exact_accuracy": 0.5082039261646645,
+        "comp_exact_accuracy": 0.48242015821857603,
+        "delta_exact_accuracy_pp": 2.5784,
+        "delta_macro_f1": 0.023942,
+        "delta_qwk": 0.027614,
+        "delta_ordinal_mae": -0.05274,
+        "mcnemar": {
+          "both_correct": 2455,
+          "both_incorrect": 2519,
+          "new_correct_comp_wrong": 1014,
+          "comp_correct_new_wrong": 838,
+          "discordant_total": 1852,
+          "chi2_cc": 16.5362,
+          "raw_p_value": 4.7150183644539484e-05,
+          "holm_adjusted_p_value": 9.430036728907897e-05
+        },
+        "pairing_classification": "seed0_vs_seed0_matched",
+        "comparator_seeds": 1,
+        "description": "E1 M2 Ingredient-Only LaBSE Dual CORAL/Softmax (Seed 0)"
+      },
+      "vs_E2_M3_Seed0": {
+        "n_rows": 6826,
+        "new_exact_accuracy": 0.5082039261646645,
+        "comp_exact_accuracy": 0.44608848520363314,
+        "delta_exact_accuracy_pp": 6.2115,
+        "delta_macro_f1": 0.062159,
+        "delta_qwk": 0.079425,
+        "delta_ordinal_mae": -0.160709,
+        "mcnemar": {
+          "both_correct": 2271,
+          "both_incorrect": 2583,
+          "new_correct_comp_wrong": 1198,
+          "comp_correct_new_wrong": 774,
+          "discordant_total": 1972,
+          "chi2_cc": 90.7348,
+          "raw_p_value": 1.152639980601337e-21,
+          "holm_adjusted_p_value": 4.610559922405348e-21
+        },
+        "pairing_classification": "seed0_vs_seed0_matched",
+        "comparator_seeds": 1,
+        "description": "E2 M3 Product-Only LaBSE Dual CORAL/Softmax (Seed 0)"
+      },
+      "vs_E3_M1_C1_LogReg": {
+        "n_rows": 6826,
+        "new_exact_accuracy": 0.5082039261646645,
+        "comp_exact_accuracy": 0.5423381189569294,
+        "delta_exact_accuracy_pp": -3.4134,
+        "delta_macro_f1": -0.039211,
+        "delta_qwk": 0.003936,
+        "delta_ordinal_mae": 0.006885,
+        "mcnemar": {
+          "both_correct": 2581,
+          "both_incorrect": 2236,
+          "new_correct_comp_wrong": 888,
+          "comp_correct_new_wrong": 1121,
+          "discordant_total": 2009,
+          "chi2_cc": 26.7914,
+          "raw_p_value": 2.1997995962979306e-07,
+          "holm_adjusted_p_value": 6.599398788893791e-07
+        },
+        "pairing_classification": "exploratory_seed0_vs_deterministic_linear",
+        "comparator_seeds": 1,
+        "description": "E3 M1 C1 Combined TF-IDF Logistic Regression (deterministic model)"
+      },
+      "vs_E3_M2_Seed0": {
+        "n_rows": 6826,
+        "new_exact_accuracy": 0.5082039261646645,
+        "comp_exact_accuracy": 0.5284207442133021,
+        "delta_exact_accuracy_pp": -2.0217,
+        "delta_macro_f1": -0.025555,
+        "delta_qwk": 0.035748,
+        "delta_ordinal_mae": -0.044389,
+        "mcnemar": {
+          "both_correct": 2560,
+          "both_incorrect": 2310,
+          "new_correct_comp_wrong": 909,
+          "comp_correct_new_wrong": 1047,
+          "discordant_total": 1956,
+          "chi2_cc": 9.5956,
+          "raw_p_value": 0.0019429731850430193,
+          "holm_adjusted_p_value": 0.0019429731850430193
+        },
+        "pairing_classification": "seed0_vs_seed0_cross_family",
+        "comparator_seeds": 1,
+        "description": "E3 M2 Combined TF-IDF XGBoost C1 (Seed 0)"
+      }
+    }
+  },
+  "canonical_unseen_4650": {
+    "n_comparisons_in_holm_family": 4,
+    "comparisons": {
+      "vs_E1_M2_Seed0": {
+        "n_rows": 4650,
+        "new_exact_accuracy": 0.4860215053763441,
+        "comp_exact_accuracy": 0.46365591397849465,
+        "delta_exact_accuracy_pp": 2.2366,
+        "delta_macro_f1": 0.019005,
+        "delta_qwk": 0.023533,
+        "delta_ordinal_mae": -0.043441,
+        "mcnemar": {
+          "both_correct": 1560,
+          "both_incorrect": 1794,
+          "new_correct_comp_wrong": 700,
+          "comp_correct_new_wrong": 596,
+          "discordant_total": 1296,
+          "chi2_cc": 8.186,
+          "raw_p_value": 0.004203980745375756,
+          "holm_adjusted_p_value": 0.004203980745375756
+        },
+        "pairing_classification": "seed0_vs_seed0_matched",
+        "comparator_seeds": 1,
+        "description": "E1 M2 Ingredient-Only LaBSE Dual CORAL/Softmax (Seed 0)"
+      },
+      "vs_E2_M3_Seed0": {
+        "n_rows": 4650,
+        "new_exact_accuracy": 0.4860215053763441,
+        "comp_exact_accuracy": 0.4174193548387097,
+        "delta_exact_accuracy_pp": 6.8602,
+        "delta_macro_f1": 0.074371,
+        "delta_qwk": 0.104989,
+        "delta_ordinal_mae": -0.192473,
+        "mcnemar": {
+          "both_correct": 1399,
+          "both_incorrect": 1848,
+          "new_correct_comp_wrong": 861,
+          "comp_correct_new_wrong": 542,
+          "discordant_total": 1403,
+          "chi2_cc": 72.077,
+          "raw_p_value": 1.5105292134496843e-17,
+          "holm_adjusted_p_value": 6.042116853798737e-17
+        },
+        "pairing_classification": "seed0_vs_seed0_matched",
+        "comparator_seeds": 1,
+        "description": "E2 M3 Product-Only LaBSE Dual CORAL/Softmax (Seed 0)"
+      },
+      "vs_E3_M1_C1_LogReg": {
+        "n_rows": 4650,
+        "new_exact_accuracy": 0.4860215053763441,
+        "comp_exact_accuracy": 0.5258064516129032,
+        "delta_exact_accuracy_pp": -3.9785,
+        "delta_macro_f1": -0.035785,
+        "delta_qwk": -0.000188,
+        "delta_ordinal_mae": 0.016344,
+        "mcnemar": {
+          "both_correct": 1636,
+          "both_incorrect": 1581,
+          "new_correct_comp_wrong": 624,
+          "comp_correct_new_wrong": 809,
+          "discordant_total": 1433,
+          "chi2_cc": 23.626,
+          "raw_p_value": 1.1325453055885904e-06,
+          "holm_adjusted_p_value": 3.397635916765771e-06
+        },
+        "pairing_classification": "exploratory_seed0_vs_deterministic_linear",
+        "comparator_seeds": 1,
+        "description": "E3 M1 C1 Combined TF-IDF Logistic Regression (deterministic model)"
+      },
+      "vs_E3_M2_Seed0": {
+        "n_rows": 4650,
+        "new_exact_accuracy": 0.4860215053763441,
+        "comp_exact_accuracy": 0.5116129032258064,
+        "delta_exact_accuracy_pp": -2.5591,
+        "delta_macro_f1": -0.02351,
+        "delta_qwk": 0.033523,
+        "delta_ordinal_mae": -0.035699,
+        "mcnemar": {
+          "both_correct": 1628,
+          "both_incorrect": 1639,
+          "new_correct_comp_wrong": 632,
+          "comp_correct_new_wrong": 751,
+          "discordant_total": 1383,
+          "chi2_cc": 10.068,
+          "raw_p_value": 0.001499685363544204,
+          "holm_adjusted_p_value": 0.002999370727088408
+        },
+        "pairing_classification": "seed0_vs_seed0_cross_family",
+        "comparator_seeds": 1,
+        "description": "E3 M2 Combined TF-IDF XGBoost C1 (Seed 0)"
+      }
+    }
+  },
+  "unavailable_comparisons": []
+}

@@ -1,0 +1,106 @@
+{
+  "tfidf_fit_transform_sec": 5.7231,
+  "float32_cast_sec": 0.289,
+  "memory_optimization_note": "TF-IDF fitted in float64 per E1/E2 specs and cast to float32 CSR for XGBoost DMatrix memory efficiency without altering vocabulary.",
+  "block_order": [
+    "name_word",
+    "name_char",
+    "ingredient_word",
+    "ingredient_char"
+  ],
+  "vocab_sizes": {
+    "name_word": 15000,
+    "name_char": 15000,
+    "ingredient_word": 15000,
+    "ingredient_char": 15000,
+    "total_features": 60000
+  },
+  "block_offsets": {
+    "name_word": [
+      0,
+      15000
+    ],
+    "name_char": [
+      15000,
+      30000
+    ],
+    "ingredient_word": [
+      30000,
+      45000
+    ],
+    "ingredient_char": [
+      45000,
+      60000
+    ]
+  },
+  "matrices_float64": {
+    "train": {
+      "shape": [
+        31850,
+        60000
+      ],
+      "dtype": "float64",
+      "nnz": 12441133,
+      "sparsity": 0.9934897263212977,
+      "nbytes": 149421000,
+      "mb": 142.499
+    },
+    "validation": {
+      "shape": [
+        6826,
+        60000
+      ],
+      "dtype": "float64",
+      "nnz": 1818507,
+      "sparsity": 0.9955598520363317,
+      "nbytes": 21849392,
+      "mb": 20.837
+    },
+    "test": {
+      "shape": [
+        6826,
+        60000
+      ],
+      "dtype": "float64",
+      "nnz": 1832237,
+      "sparsity": 0.9955263282547123,
+      "nbytes": 22014152,
+      "mb": 20.994
+    }
+  },
+  "matrices_float32_xgb": {
+    "train": {
+      "shape": [
+        31850,
+        60000
+      ],
+      "dtype": "float32",
+      "nnz": 12441133,
+      "sparsity": 0.9934897263212977,
+      "nbytes": 99656468,
+      "mb": 95.04
+    },
+    "validation": {
+      "shape": [
+        6826,
+        60000
+      ],
+      "dtype": "float32",
+      "nnz": 1818507,
+      "sparsity": 0.9955598520363317,
+      "nbytes": 14575364,
+      "mb": 13.9
+    },
+    "test": {
+      "shape": [
+        6826,
+        60000
+      ],
+      "dtype": "float32",
+      "nnz": 1832237,
+      "sparsity": 0.9955263282547123,
+      "nbytes": 14685204,
+      "mb": 14.005
+    }
+  }
+}

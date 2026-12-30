@@ -25,6 +25,22 @@ def test_e3_m1_and_accuracy_explorer_endpoints() -> None:
     assert set(e3["test_metrics"].keys()) == {"A", "B", "C1", "C2"}
     assert set(e3["validation_metrics"].keys()) == {"A", "B", "C1", "C2"}
 
+    r_e3_m2 = client.get("/phase2a/e3-m2")
+    assert r_e3_m2.status_code == 200
+    assert r_e3_m2.json()["k_completed_of_5"] == 5
+
+    r_e3_m3 = client.get("/phase2a/e3-m3")
+    assert r_e3_m3.status_code == 200
+    assert r_e3_m3.json()["k_completed_of_5"] == 5
+
+    r_e3_m4 = client.get("/phase2a/e3-m4")
+    assert r_e3_m4.status_code == 200
+    assert r_e3_m4.json()["k_completed_of_5"] == 5
+
+    r_e3_m5 = client.get("/phase2a/e3-m5")
+    assert r_e3_m5.status_code == 200
+    assert r_e3_m5.json()["k_completed_of_5"] == 5
+
     r_exp = client.get("/phase2a/e1-e3-accuracy-explorer")
     assert r_exp.status_code == 200
     payload = r_exp.json()
@@ -35,7 +51,11 @@ def test_e3_m1_and_accuracy_explorer_endpoints() -> None:
         "validation": 6826,
         "test": 6826,
     }
-    assert len(payload["models"]) >= 15
+    assert len(payload["models"]) >= 19
+    assert payload["integrity_checks"]["e3_m2_predictions_verification"]["matches_saved_metric"] is True
+    assert payload["integrity_checks"]["e3_m3_predictions_verification"]["matches_saved_metric"] is True
+    assert payload["integrity_checks"]["e3_m4_predictions_verification"]["matches_saved_metric"] is True
+    assert payload["integrity_checks"]["e3_m5_predictions_verification"]["matches_saved_metric"] is True
 
 
 def test_saved_predictions_agree_with_full_test_accuracy() -> None:
@@ -89,6 +109,12 @@ def test_definition_separation_and_missing_files_graceful(tmp_path: Path) -> Non
     assert by_id["e2_m1"]["seen_unseen"]["product_name_key_three_way"]["available"] is True
     assert by_id["e3_m1_c1"]["seen_unseen"]["exact_normalized_complement"]["available"] is True
     assert by_id["e3_m1_c1"]["seen_unseen"]["product_name_key_complement"]["available"] is True
+    assert by_id["e3_m3"]["seen_unseen"]["exact_normalized_complement"]["available"] is False
+    assert by_id["e3_m3"]["seen_unseen"]["product_name_key_complement"]["available"] is True
+    assert by_id["e3_m4"]["seen_unseen"]["exact_normalized_complement"]["available"] is False
+    assert by_id["e3_m4"]["seen_unseen"]["product_name_key_complement"]["available"] is True
+    assert by_id["e3_m5_mpnet"]["seen_unseen"]["exact_normalized_complement"]["available"] is False
+    assert by_id["e3_m5_mpnet"]["seen_unseen"]["product_name_key_complement"]["available"] is True
 
     # Missing directory gracefully marks models unavailable rather than hardcoding defaults
     empty_payload = load_e1_e3_accuracy_explorer(tmp_path)
@@ -113,6 +139,11 @@ def test_frontend_accuracy_explorer_contains_no_hardcoded_metrics() -> None:
         "5,188",
         "2,154",
         "2,176",
+        "52.02",
+        "52.09",
+        "49.53",
+        "57.35",
+        "3,551",
     ]
     for lit in forbidden_literals:
         assert lit not in src, f"Hardcoded result literal found in AccuracyExplorerView.tsx: {lit}"

@@ -21,6 +21,7 @@ import {
   Layers,
   Scale,
   ShieldCheck,
+  Trophy,
 } from 'lucide-react'
 import type {
   AccuracyExplorerPayload,
@@ -342,7 +343,29 @@ export function AccuracyExplorerView({ payload, loading, error }: Props) {
   const bestE1 = bestByExp('E1')
   const bestE2 = bestByExp('E2')
   const bestE3 = bestByExp('E3')
+  const bestOverall = (() => {
+    const list = availableModels.filter((m) => m.full_test?.metrics?.exact_accuracy != null)
+    if (!list.length) return null
+    return list.reduce((best, cur) =>
+      (cur.full_test?.metrics?.exact_accuracy ?? 0) > (best.full_test?.metrics?.exact_accuracy ?? 0) ? cur : best,
+    )
+  })()
   const e3C1Model = availableModels.find((m) => m.id === 'e3_m1_c1') ?? bestE3
+
+  const byId = Object.fromEntries(availableModels.map((m) => [m.id, m]))
+  const unifiedFiveRows: Array<{
+    slot: string
+    family: string
+    e1: ExplorerModelRecord | null
+    e2: ExplorerModelRecord | null
+    e3: ExplorerModelRecord | null
+  }> = [
+    { slot: 'M1', family: 'TF-IDF + Logistic Regression', e1: byId['e1_m1'] ?? null, e2: byId['e2_m1'] ?? null, e3: byId['e3_m1_c1'] ?? null },
+    { slot: 'M2', family: 'TF-IDF + Multiclass XGBoost', e1: byId['e1_xgb'] ?? null, e2: byId['e2_m2'] ?? null, e3: byId['e3_m2'] ?? null },
+    { slot: 'M3', family: 'LaBSE + Dual CORAL & Softmax MLP', e1: byId['e1_m2_coral'] ?? null, e2: byId['e2_m3'] ?? null, e3: byId['e3_m3'] ?? null },
+    { slot: 'M4', family: 'LaBSE + TF-IDF SVD (Unified MLP)', e1: byId['e1_m6b_ensemble'] ?? byId['e1_m6b'] ?? null, e2: byId['e2_m4'] ?? null, e3: byId['e3_m4'] ?? null },
+    { slot: 'M5', family: 'Multilingual MPNet + Softmax MLP', e1: byId['e1_m5_mpnet'] ?? null, e2: byId['e2_m5'] ?? null, e3: byId['e3_m5_mpnet'] ?? null },
+  ]
 
   const auditDiscrepancy = overview.seen_unseen_audit?.exact_two_row_discrepancy_cause
   const e3PredCheck = integrity.e3_c1_predictions_verification
@@ -379,6 +402,133 @@ export function AccuracyExplorerView({ payload, loading, error }: Props) {
           </div>
         </CardContent>
       </Card>
+
+      {/* =================================================================== */}
+      {/* UNIFIED 5-MODEL COMPARISON & WINNERS (E1, E2, E3 & OVERALL)         */}
+      {/* =================================================================== */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <Badge variant="emerald" className="mb-1.5">Unified 5-Model Progression · E1 / E2 / E3 Winners</Badge>
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+              Winners Across E1, E2, E3 &amp; Overall (Aligned M1–M5 Matrix)
+            </h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              All three experiments follow the same M1–M5 model progression. Winners are computed dynamically from saved Full Test exact accuracy.
+            </p>
+          </div>
+        </div>
+
+        {/* 4 Winner KPI Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            { title: 'Overall Best (All E1–E3)', model: bestOverall, highlight: true },
+            { title: 'E1 Winner (Ingredients Only)', model: bestE1, highlight: false },
+            { title: 'E2 Winner (Product Name Only)', model: bestE2, highlight: false },
+            { title: 'E3 Winner (Combined Name + Ing)', model: bestE3, highlight: false },
+          ].map(({ title, model, highlight }) => {
+            const fm = model?.full_test?.metrics
+            return (
+              <Card
+                key={title}
+                className={
+                  highlight
+                    ? 'border-emerald-500/50 bg-gradient-to-br from-emerald-500/[0.10] via-emerald-500/[0.03] to-transparent'
+                    : 'border-slate-200 dark:border-slate-800'
+                }
+              >
+                <CardContent className="p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                      <Trophy className={`h-3.5 w-3.5 ${highlight ? 'text-emerald-500' : 'text-amber-500'}`} />
+                      {title}
+                    </span>
+                    {model && <Badge variant={highlight ? 'emerald' : 'info'}>{model.experiment}</Badge>}
+                  </div>
+                  <div className="text-2xl font-extrabold font-mono text-slate-900 dark:text-white">
+                    {fmtPct(fm?.exact_accuracy)}
+                  </div>
+                  <div className="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">
+                    {model?.short_name ?? 'Unavailable'}
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                    Macro-F1 {fmtNum(fm?.macro_f1)} · QWK {fmtNum(fm?.qwk)}
+                  </div>
+                </CardContent>
+              </Card>
+            )
+          })}
+        </div>
+
+        {/* Side-by-Side M1-M5 Matrix Table */}
+        <Card>
+          <CardHeader className="pb-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                  Aligned 5-Model Side-by-Side Matrix (Full Test Exact Accuracy · Macro-F1 · QWK)
+                </h4>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  M4 (LaBSE + TF-IDF SVD Unified MLP) is the winning model family across all three modalities (E1, E2, and E3).
+                </p>
+              </div>
+              <Badge variant="emerald">All 5 Models (M1–M5) Complete Across E1–E3</Badge>
+            </div>
+          </CardHeader>
+          <CardContent className="overflow-x-auto">
+            <table className="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                  <th className="py-2 pr-3">Slot</th>
+                  <th className="py-2 px-3">Unified Model Family</th>
+                  <th className="py-2 px-3 text-right">E1 (Ingredients)</th>
+                  <th className="py-2 px-3 text-right">E2 (Product Name)</th>
+                  <th className="py-2 pl-3 text-right">E3 (Combined C1)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {unifiedFiveRows.map((row) => {
+                  const renderCell = (m: ExplorerModelRecord | null, expBest: ExplorerModelRecord | null, isPendingSlot = false) => {
+                    if (!m) {
+                      return isPendingSlot ? (
+                        <Badge variant="info">Pending · C1 Only</Badge>
+                      ) : (
+                        <span className="text-slate-400">Unavailable</span>
+                      )
+                    }
+                    const fm = m.full_test?.metrics
+                    const isExpWinner = expBest?.id === m.id
+                    const isAllWinner = bestOverall?.id === m.id
+                    return (
+                      <div className="inline-flex flex-col items-end">
+                        <div className="flex items-center gap-1.5">
+                          {isAllWinner && <Badge variant="emerald">Overall Best</Badge>}
+                          {!isAllWinner && isExpWinner && <Badge variant="emerald">Best</Badge>}
+                          <span className={`font-mono font-bold ${isExpWinner ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'}`}>
+                            {fmtPct(fm?.exact_accuracy)}
+                          </span>
+                        </div>
+                        <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                          F1 {fmtNum(fm?.macro_f1)} · QWK {fmtNum(fm?.qwk)}
+                        </span>
+                      </div>
+                    )
+                  }
+                  return (
+                    <tr key={row.slot} className="border-b border-slate-200/70 dark:border-slate-800/70">
+                      <td className="py-2.5 pr-3 font-mono font-bold text-slate-700 dark:text-slate-200">{row.slot}</td>
+                      <td className="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">{row.family}</td>
+                      <td className="py-2.5 px-3 text-right">{renderCell(row.e1, bestE1)}</td>
+                      <td className="py-2.5 px-3 text-right">{renderCell(row.e2, bestE2)}</td>
+                      <td className="py-2.5 pl-3 text-right">{renderCell(row.e3, bestE3, row.slot === 'M5')}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </CardContent>
+        </Card>
+      </section>
 
       {/* =================================================================== */}
       {/* SECTION 2: HOW MODEL ACCURACY IS CALCULATED                         */}
@@ -1413,7 +1563,7 @@ export function AccuracyExplorerView({ payload, loading, error }: Props) {
                   <strong>Question:</strong> Does combining product name and ingredients beat each modality alone on the exact same linear model family?
                 </p>
                 <p className="text-slate-600 dark:text-slate-300">
-                  <strong>Finding:</strong> Yes—E3 Model 1 C1 achieves statistically significant gains (Holm p &lt; 0.05) over both E1 M1 (ingredients only) and E2 M1 (product name only) on full test and unseen products, while preserving interpretable modality blocks. Based on this A/B/C1/C2 benchmark, <strong>E3 Models M2–M5 standardize directly on C1 only</strong>.
+                  <strong>Finding:</strong> E3 Model 1 (C1 LogReg), E3 Model 2 (C1 XGBoost), and E3 Model 3 (C1 Concatenated LaBSE Dual CORAL/Softmax MLP) all significantly beat their corresponding single-modality E1/E2 baselines after Holm correction, while C1 LogReg and C1 XGBoost remain competitive across E3. E3 Models M4–M5 standardize directly on C1 only.
                 </p>
               </div>
               {e3C1Model && (

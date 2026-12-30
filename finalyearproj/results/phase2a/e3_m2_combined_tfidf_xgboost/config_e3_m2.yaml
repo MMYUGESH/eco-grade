@@ -1,0 +1,71 @@
+model_id: E3_M2_Combined_TFIDF_XGBoost_C1
+experiment_id: E3 / Model 2
+split_strategy: A_conservative
+split_hashes:
+  train: 15620bffae661d6111a437415bd311dd9d88128e540466fd43878810c7e6b36a
+  validation: 1228a54c17fd1404dbd9d6dc58183c3a7a81c9b313096417d2a6bc0325bc6eda
+  test: a9801f1f33f28cdac17f82b22af0b503ee98a18aefd2ccbc9fa19b950bb8ff6b
+c1_representation_only: true
+c2_evaluated: false
+input_columns:
+- product_name_normalized
+- ingredients_normalized
+target_column: environmental_score_grade
+classes:
+- a-plus
+- a
+- b
+- c
+- d
+- e
+- f
+vocabulary_caps:
+  name_word: 15000
+  name_char: 15000
+  ingredient_word: 15000
+  ingredient_char: 15000
+  source_rule: E2 M2 caps for product_name blocks; E1 XGBoostBaseline caps for ingredients
+    blocks.
+xgb_config_selected_from: E1 XGBoostBaseline (max_n_estimators=200), modified per
+  E3 M2 spec to run independent per-seed early stopping (25 rounds) across all seeds
+  instead of freezing seed 0 iterations.
+e2_m2_difference_note: E2 M2 used max_n_estimators=250 with early_stopping_rounds=25
+  on 30,000 name features; E1 XGBoostBaseline used max_n_estimators=200 with frozen
+  rounds for seeds 1..4 on 30,000 ingredient features.
+xgb_params:
+  objective: multi:softprob
+  num_class: 7
+  max_depth: 6
+  learning_rate: 0.08
+  subsample: 0.85
+  colsample_bytree: 0.75
+  reg_lambda: 1.0
+  min_child_weight: 3
+  eval_metric: mlogloss
+  tree_method: hist
+  max_n_estimators: 200
+  early_stopping_rounds: 25
+  nthread: 12
+seeds_requested:
+- 0
+- 1
+- 2
+- 3
+- 4
+seeds_completed:
+- 0
+- 1
+- 2
+- 3
+- 4
+bootstrap_resamples: 1000
+bootstrap_seed: 42
+environment:
+  python: 3.9.6
+  platform: macOS-26.1-arm64-arm-64bit
+  xgboost: 2.1.4
+  scikit_learn: 1.6.1
+  scipy: 1.13.1
+  numpy: 1.26.4
+  pandas: 2.3.3
+created_utc: '2026-12-28T13:28:46.536309+00:00'

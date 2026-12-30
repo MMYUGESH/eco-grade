@@ -993,6 +993,10 @@ export const api = {
   phase2aE2M4: () => get<Phase2aE2M4Result>('/phase2a/e2-m4'),
   phase2aE2M5: () => get<Phase2aE2M5Result>('/phase2a/e2-m5'),
   phase2aE3M1: () => get<Phase2aE3M1Result>('/phase2a/e3-m1'),
+  phase2aE3M2: () => get<Phase2aE3M2Result>('/phase2a/e3-m2'),
+  phase2aE3M3: () => get<Phase2aE3M3Result>('/phase2a/e3-m3'),
+  phase2aE3M4: () => get<Phase2aE3M4Result>('/phase2a/e3-m4'),
+  phase2aE3M5: () => get<Phase2aE3M5Result>('/phase2a/e3-m5'),
   phase2aE1E3AccuracyExplorer: () => get<AccuracyExplorerPayload>('/phase2a/e1-e3-accuracy-explorer'),
 }
 
@@ -2040,6 +2044,340 @@ export type Phase2aE3M1Result = {
   runtime_report: Record<string, unknown>
 }
 
+export type Phase2aE3M2Result = {
+  model_name: string
+  experiment_id: string
+  execution_status: string
+  evaluation_label: string
+  is_ensemble: boolean
+  k_completed_of_5: number
+  completed_seeds: number[]
+  split_strategy: string
+  config: Record<string, unknown>
+  feature_dimensions: {
+    vocab_sizes: { name_word: number; name_char: number; ingredient_word: number; ingredient_char: number; total_features: number }
+    matrices_float32_xgb: Record<'train' | 'validation' | 'test', { shape: [number, number]; nnz: number; mb: number }>
+  }
+  runtime_report: {
+    total_elapsed_sec: number
+    peak_rss_mb: number
+    nthread: number
+    stage_timings_sec: Record<string, number>
+  }
+  per_seed_runs: Array<{
+    seed: number
+    fit_sec: number
+    best_iteration_0_indexed: number
+    best_n_estimators: number
+    stopped_via: string
+    near_round_limit_saturation_90pct: boolean
+    best_val_mlogloss: number
+    val_exact_accuracy: number
+    val_macro_f1: number
+    test_metrics: Record<string, unknown>
+  }>
+  seed_summary_stats: {
+    k_completed_of_5: number
+    summary_label: string
+    metrics: Record<string, { mean: number; std: number }>
+  }
+  validation_primary_metrics: Record<string, unknown>
+  full_test_metrics: {
+    n_samples: number
+    correct_count: number
+    exact_accuracy: number
+    adjacent_accuracy_pm1: number
+    three_tier_accuracy: number
+    macro_f1: number
+    weighted_f1: number
+    ordinal_mae: number
+    off_by_2_or_more_pct: number
+    qwk: number
+    multiclass_log_loss: number
+    multiclass_brier_score: number
+    ece: number
+    bootstrap_95_ci: Record<string, BootstrapCI>
+  }
+  subgroup_analysis: {
+    canonical_key_complement: Record<'name_seen_plus_empty' | 'name_unseen_4650', Record<string, unknown>>
+    canonical_key_three_way: Record<'name_seen_nonempty_2154' | 'name_unseen_4650' | 'empty_name_22', Record<string, unknown>>
+    missing_modality: Record<'empty_name' | 'empty_ingredients' | 'both_empty', Record<string, unknown>>
+  }
+  feature_importance: {
+    total_gain: number
+    blocks: Record<'name_word' | 'name_char' | 'ingredient_word' | 'ingredient_char', {
+      vocab_size: number
+      total_gain: number
+      pct_of_total_gain: number
+      nonzero_gain_features: number
+    }>
+    interpretation_note: string
+  }
+  validation_permutation_importance?: {
+    executed: boolean
+    blocks?: Record<'name_block' | 'ingredient_block', { val_exact_accuracy_drop: number; val_macro_f1_drop: number }>
+  }
+  paired_comparisons: {
+    full_test: { n_comparisons_in_holm_family: number; comparisons: Record<string, Record<string, unknown>> }
+    canonical_unseen_4650: { n_comparisons_in_holm_family: number; comparisons: Record<string, Record<string, unknown>> }
+  }
+}
+
+export type Phase2aE3M3HeadMetrics = {
+  n_samples: number
+  correct_count?: number
+  exact_accuracy: number
+  adjacent_accuracy_pm1: number
+  three_tier_accuracy: number
+  macro_precision: number
+  macro_recall: number
+  macro_f1: number
+  weighted_f1: number
+  three_tier_macro_f1: number
+  ordinal_mae: number
+  off_by_2_or_more_pct: number
+  qwk: number
+  multiclass_log_loss: number
+  multiclass_brier_score: number
+  ece: number
+  bootstrap_95_ci?: Record<string, BootstrapCI>
+}
+
+export type Phase2aE3M3Result = {
+  model_name: string
+  experiment_id: string
+  execution_status: string
+  k_completed_of_5: number
+  completed_seeds: number[]
+  split_strategy: string
+  config: Record<string, unknown>
+  runtime_report: {
+    total_elapsed_sec: number
+    peak_rss_mb: number
+    stage_timings_sec?: Record<string, number>
+  }
+  frozen_selection: {
+    selection_frozen_before_test_evaluation: boolean
+    completed_seeds: number[]
+    k_completed_of_5: number
+    frozen_dropout: number
+    per_seed_selection: Array<{
+      seed: number
+      dropout: number
+      best_epoch: number
+      stopped_epoch: number
+      fit_sec: number
+      best_val_loss: number
+      selected_w_coral: number
+      selected_w_softmax: number
+      selected_temperature: number
+      val_coral_exact_accuracy: number
+      val_coral_macro_f1: number
+      val_softmax_exact_accuracy: number
+      val_softmax_macro_f1: number
+      val_blend_exact_accuracy: number
+      val_blend_macro_f1: number
+      val_blend_ordinal_mae: number
+      val_blend_log_loss: number
+      val_blend_ece: number
+    }>
+  }
+  seed_summary_5seed_or_k_of_5: Record<'coral' | 'softmax' | 'blend', Record<string, { mean: number; std: number }>>
+  ensemble_validation_metrics: Record<'coral' | 'softmax' | 'blend', Phase2aE3M3HeadMetrics>
+  ensemble_full_test_metrics: Record<'coral' | 'softmax' | 'blend', Phase2aE3M3HeadMetrics>
+  subgroup_analysis: {
+    canonical_key_complement: Record<'name_seen_plus_empty' | 'name_unseen_4650', Record<string, unknown>>
+    canonical_key_three_way: Record<'name_seen_nonempty_2154' | 'name_unseen_4650' | 'empty_name_22', Record<string, unknown>>
+    missing_modality: Record<'empty_name' | 'empty_ingredients' | 'both_empty', Record<string, unknown>>
+  }
+  paired_comparisons_ensemble: {
+    full_test: { n_comparisons_in_holm_family: number; comparisons: Record<string, Record<string, unknown>> }
+    canonical_unseen_4650: { n_comparisons_in_holm_family: number; comparisons: Record<string, Record<string, unknown>> }
+  }
+  paired_comparisons_seed0: {
+    full_test: { n_comparisons_in_holm_family: number; comparisons: Record<string, Record<string, unknown>> }
+    canonical_unseen_4650: { n_comparisons_in_holm_family: number; comparisons: Record<string, Record<string, unknown>> }
+  }
+  head_dominance_note: string
+}
+
+export type Phase2aE3M4Metrics = {
+  n_samples: number
+  exact_accuracy: number
+  adjacent_accuracy_pm1: number
+  three_tier_accuracy: number
+  macro_f1: number
+  weighted_f1: number
+  ordinal_mae: number
+  qwk: number
+  off_by_2_or_more_pct: number
+  multiclass_log_loss: number
+  multiclass_brier_score: number
+  ece: number
+  per_class?: Record<string, { display: string; precision: number; recall: number; f1: number; support: number }>
+}
+
+export type Phase2aE3M4BootstrapCI = {
+  mean: number
+  std: number
+  ci_95_low: number
+  ci_95_high: number
+}
+
+export type Phase2aE3M4ComparisonRow = {
+  comparator_id: string
+  comparator_name: string
+  comparison_type: string
+  seed_match_note?: string
+  n_samples: number
+  e3_m4_exact_accuracy: number
+  comparator_exact_accuracy: number
+  delta_exact_accuracy_pp: number
+  mcnemar_raw_p: number
+  mcnemar_holm_p: number
+  significant_holm_005: boolean
+  comparator_metrics?: Record<string, number>
+}
+
+export type Phase2aE3M4Result = {
+  model_id: string
+  experiment_id: string
+  execution_status: string
+  k_completed_of_5: number
+  completed_seeds: number[]
+  truncation_audit: {
+    total_rows: number
+    total_truncated_count: number
+    total_truncated_pct: number
+    splits: Record<string, { n_rows: number; truncated_count: number; truncated_pct: number; token_len_p50: number; token_len_p95: number; token_len_max: number }>
+  }
+  block_c_tfidf_svd: {
+    tfidf_config_source: string
+    used_fallback: boolean
+    block_dimensions: Record<string, number>
+    total_tfidf_dimension: number
+    svd_n_components: number
+    cumulative_explained_variance: number
+    svd_fit_transform_train_sec: number
+  }
+  feature_scale_audit: {
+    final_dimension: number
+    svd_standardized: boolean
+    svd_vs_labse_std_ratio: number
+    svd_scaling_explanation: string
+  }
+  per_seed_training: Record<string, { seed: number; best_epoch: number; stopped_epoch: number; best_val_macro_f1: number; fit_sec: number }>
+  per_seed_validation_metrics: Record<string, Phase2aE3M4Metrics>
+  ensemble_validation_metrics: Phase2aE3M4Metrics
+  per_seed_test_metrics: Record<string, Phase2aE3M4Metrics>
+  ensemble_test_metrics: Phase2aE3M4Metrics
+  ensemble_bootstrap_cis: Record<string, Phase2aE3M4BootstrapCI>
+  seen_unseen_metrics: {
+    canonical_unseen: Phase2aE3M4Metrics
+    canonical_seen_plus_empty: Phase2aE3M4Metrics
+    weighted_partition_check: { correct_unseen: number; correct_seen: number; full_test_correct: number; verified: boolean }
+  }
+  organic_cue_metrics: {
+    present: Phase2aE3M4Metrics
+    absent: Phase2aE3M4Metrics
+  }
+  comparisons: {
+    ensemble_full_test: Phase2aE3M4ComparisonRow[]
+    ensemble_canonical_unseen: Phase2aE3M4ComparisonRow[]
+    seed0_vs_seed0_full_test: Phase2aE3M4ComparisonRow[]
+  }
+  error_analysis: {
+    n_total: number
+    n_correct: number
+    n_incorrect: number
+    incorrect_pct: number
+    errors_within_1_grade_count: number
+    errors_within_1_grade_pct_of_errors: number
+    errors_ge_2_grades_count: number
+    errors_ge_2_grades_pct_of_all: number
+    errors_ge_3_grades_count: number
+    errors_ge_3_grades_pct_of_all: number
+  }
+  optional_validation_ablations: {
+    executed: boolean
+    full_model_seed0_val_exact_accuracy?: number
+    full_model_seed0_val_macro_f1?: number
+    variants: Array<{ name: string; retained_blocks: string; in_dim: number; best_epoch: number; val_exact_accuracy: number; val_macro_f1: number; fit_sec: number }>
+  }
+  runtime_report: {
+    total_main_elapsed_sec: number
+    feature_prep_sec: number
+    seed_training_sum_sec: number
+    peak_rss_mb: number
+    mlp_device: string
+  }
+}
+
+export type Phase2aE3M5PairedRow = {
+  slice: string
+  comparator_id: string
+  comparator_name: string
+  comparison_group: string
+  comparator_aggregation: string
+  comparator_seeds: number
+  n_samples: number
+  e3_m5_exact_accuracy: number
+  comparator_exact_accuracy: number
+  delta_exact_accuracy_pp: number
+  mcnemar_raw_p: number
+  mcnemar_holm_p: number
+  significant_holm_005: boolean
+}
+
+export type Phase2aE3M5Result = {
+  model_id: string
+  experiment_id: string
+  execution_status: string
+  k_completed_of_5: number
+  completed_seeds: number[]
+  selected_dropout: number
+  truncation_audit: {
+    max_seq_length: number
+    overall: {
+      total_examples: number
+      examples_exceeding_128: number
+      pct_examples_truncated: number
+      pct_ingredient_tokens_retained: number
+      pct_ingredient_tokens_discarded: number
+    }
+    splits: Record<string, { total_examples: number; examples_exceeding_128: number; pct_examples_truncated: number; pct_ingredient_tokens_discarded: number }>
+  }
+  ensemble_validation_metrics: Phase2aE3M4Metrics
+  individual_seed_test_summary: Record<string, { mean: number; std: number }>
+  ensemble_test_metrics: Phase2aE3M4Metrics
+  ensemble_bootstrap_cis: Record<string, Phase2aE3M4BootstrapCI>
+  seen_unseen_metrics: {
+    canonical_unseen: Phase2aE3M4Metrics
+    canonical_seen_plus_empty: Phase2aE3M4Metrics
+    weighted_partition_check: { correct_unseen: number; correct_seen: number; full_test_correct: number; verified: boolean }
+  }
+  organic_cue_metrics: {
+    present: Phase2aE3M4Metrics
+    absent: Phase2aE3M4Metrics
+  }
+  paired_comparisons_full_test: Phase2aE3M5PairedRow[]
+  paired_comparisons_unseen: Phase2aE3M5PairedRow[]
+  paired_comparisons_seed0_primary: Phase2aE3M5PairedRow[]
+  error_analysis: {
+    n_total: number
+    n_incorrect: number
+    errors_within_1_grade: number
+    errors_within_1_pct_of_errors: number
+    errors_ge_2_grades: number
+    errors_ge_3_grades: number
+  }
+  runtime_report: {
+    total_training_analysis_sec: number
+    peak_rss_mb: number
+    device: string
+  }
+}
+
 export type AccuracyExplorerPayload = {
   dataset_overview: {
     split_strategy: string | null
@@ -2049,8 +2387,48 @@ export type AccuracyExplorerPayload = {
   }
   models: ExplorerModelRecord[]
   e3_m1_showcase: Phase2aE3M1Result | null
+  e3_m2_showcase?: Phase2aE3M2Result | null
+  e3_m3_showcase?: Phase2aE3M3Result | null
+  e3_m4_showcase?: Phase2aE3M4Result | null
+  e3_m5_showcase?: Phase2aE3M5Result | null
   integrity_checks: {
     e3_c1_predictions_verification: {
+      available: boolean
+      file?: string
+      total_rows?: number
+      correct_rows?: number
+      computed_exact_accuracy?: number
+      saved_metric_exact_accuracy?: number
+      matches_saved_metric?: boolean
+    }
+    e3_m2_predictions_verification?: {
+      available: boolean
+      file?: string
+      total_rows?: number
+      correct_rows?: number
+      computed_exact_accuracy?: number
+      saved_metric_exact_accuracy?: number
+      matches_saved_metric?: boolean
+    }
+    e3_m3_predictions_verification?: {
+      available: boolean
+      file?: string
+      total_rows?: number
+      correct_rows?: number
+      computed_exact_accuracy?: number
+      saved_metric_exact_accuracy?: number
+      matches_saved_metric?: boolean
+    }
+    e3_m4_predictions_verification?: {
+      available: boolean
+      file?: string
+      total_rows?: number
+      correct_rows?: number
+      computed_exact_accuracy?: number
+      saved_metric_exact_accuracy?: number
+      matches_saved_metric?: boolean
+    }
+    e3_m5_predictions_verification?: {
       available: boolean
       file?: string
       total_rows?: number

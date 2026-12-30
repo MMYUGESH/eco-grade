@@ -1,0 +1,30 @@
+{
+  "total_gain": 54961.0907,
+  "blocks": {
+    "name_word": {
+      "vocab_size": 15000,
+      "total_gain": 2436.134,
+      "pct_of_total_gain": 4.4325,
+      "nonzero_gain_features": 512
+    },
+    "name_char": {
+      "vocab_size": 15000,
+      "total_gain": 15165.2994,
+      "pct_of_total_gain": 27.5928,
+      "nonzero_gain_features": 2446
+    },
+    "ingredient_word": {
+      "vocab_size": 15000,
+      "total_gain": 6568.8387,
+      "pct_of_total_gain": 11.9518,
+      "nonzero_gain_features": 1564
+    },
+    "ingredient_char": {
+      "vocab_size": 15000,
+      "total_gain": 30790.8186,
+      "pct_of_total_gain": 56.0229,
+      "nonzero_gain_features": 5833
+    }
+  },
+  "interpretation_note": "XGBoost gain measures training loss reduction on splits and is model-dependent; it does not prove causal environmental impact."
+}

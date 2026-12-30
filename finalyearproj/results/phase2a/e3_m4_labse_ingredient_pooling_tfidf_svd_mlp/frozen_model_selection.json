@@ -1,0 +1,15 @@
+{
+  "selection_frozen_before_test_evaluation": true,
+  "completed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "k_completed_of_5": 5,
+  "ensemble_label": "5-of-5",
+  "early_stopping_metric": "validation_macro_f1",
+  "patience": 10,
+  "frozen_at_utc": "2026-12-30T07:03:31.130514+00:00"
+}

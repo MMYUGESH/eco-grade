@@ -1,0 +1,173 @@
+{
+  "n_total": 6826,
+  "n_correct": 3935,
+  "n_incorrect": 2891,
+  "incorrect_pct": 42.3528,
+  "errors_within_1_grade_count": 2242,
+  "errors_within_1_grade_pct_of_all": 32.845,
+  "errors_within_1_grade_pct_of_errors": 77.551,
+  "errors_ge_2_grades_count": 649,
+  "errors_ge_2_grades_pct_of_all": 9.5078,
+  "errors_ge_2_grades_pct_of_errors": 22.449,
+  "errors_ge_3_grades_count": 119,
+  "errors_ge_3_grades_pct_of_all": 1.7433,
+  "errors_ge_3_grades_pct_of_errors": 4.1162,
+  "representative_examples": {
+    "confident_correct": [
+      {
+        "row_id": 39372,
+        "product_name": "Crevettes d\u00e9cortiqu\u00e9es",
+        "ingredients_preview": "Crevettes, sel, conservateur : E202, antioxydant : E223 (sulfites), acidifiant: E330.",
+        "true_grade": "F",
+        "predicted_grade": "F",
+        "abs_grade_error": 0,
+        "predicted_prob": 0.9999,
+        "true_grade_prob": 0.9999
+      },
+      {
+        "row_id": 16884,
+        "product_name": "Crevettes D\u00e9cortiqu\u00e9es",
+        "ingredients_preview": "Crevettes, sel, conservateur : E202, antioxydant : E223 (sulfites), acidifiant : E330.",
+        "true_grade": "F",
+        "predicted_grade": "F",
+        "abs_grade_error": 0,
+        "predicted_prob": 0.9999,
+        "true_grade_prob": 0.9999
+      },
+      {
+        "row_id": 1458,
+        "product_name": "Farine de bl\u00e9 bio T80",
+        "ingredients_preview": "FARINE DE BLE BIO T80",
+        "true_grade": "A+",
+        "predicted_grade": "A+",
+        "abs_grade_error": 0,
+        "predicted_prob": 0.9999,
+        "true_grade_prob": 0.9999
+      },
+      {
+        "row_id": 11604,
+        "product_name": "Tartines craquantes Sarrasin",
+        "ingredients_preview": "Farine de sarrasin* 80 %, farine de riz*, sel marin. *Produits issus de l'agriculture biologique.",
+        "true_grade": "A+",
+        "predicted_grade": "A+",
+        "abs_grade_error": 0,
+        "predicted_prob": 0.9999,
+        "true_grade_prob": 0.9999
+      },
+      {
+        "row_id": 4774,
+        "product_name": "Tartines craquantes sarrasin",
+        "ingredients_preview": "Farine de sarrasin* 80 %, farine de riz*, sel marin. *Produits issus de l'agriculture biologique.",
+        "true_grade": "A+",
+        "predicted_grade": "A+",
+        "abs_grade_error": 0,
+        "predicted_prob": 0.9999,
+        "true_grade_prob": 0.9999
+      }
+    ],
+    "adjacent_1_grade_errors": [
+      {
+        "row_id": 28393,
+        "product_name": "Bio Soja cuisine",
+        "ingredients_preview": "Jus de soja* 82% (origine France) - huile de tournesol* - sucre de canne* - \u00e9mulsifiant : l\u00e9cithine de soja* - \u00e9paississants : gomme xanthan...",
+        "true_grade": "A",
+        "predicted_grade": "A+",
+        "abs_grade_error": 1,
+        "predicted_prob": 0.9987,
+        "true_grade_prob": 0.0012
+      },
+      {
+        "row_id": 44055,
+        "product_name": "Farine de bl\u00e9 T45",
+        "ingredients_preview": "Farine de BL\u00c9 T45",
+        "true_grade": "A",
+        "predicted_grade": "A+",
+        "abs_grade_error": 1,
+        "predicted_prob": 0.9958,
+        "true_grade_prob": 0.0042
+      },
+      {
+        "row_id": 19064,
+        "product_name": "Farine de bl\u00e9 noir",
+        "ingredients_preview": "Farine de Bl\u00e9 Noir",
+        "true_grade": "A",
+        "predicted_grade": "A+",
+        "abs_grade_error": 1,
+        "predicted_prob": 0.9921,
+        "true_grade_prob": 0.0079
+      },
+      {
+        "row_id": 13317,
+        "product_name": "Farine de ble noir bio Moulin de l'Ecluse",
+        "ingredients_preview": "Farine de bl\u00e9 noir",
+        "true_grade": "A",
+        "predicted_grade": "A+",
+        "abs_grade_error": 1,
+        "predicted_prob": 0.9908,
+        "true_grade_prob": 0.0091
+      },
+      {
+        "row_id": 19229,
+        "product_name": "Farine de bl\u00e9 t45",
+        "ingredients_preview": "Farine de bl\u00e9",
+        "true_grade": "A",
+        "predicted_grade": "A+",
+        "abs_grade_error": 1,
+        "predicted_prob": 0.9878,
+        "true_grade_prob": 0.0122
+      }
+    ],
+    "large_ge3_grade_errors": [
+      {
+        "row_id": 6555,
+        "product_name": "Fruits du Verger",
+        "ingredients_preview": "Pommes bio, poires bio, abricots bio, mirabelles bio issus de l'agriculture biologique.",
+        "true_grade": "C",
+        "predicted_grade": "A+",
+        "abs_grade_error": 3,
+        "predicted_prob": 0.9677,
+        "true_grade_prob": 0.0
+      },
+      {
+        "row_id": 17733,
+        "product_name": "Nems ap\u00e9ritifs aux crevettes",
+        "ingredients_preview": "Galette de _bl\u00e9_, crevette, oignon, sucre, sel, piment, glutamate monosodique (E621), huiles v\u00e9g\u00e9tales.",
+        "true_grade": "C",
+        "predicted_grade": "F",
+        "abs_grade_error": 3,
+        "predicted_prob": 0.826,
+        "true_grade_prob": 0.0009
+      },
+      {
+        "row_id": 4869,
+        "product_name": "T\u00eate De Moine Fromage",
+        "ingredients_preview": "Lait, sel, pr\u00e9sure, ferments",
+        "true_grade": "E",
+        "predicted_grade": "B",
+        "abs_grade_error": 3,
+        "predicted_prob": 0.8218,
+        "true_grade_prob": 0.0001
+      },
+      {
+        "row_id": 17384,
+        "product_name": "miel noisette",
+        "ingredients_preview": "miel 80%, noisette 20%",
+        "true_grade": "A+",
+        "predicted_grade": "C",
+        "abs_grade_error": 3,
+        "predicted_prob": 0.8211,
+        "true_grade_prob": 0.0033
+      },
+      {
+        "row_id": 850,
+        "product_name": "Napolina pasra sauce",
+        "ingredients_preview": "Medium fat soft CHEESE, garlic (1.3%), salt, herbs, stabilisers (locust bean gum, carrageenan), acid (citric acid).",
+        "true_grade": "D",
+        "predicted_grade": "A",
+        "abs_grade_error": 3,
+        "predicted_prob": 0.8062,
+        "true_grade_prob": 0.0273
+      }
+    ]
+  }
+}

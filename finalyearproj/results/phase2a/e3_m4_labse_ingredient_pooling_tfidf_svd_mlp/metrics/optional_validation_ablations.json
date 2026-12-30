@@ -1,0 +1,42 @@
+{
+  "executed": true,
+  "evaluation_split": "validation_only",
+  "seed": 0,
+  "full_model_seed0_val_exact_accuracy": 0.5656314093173161,
+  "full_model_seed0_val_macro_f1": 0.5812242108933411,
+  "variants": [
+    {
+      "name": "Drop Block A (Keep B + C)",
+      "retained_blocks": "Block B (768) + Block C (256)",
+      "in_dim": 1024,
+      "best_epoch": 19,
+      "val_exact_accuracy": 0.5681218869030179,
+      "val_macro_f1": 0.5822721681664481,
+      "val_ordinal_mae": 0.559185467330794,
+      "val_qwk": 0.8448613127646782,
+      "fit_sec": 10.276
+    },
+    {
+      "name": "Drop Block B (Keep A + C)",
+      "retained_blocks": "Block A (768) + Block C (256)",
+      "in_dim": 1024,
+      "best_epoch": 18,
+      "val_exact_accuracy": 0.5663639027248755,
+      "val_macro_f1": 0.5791062947326978,
+      "val_ordinal_mae": 0.5534720187518313,
+      "val_qwk": 0.8495063638708785,
+      "fit_sec": 9.642
+    },
+    {
+      "name": "Drop Block C (Keep A + B)",
+      "retained_blocks": "Block A (768) + Block B (768)",
+      "in_dim": 1536,
+      "best_epoch": 41,
+      "val_exact_accuracy": 0.5417521242308819,
+      "val_macro_f1": 0.5571409490398258,
+      "val_ordinal_mae": 0.5920011719894521,
+      "val_qwk": 0.8301735343205672,
+      "fit_sec": 18.867
+    }
+  ]
+}

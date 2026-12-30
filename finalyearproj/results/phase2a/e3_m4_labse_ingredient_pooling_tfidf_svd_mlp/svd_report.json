@@ -1,0 +1,38 @@
+{
+  "tfidf_config_source": "E3_M1_C1_uncapped_primary",
+  "used_fallback": false,
+  "fallback_reason": null,
+  "concat_order": "[name_word | name_char | ingredient_word | ingredient_char]",
+  "block_dimensions": {
+    "name_word": 15373,
+    "name_char": 40064,
+    "ingredient_word": 50762,
+    "ingredient_char": 86200
+  },
+  "total_tfidf_dimension": 192399,
+  "train_sparse_nnz": 13345443,
+  "train_sparse_memory_mb": 152.848,
+  "svd_n_components": 256,
+  "svd_random_state": 42,
+  "svd_fitted_on_train_only": true,
+  "explained_variance_ratio_top10": [
+    0.006295,
+    0.00988,
+    0.008354,
+    0.007089,
+    0.006312,
+    0.005404,
+    0.004764,
+    0.004672,
+    0.004085,
+    0.003799
+  ],
+  "explained_variance_ratio_min": 0.000468,
+  "explained_variance_ratio_max": 0.00988,
+  "cumulative_explained_variance": 0.315309,
+  "tfidf_vectorization_sec": 5.848,
+  "svd_fit_transform_train_sec": 26.872,
+  "svd_transform_validation_sec": 0.207,
+  "svd_transform_test_sec": 0.197,
+  "peak_rss_mb_after_svd": 2739.19
+}

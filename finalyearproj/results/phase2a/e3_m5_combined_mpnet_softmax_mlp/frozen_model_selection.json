@@ -1,0 +1,17 @@
+{
+  "selection_frozen_before_test_evaluation": true,
+  "selected_dropout": 0.4,
+  "completed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "failed_seeds": [],
+  "k_completed_of_5": 5,
+  "ensemble_label": "5-of-5",
+  "early_stopping_metric": "validation_cross_entropy_loss",
+  "patience": 10,
+  "frozen_at_utc": "2026-12-30T14:40:23.155073+00:00"
+}
