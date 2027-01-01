@@ -2378,6 +2378,156 @@ export type Phase2aE3M5Result = {
   }
 }
 
+export type Phase2aE4AComparisonRow = {
+  id: string
+  label: string
+  comparison_type: string
+  n_samples: number
+  e4_a_exact_accuracy: number
+  comparator_exact_accuracy: number
+  delta_exact_accuracy_pp: number
+  n_e4a_right_comp_wrong: number
+  n_e4a_wrong_comp_right: number
+  mcnemar_raw_p: number
+  mcnemar_holm_p: number
+  significant_holm_005: boolean
+  delta_macro_f1: number
+  delta_mae: number
+  delta_qwk: number
+}
+
+export type Phase2aE4ASubgroupRow = {
+  subgroup: string
+  definition: string
+  n_samples: number
+  descriptive_only: boolean
+  e4_a: {
+    exact_accuracy: number
+    adjacent_accuracy_pm1: number
+    three_tier_accuracy: number
+    macro_f1: number
+    ordinal_mae: number
+    qwk: number
+    multiclass_log_loss: number
+    ece: number
+  } | null
+  e3_m4: {
+    exact_accuracy: number
+    adjacent_accuracy_pm1: number
+    three_tier_accuracy: number
+    macro_f1: number
+    ordinal_mae: number
+    qwk: number
+    multiclass_log_loss: number
+    ece: number
+  } | null
+  delta_exact_accuracy_pp: number | null
+  delta_macro_f1?: number | null
+}
+
+export type Phase2aE4AAblationRow = {
+  config_id: string
+  name: string
+  blocks: string[]
+  in_dim: number
+  best_epoch: number
+  stopped_epoch: number
+  val_exact_accuracy: number
+  val_adjacent_accuracy_pm1: number
+  val_three_tier_accuracy: number
+  val_macro_f1: number
+  val_ordinal_mae: number
+  val_qwk: number
+  fit_sec: number
+}
+
+export type Phase2aE4AResult = {
+  model_id: string
+  experiment_id: string
+  execution_status: string
+  k_completed_of_5: number
+  completed_seeds: number[]
+  allow_deny_list: {
+    allowed_input_count: number
+    audit_passed_zero_denied_in_inputs: boolean
+    categories_en_excluded: boolean
+    labels_en_excluded: boolean
+  }
+  block_d_packaging: {
+    tfidf_vocab_size: number
+    svd_n_components: number
+    cumulative_explained_variance: number
+    total_unique_normalized_strings: number
+  }
+  block_e_nutrition: {
+    n_numerical_features: number
+    n_missingness_flags: number
+    final_dim: number
+    verification: {
+      fit_split: string
+      n_fit_rows: number
+      train_row_ids_hash_match: boolean
+      target_used: boolean
+    }
+  }
+  block_f_category: {
+    train_categories_before_filtering: number
+    retained_categories_count: number
+    final_one_hot_dim: number
+  }
+  feature_scale_audit: {
+    concat_order: string
+    final_dimension: number
+    blocks: Array<{
+      name: string
+      raw_dim: number
+      final_dim: number
+      final_stats: {
+        mean: number
+        std: number
+        min: number
+        max: number
+        l2_norm_mean: number
+        l2_norm_std: number
+      }
+      scaling_note: string
+    }>
+  }
+  ensemble_validation_metrics: Phase2aE3M4Metrics
+  per_seed_test_metrics: Record<string, Phase2aE3M4Metrics>
+  ensemble_test_metrics: Phase2aE3M4Metrics
+  ensemble_bootstrap_cis: Record<string, Phase2aE3M4BootstrapCI>
+  category_only_baseline: {
+    model_id: string
+    full_test_metrics: Phase2aE3M4Metrics
+    canonical_unseen_test_metrics: Phase2aE3M4Metrics
+    fallback_grade: string
+    train_categories_mapped: number
+  }
+  comparisons: {
+    full_test_family: Phase2aE4AComparisonRow[]
+    canonical_unseen_family: Phase2aE4AComparisonRow[]
+  }
+  subgroups: Phase2aE4ASubgroupRow[]
+  seed0_validation_ablation: {
+    evaluation_split: string
+    test_set_used: boolean
+    seed: number
+    elapsed_sec: number
+    all_8_completed: boolean
+    completed_count: number
+    results: Phase2aE4AAblationRow[]
+  }
+  runtime_report: {
+    total_main_elapsed_sec: number
+    feature_prep_sec: number
+    seed_training_sum_sec: number
+    separate_ablation_elapsed_sec: number
+    peak_rss_mb: number
+    mlp_device: string
+  }
+}
+
 export type AccuracyExplorerPayload = {
   dataset_overview: {
     split_strategy: string | null
@@ -2391,6 +2541,7 @@ export type AccuracyExplorerPayload = {
   e3_m3_showcase?: Phase2aE3M3Result | null
   e3_m4_showcase?: Phase2aE3M4Result | null
   e3_m5_showcase?: Phase2aE3M5Result | null
+  e4_a_showcase?: Phase2aE4AResult | null
   integrity_checks: {
     e3_c1_predictions_verification: {
       available: boolean
@@ -2429,6 +2580,15 @@ export type AccuracyExplorerPayload = {
       matches_saved_metric?: boolean
     }
     e3_m5_predictions_verification?: {
+      available: boolean
+      file?: string
+      total_rows?: number
+      correct_rows?: number
+      computed_exact_accuracy?: number
+      saved_metric_exact_accuracy?: number
+      matches_saved_metric?: boolean
+    }
+    e4_a_predictions_verification?: {
       available: boolean
       file?: string
       total_rows?: number

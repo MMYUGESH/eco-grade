@@ -966,6 +966,85 @@ def load_e1_e3_accuracy_explorer(root: Path) -> Dict[str, Any]:
             "unavailable_reason": "Saved E3 M5 summary artifact not found.",
         })
 
+    # ---- E4-A (Complete Multi-Feature Eco-Grade Prediction Using E3 M4 Without Stage 1) ----
+    e4_a_dir = phase2a / "e4_a_complete_without_stage1"
+    e4_a_sum = _load_json(e4_a_dir / "e4_a_summary.json")
+    if e4_a_sum:
+        e4a_val = e4_a_sum.get("ensemble_validation_metrics") or {}
+        e4a_ft = e4_a_sum.get("ensemble_test_metrics") or {}
+        e4a_sgs = e4_a_sum.get("subgroups") or []
+        e4a_unseen = next((g for g in e4a_sgs if str(g.get("subgroup", "")).startswith("2.")), None)
+        e4a_seen_e = next((g for g in e4a_sgs if str(g.get("subgroup", "")).startswith("3.")), None)
+
+        e4a_n = e4a_ft.get("n_samples")
+        e4a_acc = e4a_ft.get("exact_accuracy")
+        e4a_k = e4_a_sum.get("k_completed_of_5", 5)
+
+        unseen_n = e4a_unseen.get("n_samples") if e4a_unseen else None
+        unseen_acc = (e4a_unseen.get("e4_a") or {}).get("exact_accuracy") if e4a_unseen else None
+        seen_n = e4a_seen_e.get("n_samples") if e4a_seen_e else None
+        seen_acc = (e4a_seen_e.get("e4_a") or {}).get("exact_accuracy") if e4a_seen_e else None
+
+        models.append({
+            "id": "e4_a",
+            "experiment": "E4",
+            "arm": "E4-A",
+            "model_name": "E4-A — Complete Multi-Feature E3 M4 (Name + Ing + Packaging + Nutrition + Category, No Stage 1)",
+            "short_name": "E4-A: Multi-Feature E3 M4 (2,208-d)",
+            "modality": "Metadata-Assisted Multi-Feature (2,208-d: E3 M4 1,792 + Packaging 64 + Nutrition 18 + Category 334)",
+            "evaluation_unit": f"{e4a_k}-seed probability ensemble",
+            "available": True,
+            "source_file": "finalyearproj/results/phase2a/e4_a_complete_without_stage1/e4_a_summary.json",
+            "validation_metrics": {
+                "available": bool(e4a_val),
+                "n_samples": e4a_val.get("n_samples"),
+                "metrics": _extract_metrics(e4a_val),
+            },
+            "full_test": {
+                "n_samples": e4a_n,
+                "correct_count": _integer_correct(e4a_acc, e4a_n),
+                "incorrect_count": (
+                    e4a_n - _integer_correct(e4a_acc, e4a_n)
+                ) if (e4a_n and _integer_correct(e4a_acc, e4a_n) is not None) else None,
+                "metrics": _extract_metrics(e4a_ft),
+            },
+            "seen_unseen": {
+                "authoritative_definition": "canonical_product_name_key_primary",
+                "product_name_key_complement": {
+                    "available": bool(seen_n and unseen_n and seen_acc is not None and unseen_acc is not None),
+                    "definition_label": "Canonical product_name_key complement (2,176 Seen+Empty / 4,650 Unseen)",
+                    "seen_count": seen_n,
+                    "seen_correct": _integer_correct(seen_acc, seen_n),
+                    "seen_accuracy": seen_acc,
+                    "unseen_count": unseen_n,
+                    "unseen_correct": _integer_correct(unseen_acc, unseen_n),
+                    "unseen_accuracy": unseen_acc,
+                    "seen_minus_unseen_pp": round((seen_acc - unseen_acc) * 100, 4) if (seen_acc is not None and unseen_acc is not None) else None,
+                    "weighted_verification": _verify_weighted_partition(
+                        e4a_n, e4a_acc,
+                        [(seen_n, seen_acc), (unseen_n, unseen_acc)],
+                    ) if (seen_n and unseen_n and seen_acc is not None and unseen_acc is not None) else {"verified": False},
+                },
+                "exact_normalized_complement": {
+                    "available": False,
+                    "definition_label": "Exact case-sensitive product_name_normalized (Not evaluated for E4-A; uses canonical key primary)",
+                },
+            },
+        })
+    else:
+        models.append({
+            "id": "e4_a",
+            "experiment": "E4",
+            "arm": "E4-A",
+            "model_name": "E4-A — Complete Multi-Feature E3 M4 (Without Stage 1)",
+            "short_name": "E4-A: Multi-Feature E3 M4",
+            "modality": "Metadata-Assisted Multi-Feature (2,208-d)",
+            "evaluation_unit": "Unavailable",
+            "available": False,
+            "source_file": "finalyearproj/results/phase2a/e4_a_complete_without_stage1/e4_a_summary.json",
+            "unavailable_reason": "Saved E4-A summary artifact not found.",
+        })
+
     # Verify E3 M1 saved test_predictions.csv directly against saved C1 full_test_metrics
     pred_csv = e3_dir / "test_predictions.csv"
     e3_pred_check: Dict[str, Any] = {"available": False}
@@ -1082,6 +1161,29 @@ def load_e1_e3_accuracy_explorer(root: Path) -> Dict[str, Any]:
             ),
         }
 
+    e4_a_pred_csv = e4_a_dir / "predictions" / "e4_a_ensemble_test_predictions.csv"
+    e4_a_pred_check: Dict[str, Any] = {"available": False}
+    if e4_a_pred_csv.exists() and e4_a_sum:
+        e4a_tot = 0
+        e4a_corr = 0
+        with open(e4_a_pred_csv, newline="") as f:
+            for row in csv.DictReader(f):
+                e4a_tot += 1
+                if row.get("true_grade") == row.get("predicted_grade"):
+                    e4a_corr += 1
+        e4a_saved_acc = (e4_a_sum.get("ensemble_test_metrics") or {}).get("exact_accuracy")
+        e4_a_pred_check = {
+            "available": True,
+            "file": "finalyearproj/results/phase2a/e4_a_complete_without_stage1/predictions/e4_a_ensemble_test_predictions.csv",
+            "total_rows": e4a_tot,
+            "correct_rows": e4a_corr,
+            "computed_exact_accuracy": e4a_corr / e4a_tot if e4a_tot else None,
+            "saved_metric_exact_accuracy": e4a_saved_acc,
+            "matches_saved_metric": (
+                e4a_saved_acc is not None and abs((e4a_corr / e4a_tot) - float(e4a_saved_acc)) < 1e-12
+            ),
+        }
+
     try:
         e3_showcase: Optional[Dict[str, Any]] = load_e3_m1_payload(root)
     except FileNotFoundError:
@@ -1104,12 +1206,14 @@ def load_e1_e3_accuracy_explorer(root: Path) -> Dict[str, Any]:
         "e3_m3_showcase": e3_m3_sum,
         "e3_m4_showcase": e3_m4_sum,
         "e3_m5_showcase": e3_m5_sum,
+        "e4_a_showcase": e4_a_sum,
         "integrity_checks": {
             "e3_c1_predictions_verification": e3_pred_check,
             "e3_m2_predictions_verification": e3_m2_pred_check,
             "e3_m3_predictions_verification": e3_m3_pred_check,
             "e3_m4_predictions_verification": e3_m4_pred_check,
             "e3_m5_predictions_verification": e3_m5_pred_check,
+            "e4_a_predictions_verification": e4_a_pred_check,
             "weighted_partition_summary": [
                 {
                     "id": m["id"],

@@ -1,0 +1,247 @@
+{
+  "reused_phase1_preprocessor": true,
+  "preprocessor_path": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/artifacts/nutrition_preprocessor.joblib",
+  "meta_path": "/Users/yugesh/Documents/AI/case study/finalyearproj/data/artifacts/nutrition_preprocessor_meta.json",
+  "verification": {
+    "fit_split": "train",
+    "n_fit_rows": 31850,
+    "train_row_ids_sha256_expected": "414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd",
+    "train_row_ids_sha256_recorded": "414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd",
+    "train_row_ids_hash_match": true,
+    "target_used": false,
+    "columns_match_approved_master": true
+  },
+  "validated_columns": [
+    "energy-kcal_100g_validated",
+    "proteins_100g_validated",
+    "fat_100g_validated",
+    "saturated-fat_100g_validated",
+    "carbohydrates_100g_validated",
+    "sugars_100g_validated",
+    "fiber_100g_validated",
+    "salt_100g_validated",
+    "fruits-vegetables-legumes_100g_validated"
+  ],
+  "missing_indicator_columns": [
+    "energy-kcal_100g_missing",
+    "proteins_100g_missing",
+    "fat_100g_missing",
+    "saturated-fat_100g_missing",
+    "carbohydrates_100g_missing",
+    "sugars_100g_missing",
+    "fiber_100g_missing",
+    "salt_100g_missing",
+    "fruits-vegetables-legumes_100g_missing"
+  ],
+  "n_numerical_features": 9,
+  "n_missingness_flags": 9,
+  "final_dim": 18,
+  "missingness_stats": {
+    "train": {
+      "n_rows": 31850,
+      "all4_core_missing_count": 157,
+      "all4_core_missing_pct": 0.4929,
+      "fiber_missing_count": 5258,
+      "fiber_missing_pct": 16.5086,
+      "per_column_missing": {
+        "energy-kcal_100g_missing": {
+          "count": 182,
+          "pct": 0.5714
+        },
+        "proteins_100g_missing": {
+          "count": 157,
+          "pct": 0.4929
+        },
+        "fat_100g_missing": {
+          "count": 157,
+          "pct": 0.4929
+        },
+        "saturated-fat_100g_missing": {
+          "count": 190,
+          "pct": 0.5965
+        },
+        "carbohydrates_100g_missing": {
+          "count": 169,
+          "pct": 0.5306
+        },
+        "sugars_100g_missing": {
+          "count": 170,
+          "pct": 0.5338
+        },
+        "fiber_100g_missing": {
+          "count": 5258,
+          "pct": 16.5086
+        },
+        "salt_100g_missing": {
+          "count": 157,
+          "pct": 0.4929
+        },
+        "fruits-vegetables-legumes_100g_missing": {
+          "count": 592,
+          "pct": 1.8587
+        }
+      }
+    },
+    "validation": {
+      "n_rows": 6826,
+      "all4_core_missing_count": 34,
+      "all4_core_missing_pct": 0.4981,
+      "fiber_missing_count": 823,
+      "fiber_missing_pct": 12.0568,
+      "per_column_missing": {
+        "energy-kcal_100g_missing": {
+          "count": 38,
+          "pct": 0.5567
+        },
+        "proteins_100g_missing": {
+          "count": 34,
+          "pct": 0.4981
+        },
+        "fat_100g_missing": {
+          "count": 34,
+          "pct": 0.4981
+        },
+        "saturated-fat_100g_missing": {
+          "count": 39,
+          "pct": 0.5713
+        },
+        "carbohydrates_100g_missing": {
+          "count": 37,
+          "pct": 0.542
+        },
+        "sugars_100g_missing": {
+          "count": 34,
+          "pct": 0.4981
+        },
+        "fiber_100g_missing": {
+          "count": 823,
+          "pct": 12.0568
+        },
+        "salt_100g_missing": {
+          "count": 34,
+          "pct": 0.4981
+        },
+        "fruits-vegetables-legumes_100g_missing": {
+          "count": 97,
+          "pct": 1.421
+        }
+      }
+    },
+    "test": {
+      "n_rows": 6826,
+      "all4_core_missing_count": 48,
+      "all4_core_missing_pct": 0.7032,
+      "fiber_missing_count": 893,
+      "fiber_missing_pct": 13.0823,
+      "per_column_missing": {
+        "energy-kcal_100g_missing": {
+          "count": 52,
+          "pct": 0.7618
+        },
+        "proteins_100g_missing": {
+          "count": 49,
+          "pct": 0.7178
+        },
+        "fat_100g_missing": {
+          "count": 49,
+          "pct": 0.7178
+        },
+        "saturated-fat_100g_missing": {
+          "count": 54,
+          "pct": 0.7911
+        },
+        "carbohydrates_100g_missing": {
+          "count": 56,
+          "pct": 0.8204
+        },
+        "sugars_100g_missing": {
+          "count": 52,
+          "pct": 0.7618
+        },
+        "fiber_100g_missing": {
+          "count": 893,
+          "pct": 13.0823
+        },
+        "salt_100g_missing": {
+          "count": 48,
+          "pct": 0.7032
+        },
+        "fruits-vegetables-legumes_100g_missing": {
+          "count": 124,
+          "pct": 1.8166
+        }
+      }
+    }
+  },
+  "train_scale_stats_combined_18d": {
+    "mean": 0.012266,
+    "std": 0.715622,
+    "min": -1.510582,
+    "max": 51.504623,
+    "l2_norm_mean": 2.753923,
+    "l2_norm_std": 1.279333,
+    "l2_norm_min": 0.672361,
+    "l2_norm_max": 51.666581
+  },
+  "train_scale_stats_numerical_9d": {
+    "mean": -0.0,
+    "std": 1.0,
+    "min": -1.510582,
+    "max": 51.504623,
+    "l2_norm_mean": 2.70802,
+    "l2_norm_std": 1.29098,
+    "l2_norm_min": 0.672361,
+    "l2_norm_max": 51.666581
+  },
+  "train_scale_stats_flags_9d": {
+    "mean": 0.024532,
+    "std": 0.154693,
+    "min": 0.0,
+    "max": 1.0,
+    "l2_norm_mean": 0.187984,
+    "l2_norm_std": 0.430635,
+    "l2_norm_min": 0.0,
+    "l2_norm_max": 3.0
+  },
+  "train_per_feature_mean": [
+    -0.0,
+    -0.0,
+    -0.0,
+    0.0,
+    -0.0,
+    0.0,
+    -0.0,
+    0.0,
+    -0.0,
+    0.005714,
+    0.004929,
+    0.004929,
+    0.005965,
+    0.005306,
+    0.005338,
+    0.165086,
+    0.004929,
+    0.018587
+  ],
+  "train_per_feature_std": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.075377,
+    0.070036,
+    0.070036,
+    0.077006,
+    0.07265,
+    0.072863,
+    0.371258,
+    0.070036,
+    0.135062
+  ],
+  "build_sec": 0.036
+}

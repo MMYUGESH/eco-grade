@@ -1,0 +1,22 @@
+{
+  "execution_status": "completed",
+  "k_completed_of_5": 5,
+  "completed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "mlp_device": "cpu",
+  "total_main_elapsed_sec": 75.953,
+  "feature_prep_sec": 29.157,
+  "seed_training_sum_sec": 44.369,
+  "post_freeze_eval_sec": 1.503,
+  "category_baseline_sec": 0.06,
+  "separate_ablation_elapsed_sec": 64.914,
+  "peak_rss_mb": 4377.36,
+  "main_budget_cap_sec": 3600,
+  "main_reserve_sec": 600,
+  "ablation_budget_cap_sec": 1800
+}

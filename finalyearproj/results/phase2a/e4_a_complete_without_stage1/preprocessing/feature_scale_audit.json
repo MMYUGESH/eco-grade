@@ -1,0 +1,172 @@
+{
+  "concat_order": "[Block A: Joined LaBSE (768) | Block B: M6-F Ing Pooling LaBSE (768) | Block C: 4-Block Text TF-IDF SVD Std (256) | Block D: Packaging TF-IDF SVD Std (64) | Block E: Phase 1 Nutrition (18) | Block F: Category One-Hot (334)]",
+  "final_dimension": 2208,
+  "blocks": [
+    {
+      "name": "Block A \u2014 Joined LaBSE",
+      "raw_dim": 768,
+      "final_dim": 768,
+      "raw_stats": {
+        "mean": -0.016053,
+        "std": 0.032317,
+        "min": -0.134333,
+        "max": 0.094747,
+        "l2_norm_mean": 1.0,
+        "l2_norm_std": 0.0,
+        "l2_norm_min": 1.0,
+        "l2_norm_max": 1.0
+      },
+      "final_stats": {
+        "mean": -0.016053,
+        "std": 0.032317,
+        "min": -0.134333,
+        "max": 0.094747,
+        "l2_norm_mean": 1.0,
+        "l2_norm_std": 0.0,
+        "l2_norm_min": 1.0,
+        "l2_norm_max": 1.0
+      },
+      "scaling_note": "L2-normalized frozen LaBSE (unchanged from E3 M4)"
+    },
+    {
+      "name": "Block B \u2014 M6-F Ingredient Pooling LaBSE",
+      "raw_dim": 768,
+      "final_dim": 768,
+      "raw_stats": {
+        "mean": -0.012295,
+        "std": 0.023899,
+        "min": -0.171532,
+        "max": 0.113646,
+        "l2_norm_mean": 0.738147,
+        "l2_norm_std": 0.099398,
+        "l2_norm_min": 0.508341,
+        "l2_norm_max": 1.0
+      },
+      "final_stats": {
+        "mean": -0.012295,
+        "std": 0.023899,
+        "min": -0.171532,
+        "max": 0.113646,
+        "l2_norm_mean": 0.738147,
+        "l2_norm_std": 0.099398,
+        "l2_norm_min": 0.508341,
+        "l2_norm_max": 1.0
+      },
+      "scaling_note": "1/i position-weighted pooling (unchanged from E3 M4)"
+    },
+    {
+      "name": "Block C \u2014 4-Block Text TF-IDF SVD",
+      "raw_dim": 192399,
+      "final_dim": 256,
+      "raw_stats": {
+        "mean": 0.00093,
+        "std": 0.071493,
+        "min": -0.931939,
+        "max": 1.074862,
+        "l2_norm_mean": 1.101982,
+        "l2_norm_std": 0.307164,
+        "l2_norm_min": 0.020203,
+        "l2_norm_max": 1.845416
+      },
+      "final_stats": {
+        "mean": 0.0,
+        "std": 1.0,
+        "min": -8.293618,
+        "max": 12.818108,
+        "l2_norm_mean": 15.454711,
+        "l2_norm_std": 4.141487,
+        "l2_norm_min": 1.874517,
+        "l2_norm_max": 30.941015
+      },
+      "scaling_note": "Train-only StandardScaler (unchanged from E3 M4)"
+    },
+    {
+      "name": "Block D \u2014 Packaging TF-IDF SVD",
+      "raw_dim": 3349,
+      "final_dim": 64,
+      "raw_stats": {
+        "mean": 0.007356,
+        "std": 0.105266,
+        "min": -0.550998,
+        "max": 0.952553,
+        "l2_norm_mean": 0.802765,
+        "l2_norm_std": 0.261175,
+        "l2_norm_min": 0.0,
+        "l2_norm_max": 0.999822
+      },
+      "final_stats": {
+        "mean": -0.0,
+        "std": 1.0,
+        "min": -8.358269,
+        "max": 15.988382,
+        "l2_norm_mean": 7.400424,
+        "l2_norm_std": 3.038704,
+        "l2_norm_min": 1.003606,
+        "l2_norm_max": 18.714821
+      },
+      "scaling_note": "Train-only StandardScaler on 64-d SVD"
+    },
+    {
+      "name": "Block E \u2014 Phase 1 Nutrition",
+      "raw_dim": 18,
+      "final_dim": 18,
+      "raw_stats": {
+        "mean": 0.012266,
+        "std": 0.715622,
+        "min": -1.510582,
+        "max": 51.504623,
+        "l2_norm_mean": 2.753923,
+        "l2_norm_std": 1.279333,
+        "l2_norm_min": 0.672361,
+        "l2_norm_max": 51.666581
+      },
+      "final_stats": {
+        "mean": 0.012266,
+        "std": 0.715622,
+        "min": -1.510582,
+        "max": 51.504623,
+        "l2_norm_mean": 2.753923,
+        "l2_norm_std": 1.279333,
+        "l2_norm_min": 0.672361,
+        "l2_norm_max": 51.666581
+      },
+      "scaling_note": "Reused Phase 1 NutritionPreprocessor (9 train-StandardScaled + 9 binary flags)"
+    },
+    {
+      "name": "Block F \u2014 Category One-Hot",
+      "raw_dim": 4882,
+      "final_dim": 334,
+      "raw_stats": {
+        "mean": 0.002994,
+        "std": 0.054636,
+        "min": 0.0,
+        "max": 1.0,
+        "l2_norm_mean": 1.0,
+        "l2_norm_std": 0.0,
+        "l2_norm_min": 1.0,
+        "l2_norm_max": 1.0
+      },
+      "final_stats": {
+        "mean": 0.002994,
+        "std": 0.054636,
+        "min": 0.0,
+        "max": 1.0,
+        "l2_norm_mean": 1.0,
+        "l2_norm_std": 0.0,
+        "l2_norm_min": 1.0,
+        "l2_norm_max": 1.0
+      },
+      "scaling_note": "Unscaled binary one-hot (exact row L2 norm = 1.0)"
+    }
+  ],
+  "final_concat_train_stats": {
+    "mean": -0.009307,
+    "std": 0.387523,
+    "min": -8.358269,
+    "max": 51.504623,
+    "l2_norm_mean": 17.801406,
+    "l2_norm_std": 3.858167,
+    "l2_norm_min": 3.717416,
+    "l2_norm_max": 55.073711
+  }
+}

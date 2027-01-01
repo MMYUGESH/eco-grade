@@ -1,0 +1,184 @@
+{
+  "evaluation_split": "validation_only",
+  "test_set_used": false,
+  "seed": 0,
+  "budget_sec": 1800,
+  "elapsed_sec": 64.914,
+  "all_8_completed": true,
+  "completed_count": 8,
+  "incomplete_configs": [],
+  "results": [
+    {
+      "config_id": "1_e3_m4_baseline",
+      "name": "E3 M4 baseline",
+      "blocks": [
+        "A",
+        "B",
+        "C"
+      ],
+      "in_dim": 1792,
+      "best_epoch": 11,
+      "stopped_epoch": 21,
+      "val_exact_accuracy": 0.5656314093173161,
+      "val_adjacent_accuracy_pm1": 0.902431878113097,
+      "val_three_tier_accuracy": 0.8130676823908585,
+      "val_macro_f1": 0.5812242108933411,
+      "val_ordinal_mae": 0.5556694989745092,
+      "val_qwk": 0.8513025828715122,
+      "val_multiclass_log_loss": 1.1140285165563866,
+      "fit_sec": 8.113
+    },
+    {
+      "config_id": "2_e3_m4_plus_packaging",
+      "name": "E3 M4 + packaging",
+      "blocks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "in_dim": 1856,
+      "best_epoch": 8,
+      "stopped_epoch": 18,
+      "val_exact_accuracy": 0.5795487840609435,
+      "val_adjacent_accuracy_pm1": 0.9011133899794902,
+      "val_three_tier_accuracy": 0.8192206270143568,
+      "val_macro_f1": 0.5900855873800985,
+      "val_ordinal_mae": 0.5429241136829769,
+      "val_qwk": 0.8530280802635007,
+      "val_multiclass_log_loss": 1.077153716367248,
+      "fit_sec": 6.798
+    },
+    {
+      "config_id": "3_e3_m4_plus_nutrition",
+      "name": "E3 M4 + nutrition",
+      "blocks": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "in_dim": 1810,
+      "best_epoch": 10,
+      "stopped_epoch": 20,
+      "val_exact_accuracy": 0.5750073249340756,
+      "val_adjacent_accuracy_pm1": 0.9104893055962496,
+      "val_three_tier_accuracy": 0.8174626428362145,
+      "val_macro_f1": 0.5858823967688541,
+      "val_ordinal_mae": 0.5382361558745972,
+      "val_qwk": 0.8578664544594852,
+      "val_multiclass_log_loss": 1.0775652481040225,
+      "fit_sec": 7.434
+    },
+    {
+      "config_id": "4_e3_m4_plus_category",
+      "name": "E3 M4 + category",
+      "blocks": [
+        "A",
+        "B",
+        "C",
+        "F"
+      ],
+      "in_dim": 2126,
+      "best_epoch": 11,
+      "stopped_epoch": 21,
+      "val_exact_accuracy": 0.5796952827424553,
+      "val_adjacent_accuracy_pm1": 0.9131262818634632,
+      "val_three_tier_accuracy": 0.8230295927336654,
+      "val_macro_f1": 0.5936144337804414,
+      "val_ordinal_mae": 0.5294462349838851,
+      "val_qwk": 0.8608005544640897,
+      "val_multiclass_log_loss": 1.0728960085578119,
+      "fit_sec": 8.15
+    },
+    {
+      "config_id": "5_e4a_minus_packaging",
+      "name": "Full E4-A minus packaging",
+      "blocks": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "F"
+      ],
+      "in_dim": 2144,
+      "best_epoch": 15,
+      "stopped_epoch": 25,
+      "val_exact_accuracy": 0.578962789334896,
+      "val_adjacent_accuracy_pm1": 0.9118077937298564,
+      "val_three_tier_accuracy": 0.8187811309698213,
+      "val_macro_f1": 0.5941778616312517,
+      "val_ordinal_mae": 0.5322297099326107,
+      "val_qwk": 0.8588603598325917,
+      "val_multiclass_log_loss": 1.0969510790963755,
+      "fit_sec": 9.629
+    },
+    {
+      "config_id": "6_e4a_minus_nutrition",
+      "name": "Full E4-A minus nutrition",
+      "blocks": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F"
+      ],
+      "in_dim": 2190,
+      "best_epoch": 11,
+      "stopped_epoch": 21,
+      "val_exact_accuracy": 0.5927336653970114,
+      "val_adjacent_accuracy_pm1": 0.9122472897743921,
+      "val_three_tier_accuracy": 0.8299150307647232,
+      "val_macro_f1": 0.6060282939946022,
+      "val_ordinal_mae": 0.5150893641957223,
+      "val_qwk": 0.8631100564622298,
+      "val_multiclass_log_loss": 1.1220925193784657,
+      "fit_sec": 8.346
+    },
+    {
+      "config_id": "7_e4a_minus_category",
+      "name": "Full E4-A minus category",
+      "blocks": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "in_dim": 1874,
+      "best_epoch": 8,
+      "stopped_epoch": 18,
+      "val_exact_accuracy": 0.5873132141810724,
+      "val_adjacent_accuracy_pm1": 0.9049223556987988,
+      "val_three_tier_accuracy": 0.824641078230296,
+      "val_macro_f1": 0.5982741295651249,
+      "val_ordinal_mae": 0.5294462349838851,
+      "val_qwk": 0.857561372033613,
+      "val_multiclass_log_loss": 1.0666531286879937,
+      "fit_sec": 6.77
+    },
+    {
+      "config_id": "8_full_e4a",
+      "name": "Full E4-A",
+      "blocks": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "in_dim": 2208,
+      "best_epoch": 13,
+      "stopped_epoch": 23,
+      "val_exact_accuracy": 0.6000585994726048,
+      "val_adjacent_accuracy_pm1": 0.9103428069147378,
+      "val_three_tier_accuracy": 0.8315265162613537,
+      "val_macro_f1": 0.6071390083222928,
+      "val_ordinal_mae": 0.5096689129797832,
+      "val_qwk": 0.8635349656628701,
+      "val_multiclass_log_loss": 1.1404880530502155,
+      "fit_sec": 8.973
+    }
+  ]
+}

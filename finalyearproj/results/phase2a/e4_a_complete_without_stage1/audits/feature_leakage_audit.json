@@ -1,0 +1,177 @@
+{
+  "experiment_id": "E4-A",
+  "research_framing": "Metadata-assisted Eco-Grade prediction using formula-related inputs (packaging, nutrition, category).",
+  "formula_shortcut_disclosure": [
+    "main_category_en maps closely to Agribalyse product categories, which drive the base Eco-Score.",
+    "packaging_model_text relates directly to the official Eco-Score packaging malus component.",
+    "High accuracy gains from these blocks reflect formula-related metadata predictive signal, not independent LCA discovery."
+  ],
+  "leakage_checks": {
+    "nutrition_preprocessor_fit_split_train": true,
+    "nutrition_preprocessor_train_hash_verified": true,
+    "category_vocab_train_only": true,
+    "packaging_tfidf_svd_scaler_train_only": true,
+    "text_tfidf_svd_scaler_train_only": true,
+    "zero_prohibited_columns_entered_model": true,
+    "categories_en_excluded": true,
+    "labels_en_excluded": true
+  },
+  "columns": [
+    {
+      "source_column": "product_name_normalized",
+      "feature_group": "A_product_name",
+      "dtype": "object",
+      "missing_pct_train": 0.7159,
+      "unique_count_train": 27554,
+      "transformation": "Joined-text LaBSE (Block A, 768-d, frozen) + 4-block TF-IDF word/char -> train TruncatedSVD(256) + train StandardScaler (Block C)",
+      "is_learned": true,
+      "fit_split": "train",
+      "evidence_of_train_only_fit": "TF-IDF, TruncatedSVD(256), and StandardScaler fitted on train split only; LaBSE encoder frozen.",
+      "final_dim_contribution": "Shared in Block A (768) and Block C (256)"
+    },
+    {
+      "source_column": "ingredients_normalized",
+      "feature_group": "B_ingredients",
+      "dtype": "object",
+      "missing_pct_train": 0.0,
+      "unique_count_train": 31850,
+      "transformation": "Joined-text LaBSE (Block A) + M6-F 1/i position-weighted ingredient LaBSE pooling (Block B, 768-d) + 4-block TF-IDF/SVD (Block C)",
+      "is_learned": true,
+      "fit_split": "train",
+      "evidence_of_train_only_fit": "TF-IDF, TruncatedSVD(256), and StandardScaler fitted on train split only; LaBSE encoder frozen.",
+      "final_dim_contribution": "Shared in Block A (768), Block B (768), and Block C (256)"
+    },
+    {
+      "source_column": "packaging_model_text",
+      "feature_group": "C_packaging",
+      "dtype": "object",
+      "missing_pct_train": 0.0031,
+      "unique_count_train": 7418,
+      "transformation": "Prefix-cleaned normalization -> train TfidfVectorizer(1,2) -> train TruncatedSVD(64) -> train StandardScaler (Block D)",
+      "is_learned": true,
+      "fit_split": "train",
+      "evidence_of_train_only_fit": "Vectorizer, SVD(64), and StandardScaler fit_transform called strictly on train; transform only on val/test.",
+      "final_dim_contribution": 64
+    },
+    {
+      "source_column": "main_category_en",
+      "feature_group": "E_category",
+      "dtype": "object",
+      "missing_pct_train": 0.0,
+      "unique_count_train": 4882,
+      "transformation": "Train-only freq >= 20 one-hot + __OTHER__ + __MISSING__ (Block F, unscaled)",
+      "is_learned": true,
+      "fit_split": "train",
+      "evidence_of_train_only_fit": "Category vocabulary counted exclusively on train split; unseen val/test categories mapped to __OTHER__.",
+      "final_dim_contribution": 334
+    },
+    {
+      "source_column": "energy-kcal_100g_validated + energy-kcal_100g_missing",
+      "feature_group": "D_nutrition",
+      "dtype": "float64 / bool",
+      "missing_pct_train": 0.5714,
+      "unique_count_train": 3980,
+      "transformation": "Reused Phase 1 NutritionPreprocessor: train median imputer + train StandardScaler + binary missing flag (Block E)",
+      "is_learned": true,
+      "fit_split": "train",
+      "evidence_of_train_only_fit": "Verified nutrition_preprocessor_meta.json fit_split='train', n_fit_rows=31850, train_row_ids_sha256=414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd (exact match), target_used=False.",
+      "final_dim_contribution": 2
+    },
+    {
+      "source_column": "proteins_100g_validated + proteins_100g_missing",
+      "feature_group": "D_nutrition",
+      "dtype": "float64 / bool",
+      "missing_pct_train": 0.4929,
+      "unique_count_train": 1552,
+      "transformation": "Reused Phase 1 NutritionPreprocessor: train median imputer + train StandardScaler + binary missing flag (Block E)",
+      "is_learned": true,
+      "fit_split": "train",
+      "evidence_of_train_only_fit": "Verified nutrition_preprocessor_meta.json fit_split='train', n_fit_rows=31850, train_row_ids_sha256=414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd (exact match), target_used=False.",
+      "final_dim_contribution": 2
+    },
+    {
+      "source_column": "fat_100g_validated + fat_100g_missing",
+      "feature_group": "D_nutrition",
+      "dtype": "float64 / bool",
+      "missing_pct_train": 0.4929,
+      "unique_count_train": 1848,
+      "transformation": "Reused Phase 1 NutritionPreprocessor: train median imputer + train StandardScaler + binary missing flag (Block E)",
+      "is_learned": true,
+      "fit_split": "train",
+      "evidence_of_train_only_fit": "Verified nutrition_preprocessor_meta.json fit_split='train', n_fit_rows=31850, train_row_ids_sha256=414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd (exact match), target_used=False.",
+      "final_dim_contribution": 2
+    },
+    {
+      "source_column": "saturated-fat_100g_validated + saturated-fat_100g_missing",
+      "feature_group": "D_nutrition",
+      "dtype": "float64 / bool",
+      "missing_pct_train": 0.5965,
+      "unique_count_train": 1578,
+      "transformation": "Reused Phase 1 NutritionPreprocessor: train median imputer + train StandardScaler + binary missing flag (Block E)",
+      "is_learned": true,
+      "fit_split": "train",
+      "evidence_of_train_only_fit": "Verified nutrition_preprocessor_meta.json fit_split='train', n_fit_rows=31850, train_row_ids_sha256=414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd (exact match), target_used=False.",
+      "final_dim_contribution": 2
+    },
+    {
+      "source_column": "carbohydrates_100g_validated + carbohydrates_100g_missing",
+      "feature_group": "D_nutrition",
+      "dtype": "float64 / bool",
+      "missing_pct_train": 0.5306,
+      "unique_count_train": 2265,
+      "transformation": "Reused Phase 1 NutritionPreprocessor: train median imputer + train StandardScaler + binary missing flag (Block E)",
+      "is_learned": true,
+      "fit_split": "train",
+      "evidence_of_train_only_fit": "Verified nutrition_preprocessor_meta.json fit_split='train', n_fit_rows=31850, train_row_ids_sha256=414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd (exact match), target_used=False.",
+      "final_dim_contribution": 2
+    },
+    {
+      "source_column": "sugars_100g_validated + sugars_100g_missing",
+      "feature_group": "D_nutrition",
+      "dtype": "float64 / bool",
+      "missing_pct_train": 0.5338,
+      "unique_count_train": 2043,
+      "transformation": "Reused Phase 1 NutritionPreprocessor: train median imputer + train StandardScaler + binary missing flag (Block E)",
+      "is_learned": true,
+      "fit_split": "train",
+      "evidence_of_train_only_fit": "Verified nutrition_preprocessor_meta.json fit_split='train', n_fit_rows=31850, train_row_ids_sha256=414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd (exact match), target_used=False.",
+      "final_dim_contribution": 2
+    },
+    {
+      "source_column": "fiber_100g_validated + fiber_100g_missing",
+      "feature_group": "D_nutrition",
+      "dtype": "float64 / bool",
+      "missing_pct_train": 16.5086,
+      "unique_count_train": 4119,
+      "transformation": "Reused Phase 1 NutritionPreprocessor: train median imputer + train StandardScaler + binary missing flag (Block E)",
+      "is_learned": true,
+      "fit_split": "train",
+      "evidence_of_train_only_fit": "Verified nutrition_preprocessor_meta.json fit_split='train', n_fit_rows=31850, train_row_ids_sha256=414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd (exact match), target_used=False.",
+      "final_dim_contribution": 2
+    },
+    {
+      "source_column": "salt_100g_validated + salt_100g_missing",
+      "feature_group": "D_nutrition",
+      "dtype": "float64 / bool",
+      "missing_pct_train": 0.4929,
+      "unique_count_train": 2278,
+      "transformation": "Reused Phase 1 NutritionPreprocessor: train median imputer + train StandardScaler + binary missing flag (Block E)",
+      "is_learned": true,
+      "fit_split": "train",
+      "evidence_of_train_only_fit": "Verified nutrition_preprocessor_meta.json fit_split='train', n_fit_rows=31850, train_row_ids_sha256=414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd (exact match), target_used=False.",
+      "final_dim_contribution": 2
+    },
+    {
+      "source_column": "fruits-vegetables-legumes_100g_validated + fruits-vegetables-legumes_100g_missing",
+      "feature_group": "D_nutrition",
+      "dtype": "float64 / bool",
+      "missing_pct_train": 1.8587,
+      "unique_count_train": 4908,
+      "transformation": "Reused Phase 1 NutritionPreprocessor: train median imputer + train StandardScaler + binary missing flag (Block E)",
+      "is_learned": true,
+      "fit_split": "train",
+      "evidence_of_train_only_fit": "Verified nutrition_preprocessor_meta.json fit_split='train', n_fit_rows=31850, train_row_ids_sha256=414cffa79ea5ee8a992d772143b6db4e66d0578be4e9f9c38815520d354493cd (exact match), target_used=False.",
+      "final_dim_contribution": 2
+    }
+  ]
+}

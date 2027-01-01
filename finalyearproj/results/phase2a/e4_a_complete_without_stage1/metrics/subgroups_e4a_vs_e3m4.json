@@ -1,0 +1,253 @@
+[
+  {
+    "subgroup": "1. Full test set",
+    "definition": "All Strategy A test rows",
+    "n_samples": 6826,
+    "descriptive_only": false,
+    "e4_a": {
+      "exact_accuracy": 0.6155874597128626,
+      "adjacent_accuracy_pm1": 0.9216232053911515,
+      "three_tier_accuracy": 0.8343099912100791,
+      "macro_f1": 0.6172584019746125,
+      "ordinal_mae": 0.4825666569000879,
+      "qwk": 0.8697793494407039,
+      "multiclass_log_loss": 0.9819606419441635,
+      "ece": 0.06504134461501973
+    },
+    "e3_m4": {
+      "exact_accuracy": 0.5764723117491942,
+      "adjacent_accuracy_pm1": 0.9049223556987988,
+      "three_tier_accuracy": 0.8165836507471432,
+      "macro_f1": 0.5848722092312932,
+      "ordinal_mae": 0.5424846176384412,
+      "qwk": 0.8515795197419365,
+      "multiclass_log_loss": 1.0455411521422737,
+      "ece": 0.05745745918354132
+    },
+    "delta_exact_accuracy_pp": 3.9115,
+    "delta_macro_f1": 0.032386
+  },
+  {
+    "subgroup": "2. Canonical unseen product-name",
+    "definition": "Canonical product_name_key unseen partition (test_name_unseen.parquet)",
+    "n_samples": 4650,
+    "descriptive_only": false,
+    "e4_a": {
+      "exact_accuracy": 0.6036559139784946,
+      "adjacent_accuracy_pm1": 0.9165591397849462,
+      "three_tier_accuracy": 0.8232258064516129,
+      "macro_f1": 0.6015030059985401,
+      "ordinal_mae": 0.5023655913978494,
+      "qwk": 0.8603376087678781,
+      "multiclass_log_loss": 1.0055546785227356,
+      "ece": 0.06382942051380226
+    },
+    "e3_m4": {
+      "exact_accuracy": 0.5619354838709677,
+      "adjacent_accuracy_pm1": 0.8956989247311828,
+      "three_tier_accuracy": 0.8025806451612904,
+      "macro_f1": 0.5663435099251484,
+      "ordinal_mae": 0.5709677419354838,
+      "qwk": 0.8373613311257067,
+      "multiclass_log_loss": 1.078639557021033,
+      "ece": 0.055563875836409066
+    },
+    "delta_exact_accuracy_pp": 4.172,
+    "delta_macro_f1": 0.035159
+  },
+  {
+    "subgroup": "3. Seen + empty product-name",
+    "definition": "Complement of canonical unseen partition",
+    "n_samples": 2176,
+    "descriptive_only": false,
+    "e4_a": {
+      "exact_accuracy": 0.6410845588235294,
+      "adjacent_accuracy_pm1": 0.9324448529411765,
+      "three_tier_accuracy": 0.8579963235294118,
+      "macro_f1": 0.6500379218969956,
+      "ordinal_mae": 0.44025735294117646,
+      "qwk": 0.8891135041723932,
+      "multiclass_log_loss": 0.9315414001746966,
+      "ece": 0.06938611229268242
+    },
+    "e3_m4": {
+      "exact_accuracy": 0.6075367647058824,
+      "adjacent_accuracy_pm1": 0.9246323529411765,
+      "three_tier_accuracy": 0.8465073529411765,
+      "macro_f1": 0.6229987140588072,
+      "ordinal_mae": 0.48161764705882354,
+      "qwk": 0.8807905972033989,
+      "multiclass_log_loss": 0.9748115645107343,
+      "ece": 0.06848217159658046
+    },
+    "delta_exact_accuracy_pp": 3.3548,
+    "delta_macro_f1": 0.027039
+  },
+  {
+    "subgroup": "4. Organic-cue-present",
+    "definition": "Reused has_organic_cue on product_name_normalized",
+    "n_samples": 405,
+    "descriptive_only": false,
+    "e4_a": {
+      "exact_accuracy": 0.6987654320987654,
+      "adjacent_accuracy_pm1": 0.945679012345679,
+      "three_tier_accuracy": 0.8790123456790123,
+      "macro_f1": 0.4920309325381372,
+      "ordinal_mae": 0.36790123456790125,
+      "qwk": 0.8718737262784302,
+      "multiclass_log_loss": 0.8643619010746646,
+      "ece": 0.0638932197920043
+    },
+    "e3_m4": {
+      "exact_accuracy": 0.6592592592592592,
+      "adjacent_accuracy_pm1": 0.9333333333333333,
+      "three_tier_accuracy": 0.8691358024691358,
+      "macro_f1": 0.44435386713379105,
+      "ordinal_mae": 0.41728395061728396,
+      "qwk": 0.8688945806509287,
+      "multiclass_log_loss": 0.8901055544300482,
+      "ece": 0.06523910515120464
+    },
+    "delta_exact_accuracy_pp": 3.9506,
+    "delta_macro_f1": 0.047677
+  },
+  {
+    "subgroup": "5. Organic-cue-absent",
+    "definition": "Complement of organic-cue-present",
+    "n_samples": 6421,
+    "descriptive_only": false,
+    "e4_a": {
+      "exact_accuracy": 0.6103410683694128,
+      "adjacent_accuracy_pm1": 0.9201059025073977,
+      "three_tier_accuracy": 0.8314904220526398,
+      "macro_f1": 0.6130667016113137,
+      "ordinal_mae": 0.4897990967139075,
+      "qwk": 0.8662292598137203,
+      "multiclass_log_loss": 0.9893780987347175,
+      "ece": 0.06655640993430356
+    },
+    "e3_m4": {
+      "exact_accuracy": 0.5712505840211805,
+      "adjacent_accuracy_pm1": 0.9031303535274879,
+      "three_tier_accuracy": 0.8132689612209936,
+      "macro_f1": 0.5812329426360919,
+      "ordinal_mae": 0.5503815605045943,
+      "qwk": 0.847002583632592,
+      "multiclass_log_loss": 1.0553451417192012,
+      "ece": 0.05825687439802055
+    },
+    "delta_exact_accuracy_pp": 3.909,
+    "delta_macro_f1": 0.031834
+  },
+  {
+    "subgroup": "6. Empty-name",
+    "definition": "product_name_normalized empty after NFC strip",
+    "n_samples": 22,
+    "descriptive_only": true,
+    "e4_a": {
+      "exact_accuracy": 0.5454545454545454,
+      "adjacent_accuracy_pm1": 0.9090909090909091,
+      "three_tier_accuracy": 0.6818181818181818,
+      "macro_f1": 0.5054421768707483,
+      "ordinal_mae": 0.5909090909090909,
+      "qwk": 0.8491182233834096,
+      "multiclass_log_loss": 1.2949977007223696,
+      "ece": 0.2730041824380189
+    },
+    "e3_m4": {
+      "exact_accuracy": 0.5454545454545454,
+      "adjacent_accuracy_pm1": 0.9545454545454546,
+      "three_tier_accuracy": 0.6363636363636364,
+      "macro_f1": 0.5229437229437229,
+      "ordinal_mae": 0.5454545454545454,
+      "qwk": 0.85997171145686,
+      "multiclass_log_loss": 1.345427132550923,
+      "ece": 0.32968971831696814
+    },
+    "delta_exact_accuracy_pp": 0.0,
+    "delta_macro_f1": -0.017502
+  },
+  {
+    "subgroup": "7. Empty-ingredient",
+    "definition": "ingredients_normalized empty after NFC strip",
+    "n_samples": 0,
+    "descriptive_only": true,
+    "e4_a": null,
+    "e3_m4": null,
+    "delta_exact_accuracy_pp": null
+  },
+  {
+    "subgroup": "8. Missing-packaging",
+    "definition": "packaging_model_text empty or 'unknown' after normalization",
+    "n_samples": 0,
+    "descriptive_only": true,
+    "e4_a": null,
+    "e3_m4": null,
+    "delta_exact_accuracy_pp": null
+  },
+  {
+    "subgroup": "9. Missing-nutrition (all 4 core)",
+    "definition": "All 4 core values missing (energy, fat, proteins, carbs)",
+    "n_samples": 48,
+    "descriptive_only": true,
+    "e4_a": {
+      "exact_accuracy": 0.4791666666666667,
+      "adjacent_accuracy_pm1": 0.7083333333333334,
+      "three_tier_accuracy": 0.7291666666666666,
+      "macro_f1": 0.3772515066632714,
+      "ordinal_mae": 1.2291666666666667,
+      "qwk": 0.281637717121588,
+      "multiclass_log_loss": 2.0024111939063842,
+      "ece": 0.26778103324506675
+    },
+    "e3_m4": {
+      "exact_accuracy": 0.3541666666666667,
+      "adjacent_accuracy_pm1": 0.7291666666666666,
+      "three_tier_accuracy": 0.75,
+      "macro_f1": 0.34606903769465347,
+      "ordinal_mae": 1.3958333333333333,
+      "qwk": 0.2430875576036866,
+      "multiclass_log_loss": 2.0479952882133587,
+      "ece": 0.2874851965856634
+    },
+    "delta_exact_accuracy_pp": 12.5,
+    "delta_macro_f1": 0.031182
+  },
+  {
+    "subgroup": "9b. Missing-fiber (reported separately)",
+    "definition": "fiber_100g_missing == True",
+    "n_samples": 893,
+    "descriptive_only": false,
+    "e4_a": {
+      "exact_accuracy": 0.6103023516237402,
+      "adjacent_accuracy_pm1": 0.9059350503919373,
+      "three_tier_accuracy": 0.8253079507278835,
+      "macro_f1": 0.5820483516482087,
+      "ordinal_mae": 0.5173572228443449,
+      "qwk": 0.8307531302268906,
+      "multiclass_log_loss": 0.9905414161903284,
+      "ece": 0.06942110446062529
+    },
+    "e3_m4": {
+      "exact_accuracy": 0.5487122060470325,
+      "adjacent_accuracy_pm1": 0.8790593505039194,
+      "three_tier_accuracy": 0.7917133258678611,
+      "macro_f1": 0.5241742540300462,
+      "ordinal_mae": 0.6125419932810751,
+      "qwk": 0.7921498420731952,
+      "multiclass_log_loss": 1.1071122075699331,
+      "ece": 0.08434751841167672
+    },
+    "delta_exact_accuracy_pp": 6.159,
+    "delta_macro_f1": 0.057874
+  },
+  {
+    "subgroup": "10. Missing-category",
+    "definition": "main_category_en empty or missing",
+    "n_samples": 0,
+    "descriptive_only": true,
+    "e4_a": null,
+    "e3_m4": null,
+    "delta_exact_accuracy_pp": null
+  }
+]

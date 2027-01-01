@@ -39,7 +39,7 @@ type Props = {
 
 type DefinitionMode = 'product_name_key' | 'exact_normalized'
 type ComparisonSliceMode = 'all' | 'overall' | 'seen' | 'unseen'
-type ExperimentFilter = 'ALL' | 'E1' | 'E2' | 'E3'
+type ExperimentFilter = 'ALL' | 'E1' | 'E2' | 'E3' | 'E4'
 
 const METRIC_GLOSSARY = [
   {
@@ -333,7 +333,7 @@ export function AccuracyExplorerView({ payload, loading, error }: Props) {
   ).map(([k, entry]) => ({ label: k, entry }))
 
   // Section 5: Learning flow summaries computed dynamically from loaded models
-  const bestByExp = (exp: 'E1' | 'E2' | 'E3') => {
+  const bestByExp = (exp: 'E1' | 'E2' | 'E3' | 'E4') => {
     const list = availableModels.filter((m) => m.experiment === exp && m.full_test?.metrics?.exact_accuracy != null)
     if (!list.length) return null
     return list.reduce((best, cur) =>
@@ -343,6 +343,7 @@ export function AccuracyExplorerView({ payload, loading, error }: Props) {
   const bestE1 = bestByExp('E1')
   const bestE2 = bestByExp('E2')
   const bestE3 = bestByExp('E3')
+  const bestE4 = bestByExp('E4')
   const bestOverall = (() => {
     const list = availableModels.filter((m) => m.full_test?.metrics?.exact_accuracy != null)
     if (!list.length) return null
@@ -419,13 +420,14 @@ export function AccuracyExplorerView({ payload, loading, error }: Props) {
           </div>
         </div>
 
-        {/* 4 Winner KPI Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {/* Winner KPI Cards (E1–E4 Progression) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           {[
-            { title: 'Overall Best (All E1–E3)', model: bestOverall, highlight: true },
-            { title: 'E1 Winner (Ingredients Only)', model: bestE1, highlight: false },
-            { title: 'E2 Winner (Product Name Only)', model: bestE2, highlight: false },
-            { title: 'E3 Winner (Combined Name + Ing)', model: bestE3, highlight: false },
+            { title: 'Overall Best (E1–E4)', model: bestOverall, highlight: true },
+            { title: 'E1 Winner (Ingredients)', model: bestE1, highlight: false },
+            { title: 'E2 Winner (Product Name)', model: bestE2, highlight: false },
+            { title: 'E3 Winner (Name + Ing)', model: bestE3, highlight: false },
+            { title: 'E4-A (Metadata-Assisted)', model: bestE4, highlight: true },
           ].map(({ title, model, highlight }) => {
             const fm = model?.full_test?.metrics
             return (
@@ -999,12 +1001,12 @@ export function AccuracyExplorerView({ payload, loading, error }: Props) {
               How Adding More Information Changes Prediction Accuracy
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Compare <strong>E1 (Ingredients only)</strong>, <strong>E2 (Product name only)</strong>, and <strong>E3 (Product name + ingredients)</strong> across ordering, probability quality, and calibration metrics — not just exact accuracy.
+              Compare <strong>E1 (Ingredients only)</strong>, <strong>E2 (Product name only)</strong>, <strong>E3 (Product name + ingredients)</strong>, and <strong>E4-A (Metadata-assisted multi-feature)</strong> across ordering, probability quality, and calibration metrics.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 p-0.5 bg-slate-100/70 dark:bg-slate-900/70 text-[11px]">
-              {(['ALL', 'E1', 'E2', 'E3'] as const).map((exp) => (
+              {(['ALL', 'E1', 'E2', 'E3', 'E4'] as const).map((exp) => (
                 <button
                   key={exp}
                   type="button"
@@ -1015,7 +1017,7 @@ export function AccuracyExplorerView({ payload, loading, error }: Props) {
                       : 'text-slate-600 dark:text-slate-400'
                   }`}
                 >
-                  {exp === 'ALL' ? 'All (E1–E3)' : exp}
+                  {exp === 'ALL' ? 'All (E1–E4)' : exp}
                 </button>
               ))}
             </div>

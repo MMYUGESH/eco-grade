@@ -1,0 +1,94 @@
+{
+  "source_column": "packaging_model_text",
+  "normalization_procedure": "Unicode NFC, lowercase, strip 2-letter taxonomy prefixes (e.g., fr:, de:, es:), replace [,/_-]+ with space, map empty or 'unknown' to missing ('')",
+  "fit_split": "train",
+  "fitted_on_train_only": true,
+  "split_stats": {
+    "train": {
+      "n_rows": 31850,
+      "raw_non_empty_count": 31850,
+      "raw_coverage_pct": 100.0,
+      "raw_fr_prefix_count": 8493,
+      "raw_fr_prefix_pct": 26.6656,
+      "raw_literal_unknown_count": 1,
+      "normalized_missing_count": 1,
+      "normalized_missing_pct": 0.0031,
+      "normalized_coverage_pct": 99.9969,
+      "unique_normalized_strings": 7418
+    },
+    "validation": {
+      "n_rows": 6826,
+      "raw_non_empty_count": 6826,
+      "raw_coverage_pct": 100.0,
+      "raw_fr_prefix_count": 1988,
+      "raw_fr_prefix_pct": 29.1239,
+      "raw_literal_unknown_count": 0,
+      "normalized_missing_count": 0,
+      "normalized_missing_pct": 0.0,
+      "normalized_coverage_pct": 100.0,
+      "unique_normalized_strings": 2120
+    },
+    "test": {
+      "n_rows": 6826,
+      "raw_non_empty_count": 6826,
+      "raw_coverage_pct": 100.0,
+      "raw_fr_prefix_count": 2122,
+      "raw_fr_prefix_pct": 31.087,
+      "raw_literal_unknown_count": 0,
+      "normalized_missing_count": 0,
+      "normalized_missing_pct": 0.0,
+      "normalized_coverage_pct": 100.0,
+      "unique_normalized_strings": 2143
+    }
+  },
+  "total_unique_normalized_strings": 9751,
+  "tfidf_params": {
+    "analyzer": "word",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_df": 1.0,
+    "sublinear_tf": true,
+    "strip_accents": null,
+    "lowercase": true
+  },
+  "tfidf_vocab_size": 3349,
+  "svd_n_components": 64,
+  "svd_random_state": 42,
+  "explained_variance_ratio_top10": [
+    0.07848,
+    0.054384,
+    0.041278,
+    0.043188,
+    0.031231,
+    0.025536,
+    0.024236,
+    0.022486,
+    0.022072,
+    0.02104
+  ],
+  "cumulative_explained_variance": 0.697609,
+  "train_svd_raw_scale_stats": {
+    "mean": 0.007356,
+    "std": 0.105266,
+    "min": -0.550998,
+    "max": 0.952553,
+    "l2_norm_mean": 0.802765,
+    "l2_norm_std": 0.261175,
+    "l2_norm_min": 0.0,
+    "l2_norm_max": 0.999822
+  },
+  "train_svd_standardized_scale_stats": {
+    "mean": -0.0,
+    "std": 1.0,
+    "min": -8.358269,
+    "max": 15.988382,
+    "l2_norm_mean": 7.400424,
+    "l2_norm_std": 3.038704,
+    "l2_norm_min": 1.003606,
+    "l2_norm_max": 18.714821
+  },
+  "build_sec": 0.522
+}

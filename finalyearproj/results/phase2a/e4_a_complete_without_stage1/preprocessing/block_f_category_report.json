@@ -1,0 +1,63 @@
+{
+  "source_column": "main_category_en",
+  "categories_en_excluded": true,
+  "fit_split": "train",
+  "fitted_on_train_only": true,
+  "min_train_freq": 20,
+  "train_categories_before_filtering": 4882,
+  "retained_categories_count": 332,
+  "train_categories_mapped_to_other_count": 4550,
+  "final_one_hot_dim": 334,
+  "column_order_description": "[332 retained categories (sorted) | '__OTHER__' | '__MISSING__']",
+  "scaling_approach": "Unscaled binary one-hot (0.0/1.0); no arbitrary rescaling applied. Each row has exact L2 norm = 1.0.",
+  "split_stats": {
+    "train": {
+      "n_rows": 31850,
+      "unique_non_missing_categories": 4882,
+      "retained_category_rows": 17593,
+      "retained_category_rows_pct": 55.237,
+      "mapped_to_other_rows": 14257,
+      "mapped_to_other_rows_pct": 44.763,
+      "missing_category_rows": 0,
+      "missing_category_rows_pct": 0.0,
+      "unseen_category_types_not_in_train": 0,
+      "unseen_category_rows_not_in_train": 0
+    },
+    "validation": {
+      "n_rows": 6826,
+      "unique_non_missing_categories": 1777,
+      "retained_category_rows": 3502,
+      "retained_category_rows_pct": 51.3038,
+      "mapped_to_other_rows": 3324,
+      "mapped_to_other_rows_pct": 48.6962,
+      "missing_category_rows": 0,
+      "missing_category_rows_pct": 0.0,
+      "unseen_category_types_not_in_train": 379,
+      "unseen_category_rows_not_in_train": 434
+    },
+    "test": {
+      "n_rows": 6826,
+      "unique_non_missing_categories": 1783,
+      "retained_category_rows": 3413,
+      "retained_category_rows_pct": 50.0,
+      "mapped_to_other_rows": 3413,
+      "mapped_to_other_rows_pct": 50.0,
+      "missing_category_rows": 0,
+      "missing_category_rows_pct": 0.0,
+      "unseen_category_types_not_in_train": 386,
+      "unseen_category_rows_not_in_train": 445
+    }
+  },
+  "train_scale_stats": {
+    "mean": 0.002994,
+    "std": 0.054636,
+    "min": 0.0,
+    "max": 1.0,
+    "l2_norm_mean": 1.0,
+    "l2_norm_std": 0.0,
+    "l2_norm_min": 1.0,
+    "l2_norm_max": 1.0
+  },
+  "zero_prevalence_train_pct": 99.7006,
+  "build_sec": 0.109
+}

@@ -1,0 +1,74 @@
+model_id: E4_A_Complete_MultiFeature_E3M4_Without_Stage1
+experiment_id: E4-A
+research_framing: Metadata-assisted Eco-Grade prediction using formula-related inputs
+split_strategy: A_conservative
+input_columns:
+- product_name_normalized
+- ingredients_normalized
+- packaging_model_text
+- energy-kcal_100g_validated
+- proteins_100g_validated
+- fat_100g_validated
+- saturated-fat_100g_validated
+- carbohydrates_100g_validated
+- sugars_100g_validated
+- fiber_100g_validated
+- salt_100g_validated
+- fruits-vegetables-legumes_100g_validated
+- energy-kcal_100g_missing
+- proteins_100g_missing
+- fat_100g_missing
+- saturated-fat_100g_missing
+- carbohydrates_100g_missing
+- sugars_100g_missing
+- fiber_100g_missing
+- salt_100g_missing
+- fruits-vegetables-legumes_100g_missing
+- main_category_en
+blocks:
+  block_a_joined_labse_dim: 768
+  block_b_ing_pooling_labse_dim: 768
+  block_c_text_tfidf_svd_dim: 256
+  block_d_packaging_tfidf_svd_dim: 64
+  block_e_phase1_nutrition_dim: 18
+  block_f_category_onehot_dim: 334
+architecture:
+  in_dim: 2208
+  hidden:
+  - 512
+  - 256
+  num_classes: 7
+  activation: ReLU
+  dropout: 0.4
+  loss: CrossEntropyLoss
+training:
+  optimizer: Adam
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 256
+  max_epochs: 100
+  early_stopping_metric: validation_macro_f1
+  patience: 10
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+bootstrap_protocol:
+  source_artifact: results/phase2a/e3_m4_labse_ingredient_pooling_tfidf_svd_mlp/metrics/bootstrap_cis.json
+  source_script: src/models/train_e3_m4_labse_ingredient_pooling_tfidf_svd_mlp.py
+  n_resamples: 1000
+  seed: 42
+  ci_method: 95% percentile bootstrap
+environment:
+  python: 3.9.6
+  platform: macOS-26.1-arm64-arm-64bit
+  torch: 2.8.0
+  numpy: 1.26.4
+  pandas: 2.3.3
+  scipy: 1.13.1
+  scikit_learn: 1.6.1
+  transformers: 4.57.6
+  sentence_transformers: 5.1.2
+created_utc: '2026-12-31T07:07:48.409855+00:00'
